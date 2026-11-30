@@ -194,7 +194,13 @@
         "gegenpruefung": "Dieselbe Kette mit device eq.desktop,laptop und country eq.LU: 2 von 7 (2026-09-20 bis 2026-11-28). Ohne Länderfilter taugt das Desktop-Segment nicht (15 → 2, darunter die automatisierten Aufrufe aus W-2026-W49-03). Steigt Desktop/LU im gleichen Maß, war es nicht diese Änderung. Ebenso prüfen: Zahl der Lokale (heute 9), LIMIT (6), Ortsfilter (W-2026-W49-02). Hat sich davon etwas geändert, im Ergebnis trennen oder ueberholt."
       },
       "status": "offen",
-      "nachgemessen": []
+      "nachgemessen": [],
+      "hinweise": [
+        {
+          "am": "2026-11-30",
+          "text": "Entscheidung Michael: Der Ortsfilter (W-2026-W49-02, Commit 0e1dd35) geht mit demselben Deploy live. Das Ergebnis dieser Hypothese gilt damit für beide Änderungen zusammen; welche der beiden gewirkt hat, lässt sich danach nicht sagen. Der Punkt Ortsfilter in der Gegenprüfung ist damit erledigt, Zahl der Lokale und LIMIT bleiben."
+        }
+      ]
     }
   ],
   "randbedingungen": [
@@ -347,8 +353,13 @@
       "warum_nicht_jetzt": "Wirkt auf denselben Schritt Filter → Detailseite wie H-2026-W49-01 und ließe sich nicht trennen. Es ist zugleich ein Fehler und kein Experiment: Entscheidet Michael, ihn außerhalb des Loops sofort zu beheben, gehört das Datum als Hinweis an H-2026-W49-01, und deren Ergebnis gilt dann für beide Änderungen zusammen.",
       "faellig_ab": "2027-02-15",
       "bedingung": "H-2026-W49-01 ist nachgemessen (Status nicht offen/zu-frueh)",
-      "status": "offen",
-      "erledigt": null
+      "status": "erledigt",
+      "erledigt": {
+        "am": "2026-11-30",
+        "lauf": "growth/laeufe/2026-W49.md",
+        "ergebnis": "Entscheidung Michael am 2026-11-30: sofort beheben, weil es ein Fehler ist. Commit 0e1dd35: Der Ortsfilter sucht zusätzlich nach der amtlichen Schreibweise, wenn die Eingabe denselben Ort anders schreibt (CantonResolver::officialSpelling). Ortsteile wie Kirchberg oder Belval bewusst nicht. Noch nicht deployt. Nach dem Deploy auf der Produktion prüfen: city=Luxemburg, Lëtzebuerg und Esch sur Alzette liefern Treffer.",
+        "folge": "H-2026-W49-01"
+      }
     },
     {
       "id": "W-2026-W49-03",
@@ -359,7 +370,13 @@
       "faellig_ab": "2026-12-21",
       "bedingung": "Im Umami-Snapshot hat der Kanal direct mindestens 50 Besucher",
       "status": "offen",
-      "erledigt": null
+      "erledigt": null,
+      "hinweise": [
+        {
+          "am": "2026-11-30",
+          "text": "Entscheidung Michael: abwarten bis 2026-12-21. Loop 2 liest bis dahin nur die Segmente Suche und mobil, keine Änderung an der Anwendung."
+        }
+      ]
     }
   ]
 }
