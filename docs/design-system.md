@@ -278,6 +278,7 @@ Der Grundstein — rund 30 Vorkommen in dieser oder einer nahen Form:
 | Großes Panel | `bg-white rounded-2xl shadow-lg border border-gray-200 p-8` |
 | Responsive Panel | `bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-8` |
 | Sidebar | `bg-white rounded-xl shadow-sm border border-gray-200 p-6 sticky top-24` |
+| Filter-Sidebar der Restaurantliste | `hidden peer-open:block lg:block mt-3 lg:mt-0 bg-white rounded-xl shadow-sm border border-gray-200 p-6 lg:sticky lg:top-24`, direkt hinter einem leeren `<details class="peer group lg:hidden">` als Schalter — unterhalb von `lg` zugeklappt, **auch mit gesetzten Filtern**, damit die Ergebnisse im ersten Bildschirm stehen (H-2026-W49-01) |
 | Leerzustand | `bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-500` — **ohne** Schatten |
 
 **Verschachtelung:** `bg-white` ist die Karte, `bg-gray-50 border border-gray-100`

@@ -48,6 +48,8 @@ final class BuiltAssetsTest extends TestCase
         yield 'min-h-[44px] (Zielgröße des Titels, BF-104)' => ['.min-h-\[44px\]'];
         yield 'min-h-[48px] (Zielgröße der Bedienelemente)' => ['.min-h-\[48px\]'];
         yield 'whitespace-pre-line (Zeilenumbrüche ohne nl2br)' => ['.whitespace-pre-line'];
+        // H-2026-W49-01: Fehlt diese Regel, bleibt das Filterpanel am Telefon für immer zugeklappt.
+        yield 'peer-open:block (Filterpanel am Telefon)' => ['.peer-open\:block'];
     }
 
     #[DataProvider('klassen')]
