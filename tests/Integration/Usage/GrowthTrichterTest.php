@@ -86,11 +86,38 @@ final class GrowthTrichterTest extends KernelTestCase
         self::assertFalse(self::umamiTrifft('/*/app', '/fr/app'), 'gemessen: 0');
     }
 
-    /** AK-11, AK-14 · Liste → Filter → Detailseite → Kontaktweg, sprachübergreifend. */
-    public function testSuchtrichter(): void
+    /** Standardkette des Growth-Loops: Startseite → Liste → Detailseite → Kontaktweg, sprachübergreifend. */
+    public function testStandardtrichter(): void
     {
         self::bootKernel();
-        [$liste, $filter, $detail, $kontakt] = self::$config['umami']['conversion_events'];
+        [$start, $liste, $detail, $kontakt] = self::$config['umami']['conversion_events'];
+        $startseiten = $this->pfade('app_home');
+        $listen = $this->pfade('app_restaurant_index');
+        $details = $this->pfade('app_restaurant_show', ['id' => 1]);
+
+        $this->assertTrifftAlle($start, $startseiten, 'Startseite');
+        $this->assertTrifftKeinen($start, [...array_values($listen), ...array_values($details)], 'Startseite');
+        $this->assertListeUndDetailseite($liste, $detail);
+        self::assertSame(UsageEventCatalogue::CONTACT_USED, $kontakt);
+    }
+
+    /**
+     * AK-11, AK-14 · Liste → Filter → Detailseite → Kontaktweg, sprachübergreifend.
+     *
+     * Bis zum Lauf 2026-W47 war das die Standardkette; der Wechsel auf die Startseite ließ diesen Lauf rot
+     * zurück und nahm den Filterschritt aus dem Snapshot. Seit 2026-W49 steht die Kette als Nebentrichter.
+     */
+    public function testSuchtrichterMitFilter(): void
+    {
+        self::bootKernel();
+        [$liste, $filter, $detail, $kontakt] = self::$config['weitere_trichter']['liste_mit_filter'];
+
+        $this->assertListeUndDetailseite($liste, $detail);
+        self::assertSame([UsageEventCatalogue::FILTER_APPLIED, UsageEventCatalogue::CONTACT_USED], [$filter, $kontakt]);
+    }
+
+    private function assertListeUndDetailseite(string $liste, string $detail): void
+    {
         $listen = $this->pfade('app_restaurant_index');
         $details = $this->pfade('app_restaurant_show', ['id' => 1]);
 
@@ -98,14 +125,14 @@ final class GrowthTrichterTest extends KernelTestCase
         $this->assertTrifftKeinen($liste, $details, 'Liste');
         $this->assertTrifftAlle($detail, $details, 'Detailseite');
         $this->assertTrifftKeinen($detail, $listen, 'Detailseite');
-        self::assertSame([UsageEventCatalogue::FILTER_APPLIED, UsageEventCatalogue::CONTACT_USED], [$filter, $kontakt]);
     }
 
     /** AK-15 · Seite geöffnet → erfolgreich abgesendet, je Warteliste getrennt, samt Zielgruppenseiten. */
     public function testWartelistenTrichter(): void
     {
         self::bootKernel();
-        $trichter = self::$config['weitere_trichter'];
+        // Der Suchtrichter mit Filter ist keine Warteliste, siehe testSuchtrichterMitFilter().
+        $trichter = array_diff_key(self::$config['weitere_trichter'], ['liste_mit_filter' => true]);
         $seiten = [
             'warteliste_app' => $this->pfade('app_app_waitlist'),
             'warteliste_partner' => $this->pfade('app_partner'),

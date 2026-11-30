@@ -40,6 +40,12 @@
     "queries": []
   },
   "weitere_trichter": {
+    "liste_mit_filter": [
+      "*/restaurants",
+      "filter_angewandt",
+      "*/restaurants/*",
+      "kontaktweg_genutzt"
+    ],
     "warteliste_app": [
       "*/app",
       "warteliste_eingetragen"
