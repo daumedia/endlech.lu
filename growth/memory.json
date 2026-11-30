@@ -1,7 +1,7 @@
 {
   "site": "sc-domain:endlech.lu",
   "angelegt": "2026-11-15",
-  "letzter_lauf": "2026-11-23",
+  "letzter_lauf": "2026-11-30",
   "hypothesen": [
     {
       "id": "H-2026-W46-01",
@@ -56,6 +56,20 @@
           "quelle": "growth/snapshots/2026-W48.json",
           "bewertet": false,
           "hinweis": "Vor fruehestens (2027-02-15) – notiert, nicht bewertet. Mischzeitraum: 22 Tage vor, 6 Tage nach dem Deploy (2026-11-15). Gegenprüfung im selben Schnitt: übrige Site 1902 − 1657 = 245 Imp., 15 − 4 = 11 Kl."
+        },
+        {
+          "am": "2026-11-30",
+          "wert": 0.00187,
+          "wert_roh": {
+            "impressions": 1605,
+            "clicks": 3,
+            "position_gewichtet": 11.24,
+            "zeilen": 36
+          },
+          "zeitraum": "2026-10-31 bis 2026-11-27",
+          "quelle": "growth/snapshots/2026-W49.json",
+          "bewertet": false,
+          "hinweis": "Vor fruehestens (2027-02-15) – notiert, nicht bewertet. Mischzeitraum: 15 Tage vor, 13 Tage ab dem Deploy (2026-11-15). Gegenprüfung im selben Schnitt: übrige Site 1919 − 1605 = 314 Imp., 17 − 3 = 14 Kl."
         }
       ],
       "hinweise": [
@@ -66,6 +80,10 @@
         {
           "am": "2026-11-23",
           "text": "Für Abfrage 3 aus Loop 2 (Umami, Detailseiten vor/nach dem Deploy) nur das Segment Suche vergleichen, nicht alle Besucher. Seit dem Deploy zählt Umami auf Detailseiten 15 Besucher in 8 Tagen (2026-11-15 bis 2026-11-22, Filter path c./restaurants/), im Vorzeitraum 2: 14 davon direkt, 1 Suche, 15 Absprünge bei 15 Besuchen, Verweildauer 0 s, überwiegend englische Seiten, aus US, VN, SG, TW, PL, GB, IL, AL und LU. Das sieht nach automatisierten Aufrufen aus, nicht nach Suchbesuchern; gegen alle Besucher gemessen sähe der Titel aus, als hätte er Absprünge gebracht. Siehe W-2026-W48-01."
+        },
+        {
+          "am": "2026-11-30",
+          "text": "Ab wann Google den neuen Titel kennt: Laut inspektion im Snapshot 2026-W49 sind 35 von 45 Detailseiten nach 2026-11-15 12:00 UTC gecrawlt, sie tragen 1505 von 1605 Impressions. /fr/restaurants/3 am 2026-11-22, /fr/restaurants/7 am 2026-11-23, /de/restaurants/3 am 2026-11-24. Die zehn übrigen haben zusammen 100 Impressions, darunter alle fünf Fassungen von Lokal 5 (zuletzt 2026-10-05 bis 2026-11-04, siehe W-2026-W49-01). Beim Nachmessen prüfen, ob sie inzwischen gecrawlt sind. Die Änderung wirkt für die großen Seiten damit erst ab etwa 2026-11-23; ein 28-Tage-Zeitraum, der am 2027-02-15 gemessen wird, liegt vollständig dahinter."
         }
       ]
     },
@@ -94,7 +112,7 @@
         "fruehestens": "2026-11-30",
         "begruendung": "Kaskadenstufe Indexierung: Woche 1–4. fruehestens = deployt (Datum der Einreichung) + 2 Wochen; bei \"zu-frueh\" nach 4 Wochen erneut."
       },
-      "status": "zu-frueh",
+      "status": "bestaetigt",
       "nachgemessen": [
         {
           "am": "2026-11-16",
@@ -111,6 +129,15 @@
           "quelle": "growth/snapshots/2026-W48.json",
           "bewertet": false,
           "hinweis": "Vor fruehestens (2026-11-30) – notiert, nicht bewertet. Für die Zuordnung am 2026-11-30: Der Crawl der beiden de-URLs fällt auf den Tag des Antrags (2026-11-16). Die acht übrigen URLs von 6 und 9 (lb, fr, en, pt), für die nichts beantragt wurde, sind ebenfalls PASS, gecrawlt 2026-11-18 bis 2026-11-23."
+        },
+        {
+          "am": "2026-11-30",
+          "wert": "2 von 2 indexiert: /de/restaurants/6 und /de/restaurants/9 verdict PASS, \"Gesendet und indexiert\", zuletzt gecrawlt 2026-11-16T17:32:20Z, kanonisch auf sich selbst. Sitemap verarbeitet 2026-11-26T04:32Z, 0 Fehler, 0 Warnungen, 150 URLs eingereicht.",
+          "zeitraum": "Indexprüfung 2026-11-30 (inspektion.geprueft 2026-11-30T17:40Z)",
+          "quelle": "growth/snapshots/2026-W49.json",
+          "bewertet": true,
+          "gegenpruefung": "Antrag: Beide de-URLs wurden in derselben Sekunde am Tag des Antrags gecrawlt, am selben Tag davor waren sie noch nicht im Index. Sitemap: /lb/restaurants/9 (kein Antrag) nennt laut gsc_inspect_url sitemap.xml und als einzige verweisende Seite /de/restaurants/9. Der Weg über die Liste scheidet aus: /de/restaurants?page=2 zuletzt gecrawlt 2026-09-27, ?sort=rating&page=2 am 2026-10-18. Site im selben Zeitraum: 139 (W47) auf 150 von 150 im Index, zehn der elf Zugänge sind die URLs von 6 und 9. Keine allgemeine Bewegung, die das erklären würde.",
+          "grenze": "Antrag und Sitemap sind für die beiden de-URLs nicht trennbar. Für die acht übrigen URLs von 6 und 9 reichten Sitemap und hreflang-Verweise ohne Antrag."
         }
       ],
       "deployt_beleg": "Zweiteilige Maßnahme. (1) Sitemap: laut gsc_sitemaps im Snapshot 2026-W47 eingereicht 2026-11-14T23:32:12Z (00:32 Ortszeit am 15.11.), verarbeitet 2026-11-14T23:32:14Z, 0 Fehler, 150 URLs. (2) \"Indexierung beantragen\" für /de/restaurants/6 und /9: laut Rückmeldung von Michael am 2026-11-16 ausgeführt. Die Frist rechnet ab dem zweiten Teil.",
@@ -128,6 +155,46 @@
           "text": "Indexierung für beide URLs am 2026-11-16 beantragt (Rückmeldung Michael). deployt von 2026-11-15 auf 2026-11-16 und fruehestens von 2026-11-29 auf 2026-11-30 gesetzt. Die Messung vom 2026-11-16 in nachgemessen (bewertet: false) stammt aus dem Snapshot vor dem Antrag."
         }
       ]
+    },
+    {
+      "id": "H-2026-W49-01",
+      "gestellt": "2026-11-30",
+      "loop": "cro",
+      "beobachtung": "Suchbesucher (Umami, Referrer Suchmaschine, 2026-10-31 bis 2026-11-27): Startseite 13 → Liste 9 → filter_angewandt 7 → Detailseite 1. Der Absprung liegt hinter dem Filtern. Gerät mobil im selben Zeitraum: Liste 10 → filter_angewandt 7 → Detailseite 0; über 70 Tage (2026-09-20 bis 2026-11-28) 17 → 11 → 1. Grund im Browser gemessen (Produktion, 390 px): Das offene Filterpanel ist 1007 px hoch und steht vor den Ergebnissen, Ergebniszeile bei 1372 px, erste Karte bei 1458 px. Nach \"Filter anwenden\" (Rollstuhl + WC, 7 Treffer) lädt die Seite von oben: Ergebniszeile bei 1408 px, erste Karte bei 1536 px, im ersten Bildschirm ist keine Änderung zu sehen. 11 der 17 Suchbesucher kommen mit dem Telefon.",
+      "quelle": "growth/snapshots/2026-W49-umami.json",
+      "aenderung": "Unterhalb von lg (1024 px) ist das Filterpanel der Restaurantliste zugeklappt, auch mit gesetzten Filtern. Schalter zeigt die Zahl gesetzter Filter, \"Alle Filter zurücksetzen\" steht zusätzlich über den Ergebnissen. Ohne JavaScript, ab lg unverändert. Gemessen lokal in Chromium und WebKit bei 390 px: erste Karte 501 px, gefiltert 595 px.",
+      "commit": "8ee3429",
+      "branch": "growth/H-2026-W49-01",
+      "deployt": null,
+      "erwartung": {
+        "metrik": "liste_zu_detailseite_mobil",
+        "zuschnitt": {
+          "werkzeug": "umami_funnel",
+          "schritte": [
+            "*/restaurants",
+            "*/restaurants/*"
+          ],
+          "fenster_minuten": 60,
+          "filter": {
+            "device": "eq.mobile"
+          },
+          "zeitraum": "70 Tage, Beginn am Tag nach dem Deploy"
+        },
+        "vorher": "1 von 17 (2026-09-20 bis 2026-11-28)",
+        "vorher_roh": {
+          "einstieg": 17,
+          "abschluss": 1,
+          "mit_filterschritt": "17 → 11 → 1",
+          "besucher_mobil": 47,
+          "letzte_28_tage": "0 von 10 (2026-10-31 bis 2026-11-27)"
+        },
+        "ziel": "mindestens jeder Dritte: 6 von 17 oder mehr",
+        "fruehestens": null,
+        "begruendung": "deployt + 70 Tage, gleich lang wie der Vorher-Zeitraum. Keine Kaskadenstufe, die Änderung wirkt sofort; die Frist kommt aus den kleinen Zahlen. Unter 17 Einstiegen bleibt sie zu-frueh und wird 28 Tage später erneut gemessen. Halber Weg (Faustregel bestaetigt): 4 von 17. 1 von 17 ist auch dann eine kleine Zahl, deshalb absolute Zahlen nennen und keine Quote.",
+        "gegenpruefung": "Dieselbe Kette mit device eq.desktop,laptop und country eq.LU: 2 von 7 (2026-09-20 bis 2026-11-28). Ohne Länderfilter taugt das Desktop-Segment nicht (15 → 2, darunter die automatisierten Aufrufe aus W-2026-W49-03). Steigt Desktop/LU im gleichen Maß, war es nicht diese Änderung. Ebenso prüfen: Zahl der Lokale (heute 9), LIMIT (6), Ortsfilter (W-2026-W49-02). Hat sich davon etwas geändert, im Ergebnis trennen oder ueberholt."
+      },
+      "status": "offen",
+      "nachgemessen": []
     }
   ],
   "randbedingungen": [
@@ -150,6 +217,11 @@
           "am": "2026-11-23",
           "zeitraum": "2026-10-24 bis 2026-11-20",
           "beobachtung": "Gleiche Kette (*/ → */restaurants → */restaurants/*, 60 Min.), umami_conversion_nach_quelle: Suchmaschinen 11 → 7 → 2 (stärkster Absprung Liste → Detailseite, 5 verloren), alle Besucher 32 → 10 → 2 (aus dem Standardtrichter im Umami-Snapshot). Mit kontaktweg_genutzt: Suchmaschinen 1, alle 1. Hält, gilt_bis unverändert. Achtung: Der Einstieg bei alle enthält direkte Einzelaufrufe auf /en/ (8 von 11 Besuchern dort direkt, 11 Absprünge bei 12 Besuchen, Vorzeitraum 1 Besucher), siehe W-2026-W48-01. Das Segment Suche ist davon nicht berührt."
+        },
+        {
+          "am": "2026-11-30",
+          "zeitraum": "2026-10-31 bis 2026-11-27",
+          "beobachtung": "Gleiche Kette (*/ → */restaurants → */restaurants/*, 60 Min.): Suchmaschinen 13 → 9 → 1, alle Besucher 69 → 13 → 1. Hält, gilt_bis unverändert. Neu eingegrenzt: Mit filter_angewandt als Zwischenschritt 13 → 9 → 7 → 1, der Absprung liegt hinter dem Filtern, am Telefon 10 → 7 → 0. Daraus H-2026-W49-01. Gegenbeispiel: 3 Suchbesucher stiegen direkt auf einer Detailseite ein, auf diese Einstiegsseiten entfallen 2 kontaktweg_genutzt-Ereignisse. \"Alle\" ist seit dem 2026-11-21 durch automatisierte Aufrufe verfälscht (W-2026-W49-03), nur Suche und mobil lesen."
         }
       ]
     }
@@ -176,8 +248,13 @@
         "https://endlech.lu/pt/restaurants/6",
         "https://endlech.lu/pt/restaurants/9"
       ],
-      "status": "offen",
-      "erledigt": null,
+      "status": "erledigt",
+      "erledigt": {
+        "am": "2026-11-30",
+        "lauf": "growth/laeufe/2026-W49.md",
+        "ergebnis": "Stichtag erreicht, Bedingung nicht erfüllt: alle zehn URLs von 6 und 9 sind PASS. Der Aufschubgrund ist mit der Bewertung von H-2026-W46-02 weggefallen, deshalb erledigt statt weiter wartend. Der Indexierungsgrund für die LIMIT-Änderung entfällt. Der Absprung Liste → Detailseite hat einen stärkeren, belegten Grund (Filterpanel am Telefon), der zuerst geändert wird. Übrig bleibt ein neuer Befund: Lokal 5 wird kaum gecrawlt.",
+        "folge": "W-2026-W49-01"
+      },
       "hinweise": [
         {
           "am": "2026-11-16",
@@ -236,6 +313,51 @@
       "warum_nicht_jetzt": "Erst ein Zeitraum mit dem Muster, alle Zahlen unter 100. Die Herkunft ist nicht belegt, nur das Muster (direkt, ein Aufruf, 0 s, Ausland). Keine laufende Hypothese misst derzeit mit Umami. Abfrage 3 zu H-2026-W46-01 kommt erst ab 2027-02-15 und hat einen Hinweis.",
       "faellig_ab": "2026-12-21",
       "bedingung": "Im Umami-Snapshot hat /en/ mindestens 5 Besucher, während die Search Console für https://endlech.lu/en/ höchstens 1 Klick zählt",
+      "status": "erledigt",
+      "erledigt": {
+        "am": "2026-11-30",
+        "lauf": "growth/laeufe/2026-W49.md",
+        "ergebnis": "Vor faellig_ab geprüft, weil zwei der drei Aufschubgründe weggefallen sind: Das Muster steht in einem zweiten, überschneidungsfreien Zeitraum und über 100 (2026-11-21 bis 2026-11-27: 113 Besucher, 106 direkt, 109 Absprünge bei 114 Besuchen, 32 s Verweildauer insgesamt, 104 Chrome, 91 Windows 10, 102 Gerät laptop, 26 Länder, vorn US 27, VN 17, CN 10, SG 9). Und mit H-2026-W49-01 misst jetzt eine Hypothese mit Umami. Spitze 2026-11-22 (35) und 2026-11-23 (31), danach 4 bis 14 am Tag. Die Bedingung war im Wortlaut nicht erfüllt: /en/ hat 35 Besucher, die Search Console zählt dort 2 Klicks statt höchstens 1. Die Schwelle war zu eng gesetzt. Herkunft weiterhin nicht belegt, nur das Muster. Suchsegment unberührt (17 Besucher, 16 LU, 1 DE), mobil nahezu (23 Besucher, 16 LU).",
+        "folge": "W-2026-W49-03"
+      }
+    },
+    {
+      "id": "W-2026-W49-01",
+      "gestellt": "2026-11-30",
+      "quelle": "growth/laeufe/2026-W49.md",
+      "was": "Lokal 5 (The Game) steht nur auf Seite 2 der Liste (LIMIT 6, 9 Lokale). Alle fünf Sprachfassungen sind im Index, aber seit dem Deploy von H-2026-W46-01 nicht gecrawlt: en 2026-10-05, pt 2026-10-07, de 2026-10-19, fr 2026-10-20, lb 2026-11-04. Von den 30 Detailseiten der sechs Lokale auf Seite 1 sind 25 nach 2026-11-15 12:00 UTC gecrawlt. /en/restaurants/5 kennt laut gsc_inspect_url nur /lb/restaurants/5 als verweisende Seite. Lokal 5 hat 55 Impressions und 0 Klicks in 28 Tagen (W46: 37). Ist am Stichtag noch eine der fünf URLs vor dem 2026-11-15 zuletzt gecrawlt: LIMIT auf 12 anheben (bei 9 Lokalen eine Seite) und als Hypothese auf lastCrawlTime der 15 URLs von 5, 6 und 9 messen. Dabei beachten: ?page=2 ist indexiert und wird dann 404 (BF-60).",
+      "warum_nicht_jetzt": "LIMIT ändert dieselbe Seite und denselben Schritt Liste → Detailseite, den H-2026-W49-01 misst. Beides zugleich ließe sich nicht trennen.",
+      "faellig_ab": "2027-02-15",
+      "bedingung": "H-2026-W49-01 ist nachgemessen (Status nicht offen/zu-frueh)",
+      "urls": [
+        "https://endlech.lu/lb/restaurants/5",
+        "https://endlech.lu/de/restaurants/5",
+        "https://endlech.lu/fr/restaurants/5",
+        "https://endlech.lu/en/restaurants/5",
+        "https://endlech.lu/pt/restaurants/5"
+      ],
+      "status": "offen",
+      "erledigt": null
+    },
+    {
+      "id": "W-2026-W49-02",
+      "gestellt": "2026-11-30",
+      "quelle": "growth/laeufe/2026-W49.md",
+      "was": "Der Ortsfilter vergleicht wörtlich mit dem Feld city (RestaurantRepository, city LIKE), und dort steht die französische Schreibweise. Auf der Produktion am 2026-11-30 geprüft: city=Luxembourg 1 Treffer, Luxemburg 0, Lëtzebuerg 0; Esch 4, \"Esch sur Alzette\" 0, \"Esch/Alzette\" 0, Esch-Uelzecht 0; Bettemburg 0 (Bettembourg steht im Bestand); Echternach 1, Iechternach 0. 10 von 18 Einstiegen der Suchbesucher liegen auf deutschen Seiten (/de/ 9, /de/restaurants 1). App\\Open\\CantonResolver kennt diese Schreibweisen schon (ALIASES: luxemburg, letzebuerg, esch-alzette, esch-uelzecht …). Prüfen, ob der Ortsfilter dieselbe Zuordnung nutzen soll. Wie oft Besucher einen Ort eingeben, ist nicht bekannt: Umami bekommt nur den Merker ort, und der umami-MCP liest keine Ereignisdaten.",
+      "warum_nicht_jetzt": "Wirkt auf denselben Schritt Filter → Detailseite wie H-2026-W49-01 und ließe sich nicht trennen. Es ist zugleich ein Fehler und kein Experiment: Entscheidet Michael, ihn außerhalb des Loops sofort zu beheben, gehört das Datum als Hinweis an H-2026-W49-01, und deren Ergebnis gilt dann für beide Änderungen zusammen.",
+      "faellig_ab": "2027-02-15",
+      "bedingung": "H-2026-W49-01 ist nachgemessen (Status nicht offen/zu-frueh)",
+      "status": "offen",
+      "erledigt": null
+    },
+    {
+      "id": "W-2026-W49-03",
+      "gestellt": "2026-11-30",
+      "quelle": "growth/laeufe/2026-W49.md",
+      "was": "Automatisierte Aufrufe in Umami, Nachfolge von W-2026-W48-01 (Zahlen dort unter erledigt). Entscheidung des Betreibers: (a) so lassen und in Loop 2 nur die Segmente Suche und mobil lesen, das macht der Loop ab 2026-W49 so; (b) die Anwendung zählt einen Besuch erst nach einer Handlung auf der Seite (Scrollen, Tippen, Taste) statt beim Laden. (b) wäre eine Änderung an Feature 11 und ein Bruch in der Zeitreihe: echte Besucher, die nichts tun, fielen mit weg. Am Stichtag prüfen, ob die Welle anhält.",
+      "warum_nicht_jetzt": "Sache des Betreibers. Die Welle ist nach dem 2026-11-23 auf 4 bis 14 Besucher am Tag gefallen und kann von selbst enden. Die beiden Segmente, mit denen der Loop misst, sind kaum betroffen.",
+      "faellig_ab": "2026-12-21",
+      "bedingung": "Im Umami-Snapshot hat der Kanal direct mindestens 50 Besucher",
       "status": "offen",
       "erledigt": null
     }
