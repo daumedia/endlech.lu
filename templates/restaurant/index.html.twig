@@ -18,9 +18,25 @@
             <div class="flex flex-col lg:flex-row gap-8">
 
                 {# === LINKES PANEL: FILTER (Sidebar) === #}
+                {# Vor dem Panel gesetzt: Schalter am Telefon, Panel und Chips lesen dieselbe Zahl. #}
+                {% set activeCount = (filters.favorites ? 1 : 0) + (filters.verified ? 1 : 0) + (filters.wheelchair ? 1 : 0) + (filters.toilet ? 1 : 0) + (filters.dogs ? 1 : 0) + (filters.lighting ? 1 : 0) + (filters.changing_table ? 1 : 0) + (filters.disabled_parking ? 1 : 0) + (filters.open ? 1 : 0) + (filters.vegan ? 1 : 0) + (filters.vegetarian ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.city ? 1 : 0) + (filters.cuisine|length) + (filters.lang|length) %}
                 <aside class="w-full lg:w-1/4">
-                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 sticky top-24">
-                        <div class="flex items-center gap-2 mb-6 text-purple-700">
+                    {# Unterhalb von `lg` zugeklappt (Growth-Loop, H-2026-W49-01): Das offene Panel ist rund
+                       1000 px hoch und stand vor den Ergebnissen — die erste Karte begann bei 390 px Breite erst
+                       1458 px tief, und nach „Filter anwenden“ sah der erste Bildschirm aus wie vorher.
+                       ⚠ Auch mit gesetzten Filtern zugeklappt lassen, sonst ist genau das wieder da. Welche
+                       Filter wirken, zeigen die Zahl hier und die Chips über den Ergebnissen.
+                       ⚠ Das `<details>` bleibt leer und steht DIREKT vor dem Panel: `peer-open:` wirkt nur auf
+                       nachfolgende Geschwister. So gibt es ein einziges Formular, ohne JavaScript, ohne Sprung
+                       beim Laden, und ab `lg` ist das Panel immer offen. #}
+                    <details class="peer group lg:hidden">
+                        <summary class="flex items-center justify-between gap-3 min-h-[48px] px-5 py-3 cursor-pointer list-none bg-white rounded-xl shadow-sm border border-gray-500 text-purple-700 font-bold focus:outline-2 focus:outline-offset-2 focus:outline-purple-700 [&::-webkit-details-marker]:hidden">
+                            <span>{{ 'filter.title'|trans }}{% if activeCount > 0 %} ({{ activeCount }}){% endif %}</span>
+                            <svg class="w-5 h-5 shrink-0 motion-safe:transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </summary>
+                    </details>
+                    <div class="hidden peer-open:block lg:block mt-3 lg:mt-0 bg-white rounded-xl shadow-sm border border-gray-200 p-6 lg:sticky lg:top-24">
+                        <div class="hidden lg:flex items-center gap-2 mb-6 text-purple-700">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
                             <h2 class="font-bold text-lg">{{ 'filter.title'|trans }}</h2>
                         </div>
@@ -160,7 +176,6 @@
                                 {{ 'filter.apply'|trans }}
                             </button>
 
-                            {% set activeCount = (filters.favorites ? 1 : 0) + (filters.verified ? 1 : 0) + (filters.wheelchair ? 1 : 0) + (filters.toilet ? 1 : 0) + (filters.dogs ? 1 : 0) + (filters.lighting ? 1 : 0) + (filters.changing_table ? 1 : 0) + (filters.disabled_parking ? 1 : 0) + (filters.open ? 1 : 0) + (filters.vegan ? 1 : 0) + (filters.vegetarian ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.city ? 1 : 0) + (filters.cuisine|length) + (filters.lang|length) %}
                             {% if activeCount > 0 %}
                                 <a href="{{ path('app_restaurant_index', {sort: sort}) }}" class="block text-center text-xs text-red-600 hover:text-red-800 mt-3 py-1 rounded motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-red-600">
                                     × {{ 'filter.reset'|trans({'%count%': activeCount}) }}
@@ -221,7 +236,7 @@
 
                     {# Aktive Filter als Chips #}
                     {% if activeCount > 0 %}
-                    <div class="flex flex-wrap gap-2 mb-4">
+                    <div class="flex flex-wrap items-center gap-2 mb-4">
                         {% if filters.favorites %}<span class="inline-flex items-center text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full border border-red-200">❤️ {{ 'saved.filter.favorites'|trans }}</span>{% endif %}
                         {% if filters.open %}<span class="inline-flex items-center text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full border border-green-200">🟢 {{ 'chip.open'|trans }}</span>{% endif %}
                         {% if filters.verified %}<span class="inline-flex items-center text-xs bg-cyan-100 text-cyan-700 px-2 py-1 rounded-full border border-cyan-200">✓ {{ 'chip.verified'|trans }}</span>{% endif %}
@@ -249,6 +264,10 @@
                                 {% endif %}
                             {% endfor %}
                         {% endfor %}
+                        {# Am Telefon liegt „Zurücksetzen“ sonst im zugeklappten Panel (H-2026-W49-01). #}
+                        <a href="{{ path('app_restaurant_index', {sort: sort}) }}" class="lg:hidden inline-flex items-center min-h-[44px] px-2 text-xs font-medium text-red-700 hover:text-red-800 underline rounded focus:outline-2 focus:outline-offset-2 focus:outline-red-700">
+                            × {{ 'filter.reset'|trans({'%count%': activeCount}) }}
+                        </a>
                     </div>
                     {% endif %}
 

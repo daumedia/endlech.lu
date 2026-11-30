@@ -27,6 +27,60 @@ final class RestaurantControllerTest extends AbstractWebTestCase
     }
 
     /**
+     * Growth-Loop H-2026-W49-01: Am Telefon steht das Filterpanel zugeklappt vor den Ergebnissen.
+     *
+     * Vorher begann die erste Karte bei 390 px Breite 1458 px tief, und nach dem Filtern sah der erste
+     * Bildschirm aus wie vorher. ⚠ `peer-open:` wirkt nur auf nachfolgende Geschwister — rutscht das
+     * `<details>` hinter das Panel oder in ein eigenes Element, ist der Filter am Telefon nicht erreichbar.
+     */
+    public function testFilterpanelIstAmTelefonZugeklapptUndDirektHinterSeinemSchalter(): void
+    {
+        $client = static::createClient();
+
+        // ⚠ Auch mit gesetzten Filtern zugeklappt: Offen läge das Panel wieder vor den Ergebnissen.
+        foreach (['/restaurants' => 0, '/restaurants?wheelchair=1&toilet=1' => 2] as $pfad => $gesetzt) {
+            $seite = $client->request('GET', self::LOCALE.$pfad);
+            self::assertResponseIsSuccessful();
+
+            $schalter = $seite->filter('aside > details.peer');
+            self::assertCount(1, $schalter, $pfad);
+            self::assertNull($schalter->attr('open'), $pfad);
+            self::assertStringContainsString('lg:hidden', (string) $schalter->attr('class'));
+            self::assertSame(
+                'Filter'.(0 < $gesetzt ? ' ('.$gesetzt.')' : ''),
+                trim($schalter->filter('summary')->text()),
+            );
+
+            $panel = $schalter->nextAll()->first();
+            self::assertSame(
+                ['hidden', 'peer-open:block', 'lg:block'],
+                \array_slice(explode(' ', (string) $panel->attr('class')), 0, 3),
+                $pfad,
+            );
+            self::assertCount(1, $panel->filter('form[data-controller="usage-event"]'), $pfad);
+            self::assertCount(1, $seite->filter('form[data-usage-event-name-value="filter_angewandt"]'), $pfad);
+        }
+    }
+
+    /**
+     * H-2026-W49-01: Im zugeklappten Panel wäre „Zurücksetzen“ am Telefon verborgen — es steht deshalb auch
+     * über den Ergebnissen, auch wenn kein Lokal passt.
+     */
+    public function testZuruecksetzenStehtAmTelefonUeberDenErgebnissen(): void
+    {
+        $client = static::createClient();
+
+        foreach (['/restaurants?wheelchair=1', '/restaurants?city=Nirgendwo'] as $pfad) {
+            $link = $client->request('GET', self::LOCALE.$pfad.'&sort=name')->filter('main main a.lg\\:hidden');
+
+            self::assertCount(1, $link, $pfad);
+            self::assertSame(self::LOCALE.'/restaurants?sort=name', $link->attr('href'));
+        }
+
+        self::assertCount(0, $client->request('GET', self::LOCALE.'/restaurants')->filter('main main a.lg\\:hidden'));
+    }
+
+    /**
      * Regression: Der ?lang_…-Filter nutzt JSON_CONTAINS. Ohne die registrierte
      * DQL-Funktion (App\Doctrine\JsonContainsFunction) warf diese Route einen 500er.
      */
@@ -36,6 +90,15 @@ final class RestaurantControllerTest extends AbstractWebTestCase
         $client->request('GET', self::LOCALE.'/restaurants?lang_de=1&lang_fr=1');
 
         self::assertResponseIsSuccessful();
+    }
+
+    /** W-2026-W49-02: Der Ort kommt ungeprüft aus der Adresse — ungültiges UTF-8 darf kein 500 ergeben. */
+    public function testCityFilterSurvivesInvalidUtf8(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', self::LOCALE.'/restaurants?city=%FF');
+
+        self::assertLessThan(500, $client->getResponse()->getStatusCode());
     }
 
     public function testInvalidSortFallsBackGracefully(): void

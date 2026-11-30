@@ -10,6 +10,14 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 - **Suchmaschinen:** Die Detailseiten eines Restaurants tragen den Titel „Name: Barrierefreiheit – Endlech.lu“ und eine
   Kurzbeschreibung aus den erfassten Merkmalen und der Adresse, in allen fünf Sprachen (Growth-Hypothese H-2026-W46-01).
   ⚠ Seit 2026-11-15 live — ausgerollt zusammen mit `v2026.11.14`, ohne eigenes Release.
+- **Restaurantliste am Telefon:** Das Filterpanel ist unterhalb von 1024 px zugeklappt, die Ergebnisse stehen im ersten
+  Bildschirm. Vorher lag das rund 1000 px hohe Panel davor, und nach „Filter anwenden“ war keine Änderung zu sehen. Der
+  Schalter zeigt die Zahl gesetzter Filter, „Alle Filter zurücksetzen“ steht zusätzlich über den Ergebnissen. Ohne
+  JavaScript bedienbar, ab 1024 px unverändert (Growth-Hypothese H-2026-W49-01).
+- **Ortsfilter kennt andere Schreibweisen:** „Luxemburg“, „Lëtzebuerg“, „Esch sur Alzette“ oder „Bettemburg“ fanden
+  nichts, weil im Bestand die französische Schreibweise steht. Der Filter sucht jetzt zusätzlich danach, auf der Website
+  und in `/api/v1/restaurants`; Treffer fallen keine weg. Ortsteile wie „Kirchberg“ bleiben beim wörtlichen Vergleich
+  (Growth-Wiedervorlage W-2026-W49-02).
 - **Sicherheitsupdate Symfony 8.1, Twig 3.31 und WebAuthn 5.3.17:** Symfony 8.0 bekommt seit Juli 2026 keine
   Korrekturen mehr; Dependabot meldete eine kritische und 13 hohe Lücken, `composer audit` 133 Advisories in 30
   Paketen. Mit dem neuesten 8.0 (8.0.15) blieben 88 offen, mit 8.1.12 keine. Mitgezogen: Twig 3.22 → 3.31.1,

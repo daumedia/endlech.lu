@@ -39,7 +39,7 @@ Nur lesend. `RestaurantRepository::findPaginated(string $sort, int $page, int $l
 | Filterschlüssel | Bedingung |
 |---|---|
 | `verified`, `wheelchair`, `toilet`, `dogs`, `lighting`, `changing_table`, `disabled_parking`, `vegan`, `vegetarian`, `halal` | `r.<feld> = true` |
-| `city` | `r.city LIKE :city` mit `'%'.$wert.'%'` |
+| `city` | `r.city LIKE :city` mit `'%'.$wert.'%'` **oder** auf der amtlichen Schreibweise, wenn die Eingabe denselben Ort anders schreibt („Luxemburg“, „Lëtzebuerg“, „Esch sur Alzette“; `CantonResolver::officialSpelling()`, seit 2026-11-30). Ortsteile („Kirchberg“) werden bewusst nicht auf ihre Gemeinde erweitert |
 | `cuisine` | `innerJoin r.cuisines` + `IN (:cuisineIds)` |
 | `lang` | UND-Verknüpfung über `spokenLanguages` |
 | `open` | zwei `leftJoin` auf `openingHours` (heute, gestern) mit TIME-Vergleich inkl. Nachtschicht-Übertrag, `distinct()` |

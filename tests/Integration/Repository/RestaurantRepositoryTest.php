@@ -144,6 +144,42 @@ final class RestaurantRepositoryTest extends KernelTestCase
         }
     }
 
+    /** W-2026-W49-02 · „Luxemburg“, „Lëtzebuerg“ und „Esch sur Alzette“ fanden nichts, im Bestand steht Französisch. */
+    public function testCityFilterFindsOtherSpellingsOfTheSamePlace(): void
+    {
+        $stadt = $this->newRestaurant('Stadt Probe', '45 Avenue John F. Kennedy, 1855 Luxembourg');
+        $esch = $this->newRestaurant('Esch Probe', '4361 Esch-sur-Alzette');
+        $sanem = $this->newRestaurant('Sanem Probe', 'Sanem');
+        $this->persist($stadt, $esch, $sanem);
+
+        $treffer = fn (string $ort): array => $this->ids($this->repo->findPaginated('rating', 1, 500, ['city' => $ort]));
+
+        foreach (['Luxemburg', 'Lëtzebuerg', 'luxembourg'] as $ort) {
+            self::assertContains($stadt->getId(), $treffer($ort), $ort);
+            self::assertNotContains($esch->getId(), $treffer($ort), $ort);
+        }
+        foreach (['Esch sur Alzette', 'Esch/Alzette', 'Esch-Uelzecht', 'Esch'] as $ort) {
+            self::assertContains($esch->getId(), $treffer($ort), $ort);
+            self::assertNotContains($stadt->getId(), $treffer($ort), $ort);
+        }
+
+        // ⚠ Nicht über die Gemeinde verbreitern: „Belval“ zeigt in der Statistik auf Sanem.
+        self::assertNotContains($sanem->getId(), $treffer('Belval'));
+        self::assertNotContains($stadt->getId(), $treffer('Kirchberg'));
+        // BF-59 bleibt: Platzhalter sind keine.
+        self::assertSame([], $treffer('%'));
+    }
+
+    /** W-2026-W49-02 · Das ODER der beiden Ortsvergleiche darf die übrigen Filter nicht aushebeln. */
+    public function testCitySpellingStaysCombinedWithOtherFilters(): void
+    {
+        $ohne = $this->newRestaurant('Ohne Stufenfrei', '1855 Luxembourg');
+        $this->persist($ohne);
+
+        $ids = $this->ids($this->repo->findPaginated('rating', 1, 500, ['city' => 'Luxemburg', 'wheelchair' => true]));
+        self::assertNotContains($ohne->getId(), $ids);
+    }
+
     public function testCuisineFilterJoinsManyToMany(): void
     {
         $marker = uniqid();
