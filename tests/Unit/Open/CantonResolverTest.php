@@ -69,6 +69,50 @@ final class CantonResolverTest extends TestCase
         yield 'leer' => ['', null, null];
     }
 
+    /** W-2026-W49-02 · Der Ortsfilter kennt andere Schreibweisen desselben Orts, aber keine Ortsteile. */
+    #[DataProvider('spellingProvider')]
+    public function testOfficialSpelling(string $eingabe, ?string $amtlich): void
+    {
+        self::assertSame($amtlich, $this->resolver->officialSpelling($eingabe));
+    }
+
+    /**
+     * @return iterable<string, array{0: string, 1: string|null}>
+     */
+    public static function spellingProvider(): iterable
+    {
+        yield 'deutsch' => ['Luxemburg', 'Luxembourg'];
+        yield 'luxemburgisch' => ['Lëtzebuerg', 'Luxembourg'];
+        yield 'Leerzeichen und Großschreibung' => ['  LUXEMBURG ', 'Luxembourg'];
+        yield 'Leerzeichen statt Bindestrich' => ['Esch sur Alzette', 'Esch-sur-Alzette'];
+        yield 'Schrägstrich' => ['Esch/Alzette', 'Esch-sur-Alzette'];
+        yield 'luxemburgisch mit Bindestrich' => ['Esch-Uelzecht', 'Esch-sur-Alzette'];
+        yield 'deutsch, Süden' => ['Bettemburg', 'Bettembourg'];
+        yield 'luxemburgisch, Osten' => ['Iechternach', 'Echternach'];
+        yield 'Umlaut' => ['Ettelbrück', 'Ettelbruck'];
+        yield 'schon amtlich' => ['Luxembourg', 'Luxembourg'];
+        // ⚠ Ortsteile und Ortschaften: als Filter wären das Lokale, nach denen niemand gesucht hat.
+        yield 'Stadtteil' => ['Kirchberg', null];
+        yield 'Ortschaft einer anderen Gemeinde' => ['Belval', null];
+        yield 'mehrdeutig (Alzette oder Sûre)' => ['Esch', null];
+        yield 'zusammengesetzt' => ['1 rue de la Gare, Strassen', null];
+        yield 'unbekannt' => ['Atlantis', null];
+        yield 'leer' => ['', null];
+        yield 'nur Platzhalter' => ['%', null];
+        yield 'ungültiges UTF-8' => ["\xFF", null];
+    }
+
+    public function testEverySpellingIsAKnownAlias(): void
+    {
+        $klasse = new \ReflectionClass(CantonResolver::class);
+        $aliase = $klasse->getConstant('ALIASES');
+
+        foreach ($klasse->getConstant('SPELLINGS') as $schreibweise) {
+            self::assertArrayHasKey($schreibweise, $aliase);
+            self::assertSame($aliase[$schreibweise], $this->resolver->officialSpelling($schreibweise));
+        }
+    }
+
     /**
      * "Gare" ist ein Stadtteil der Stadt Luxemburg. Stünde er im selben Index
      * wie die Gemeinden, landete jede Adresse mit "rue de la Gare" in

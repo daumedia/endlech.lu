@@ -1220,7 +1220,7 @@ Fünfzehn kombinierbare Filterschlüssel (der fünfzehnte seit Feature 17):
 | `verified` | nur verifizierte |
 | `wheelchair`, `toilet`, `dogs`, `lighting`, `changing_table`, `disabled_parking` | je ein Barrierefreiheitsmerkmal |
 | `vegan`, `vegetarian`, `halal` | Ernährungsoptionen |
-| `city` | `LIKE %…%` auf `city` |
+| `city` | `LIKE %…%` auf `city` **oder** auf der amtlichen Schreibweise, wenn die Eingabe denselben Ort anders schreibt („Luxemburg“, „Lëtzebuerg“, „Esch sur Alzette“; `CantonResolver::officialSpelling()`, seit 2026-11-30). Ortsteile („Kirchberg“) werden bewusst nicht auf ihre Gemeinde erweitert |
 | `cuisine` | Liste von `Cuisine`-IDs (JOIN) |
 | `lang` | gesprochene Sprachen, **UND**-verknüpft — das Haus muss alle gewählten sprechen |
 | `open` | gerade geöffnet |

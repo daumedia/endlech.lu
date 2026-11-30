@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Favorite;
 use App\Entity\Restaurant;
 use App\Entity\User;
+use App\Open\CantonResolver;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
@@ -14,8 +15,10 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class RestaurantRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+    public function __construct(
+        ManagerRegistry $registry,
+        private readonly CantonResolver $cantons,
+    ) {
         parent::__construct($registry, Restaurant::class);
     }
 
@@ -148,8 +151,18 @@ class RestaurantRepository extends ServiceEntityRepository
             // `?city=%` lieferte sonst ALLE Restaurants statt keiner — der Filter
             // fiel lautlos weg. Keine Injection (der Parameter ist gebunden), aber
             // ein Filter, der bei bestimmten Eingaben das Gegenteil tut.
-            $qb->andWhere('r.city LIKE :city ESCAPE \'!\'')
-                ->setParameter('city', '%'.self::escapeLike($filters['city']).'%');
+            $bedingung = 'r.city LIKE :city ESCAPE \'!\'';
+            $qb->setParameter('city', '%'.self::escapeLike($filters['city']).'%');
+
+            // W-2026-W49-02: Im Bestand steht die französische Schreibweise, gesucht wird auch „Luxemburg“ und
+            // „Lëtzebuerg“ — beides fand nichts. Der wörtliche Vergleich bleibt: Es kommen nur Treffer dazu.
+            $amtlich = $this->cantons->officialSpelling($filters['city']);
+            if (null !== $amtlich) {
+                $bedingung .= ' OR r.city LIKE :cityOfficial ESCAPE \'!\'';
+                $qb->setParameter('cityOfficial', '%'.self::escapeLike($amtlich).'%');
+            }
+
+            $qb->andWhere('('.$bedingung.')');
         }
         if (!empty($filters['cuisine'])) {
             $qb->innerJoin('r.cuisines', 'c_filter')

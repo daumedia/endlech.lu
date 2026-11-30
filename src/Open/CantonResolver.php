@@ -223,6 +223,26 @@ final class CantonResolver
     ];
 
     /**
+     * Aliase, die **denselben Ort** nur anders schreiben — luxemburgisch, deutsch oder verkürzt.
+     *
+     * ALIASES mischt diese mit Ortsteilen und Ortschaften, die auf ihre Gemeinde zeigen. Für die Statistik ist
+     * beides gleich, für den Ortsfilter nicht: „Kirchberg“ → Luxembourg lieferte Lokale aus der ganzen Stadt,
+     * „Belval“ → Sanem sogar Lokale aus einer anderen Gemeinde. Ziel bleibt allein ALIASES, hier steht nur die
+     * Auswahl; `CantonResolverTest` prüft, dass jeder Eintrag dort vorkommt.
+     *
+     * @var list<string>
+     */
+    private const SPELLINGS = [
+        'letzebuerg', 'luxemburg', 'luxembourg-ville', 'stad',
+        'esch-alzette', 'esch-uelzecht', 'suessem', 'diddeleng', 'dudelingen', 'deifferdeng', 'differdingen',
+        'peiteng', 'petingen', 'beetebuerg', 'bettemburg', 'schiffleng', 'schifflingen', 'remeleng', 'rumelingen',
+        'hesper', 'stroossen', 'bartreng', 'bartringen', 'nidderaanwen', 'walfer',
+        'greivemaacher', 'reimech', 'munneref', 'bad-mondorf', 'iechternach',
+        'miersch', 'ettelbreck', 'diekrech', 'clierf', 'klierf', 'wolz', 'veianen', 'reiden', 'redange-sur-attert',
+        'esch-sauer',
+    ];
+
+    /**
      * Zwei getrennte Indizes, jeweils normalisierter Name → [amtlicher Name,
      * Kanton]. Die Trennung ist kein Zierrat: Beim Zerlegen zusammengesetzter
      * Angaben ("Rue de la Gare, Strassen") dürfen nur echte Gemeindenamen
@@ -255,6 +275,30 @@ final class CantonResolver
     public function resolveCanton(string $city): ?Canton
     {
         return $this->lookup($city)[1] ?? null;
+    }
+
+    /**
+     * Amtlicher Gemeindename zu einer anderen Schreibweise **desselben** Orts („Luxemburg“ → „Luxembourg“,
+     * „Esch sur Alzette“ → „Esch-sur-Alzette“), sonst null. Für den Ortsfilter (W-2026-W49-02).
+     *
+     * ⚠ Nicht durch `resolveCommune()` ersetzen: Das ordnet Ortsteile ihrer Gemeinde zu und zerlegt
+     * zusammengesetzte Angaben — als Filter lieferte es Lokale, nach denen niemand gesucht hat.
+     * ⚠ Die Eingabe kommt ungeprüft aus der Adresse: Auf ungültigem UTF-8 (`?city=%FF`) wirft der Slugger.
+     */
+    public function officialSpelling(string $place): ?string
+    {
+        if (!mb_check_encoding($place, 'UTF-8')) {
+            return null;
+        }
+
+        $key = $this->normalize($place);
+        $commune = self::communeIndex()[$key] ?? null;
+
+        if (null === $commune && \in_array($key, self::SPELLINGS, true)) {
+            $commune = self::aliasIndex()[$key] ?? null;
+        }
+
+        return $commune[0] ?? null;
     }
 
     /**

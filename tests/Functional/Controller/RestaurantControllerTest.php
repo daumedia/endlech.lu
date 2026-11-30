@@ -92,6 +92,15 @@ final class RestaurantControllerTest extends AbstractWebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    /** W-2026-W49-02: Der Ort kommt ungeprüft aus der Adresse — ungültiges UTF-8 darf kein 500 ergeben. */
+    public function testCityFilterSurvivesInvalidUtf8(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', self::LOCALE.'/restaurants?city=%FF');
+
+        self::assertLessThan(500, $client->getResponse()->getStatusCode());
+    }
+
     public function testInvalidSortFallsBackGracefully(): void
     {
         $client = static::createClient();
