@@ -898,8 +898,11 @@ die Datenbank, und aus Coolify wurde noch keine eingespielt (vorgesehen im Wartu
 **Was das für Löschungen heißt:** Gelöschte Daten — Konten, Einträge der
 Wartelisten — bleiben in den Sicherungen, bis sie herausrotieren, bei täglichem Lauf
 längstens 7 Tage. Wird eine Sicherung zurückgespielt, sind die seither erledigten Löschungen
-zu wiederholen. ⚠ Die veröffentlichte Datenschutzerklärung nennt die Sicherungen nicht; ob sie
-es muss, entscheidet der Betreiber.
+zu wiederholen. Die veröffentlichte Datenschutzerklärung nennt die Sicherungen
+(`legal.retention_text`, fünf Sprachen; Betreiberentscheidung 2026-12-01), ohne feste Frist, weil
+Coolify nach Anzahl rotiert und nicht nach Tagen. **Wer Takt oder Anzahl ändert, ändert den Text
+mit.** Bis dahin stand dort, gelöschte Kontodaten verschwänden „unmittelbar“ — für die
+Sicherungen stimmte das seit dem 2026-12-01 nicht mehr.
 
 Der Stand davor: ⚠⚠ **Am 2026-10-22 gemessen: Coolify sichert die Datenbank nicht.** An der
 Datenbankressource ist keine Sicherung eingerichtet (Coolify-API,
