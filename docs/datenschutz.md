@@ -688,7 +688,7 @@ Stand 2026-09-14. Was hier fehlt, meldet seinen Ausfall nicht selbst.
 | **Uptime von außen** | **läuft seit 2026-09-12** — Uptime Kuma auf einem **zweiten VPS**, zwei Prüfungen: `/health` und ein Puls des Messenger-Consumers. `/open.json` bewusst nicht (Entscheidung 2026-09-12) (BE-01) | siehe unten |
 | **Messenger-Consumer, Totalausfall** | **läuft seit 2026-09-12, Alarm ausgelöst** — `app:worker:pulse` meldet alle fünf Minuten nach außen; bleibt der Puls aus, schlägt Kuma an | `src/Command/WorkerPulseCommand.php` |
 | Produktanalyse | **live seit 2026-09-14** (Feature 11, `v2026.09.14.2`, auf der Produktion nachgeprüft) — Umami, selbst betrieben auf dem zweiten VPS, erreicht über eine eigene Domain, Zählweg über endlech.lu; der Roadmap-Eintrag `usage_analytics` ist entfernt (BE-02) | `features/11-nutzungsmessung/`, Abschnitt „Nutzungsmessung“ oben |
-| **Sicherungen der Datenbank** | ⚠ **Coolify sichert nicht** (gemessen 2026-10-22: an der Datenbankressource ist keine Sicherung eingerichtet); ob Hostinger den VPS sichert, ist offen. Der Rückweg ist seit 2026-09-12 prüfbar (BE-03) | `bin/sicherung-pruefen.sh` |
+| **Sicherungen der Datenbank** | **täglich seit 2026-12-01** (Coolify, 7 Stände, erster Lauf erfolgreich). ⚠ Ablage nur auf demselben Server, keine Sicherung aus Coolify je eingespielt; ob Hostinger den VPS sichert, ist offen. Der Rückweg ist seit 2026-09-12 prüfbar (BE-03) | `bin/sicherung-pruefen.sh` |
 | **Verfügbarkeit von Umami** | ⚠ **nicht überwacht** — fällt Umami aus, antwortet die Anwendung still mit 202, und niemand erfährt es (BE-04, Frist 2026-09-30) | siehe unten |
 | **Sicherung der Umami-Daten** | ⚠ **ungeklärt** — Postgres-Volume auf dem zweiten VPS, ob Hostinger den VPS sichert, ist nicht nachgesehen (BE-05, Frist 2026-09-30) | siehe unten |
 | **Alarmregel in Sentry, Zertifikatswarnung in Kuma** | **in Einrichtung seit 2026-09-14** (BE-06) | siehe unten |
@@ -890,7 +890,18 @@ eine Produktentscheidung und keine technische.
 
 ### BE-03 · Sicherungen der Datenbank — der Rückweg ist seit 2026-09-12 prüfbar
 
-⚠⚠ **Seit 2026-10-22 gemessen: Coolify sichert die Datenbank nicht.** An der
+**Seit 2026-12-01 sichert Coolify die Datenbank täglich** (Betreiberentscheidung): 04:00 UTC,
+höchstens 7 Stände, erster Lauf am selben Tag erfolgreich. Damit gibt es eine Datei, die sich
+prüfen lässt. ⚠ **Zwei Dinge bleiben offen:** Die Sicherungen liegen auf demselben Server wie
+die Datenbank, und aus Coolify wurde noch keine eingespielt (vorgesehen im Wartungsfenster am 2026-12-05).
+
+**Was das für Löschungen heißt:** Gelöschte Daten — Konten, Einträge der
+Wartelisten — bleiben in den Sicherungen, bis sie herausrotieren, bei täglichem Lauf
+längstens 7 Tage. Wird eine Sicherung zurückgespielt, sind die seither erledigten Löschungen
+zu wiederholen. ⚠ Die veröffentlichte Datenschutzerklärung nennt die Sicherungen nicht; ob sie
+es muss, entscheidet der Betreiber.
+
+Der Stand davor: ⚠⚠ **Am 2026-10-22 gemessen: Coolify sichert die Datenbank nicht.** An der
 Datenbankressource ist keine Sicherung eingerichtet (Coolify-API,
 `GET /databases/{uuid}/backups` liefert eine leere Liste); auf demselben Server hat nur
 die Datenbank eines anderen Projekts eine. Ob Hostinger den VPS als Ganzes sichert, ist
@@ -954,9 +965,9 @@ hier ist er endgültig.
 
 | | |
 |---|---|
-| **Zu klären** | Zwei Ebenen, und sie werden leicht verwechselt: **Hostinger** kann den VPS als Ganzes sichern (Snapshot), **Coolify** kann die Datenbank sichern. **Coolify: nein** (2026-10-22). **Hostinger: offen** (hPanel → VPS → Backups). Sichert keines von beidem, gehört in Coolify eine Sicherung eingerichtet — mit Takt, Aufbewahrung und einer Ablage außerhalb des Rechners, auf dem die Datenbank liegt |
+| **Zu klären** | Zwei Ebenen, und sie werden leicht verwechselt: **Hostinger** kann den VPS als Ganzes sichern (Snapshot), **Coolify** kann die Datenbank sichern. **Coolify: täglich, 7 Stände, seit 2026-12-01** — es fehlt die Ablage außerhalb des Rechners, auf dem die Datenbank liegt. **Hostinger: offen** (hPanel → VPS → Backups) |
 | **Zu prüfen** | Eine Sicherung einmal einspielen — ein Rückweg, den niemand gegangen ist, ist eine Annahme. Der Weg dafür steht jetzt: `make sicherung-pruefen DATEI=…` |
-| **Woher die Datei** | Entweder aus Coolify (Datenbank-Ressource → „Backups" → herunterladen, sobald dort eine eingerichtet ist), oder von Hand auf dem VPS: `docker exec <db-container> sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --quick --databases <datenbank>' \| gzip > endlech-$(date +%F).sql.gz` und herunterkopieren. ⚠ `mariadb-dump` gibt es im `mysql`-Image nicht. Coolify legt die Datenbank unter dem Namen `default` an (Feld `mysql_database`); welchen Namen `DATABASE_URL` tatsächlich nutzt, zeigt die Variable an der Anwendung. ⚠ **Nicht** über eine von außen erreichbare Adresse — die Datenbank ist bewusst nicht öffentlich, und das soll sie bleiben |
+| **Woher die Datei** | Entweder aus Coolify (Datenbank-Ressource → „Backups" → herunterladen, seit 2026-12-01 täglich eine neue), oder von Hand auf dem VPS: `docker exec <db-container> sh -c 'exec mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction --quick --databases <datenbank>' \| gzip > endlech-$(date +%F).sql.gz` und herunterkopieren. ⚠ `mariadb-dump` gibt es im `mysql`-Image nicht. Coolify legt die Datenbank unter dem Namen `default` an (Feld `mysql_database`); welchen Namen `DATABASE_URL` tatsächlich nutzt, zeigt die Variable an der Anwendung. ⚠ **Nicht** über eine von außen erreichbare Adresse — die Datenbank ist bewusst nicht öffentlich, und das soll sie bleiben |
 | **Frist** | 2026-09-30 |
 
 ### BE-04 · Ausfall von Umami melden — offen, Frist 2026-09-30

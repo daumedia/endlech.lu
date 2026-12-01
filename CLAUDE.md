@@ -1349,12 +1349,12 @@ ausrollen will, nimmt alles mit, was seit dem letzten Deploy auf `main` gemergt 
 
 `make sicherung-pruefen DATEI=…` spielt eine DB-Sicherung in einen **Wegwerf-Container** ein und urteilt (Rückgabe
 0/1, Zeugnis unter `qa/sicherungen/`).
-⚠⚠ **Coolify sichert die Produktionsdatenbank nicht regelmäßig** (gemessen 2026-10-22: keine Sicherung eingerichtet).
-Seit 2026-10-23 gibt es an der Ressource eine Sicherungs-Konfiguration **ohne Zeitplan** (`enabled: false`), angelegt
-über `POST /databases/{uuid}/backups` mit `backup_now: true` für eine einmalige Sicherung vor dem Ausrollen von
-`v2026.10.23` (Ablage `/data/coolify/backups/…`, Datenbank heißt `default`). Ein Zeitplan ist bewusst nicht gesetzt
-(Betreiberentscheidung beim Ausrollen). Ob Hostinger den VPS als Ganzes sichert, ist
-offen (BE-03 in `docs/datenschutz.md`). Das Skript prüft eine Datei — es kann nicht wissen, ob es überhaupt eine gibt.
+**Coolify sichert die Produktionsdatenbank seit 2026-12-01 täglich** (Betreiberentscheidung, 7 Stände, Datenbank
+`default`; erster Lauf 2026-12-01 erfolgreich). Davor: keine Sicherung (gemessen 2026-10-22), seit 2026-10-23 nur eine
+Konfiguration ohne Zeitplan für die einmalige Sicherung vor `v2026.10.23`. Vor einem Ausrollen mit Migration dieselbe
+Konfiguration einmal auslösen (`backup_now: true`) — der Lauf zählt zu den 7 Ständen. ⚠ **Die Sicherungen liegen auf
+demselben Server wie die Datenbank, und keine aus Coolify ist je eingespielt worden** (BE-03). Ob Hostinger den VPS als
+Ganzes sichert, ist offen (BE-03 in `docs/datenschutz.md`). Das Skript prüft eine Datei — es kann nicht wissen, ob es überhaupt eine gibt.
 ⚠ **Das Skript spielt in MariaDB 10.5 ein, und die Begründung dafür ist hinfällig.** Gewählt unter der Annahme,
 Production fahre MariaDB (Stand Cloudways); seit dem Umzug auf Coolify ist es `mysql:8`. Eine echte Sicherung aus
 MySQL 8 kann in MariaDB an Kollationen wie `utf8mb4_0900_ai_ci` scheitern — derselbe Fehlalarm über eine gesunde
