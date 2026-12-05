@@ -46,7 +46,8 @@ final class OptOutSwitchTest extends AbstractWebTestCase
     public function testDatenschutztextNenntDieZugesagtenAngaben(): void
     {
         $client = static::createClient();
-        $text = $client->request('GET', self::LOCALE.'/legal')->filter('#datenschutz')->text();
+        $seite = $client->request('GET', self::LOCALE.'/legal');
+        $text = $seite->filter('#datenschutz')->text();
 
         foreach ([
             'Umami', 'Hostinger', 'Deutschland', 'ohne Suchparameter', 'Domain der Seite', 'das Land, die Region und die Stadt',
@@ -58,8 +59,20 @@ final class OptOutSwitchTest extends AbstractWebTestCase
         }
 
         self::assertStringNotContainsStringIgnoringCase('anonym', $text);
-        // Umamis Vorgabe seit 2026-09-14 (Entwurf, Entscheidung 9): monatlich, nicht mehr täglich.
-        self::assertStringNotContainsString('täglich', $text);
         self::assertStringNotContainsString('keine Kennung', $text);
+
+        // Umamis Vorgabe seit 2026-09-14 (Entwurf, Entscheidung 9): monatlich, nicht mehr täglich.
+        // ⚠ Nur im Abschnitt zur Nutzungsmessung — „täglich“ ist kein verbotenes Wort, sondern eine
+        // falsche Angabe über die Sitzungskennung. Über den ganzen Text geprüft, wurde der Lauf rot,
+        // sobald die Speicherdauer die täglichen Datenbank-Sicherungen nannte (#170).
+        $umami = '';
+        foreach ($seite->filter('#nutzungsmessung')->nextAll() as $knoten) {
+            if ('h3' === $knoten->nodeName) {
+                break;
+            }
+            $umami .= ' '.$knoten->textContent;
+        }
+        self::assertStringContainsString('monatlich wechselt', $umami, 'Abschnitt Nutzungsmessung nicht gefunden');
+        self::assertStringNotContainsString('täglich', $umami);
     }
 }
