@@ -1,6 +1,6 @@
 # 05 · Presse-Kit — Spezifikation
 
-Status: `planned` · Stand: 2026-08-30
+Status: `deployed` · Ausgeliefert 2026-12-05 (AK-45 „In den Medien“) · Stand: 2026-12-05
 
 ## Zweck
 
