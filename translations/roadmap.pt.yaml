@@ -60,7 +60,7 @@ item:
         reason: "Uma linha direta para perguntas que nenhum formulário cobre. Antes, é preciso esclarecer quem responde e com que rapidez."
     ai_filter:
         title: "Pesquisa com IA"
-        reason: "Uma pesquisa que responda a «com cadeira de rodas, sossegado, aberto ao almoço». O que exatamente deverá fazer ainda não está definido."
+        reason: "Uma pesquisa que responda a «com cadeira de rodas, vegetariano, em Esch». O que exatamente deverá fazer ainda não está definido."
     android_and_logins:
         title: "App para Android, início de sessão com Google e Apple"
         reason: "Anotado porque foi pedido. Nenhum dos três pontos foi, até agora, justificado ou priorizado."

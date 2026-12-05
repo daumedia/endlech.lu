@@ -61,7 +61,7 @@ item:
         reason: "Un contact direct pour les questions qu'aucun formulaire ne couvre. Reste à décider qui répond, et sous quel délai."
     ai_filter:
         title: "Recherche assistée par IA"
-        reason: "Une recherche qui répondrait à « en fauteuil, au calme, ouvert le midi ». Ce qu'elle doit savoir faire exactement n'est pas encore défini."
+        reason: "Une recherche qui répondrait à « en fauteuil, végétarien, à Esch ». Ce qu'elle doit savoir faire exactement n'est pas encore défini."
     android_and_logins:
         title: "Application Android, connexion Google et Apple"
         reason: "Noté parce que la demande a été formulée. Aucun des trois points n'est à ce jour justifié ni situé dans l'ordre des priorités."
