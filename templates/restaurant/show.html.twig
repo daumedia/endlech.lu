@@ -51,28 +51,11 @@
                     {% include 'partials/_favorite_button.html.twig' with {restaurant: restaurant, isFavorite: isFavorite} %}
                 </div>
                 <p class="text-white/80 text-lg">{{ restaurant.city }}{% if restaurant.cuisineNames %} &bull; {{ restaurant.cuisineNames }}{% endif %}</p>
-                {# Ohne erfasste Öffnungszeiten ist „offen“ oder „geschlossen“ unbekannt — dann kein Status. #}
-                {% set hatZeiten = restaurant.openingHours is not empty %}
-                {% set isOpen = hatZeiten and restaurant|is_open_now %}
+                {% if restaurant.isVerified %}
                 <div class="flex items-center gap-3 mt-3 flex-wrap">
-                    {% if not hatZeiten %}
-                    {% elseif isOpen %}
-                        <span class="inline-block bg-green-700 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">{{ 'status.open'|trans }}</span>
-                    {% else %}
-                        <span class="inline-block bg-red-700 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">{{ 'status.closed'|trans }}</span>
-                        {% set nextOpen = next_opening_time(restaurant) %}
-                        {% if nextOpen %}
-                            <span class="text-white/80 text-sm">
-                                {% if nextOpen.dayOfWeek == todayDayOfWeek %}
-                                    {{ 'opening_hours.opens_today_at'|trans({'%time%': nextOpen.time|date('H:i')}) }}
-                                {% else %}
-                                    {{ 'opening_hours.opens_at'|trans({'%day%': ('opening_hours.day_' ~ nextOpen.dayOfWeek)|trans, '%time%': nextOpen.time|date('H:i')}) }}
-                                {% endif %}
-                            </span>
-                        {% endif %}
-                    {% endif %}
                     {% include 'partials/_verified_badge.html.twig' with {restaurant: restaurant, size: 'lg'} %}
                 </div>
+                {% endif %}
                 {% include 'partials/_hero_badges.html.twig' with {restaurant: restaurant} %}
             </div>
         </div>
@@ -86,28 +69,11 @@
                     {% include 'partials/_favorite_button.html.twig' with {restaurant: restaurant, isFavorite: isFavorite} %}
                 </div>
                 <p class="text-cyan-100 text-lg">{{ restaurant.city }}{% if restaurant.cuisineNames %} &bull; {{ restaurant.cuisineNames }}{% endif %}</p>
-                {# Ohne erfasste Öffnungszeiten ist „offen“ oder „geschlossen“ unbekannt — dann kein Status. #}
-                {% set hatZeiten = restaurant.openingHours is not empty %}
-                {% set isOpen = hatZeiten and restaurant|is_open_now %}
+                {% if restaurant.isVerified %}
                 <div class="flex items-center justify-center gap-3 mt-4 flex-wrap">
-                    {% if not hatZeiten %}
-                    {% elseif isOpen %}
-                        <span class="inline-block bg-green-700 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">{{ 'status.open'|trans }}</span>
-                    {% else %}
-                        <span class="inline-block bg-red-700 text-white text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">{{ 'status.closed'|trans }}</span>
-                        {% set nextOpen = next_opening_time(restaurant) %}
-                        {% if nextOpen %}
-                            <span class="text-cyan-100 text-sm">
-                                {% if nextOpen.dayOfWeek == todayDayOfWeek %}
-                                    {{ 'opening_hours.opens_today_at'|trans({'%time%': nextOpen.time|date('H:i')}) }}
-                                {% else %}
-                                    {{ 'opening_hours.opens_at'|trans({'%day%': ('opening_hours.day_' ~ nextOpen.dayOfWeek)|trans, '%time%': nextOpen.time|date('H:i')}) }}
-                                {% endif %}
-                            </span>
-                        {% endif %}
-                    {% endif %}
                     {% include 'partials/_verified_badge.html.twig' with {restaurant: restaurant, size: 'lg'} %}
                 </div>
+                {% endif %}
                 {% include 'partials/_hero_badges.html.twig' with {restaurant: restaurant, centered: true} %}
             </div>
         </div>
@@ -136,9 +102,6 @@
                 </div>
             </div>
             {% endif %}
-
-            {# --- ÖFFNUNGSZEITEN --- #}
-            {% include 'partials/_opening_hours.html.twig' with {restaurant: restaurant, todayDayOfWeek: todayDayOfWeek} %}
 
             {# --- BARRIEREFREIHEIT (Accessibility Features) --- #}
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6">

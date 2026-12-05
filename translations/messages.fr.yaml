@@ -91,25 +91,6 @@ home:
         text: "Une version de test tourne pour iPhone et iPad ; pour Android, nous mesurons la demande. Inscrivez-vous et nous vous préviendrons."
         cta: "Rejoindre la liste"
 
-opening_hours:
-    title: "Horaires d'ouverture"
-    today: "Aujourd'hui"
-    closed: "Fermé"
-    no_hours: "Aucun horaire d'ouverture indiqué"
-    opens_at: "Ouvre %day% à %time%"
-    opens_today_at: "Ouvre aujourd'hui à %time%"
-    day_1: "Lundi"
-    day_2: "Mardi"
-    day_3: "Mercredi"
-    day_4: "Jeudi"
-    day_5: "Vendredi"
-    day_6: "Samedi"
-    day_7: "Dimanche"
-
-status:
-    open: "Ouvert"
-    closed: "Fermé"
-
 tristate:
     "yes": "Oui"
     "no": "Non"
@@ -213,7 +194,6 @@ filter:
     cuisine_placeholder: "p.ex. Italien"
     cuisine_hint: "Maintenez Ctrl/Cmd pour sélection multiple"
     status: "Statut"
-    only_open: "Uniquement les établissements ouverts"
     only_verified: "Uniquement les établissements vérifiés"
     needs: "Besoins"
     wheelchair: "Fauteuil roulant (plain-pied)"
@@ -236,7 +216,6 @@ pagination:
     page_of: "Page %current% sur %last%"
 
 chip:
-    open: "Ouvert"
     verified: "Vérifié"
     wheelchair: "Fauteuil roulant"
     toilet: "Toilettes accessibles"
@@ -529,7 +508,6 @@ admin:
             city: "Ville"
             cuisine: "Cuisine"
             rating: "Note"
-            status: "Statut"
             accessibility: "Accessibilité"
             dietary: "Alimentation"
             ordering: "Commande"
@@ -575,9 +553,6 @@ admin:
         add_note: "+ Ajouter une note"
         location: "Localisation & Transports"
         location_hint: "Les coordonnées GPS permettent la recherche automatique des arrêts à proximité."
-        opening_hours: "Horaires d'ouverture"
-        opening_hours_hint: "Ajoutez autant de créneaux que nécessaire par jour (p. ex. midi et soir). Un jour sans créneau est considéré comme fermé."
-        add_opening_slot: "＋ Ajouter un créneau"
         cancel: "Annuler"
     suggestion:
         title: "Propositions de restaurants"

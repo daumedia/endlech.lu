@@ -77,7 +77,7 @@ final class ComparisonRegistry
                 // — Abdeckung und Aktualität —
                 $this->row(ComparisonGroup::COVERAGE, 'venues_luxembourg', Verdict::YES, Verdict::YES, $p, 3, 'restaurants'),
                 $this->row(ComparisonGroup::COVERAGE, 'worldwide', Verdict::NO, Verdict::YES, $p, 3),
-                $this->row(ComparisonGroup::COVERAGE, 'opening_hours', Verdict::YES, Verdict::YES, $p, 4),
+                $this->row(ComparisonGroup::COVERAGE, 'opening_hours', Verdict::NO, Verdict::YES, $p, 4),
                 $this->row(ComparisonGroup::COVERAGE, 'route_planning', Verdict::NO, Verdict::YES, $p, 3),
 
                 // — Offenheit und Geschäftsmodell —
@@ -154,7 +154,6 @@ final class ComparisonRegistry
                 // — Abdeckung und Aktualität —
                 $this->row(ComparisonGroup::COVERAGE, 'venues_luxembourg', Verdict::YES, Verdict::YES, $p, 3, 'restaurants'),
                 $this->row(ComparisonGroup::COVERAGE, 'worldwide', Verdict::NO, Verdict::YES, $p, 3),
-                $this->row(ComparisonGroup::COVERAGE, 'opening_hours', Verdict::YES, Verdict::NO, $p, 1),
                 $this->row(ComparisonGroup::COVERAGE, 'luxembourgish', Verdict::YES, Verdict::NO, $p, 4),
 
                 // — Offenheit und Geschäftsmodell —

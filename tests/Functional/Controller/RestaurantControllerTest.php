@@ -226,14 +226,36 @@ final class RestaurantControllerTest extends AbstractWebTestCase
     }
 
     /**
-     * Ohne erfasste Öffnungszeiten weiß niemand, ob ein Lokal gerade offen hat.
-     *
-     * Vorher stand dort rund um die Uhr ein rotes „Geschlossen“ — auf der Detailseite,
-     * auf jeder Karte und auf der Startseite —, während der Kasten weiter unten
-     * richtig „Keine Öffnungszeiten angegeben“ sagte. Betroffen wäre jedes Lokal,
-     * das ohne Zeiten freigegeben wird.
+     * Seit 2026-12 führt Endlech.lu keine Öffnungszeiten mehr (Betreiberentscheidung): kein
+     * „Geöffnet“/„Geschlossen“ auf Detailseite, Karte und Startseite, kein Abschnitt
+     * „Öffnungszeiten“, kein Filter „Nur geöffnete Lokale“.
      */
-    public function testOhneOeffnungszeitenStehtKeinOffenStatus(): void
+    public function testNirgendsMehrOeffnungszeitenOderOffenStatus(): void
+    {
+        $client = static::createClient();
+        $restaurant = $client->getContainer()->get(RestaurantRepository::class)->findOneBy(['name' => 'Pizzeria Bella Vista']);
+
+        foreach ([
+            '/restaurants/'.$restaurant->getId(),
+            '/restaurants',
+            '/',
+        ] as $pfad) {
+            $seite = $client->request('GET', self::LOCALE.$pfad);
+            self::assertResponseIsSuccessful($pfad);
+            self::assertSame([], self::offenStatus($seite), $pfad);
+            self::assertStringNotContainsString('Öffnungszeiten', $seite->text(), $pfad);
+            self::assertStringNotContainsString('Öffnet', $seite->text(), $pfad);
+        }
+
+        $liste = $client->request('GET', self::LOCALE.'/restaurants');
+        self::assertCount(0, $liste->filter('input[name="open"]'), 'Filter „Nur geöffnete Lokale“ steht noch in der Suche.');
+    }
+
+    /**
+     * Ein alter Link oder Lesezeichen mit `?open=1` filtert nichts mehr aus — vorher fiel jedes
+     * Lokal ohne passende Zeiten heraus, also künftig alle.
+     */
+    public function testParameterOpenWirdUebergangen(): void
     {
         $client = static::createClient();
         $ort = 'Ohnezeiten'.uniqid();
@@ -242,49 +264,11 @@ final class RestaurantControllerTest extends AbstractWebTestCase
         $em->persist($restaurant);
         $em->flush();
 
-        $detail = $client->request('GET', self::LOCALE.'/restaurants/'.$restaurant->getId());
-        self::assertResponseIsSuccessful();
-        self::assertSame([], self::offenStatus($detail));
-        self::assertStringContainsString('Keine Öffnungszeiten angegeben', $detail->text());
+        $liste = $client->request('GET', self::LOCALE.'/restaurants?open=1&city='.$ort);
 
-        $liste = $client->request('GET', self::LOCALE.'/restaurants?city='.$ort);
         self::assertResponseIsSuccessful();
         self::assertStringContainsString($restaurant->getName(), $liste->text());
         self::assertSame([], self::offenStatus($liste));
-    }
-
-    public function testMitOeffnungszeitenBleibtDerOffenStatus(): void
-    {
-        $client = static::createClient();
-        $restaurant = $client->getContainer()->get(RestaurantRepository::class)->findOneBy(['name' => 'Pizzeria Bella Vista']);
-        self::assertNotEmpty($restaurant->getOpeningHours(), 'Fixture ohne Öffnungszeiten — Gegenprobe wäre wertlos');
-
-        $detail = $client->request('GET', self::LOCALE.'/restaurants/'.$restaurant->getId());
-
-        self::assertResponseIsSuccessful();
-        self::assertCount(1, self::offenStatus($detail));
-    }
-
-    /**
-     * Die Startseite hat ein eigenes Kartenmarkup — deshalb eigens geprüft: so viele
-     * Statusangaben, wie gezeigte Lokale Öffnungszeiten haben.
-     */
-    public function testStartseiteZeigtDenOffenStatusNurBeiLokalenMitZeiten(): void
-    {
-        $client = static::createClient();
-        // Bestbewertet, damit es sicher unter den sechs der Startseite steht.
-        $em = $client->getContainer()->get(EntityManagerInterface::class);
-        $em->persist((new Restaurant())->setName('Startseite Ohne Zeiten '.uniqid())->setCity('Remich')->setRating(10.0));
-        $em->flush();
-
-        $gezeigt = $client->getContainer()->get(RestaurantRepository::class)->findTopRated(6);
-        $mitZeiten = \count(array_filter([...$gezeigt], static fn (Restaurant $r) => !$r->getOpeningHours()->isEmpty()));
-        self::assertLessThan(\count($gezeigt), $mitZeiten, 'Startseite zeigt kein Lokal ohne Zeiten — Prüfung wäre wertlos');
-
-        $seite = $client->request('GET', self::LOCALE.'/');
-
-        self::assertResponseIsSuccessful();
-        self::assertCount($mitZeiten, self::offenStatus($seite));
     }
 
     /**

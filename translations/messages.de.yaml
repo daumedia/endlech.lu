@@ -91,25 +91,6 @@ home:
         text: "Für iPhone und iPad läuft eine Testfassung, für Android sammeln wir gerade den Bedarf. Trag dich ein, dann sagen wir Bescheid."
         cta: "Auf die Warteliste"
 
-opening_hours:
-    title: "Öffnungszeiten"
-    today: "Heute"
-    closed: "Geschlossen"
-    no_hours: "Keine Öffnungszeiten angegeben"
-    opens_at: "Öffnet %day% um %time%"
-    opens_today_at: "Öffnet heute um %time%"
-    day_1: "Montag"
-    day_2: "Dienstag"
-    day_3: "Mittwoch"
-    day_4: "Donnerstag"
-    day_5: "Freitag"
-    day_6: "Samstag"
-    day_7: "Sonntag"
-
-status:
-    open: "Geöffnet"
-    closed: "Geschlossen"
-
 tristate:
     "yes": "Ja"
     "no": "Nein"
@@ -213,7 +194,6 @@ filter:
     cuisine_placeholder: "z.B. Italienisch"
     cuisine_hint: "Strg/Cmd gedrückt halten für Mehrfachauswahl"
     status: "Status"
-    only_open: "Nur geöffnete Lokale"
     only_verified: "Nur verifizierte Lokale"
     needs: "Bedürfnisse"
     wheelchair: "Rollstuhl (stufenlos)"
@@ -236,7 +216,6 @@ pagination:
     page_of: "Seite %current% von %last%"
 
 chip:
-    open: "Geöffnet"
     verified: "Verifiziert"
     wheelchair: "Rollstuhlgerecht"
     toilet: "Barrierefreies WC"
@@ -529,7 +508,6 @@ admin:
             city: "Stadt"
             cuisine: "Küche"
             rating: "Bewertung"
-            status: "Status"
             accessibility: "Barrierefreiheit"
             dietary: "Ernährung"
             ordering: "Bestellung"
@@ -575,9 +553,6 @@ admin:
         add_note: "+ Hinweis hinzufügen"
         location: "Standort & Nahverkehr"
         location_hint: "GPS-Koordinaten ermöglichen die automatische Suche nach Haltestellen in der Nähe."
-        opening_hours: "Öffnungszeiten"
-        opening_hours_hint: "Füge pro Tag beliebig viele Zeitfenster hinzu (z. B. Mittag und Abend). Ein Tag ohne Zeitfenster gilt als geschlossen."
-        add_opening_slot: "＋ Zeitfenster hinzufügen"
         cancel: "Abbrechen"
     suggestion:
         title: "Restaurant-Vorschläge"

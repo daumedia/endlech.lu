@@ -95,7 +95,7 @@ row:
         own: "só o Luxemburgo, e de propósito"
     opening_hours:
         label: "Horário de funcionamento"
-        own: "vários períodos por dia, filtro «aberto agora»"
+        own: "não registado — o Google Maps mantém-no atualizado"
     route_planning:
         label: "Percurso até ao estabelecimento"
         own: "apenas paragens próximas"
@@ -172,7 +172,7 @@ page:
         meta_description: "O Wheelmap avalia lugares em todo o mundo com um semáforo e um estado da casa de banho. Endlech.lu regista oito características e centímetros, só para o Luxemburgo. Ambos os conjuntos de dados são abertos."
         heading: "Endlech.lu vs. Wheelmap"
         subheading: "Um semáforo para o mundo contra oito características para um país"
-        fit_own: "quiser saber mais do que «consigo entrar?» — largura da porta, espaço entre mesas, cão de assistência, iluminação, horário — e estiver a procurar no Luxemburgo."
+        fit_own: "quiser saber mais do que «consigo entrar?» — largura da porta, espaço entre mesas, cão de assistência, iluminação — e estiver a procurar no Luxemburgo."
         fit_theirs: "estiver em viagem, fora do Luxemburgo, ou procurar algo que não seja um restaurante: estação, farmácia, cinema, museu."
         note:
             step_free_entrance: "o semáforo: verde significa entrada e todas as divisões sem degraus; amarelo, no máximo um degrau de até 7 cm"
@@ -189,7 +189,6 @@ page:
             editorial_review: "sem etapa de aprovação; só as fotos são moderadas"
             venues_luxembourg: "mais de um milhão de lugares avaliados em todo o mundo; o Wheelmap não indica um número para o Luxemburgo"
             worldwide: "em todo o mundo, cerca de um terço dos lugares avaliados fora da Alemanha"
-            opening_hours: "não registado — para cada lugar existem o semáforo e o estado da casa de banho"
             luxembourgish: "32 a 33 idiomas, incluindo o francês; o luxemburguês não está incluído"
             open_dataset: "sob ODbL através do OpenStreetMap, e ainda uma interface aberta"
             open_source: "frontend sob licença MIT no GitHub"
@@ -205,7 +204,7 @@ page:
                 a: "Não. O Wheelmap responde a «consigo entrar?» — em todo o mundo, para qualquer tipo de lugar, com um semáforo. Nós respondemos a «como é lá dentro?» — para restaurantes no Luxemburgo, com oito características e centímetros. O semáforo é exatamente a ferramenta certa para uma visão geral mundial; só é demasiado grosseiro para decidir se pode ir a este restaurante esta noite."
             "2":
                 q: "Porque não constroem simplesmente com base no Wheelmap?"
-                a: "Em parte, é o que fazemos: os nossos dados são abertos, como os deles. Mas o semáforo tem três níveis e o limite de 7 cm; nós precisamos de oito características filtráveis individualmente, horários e medidas. Esses campos não existem lá — no Wheelmap, as larguras das portas ficam como texto livre num comentário."
+                a: "Em parte, é o que fazemos: os nossos dados são abertos, como os deles. Mas o semáforo tem três níveis e o limite de 7 cm; nós precisamos de oito características filtráveis individualmente e medidas. Esses campos não existem lá — no Wheelmap, as larguras das portas ficam como texto livre num comentário."
             "3":
                 q: "O Wheelmap também é sem fins lucrativos e aberto — então onde está a diferença?"
                 a: "Na profundidade de informação por lugar e na verificação. O Wheelmap publica de imediato o que alguém regista; connosco, cada sugestão é analisada antes da publicação, e o que verificámos pessoalmente tem uma marca. Isso é mais lento e abrange menos. Ambas são uma escolha, não uma superioridade."

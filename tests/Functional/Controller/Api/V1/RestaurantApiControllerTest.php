@@ -34,7 +34,8 @@ final class RestaurantApiControllerTest extends WebTestCase
 
         $first = $data['data'][0];
         self::assertArrayHasKey('id', $first);
-        self::assertArrayHasKey('isOpenNow', $first);
+        // Vertrag der iOS-App: Pflichtfeld, seit 2026-12 fest `false` (keine Öffnungszeiten mehr).
+        self::assertFalse($first['isOpenNow']);
         self::assertArrayHasKey('accessibility', $first);
     }
 
@@ -135,7 +136,23 @@ final class RestaurantApiControllerTest extends WebTestCase
         self::assertArrayHasKey('openingHours', $data);
         self::assertArrayHasKey('orderingOptions', $data);
         self::assertArrayHasKey('spokenLanguages', $data);
-        self::assertCount(7, $data['openingHours']);
+        // Vertrag der iOS-App: Pflichtfeld, seit 2026-12 leer — die leere Liste blendet den Abschnitt aus.
+        self::assertSame([], $data['openingHours']);
+        self::assertArrayHasKey('nextOpeningTime', $data);
+        self::assertNull($data['nextOpeningTime']);
+    }
+
+    /** Ältere App-Fassungen senden `?open=1` — es filtert nichts mehr aus, statt alles. */
+    public function testIndexFilterOpenWirdUebergangen(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/api/v1/restaurants?limit=50');
+        $alle = $this->json($client)['meta']['total'];
+
+        $client->request('GET', '/api/v1/restaurants?open=1&limit=50');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame($alle, $this->json($client)['meta']['total']);
     }
 
     public function testShowUnknownReturns404Json(): void

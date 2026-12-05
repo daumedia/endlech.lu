@@ -10,7 +10,7 @@
    entstehen:
      templates/  Twig-Vorlagen
      assets/     Stimulus-Controller setzen Klassen zur Laufzeit (classList.add)
-     src/        FormTypes tragen Klassenketten in 'attr' (z. B. OpeningHourType) */
+     src/        Enums liefern Klassenketten (z. B. badgeClasses() der Status-Enums) */
 @source "../../templates";
 @source "../../assets";
 @source "../../src";

@@ -25,12 +25,12 @@ class RestaurantRepository extends ServiceEntityRepository
     /**
      * Die bestbewerteten Häuser für die Startseite.
      *
-     * ⚠️ **`Paginator` ist hier Pflicht, nicht Bequemlichkeit.** Die beiden
-     * `addSelect()` holen Öffnungszeiten und Küchen mit (gegen N+1) — dadurch
-     * erzeugt jedes Restaurant so viele SQL-Zeilen, wie es Kombinationen aus
-     * beidem hat. `setMaxResults()` begrenzt aber die **Zeilen**, nicht die
-     * Entities: Das bestbewertete Haus allein brachte 14 Zeilen mit, und
-     * `findTopRated(6)` lieferte dadurch **ein** Restaurant statt sechs
+     * ⚠️ **`Paginator` ist hier Pflicht, nicht Bequemlichkeit.** Das
+     * `addSelect()` holt die Küchen mit (gegen N+1) — dadurch erzeugt jedes
+     * Restaurant so viele SQL-Zeilen, wie es Küchen hat. `setMaxResults()`
+     * begrenzt aber die **Zeilen**, nicht die Entities: Als noch die
+     * Öffnungszeiten mitkamen, brachte das bestbewertete Haus allein 14 Zeilen
+     * mit, und `findTopRated(6)` lieferte **ein** Restaurant statt sechs
      * (QA B12, BF-64). Der zweite Parameter `$fetchJoinCollection` ist genau
      * für diesen Fall da.
      *
@@ -39,8 +39,6 @@ class RestaurantRepository extends ServiceEntityRepository
     public function findTopRated(int $limit = 6): array
     {
         $qb = $this->createQueryBuilder('r')
-            ->leftJoin('r.openingHours', 'oh')
-            ->addSelect('oh')
             ->leftJoin('r.cuisines', 'c')
             ->addSelect('c')
             ->orderBy('r.rating', 'DESC')
@@ -91,8 +89,6 @@ class RestaurantRepository extends ServiceEntityRepository
     public function findPaginated(string $sort = 'rating', int $page = 1, int $limit = 6, array $filters = []): Paginator
     {
         $qb = $this->createQueryBuilder('r')
-            ->leftJoin('r.openingHours', 'oh')
-            ->addSelect('oh')
             ->leftJoin('r.cuisines', 'c')
             ->addSelect('c');
 
@@ -116,26 +112,6 @@ class RestaurantRepository extends ServiceEntityRepository
         }
         if (!empty($filters['disabled_parking'])) {
             $qb->andWhere('r.hasDisabledParking = true');
-        }
-        if (!empty($filters['open'])) {
-            $now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Luxembourg'));
-            $currentTime = $now->format('H:i:s');
-            $currentDay = (int) $now->format('N');
-            $previousDay = $currentDay === 1 ? 7 : $currentDay - 1;
-
-            $qb->leftJoin('r.openingHours', 'oh_today', 'WITH', 'oh_today.dayOfWeek = :currentDay')
-                ->leftJoin('r.openingHours', 'oh_yesterday', 'WITH', 'oh_yesterday.dayOfWeek = :previousDay')
-                ->andWhere(
-                    '(oh_today.openTime <= oh_today.closeTime AND oh_today.openTime <= :currentTime AND oh_today.closeTime > :currentTime)' .
-                    ' OR ' .
-                    '(oh_today.openTime > oh_today.closeTime AND oh_today.openTime <= :currentTime)' .
-                    ' OR ' .
-                    '(oh_yesterday.openTime > oh_yesterday.closeTime AND oh_yesterday.closeTime > :currentTime)'
-                )
-                ->distinct()
-                ->setParameter('currentDay', $currentDay)
-                ->setParameter('previousDay', $previousDay)
-                ->setParameter('currentTime', $currentTime);
         }
         if (!empty($filters['vegan'])) {
             $qb->andWhere('r.isVegan = true');
@@ -227,8 +203,6 @@ class RestaurantRepository extends ServiceEntityRepository
 
         /** @var Restaurant[] $treffer */
         $treffer = $this->createQueryBuilder('r')
-            ->leftJoin('r.openingHours', 'oh')
-            ->addSelect('oh')
             ->leftJoin('r.cuisines', 'c')
             ->addSelect('c')
             ->andWhere('r.id IN (:ids)')

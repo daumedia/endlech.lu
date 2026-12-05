@@ -60,7 +60,6 @@ final readonly class UsageEventCatalogue
         'lighting',
         'changing_table',
         'disabled_parking',
-        'open',
         'vegan',
         'vegetarian',
         'halal',

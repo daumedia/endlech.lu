@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Tests\Integration\Repository;
 
 use App\Entity\Cuisine;
-use App\Entity\OpeningHour;
 use App\Entity\Restaurant;
 use App\Repository\RestaurantRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -15,7 +14,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 /**
  * Feature 17, T09: `findForCards()` lädt die Karten einer Seite, deren Nummern aus einer
  * eigenen Abfrage kommen (Favoriten zuletzt gemerkt zuerst, Listen) — in genau dieser
- * Reihenfolge und mit Öffnungszeiten und Küchen in derselben Abfrage (AK-04, AK-34).
+ * Reihenfolge und mit den Küchen in derselben Abfrage (AK-04, AK-34).
  */
 final class RestaurantRepositoryFindForCardsTest extends KernelTestCase
 {
@@ -60,15 +59,9 @@ final class RestaurantRepositoryFindForCardsTest extends KernelTestCase
         self::assertSame([], $this->repo->findForCards([]));
     }
 
-    public function testAk34OeffnungszeitenUndKuechenSindMitGeladen(): void
+    public function testAk34KuechenSindMitGeladen(): void
     {
         [$lokal] = $this->lokale(1);
-        foreach ([1, 2, 3] as $tag) {
-            $lokal->addOpeningHour((new OpeningHour())
-                ->setDayOfWeek($tag)
-                ->setOpenTime(new \DateTime('11:00'))
-                ->setCloseTime(new \DateTime('14:00')));
-        }
         foreach (['eins', 'zwei'] as $nummer) {
             $kueche = (new Cuisine())->setName('Kartenkueche '.$nummer)->setSlug('kartenkueche-'.$nummer);
             $this->em->persist($kueche);
@@ -81,15 +74,11 @@ final class RestaurantRepositoryFindForCardsTest extends KernelTestCase
 
         $karten = $this->repo->findForCards([$id]);
 
-        // ⚠ Ein Lokal, nicht sechs Zeilen (3 Öffnungszeiten × 2 Küchen, BF-64).
+        // ⚠ Ein Lokal, nicht zwei Zeilen (2 Küchen, BF-64).
         self::assertCount(1, $karten);
-        $oeffnungszeiten = $karten[0]->getOpeningHours();
         $kuechen = $karten[0]->getCuisines();
-        self::assertInstanceOf(PersistentCollection::class, $oeffnungszeiten);
         self::assertInstanceOf(PersistentCollection::class, $kuechen);
-        self::assertTrue($oeffnungszeiten->isInitialized(), 'Öffnungszeiten müssen per Join geladen sein (kein N+1).');
         self::assertTrue($kuechen->isInitialized(), 'Küchen müssen per Join geladen sein (kein N+1).');
-        self::assertCount(3, $oeffnungszeiten);
         self::assertCount(2, $kuechen);
     }
 

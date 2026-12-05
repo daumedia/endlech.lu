@@ -2,12 +2,10 @@
 
 namespace App\Api;
 
-use App\Entity\OpeningHour;
 use App\Entity\OrderingOption;
 use App\Entity\Restaurant;
 use App\Entity\RestaurantImage;
 use App\Entity\User;
-use App\Service\OpeningHoursService;
 
 /**
  * Wandelt Restaurant-Entities in JSON-serialisierbare Arrays für die /api/v1-Endpunkte.
@@ -15,11 +13,16 @@ use App\Service\OpeningHoursService;
  * Bewusst explizit (statt Serializer-Groups), weil die Entity untypische Getter hat
  * (acceptsCash(), isWheelchairAccessible(), hasAccessibleToilet()), die der
  * ObjectNormalizer nicht zuverlässig erkennt. Feldnamen sind so voll kontrolliert.
+ *
+ * ⚠ **`isOpenNow`, `openingHours` und `nextOpeningTime` bleiben im Vertrag, obwohl es seit
+ * 2026-12 keine Öffnungszeiten mehr gibt.** Die iOS-App dekodiert `isOpenNow: Bool` und
+ * `openingHours: [OpeningHoursDay]` als Pflichtfelder — fehlen sie, lädt sie kein einziges
+ * Restaurant mehr. Ausgeliefert werden feste Werte: `false`, `[]`, `null`. Die leere Liste
+ * blendet den Abschnitt in der App aus; streichen erst, wenn keine App-Fassung sie mehr liest.
  */
 final class RestaurantTransformer
 {
     public function __construct(
-        private readonly OpeningHoursService $openingHours,
         private readonly AssetUrlBuilder $assetUrlBuilder,
     ) {
     }
@@ -42,7 +45,7 @@ final class RestaurantTransformer
             'cuisines' => $this->cuisines($restaurant),
             'accessibility' => $this->accessibility($restaurant),
             'dietary' => $this->dietary($restaurant),
-            'isOpenNow' => $this->openingHours->isOpenNow($restaurant),
+            'isOpenNow' => false, // nur noch Vertrag, siehe Klassenkommentar
             'createdAt' => $restaurant->getCreatedAt()->format(\DateTimeInterface::ATOM),
         ];
     }
@@ -54,8 +57,6 @@ final class RestaurantTransformer
      */
     public function detail(Restaurant $restaurant): array
     {
-        $next = $this->openingHours->getNextOpeningTime($restaurant);
-
         return array_merge($this->list($restaurant), [
             'payment' => [
                 'cash' => $restaurant->acceptsCash(),
@@ -85,11 +86,8 @@ final class RestaurantTransformer
                 ],
                 $restaurant->getSpokenLanguages(),
             ),
-            'openingHours' => $this->openingHoursByDay($restaurant),
-            'nextOpeningTime' => $next === null ? null : [
-                'dayOfWeek' => $next['dayOfWeek'],
-                'time' => $next['time']->format('H:i'),
-            ],
+            'openingHours' => [],     // nur noch Vertrag, siehe Klassenkommentar
+            'nextOpeningTime' => null,
             'orderingOptions' => array_map(
                 fn (OrderingOption $option) => $this->orderingOption($option),
                 $restaurant->getOrderingOptions()->toArray(),
@@ -179,33 +177,6 @@ final class RestaurantTransformer
             'vegetarian' => $restaurant->isVegetarian(),
             'halal' => $restaurant->isHalal(),
         ];
-    }
-
-    /**
-     * Öffnungszeiten gruppiert nach Wochentag (1=Montag … 7=Sonntag).
-     * Tage ohne Slots gelten als geschlossen (leeres slots-Array).
-     *
-     * @return list<array{dayOfWeek: int, slots: list<array{open: ?string, close: ?string}>}>
-     */
-    private function openingHoursByDay(Restaurant $restaurant): array
-    {
-        $days = [];
-        for ($day = 1; $day <= 7; ++$day) {
-            $slots = array_map(
-                static fn (OpeningHour $slot) => [
-                    'open' => $slot->getOpenTime()?->format('H:i'),
-                    'close' => $slot->getCloseTime()?->format('H:i'),
-                ],
-                $restaurant->getOpeningHoursForDay($day),
-            );
-
-            $days[] = [
-                'dayOfWeek' => $day,
-                'slots' => array_values($slots),
-            ];
-        }
-
-        return $days;
     }
 
     /**

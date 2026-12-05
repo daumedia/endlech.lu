@@ -50,8 +50,6 @@ final readonly class RestaurantShowView
         ?FormInterface $listsForm = null,
         ?FormInterface $noteForm = null,
     ): array {
-        $now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Luxembourg'));
-
         $nearbyStops = [];
         if ($restaurant->hasCoordinates()) {
             $nearbyStops = $this->publicTransport->findNearbyStops(
@@ -62,7 +60,6 @@ final readonly class RestaurantShowView
 
         return [
             'restaurant' => $restaurant,
-            'todayDayOfWeek' => (int) $now->format('N'),
             'nearbyStops' => $nearbyStops,
             // Der Radius gehört in die Meldung: „keine Haltestelle gefunden" ohne
             // Angabe, in welchem Umkreis gesucht wurde, ist keine Information.

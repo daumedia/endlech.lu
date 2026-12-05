@@ -2,6 +2,10 @@
 
 Status: `rekonstruiert` · Stand: 2026-08-23 · **Rückerfassung aus dem Bestand**
 
+> ⚠ **Entfernt am 2026-12-05 (Betreiberentscheidung).** Endlech.lu führt keine Öffnungszeiten mehr; diese Spec
+> beschreibt den Stand davor und gilt nicht mehr. Was übrig ist: drei feste Felder in `/api/v1` für die iOS-App
+> (siehe `CLAUDE.md`, „Keine Öffnungszeiten“).
+
 ## Zweck
 
 Ein Haus kann pro Wochentag **beliebig viele** Zeitfenster haben (Mittag und Abend), und

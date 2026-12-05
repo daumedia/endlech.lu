@@ -39,7 +39,6 @@
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.city'|trans }}</th>
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.cuisine'|trans }}</th>
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.rating'|trans }}</th>
-                    <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.status'|trans }}</th>
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.accessibility'|trans }}</th>
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.dietary'|trans }}</th>
                     <th class="px-4 py-3 font-semibold text-gray-600">{{ 'admin.restaurant.table.ordering'|trans }}</th>
@@ -61,15 +60,6 @@
                             <span class="bg-cyan-50 text-cyan-700 px-2 py-0.5 rounded text-xs font-bold border border-cyan-100">{{ restaurant.rating }}</span>
                         {% else %}
                             <span class="text-gray-400">—</span>
-                        {% endif %}
-                    </td>
-                    <td class="px-4 py-3">
-                        {% if restaurant.openingHours is empty %}
-                            <span class="text-gray-400">—</span>
-                        {% elseif restaurant|is_open_now %}
-                            <span class="bg-green-50 text-green-700 px-2 py-0.5 rounded text-xs font-bold border border-green-100">{{ 'status.open'|trans }}</span>
-                        {% else %}
-                            <span class="bg-red-50 text-red-700 px-2 py-0.5 rounded text-xs font-bold border border-red-100">{{ 'status.closed'|trans }}</span>
                         {% endif %}
                     </td>
                     <td class="px-4 py-3">
@@ -133,7 +123,7 @@
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="11" class="px-4 py-8 text-center text-gray-400">
+                    <td colspan="10" class="px-4 py-8 text-center text-gray-400">
                         {{ 'admin.restaurant.no_restaurants'|trans }}
                     </td>
                 </tr>

@@ -102,7 +102,7 @@ row:
         own: "nur Luxemburg, und das mit Absicht"
     opening_hours:
         label: "Öffnungszeiten"
-        own: "mehrere Zeitfenster je Tag, Filter für „jetzt geöffnet“"
+        own: "nicht erfasst — aktuelle Zeiten führt Google Maps"
     route_planning:
         label: "Routenplanung zum Lokal"
         own: "nur Haltestellen in der Nähe"
@@ -179,7 +179,7 @@ page:
         meta_description: "Wheelmap bewertet weltweit mit einer Ampel und einem WC-Status. Endlech.lu erfasst acht Merkmale und Zentimeter, nur für Luxemburg. Beide Datensätze sind offen."
         heading: "Endlech.lu vs. Wheelmap"
         subheading: "Eine Ampel für die Welt gegen acht Merkmale für ein Land"
-        fit_own: "Sie mehr wissen wollen als „komme ich rein“ — Türbreite, Tischabstand, Assistenzhund, Beleuchtung, Öffnungszeiten — und Sie in Luxemburg suchen."
+        fit_own: "Sie mehr wissen wollen als „komme ich rein“ — Türbreite, Tischabstand, Assistenzhund, Beleuchtung — und Sie in Luxemburg suchen."
         fit_theirs: "Sie unterwegs sind, außerhalb Luxemburgs, oder etwas anderes als ein Restaurant suchen: Bahnhof, Apotheke, Kino, Museum."
         note:
             step_free_entrance: "die Ampel: Grün heißt Eingang und alle Räume stufenlos, Gelb höchstens eine Stufe bis 7 cm"
@@ -196,7 +196,6 @@ page:
             editorial_review: "kein Freigabeschritt; moderiert werden nur die Fotos"
             venues_luxembourg: "über eine Million bewertete Orte weltweit; eine Zahl für Luxemburg nennt Wheelmap nicht"
             worldwide: "weltweit, etwa ein Drittel der bewerteten Orte außerhalb Deutschlands"
-            opening_hours: "nicht erfasst — je Ort gibt es die Ampel und den WC-Status"
             luxembourgish: "32 bis 33 Sprachen, darunter Französisch; Luxemburgisch ist nicht dabei"
             open_dataset: "unter ODbL über OpenStreetMap, dazu eine offene Schnittstelle"
             open_source: "Frontend unter MIT-Lizenz auf GitHub"
@@ -212,7 +211,7 @@ page:
                 a: "Nein. Wheelmap beantwortet „komme ich rein?“ — weltweit, für jede Art von Ort, mit einer Ampel. Wir beantworten „wie ist es drinnen?“ — für Restaurants in Luxemburg, mit acht Merkmalen und Zentimetern. Die Ampel ist genau das richtige Werkzeug für den weltweiten Überblick; sie ist nur zu grob für die Entscheidung, ob Sie an diesem Abend in dieses Lokal gehen können."
             "2":
                 q: "Warum baut ihr nicht einfach auf Wheelmap auf?"
-                a: "Zum Teil tun wir das: Unsere Daten sind offen, wie ihre. Aber die Ampel kennt drei Stufen und die 7-cm-Grenze; wir brauchen acht einzeln filterbare Merkmale, Öffnungszeiten und Maße. Diese Felder gibt es dort nicht — Türbreiten stehen bei Wheelmap als Freitext im Kommentar."
+                a: "Zum Teil tun wir das: Unsere Daten sind offen, wie ihre. Aber die Ampel kennt drei Stufen und die 7-cm-Grenze; wir brauchen acht einzeln filterbare Merkmale und Maße. Diese Felder gibt es dort nicht — Türbreiten stehen bei Wheelmap als Freitext im Kommentar."
             "3":
                 q: "Wheelmap ist auch gemeinnützig und offen — wo ist dann der Unterschied?"
                 a: "In der Tiefe je Ort und in der Prüfung. Wheelmap veröffentlicht sofort, was jemand einträgt; bei uns wird jeder Vorschlag vor der Veröffentlichung angesehen, und was wir selbst geprüft haben, trägt ein Kennzeichen. Das ist langsamer und deckt weniger ab. Beides ist eine Entscheidung, keine Überlegenheit."

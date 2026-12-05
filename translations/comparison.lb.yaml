@@ -96,7 +96,7 @@ row:
         own: "nëmme Lëtzebuerg, a mat Absicht"
     opening_hours:
         label: "Ouverturen"
-        own: "méi Zäitfënstere pro Dag, Filter fir „elo op“"
+        own: "net erfaasst — aktuell Zäite fënnt een op Google Maps"
     route_planning:
         label: "Routeplanung bis bei d’Lokal"
         own: "nëmmen d’Arrêten an der Noperschaft"
@@ -173,7 +173,7 @@ page:
         meta_description: "Wheelmap bewäert weltwäit mat enger Ampel an engem WC-Status. Endlech.lu erfaasst aacht Merkmaler a Zentimeter, nëmme fir Lëtzebuerg. Béid Datesätz sinn op."
         heading: "Endlech.lu vs. Wheelmap"
         subheading: "Eng Ampel fir d’Welt géint aacht Merkmaler fir ee Land"
-        fit_own: "Dir méi wësse wëllt wéi „kommen ech eran“ — Diirbreet, Dëschofstand, Assistenzhond, Beliichtung, Ouverturen — an Dir zu Lëtzebuerg sicht."
+        fit_own: "Dir méi wësse wëllt wéi „kommen ech eran“ — Diirbreet, Dëschofstand, Assistenzhond, Beliichtung — an Dir zu Lëtzebuerg sicht."
         fit_theirs: "Dir ënnerwee sidd, ausserhalb vu Lëtzebuerg, oder eppes anescht wéi e Restaurant sicht: Gare, Apdikt, Kino, Musée."
         note:
             step_free_entrance: "d’Ampel: Gréng heescht Agank an all Raim trëppelfräi, Orange héchstens eng Stuf bis 7 cm"
@@ -190,7 +190,6 @@ page:
             editorial_review: "kee Fräigabschrëtt; moderéiert gi just d’Fotoen"
             venues_luxembourg: "iwwer eng Millioun bewäert Plazen weltwäit; eng Zuel fir Lëtzebuerg nennt Wheelmap net"
             worldwide: "weltwäit, ongeféier een Drëttel vun de bewäerte Plazen ausserhalb vun Däitschland"
-            opening_hours: "net erfaasst — pro Plaz gëtt et d’Ampel an de WC-Status"
             luxembourgish: "32 bis 33 Sproochen, dorënner Franséisch; Lëtzebuergesch ass net dobäi"
             open_dataset: "ënner ODbL iwwer OpenStreetMap, dozou eng oppe Schnëttstell"
             open_source: "Frontend ënner MIT-Lizenz op GitHub"
@@ -206,7 +205,7 @@ page:
                 a: "Nee. Wheelmap beäntwert „kommen ech eran?“ — weltwäit, fir all Zort vu Plaz, mat enger Ampel. Mir beäntweren „wéi ass et bannen?“ — fir Restauranten zu Lëtzebuerg, mat aacht Merkmaler a Zentimeter. D’Ampel ass genau dat richtegt Wierkzeug fir de weltwäiten Iwwerbléck; si ass just ze grof fir d’Entscheedung, ob Dir dësen Owend an dëst Lokal kënnt."
             "2":
                 q: "Firwat baut Dir net einfach op Wheelmap op?"
-                a: "Deelweis maache mir dat: Eis Donnéeë sinn op, wéi hir. Mä d’Ampel kennt dräi Stufen an d’7-cm-Grenz; mir brauchen aacht eenzel filterbar Merkmaler, Ouverturen a Mooss. Dës Felder gëtt et do net — bei Wheelmap stinn d’Diirbreeden am fräie Kommentar."
+                a: "Deelweis maache mir dat: Eis Donnéeë sinn op, wéi hir. Mä d’Ampel kennt dräi Stufen an d’7-cm-Grenz; mir brauchen aacht eenzel filterbar Merkmaler a Mooss. Dës Felder gëtt et do net — bei Wheelmap stinn d’Diirbreeden am fräie Kommentar."
             "3":
                 q: "Wheelmap ass och gemeinnëtzeg an op — wou ass dann den Ënnerscheed?"
                 a: "An der Déift pro Plaz an an der Kontroll. Wheelmap verëffentlecht direkt, wat een androit; bei eis gëtt all Virschlag ugekuckt, ier en erschéngt, a wat mir selwer gepréift hunn, dréit e Zeechen. Dat ass méi lues an deckt manner of. Béides ass eng Entscheedung, keng Iwwerleeënheet."

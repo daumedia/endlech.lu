@@ -19,7 +19,7 @@
 
                 {# === LINKES PANEL: FILTER (Sidebar) === #}
                 {# Vor dem Panel gesetzt: Schalter am Telefon, Panel und Chips lesen dieselbe Zahl. #}
-                {% set activeCount = (filters.favorites ? 1 : 0) + (filters.verified ? 1 : 0) + (filters.wheelchair ? 1 : 0) + (filters.toilet ? 1 : 0) + (filters.dogs ? 1 : 0) + (filters.lighting ? 1 : 0) + (filters.changing_table ? 1 : 0) + (filters.disabled_parking ? 1 : 0) + (filters.open ? 1 : 0) + (filters.vegan ? 1 : 0) + (filters.vegetarian ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.city ? 1 : 0) + (filters.cuisine|length) + (filters.lang|length) %}
+                {% set activeCount = (filters.favorites ? 1 : 0) + (filters.verified ? 1 : 0) + (filters.wheelchair ? 1 : 0) + (filters.toilet ? 1 : 0) + (filters.dogs ? 1 : 0) + (filters.lighting ? 1 : 0) + (filters.changing_table ? 1 : 0) + (filters.disabled_parking ? 1 : 0) + (filters.vegan ? 1 : 0) + (filters.vegetarian ? 1 : 0) + (filters.halal ? 1 : 0) + (filters.city ? 1 : 0) + (filters.cuisine|length) + (filters.lang|length) %}
                 <aside class="w-full lg:w-1/4">
                     {# Unterhalb von `lg` zugeklappt (Growth-Loop, H-2026-W49-01): Das offene Panel ist rund
                        1000 px hoch und stand vor den Ergebnissen — die erste Karte begann bei 390 px Breite erst
@@ -75,12 +75,6 @@
                                         <span class="text-sm text-gray-600 group-hover:text-red-700">❤️ {{ 'saved.filter.favorites'|trans }}</span>
                                     </label>
                                 {% endif %}
-                                <label class="flex items-center gap-3 mb-2 cursor-pointer group">
-                                    <input type="checkbox" name="open" value="1"
-                                           class="rounded text-green-600 focus:ring-green-500 border-gray-300"
-                                           {{ filters.open ? 'checked' : '' }}>
-                                    <span class="text-sm text-gray-600 group-hover:text-green-700">🟢 {{ 'filter.only_open'|trans }}</span>
-                                </label>
                                 <label class="flex items-center gap-3 cursor-pointer group">
                                     <input type="checkbox" name="verified" value="1"
                                            class="rounded text-cyan-600 focus:ring-cyan-500 border-gray-300"
@@ -197,7 +191,6 @@
                         lighting:       filters.lighting       ? 1 : null,
                         changing_table:   filters.changing_table   ? 1 : null,
                         disabled_parking: filters.disabled_parking ? 1 : null,
-                        open:             filters.open             ? 1 : null,
                         vegan:          filters.vegan          ? 1 : null,
                         vegetarian:     filters.vegetarian     ? 1 : null,
                         halal:          filters.halal          ? 1 : null,
@@ -238,7 +231,6 @@
                     {% if activeCount > 0 %}
                     <div class="flex flex-wrap items-center gap-2 mb-4">
                         {% if filters.favorites %}<span class="inline-flex items-center text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full border border-red-200">❤️ {{ 'saved.filter.favorites'|trans }}</span>{% endif %}
-                        {% if filters.open %}<span class="inline-flex items-center text-xs bg-green-100 text-green-700 px-2 py-1 rounded-full border border-green-200">🟢 {{ 'chip.open'|trans }}</span>{% endif %}
                         {% if filters.verified %}<span class="inline-flex items-center text-xs bg-cyan-100 text-cyan-700 px-2 py-1 rounded-full border border-cyan-200">✓ {{ 'chip.verified'|trans }}</span>{% endif %}
                         {% if filters.wheelchair %}<span class="inline-flex items-center text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full border border-purple-200">♿ {{ 'chip.wheelchair'|trans }}</span>{% endif %}
                         {% if filters.toilet %}<span class="inline-flex items-center text-xs bg-purple-100 text-purple-700 px-2 py-1 rounded-full border border-purple-200">🚻 {{ 'chip.toilet'|trans }}</span>{% endif %}

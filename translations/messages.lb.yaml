@@ -91,25 +91,6 @@ home:
         text: "Fir iPhone an iPad leeft eng Testversioun, fir Android sammele mir de Bedarf. Mellt Iech un, da soe mir Bescheed."
         cta: "Op d’Waardelëscht"
 
-opening_hours:
-    title: "Öffnungszäiten"
-    today: "Haut"
-    closed: "Zou"
-    no_hours: "Keng Öffnungszäiten uginn"
-    opens_at: "Mécht %day% um %time% op"
-    opens_today_at: "Mécht haut um %time% op"
-    day_1: "Méindeg"
-    day_2: "Dënschdeg"
-    day_3: "Mëttwoch"
-    day_4: "Donneschdeg"
-    day_5: "Freideg"
-    day_6: "Samschdeg"
-    day_7: "Sonndeg"
-
-status:
-    open: "Op"
-    closed: "Zou"
-
 tristate:
     "yes": "Jo"
     "no": "Nee"
@@ -213,7 +194,6 @@ filter:
     cuisine_placeholder: "z.B. Italienesch"
     cuisine_hint: "Ctrl/Cmd gedréckt halen fir Méifachauswiel"
     status: "Status"
-    only_open: "Nëmmen oppe Lokaler"
     only_verified: "Nëmmen verifizéiert Lokaler"
     needs: "Bedierfnisser"
     wheelchair: "Rollstull (ouni Trapen)"
@@ -236,7 +216,6 @@ pagination:
     page_of: "Säit %current% vun %last%"
 
 chip:
-    open: "Op"
     verified: "Verifizéiert"
     wheelchair: "Rollstullgerecht"
     toilet: "Barrierefräi WC"
@@ -529,7 +508,6 @@ admin:
             city: "Stad"
             cuisine: "Kichen"
             rating: "Bewäertung"
-            status: "Status"
             accessibility: "Barrierefreiheet"
             dietary: "Ernärung"
             ordering: "Bestellung"
@@ -575,9 +553,6 @@ admin:
         add_note: "+ Hiweis derbäisetzen"
         location: "Standuert & Nahverkéier"
         location_hint: "GPS-Koordinate erméiglechen déi automatesch Sich no Haltestellen an der Géigend."
-        opening_hours: "Öffnungszäiten"
-        opening_hours_hint: "Setz pro Dag esou vill Zäitfenstere bäi wéi néideg (z. B. Mëtteg an Owend). En Dag ouni Zäitfenster gëllt als zou."
-        add_opening_slot: "＋ Zäitfenster derbäisetzen"
         cancel: "Ofbriechen"
     suggestion:
         title: "Restaurant-Virschléi"

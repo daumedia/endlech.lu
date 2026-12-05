@@ -32,14 +32,7 @@
         {% else %}
             <span aria-hidden="true">{{ restaurant.emoji }}</span>
         {% endif %}
-        {# Ohne erfasste Öffnungszeiten ist „offen“ oder „geschlossen“ unbekannt — dann kein Status. #}
-        {% if restaurant.openingHours is empty %}
-        {% elseif restaurant|is_open_now %}
-            <span class="absolute top-3 right-3 bg-green-700 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">{{ 'status.open'|trans }}</span>
-        {% else %}
-            <span class="absolute top-3 right-3 bg-red-700 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">{{ 'status.closed'|trans }}</span>
-        {% endif %}
-        {# Herz oben links, gegenüber dem Öffnungsstatus; `text-base` hebt die Emoji-Größe des Platzhalters auf. #}
+        {# Herz oben links; `text-base` hebt die Emoji-Größe des Platzhalters auf. #}
         <div class="absolute top-2 left-2 text-base">
             {% include 'partials/_favorite_button.html.twig' with {restaurant: restaurant, isFavorite: _gemerkt, ziel: ziel ?? null} only %}
         </div>

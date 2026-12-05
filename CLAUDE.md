@@ -240,7 +240,7 @@ vor** der Suite (`make test-db-setup`), nicht in `setUp()` → wiederholbar, rei
 gespiegelt; Schicht-Unterstruktur erhalten (z. B. `tests/Unit/Api/`, `tests/Functional/Controller/Api/V1/`):
 - **Unit** (`extends TestCase`, keine DB): mockbare Services (`PublicTransportService` via `MockHttpClient`,
   `AdminStatsService`), Transformer (echter `AssetUrlBuilder`, da `final`), Enums, Twig-Extensions,
-  `OpeningHoursService`, `ApiExceptionSubscriber`, `CantonResolver` (Abgleich gegen `Canton::communeCount()`),
+  `ApiExceptionSubscriber`, `CantonResolver` (Abgleich gegen `Canton::communeCount()`),
   `AccessibilityScore`, `FinanceCategory`.
 - **Integration** (`extends KernelTestCase`, Container+DB, DAMA-isoliert): Repositories (v. a.
   `RestaurantRepositoryTest` — alle `findPaginated`-Filter/`sort`), `ImageUploadService`/`AvatarUploadService`
@@ -325,8 +325,7 @@ sprachfrei dorthin. Der ältere `CuisineApiController` liegt weiterhin UNTER `/{
 
 `/restaurants` Query-Parameter (alle kombinierbar, via `RestaurantRepository::findPaginated(sort, page,
 limit, filters)`): `sort=rating|name|newest`; `page=N` (6/Seite, Doctrine `Paginator`); Filter
-`verified`, `wheelchair`, `toilet`, `dogs`, `lighting`, `changing_table`, `disabled_parking`, `open`
-(aktuell geöffnet), `city=` (LIKE), `cuisine[]=` (ManyToMany JOIN), `lang_de/fr/…` (AND), `vegan`,
+`verified`, `wheelchair`, `toilet`, `dogs`, `lighting`, `changing_table`, `disabled_parking`, `city=` (LIKE), `cuisine[]=` (ManyToMany JOIN), `lang_de/fr/…` (AND), `vegan`,
 `vegetarian`, `halal`.
 
 ## Entity: Cuisine (Issue #77)
@@ -354,18 +353,18 @@ sortiert `createdAt DESC`. Profil-Sektion „Meine Einreichungen". `AdminSuggest
 `submittedBy` aus `suggestion.suggestedBy`. Migration `Version20260319000000`. Fixtures: Admin → 3 verifiziert,
 User → 3 unverifiziert, Rest → null.
 
-## Entity: OpeningHour (Issue #64, erweitert in #81)
-Felder: id, dayOfWeek (INT 1-7), openTime/closeTime (TIME nullable), restaurant (ManyToOne CASCADE DELETE).
-**Mehrere Zeitslots pro Tag** (#81): kein UNIQUE mehr; **geschlossener Tag = keine Slots** (`isClosed` entfernt).
-Restaurant `$openingHours` (OneToMany, cascade, orphanRemoval, OrderBy dayOfWeek ASC, openTime ASC); Helper
-`getOpeningHoursForDay(day)`. `OpeningHoursService`: `isOpenNow()`, `isOpenAt()` (alle Slots), `getNextOpeningTime(Restaurant, ?$now)`
-(Zeitzone Europe/Luxembourg). Twig `OpeningHoursExtension` (`|is_open_now`, `next_opening_time()`). Form
-`OpeningHourType` als CollectionType (`allow_add`/`allow_delete`/`prototype`) in `RestaurantType`; Stimulus
-`opening_hours_form_controller.ts` (Prototype-Klonen, gemeinsamer Index, setzt `dayOfWeek`). Templates
-`partials/_opening_hours.html.twig`, `admin/restaurant/_form.html.twig`. Filter `?open=1`: SQL JOIN mit
-TIME-Vergleich (inkl. Nachtschicht), `distinct()` gegen Slot-Duplikate. Test
-`tests/Unit/Service/OpeningHoursServiceTest.php`. Migrationen `Version20260321000000` (Tabelle),
-`Version20260619000000` (UNIQUE + `is_closed` entfernt).
+## Keine Öffnungszeiten (seit 2026-12-05)
+Endlech.lu führt **keine** Öffnungszeiten mehr (Betreiberentscheidung): Sie veralteten schneller, als jemand sie
+nachtrug, und ohne Zeiten stand rund um die Uhr „Geschlossen“ auf der Karte. Entity `OpeningHour`, Service, Twig-
+Filter `|is_open_now`, Formularfeld, Stimulus-Controller, Filter `?open=1` und Tabelle (`Version20261205140000`)
+sind weg; eingeführt waren sie mit #64/#81. Ein Verweis auf Google Maps ist angedacht, nicht gebaut.
+⚠ **Die API behält `isOpenNow` (`false`), `openingHours` (`[]`) und `nextOpeningTime` (`null`).** Die iOS-App
+(`~/DEV/iOS/Endlech`, `EndlechKit/Models/Restaurant.swift`) dekodiert die ersten beiden als Pflichtfelder — ohne sie
+lädt sie kein Restaurant. Die App zeigt aus `false` ein „Geschlossen“-Abzeichen und bietet „Jetzt geöffnet“ an
+(`?open=1` wird übergangen, liefert alles); das räumt erst eine neue App-Fassung ab. Felder erst streichen, wenn
+keine ausgelieferte Fassung sie mehr liest.
+⚠ **Kein Verweis „Öffnungszeiten“ auf den Vergleichsseiten mehr als Vorteil:** Google Maps führt Endlech.lu dort mit
+„nicht erfasst“, auf der Wheelmap-Seite ist die Zeile entfallen (beide ohne).
 
 ## REST-API für die iOS-App (Issue #87)
 Versionierte, **locale-freie** REST/JSON-API unter `/api/v1/` als iOS-Backend. Ansatz: **Plain Controller +
@@ -401,8 +400,8 @@ generische 201 egal ob E-Mail existiert — bestehende Adressen bekommen Hinweis
 in beiden Zweigen gehasht (Timing)); `RestaurantApiController` (`index` Envelope `{data, meta:{page,limit,total,
 totalPages,sort}}` + Filter-Mapping; `show`; `images`; `create` mit `submittedBy`=current, `isVerified=false`);
 `MeController` (`me`, `submissions` via `findBySubmitter`; `#[IsGranted('IS_AUTHENTICATED_FULLY')]`).
-**Transformer** (`src/Api/`): `RestaurantTransformer` (`list/detail/image`, injiziert `OpeningHoursService`,
-Öffnungszeiten nach Tag 1–7) + `UserTransformer` (`profile`). Bild-/Avatar-URLs **absolut** via `AssetUrlBuilder`
+**Transformer** (`src/Api/`): `RestaurantTransformer` (`list/detail/image`; Öffnungszeiten nur noch als feste
+Vertragswerte, siehe „Keine Öffnungszeiten“) + `UserTransformer` (`profile`). Bild-/Avatar-URLs **absolut** via `AssetUrlBuilder`
 (Scheme+Host des Requests, optional `APP_API_BASE_URL` für Proxy/CDN). Koordinaten im `create` auf Dezimal +
 ±90/±180 geprüft (422 statt DBAL-500). Explizit statt Serializer-Groups wegen untypischer Getter (`acceptsCash()`,
 `isWheelchairAccessible()`, `hasAccessibleToilet()`). `password`/Token werden strukturell NIE ausgegeben.

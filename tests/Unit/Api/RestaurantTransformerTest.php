@@ -5,42 +5,22 @@ namespace App\Tests\Unit\Api;
 use App\Api\AssetUrlBuilder;
 use App\Api\RestaurantTransformer;
 use App\Entity\Cuisine;
-use App\Entity\OpeningHour;
 use App\Entity\OrderingOption;
 use App\Entity\Restaurant;
 use App\Entity\RestaurantImage;
 use App\Entity\User;
 use App\Enum\Language;
 use App\Enum\OrderingPlatform;
-use App\Service\OpeningHoursService;
-use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class RestaurantTransformerTest extends TestCase
 {
-    private OpeningHoursService&Stub $openingHours;
-
-    protected function setUp(): void
-    {
-        // Reiner Stub (nur Rückgabewerte, keine Verhaltens-Erwartungen).
-        $this->openingHours = $this->createStub(OpeningHoursService::class);
-    }
-
     private function transformer(): RestaurantTransformer
     {
         return new RestaurantTransformer(
-            $this->openingHours,
             new AssetUrlBuilder(new RequestStack(), 'https://cdn.test'),
         );
-    }
-
-    private function slot(int $day, string $open, string $close): OpeningHour
-    {
-        return (new OpeningHour())
-            ->setDayOfWeek($day)
-            ->setOpenTime(new \DateTime($open))
-            ->setCloseTime(new \DateTime($close));
     }
 
     private function fullRestaurant(): Restaurant
@@ -75,9 +55,6 @@ final class RestaurantTransformerTest extends TestCase
 
         $restaurant->addCuisine((new Cuisine())->setName('Pizza')->setSlug('pizza'));
 
-        $restaurant->addOpeningHour($this->slot(3, '12:00', '14:30'));
-        $restaurant->addOpeningHour($this->slot(3, '18:00', '22:00'));
-
         $restaurant->addOrderingOption(
             (new OrderingOption())->setPlatform(OrderingPlatform::UBER_EATS)->setUrl('https://ubereats.com/bella')
         );
@@ -93,8 +70,6 @@ final class RestaurantTransformerTest extends TestCase
 
     public function testListMapsCompactFields(): void
     {
-        $this->openingHours->method('isOpenNow')->willReturn(true);
-
         $data = $this->transformer()->list($this->fullRestaurant());
 
         self::assertSame('Pizzeria Bella Vista', $data['name']);
@@ -102,7 +77,6 @@ final class RestaurantTransformerTest extends TestCase
         self::assertSame('🍕', $data['emoji']);
         self::assertSame(8.5, $data['rating']);
         self::assertTrue($data['isVerified']);
-        self::assertTrue($data['isOpenNow']);
         self::assertSame('https://cdn.test/uploads/restaurants/cover.jpg', $data['coverImageUrl']);
         self::assertSame([['id' => null, 'name' => 'Pizza', 'slug' => 'pizza']], $data['cuisines']);
         self::assertSame([
@@ -119,8 +93,6 @@ final class RestaurantTransformerTest extends TestCase
 
     public function testCoverImageUrlIsNullWithoutImages(): void
     {
-        $this->openingHours->method('isOpenNow')->willReturn(false);
-
         $data = $this->transformer()->list(new Restaurant());
 
         self::assertNull($data['coverImageUrl']);
@@ -129,12 +101,6 @@ final class RestaurantTransformerTest extends TestCase
 
     public function testDetailMapsNestedStructures(): void
     {
-        $this->openingHours->method('isOpenNow')->willReturn(true);
-        $this->openingHours->method('getNextOpeningTime')->willReturn([
-            'dayOfWeek' => 3,
-            'time' => new \DateTime('18:00'),
-        ]);
-
         $data = $this->transformer()->detail($this->fullRestaurant());
 
         self::assertSame(['cash' => true, 'card' => true, 'payconiq' => false], $data['payment']);
@@ -152,17 +118,6 @@ final class RestaurantTransformerTest extends TestCase
         self::assertCount(2, $data['spokenLanguages']);
         self::assertSame(['code' => 'de', 'label' => 'Deutsch', 'flag' => '🇩🇪'], $data['spokenLanguages'][0]);
 
-        // Öffnungszeiten: 7 Tage, Tag 3 hat zwei Slots, restliche Tage leer.
-        self::assertCount(7, $data['openingHours']);
-        self::assertSame(3, $data['openingHours'][2]['dayOfWeek']);
-        self::assertSame([
-            ['open' => '12:00', 'close' => '14:30'],
-            ['open' => '18:00', 'close' => '22:00'],
-        ], $data['openingHours'][2]['slots']);
-        self::assertSame([], $data['openingHours'][0]['slots']);
-
-        self::assertSame(['dayOfWeek' => 3, 'time' => '18:00'], $data['nextOpeningTime']);
-
         self::assertCount(1, $data['orderingOptions']);
         self::assertSame('uber_eats', $data['orderingOptions'][0]['platform']);
         self::assertSame('Uber Eats', $data['orderingOptions'][0]['label']);
@@ -175,15 +130,31 @@ final class RestaurantTransformerTest extends TestCase
         self::assertSame('Alice', $data['submittedBy']['name']);
     }
 
-    public function testDetailNextOpeningTimeNullWhenServiceReturnsNull(): void
+    public function testDetailOhneEinreicherLiefertNull(): void
     {
-        $this->openingHours->method('isOpenNow')->willReturn(false);
-        $this->openingHours->method('getNextOpeningTime')->willReturn(null);
-
         $data = $this->transformer()->detail(new Restaurant());
 
-        self::assertNull($data['nextOpeningTime']);
         self::assertNull($data['submittedBy']);
+    }
+
+    /**
+     * Seit 2026-12 gibt es keine Öffnungszeiten mehr. Die drei Felder bleiben trotzdem im
+     * Vertrag: Die iOS-App dekodiert `isOpenNow: Bool` und `openingHours: [OpeningHoursDay]`
+     * als Pflichtfelder — ohne sie lädt sie kein Restaurant mehr. Die leere Liste blendet
+     * den Abschnitt dort aus.
+     */
+    public function testOeffnungszeitenBleibenAlsFesteWerteImVertrag(): void
+    {
+        $liste = $this->transformer()->list($this->fullRestaurant());
+        self::assertArrayHasKey('isOpenNow', $liste);
+        self::assertFalse($liste['isOpenNow']);
+
+        $detail = $this->transformer()->detail($this->fullRestaurant());
+        self::assertFalse($detail['isOpenNow']);
+        self::assertArrayHasKey('openingHours', $detail);
+        self::assertSame([], $detail['openingHours']);
+        self::assertArrayHasKey('nextOpeningTime', $detail);
+        self::assertNull($detail['nextOpeningTime']);
     }
 
     public function testImageMapsToAbsoluteUrl(): void
