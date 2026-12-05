@@ -89,7 +89,9 @@
                             {% else %}
                                 <span aria-hidden="true">{{ restaurant.emoji }}</span>
                             {% endif %}
-                            {% if restaurant|is_open_now %}
+                            {# Ohne erfasste Öffnungszeiten ist „offen“ oder „geschlossen“ unbekannt — dann kein Status. #}
+                            {% if restaurant.openingHours is empty %}
+                            {% elseif restaurant|is_open_now %}
                                 <span class="absolute top-3 right-3 bg-green-700 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">{{ 'status.open'|trans }}</span>
                             {% else %}
                                 <span class="absolute top-3 right-3 bg-red-700 text-white text-xs font-bold px-2 py-1 rounded shadow-sm">{{ 'status.closed'|trans }}</span>

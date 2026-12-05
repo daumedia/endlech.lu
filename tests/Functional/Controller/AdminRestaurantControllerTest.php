@@ -59,6 +59,23 @@ final class AdminRestaurantControllerTest extends AbstractWebTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testIndexNenntOhneOeffnungszeitenKeinenOffenStatus(): void
+    {
+        $client = static::createClient();
+        $this->loginAs($client, 'admin@endlech.lu');
+        $name = 'Admin Ohne Zeiten '.uniqid();
+        $this->em($client)->persist((new Restaurant())->setName($name)->setCity('Esch-sur-Alzette'));
+        $this->em($client)->flush();
+
+        $seite = $client->request('GET', self::LOCALE.'/admin/restaurants?q='.urlencode($name));
+
+        self::assertResponseIsSuccessful();
+        $zeile = $seite->filter('tbody tr')->reduce(static fn ($tr) => str_contains($tr->text(), $name));
+        self::assertCount(1, $zeile);
+        self::assertStringNotContainsString('Geschlossen', $zeile->text());
+        self::assertStringNotContainsString('Geöffnet', $zeile->text());
+    }
+
     public function testNewFormLoads(): void
     {
         $client = static::createClient();
