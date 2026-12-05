@@ -33,7 +33,7 @@ aus dem WebAuthn-Bundle (`Webauthn\CredentialRecord`,
 
 | Gruppe | Entities | Zweck |
 |---|---|---|
-| **Kern** | `Restaurant`, `RestaurantImage`, `OpeningHour`, `OrderingOption`, `Cuisine` | Das Verzeichnis selbst: Häuser, Fotos, Öffnungszeiten, Bestellwege, Küchen |
+| **Kern** | `Restaurant`, `RestaurantImage`, `OrderingOption`, `Cuisine` | Das Verzeichnis selbst: Häuser, Fotos, Bestellwege, Küchen (Öffnungszeiten gibt es seit 2026-12-05 nicht mehr) |
 | **Community & Konto** | `RestaurantSuggestion`, `User`, `WebauthnCredential`, `BoardIdea`, `BoardVote` | Vorschläge aus der Community, Konten, Passkeys, Ideen-Board (Feature 06) |
 | **Gespeichert** (Feature 17) | `Favorite`, `SavedList`, `SavedListEntry`, `RestaurantNote` | Was ein Konto für sich festhält: gemerkte Lokale, eigene Listen, private Notizen — nur für den Inhaber sichtbar |
 | **Vertrieb** | `PartnerWaitlistEntry`, `OrganisationWaitlistEntry`, `AppWaitlistEntry`, `MarketingContact` | Drei Wartelisten mit Double-Opt-In (Restaurants, Gemeinden/Unternehmen und Vereine, mobile App) und das Auftragsbuch für Brevo (Feature 04) |
@@ -70,7 +70,7 @@ sucht, sucht vergeblich — das ist kein Rückstand dieser Datei.
   `OrderingOption::$platform` ist ein blanker String und wird per
   `getPlatformEnum()` aufgelöst.
 - **`ON DELETE`** ist bewusst gesetzt: `CASCADE`, wo der Datensatz ohne sein
-  Elternteil sinnlos wäre (Fotos, Öffnungszeiten, Passkeys), `SET NULL`, wo er
+  Elternteil sinnlos wäre (Fotos, Bestellwege, Passkeys), `SET NULL`, wo er
   eigenständig weiterlebt (wer ein Restaurant eingereicht oder verifiziert hat).
 - **Kein Soft-Delete**, keine Audit-Tabellen, keine `deletedAt`-Spalten.
 
@@ -86,7 +86,6 @@ erDiagram
     USER ||--o{ RESTAURANT_SUGGESTION : "suggestedBy · SET NULL"
 
     RESTAURANT ||--o{ RESTAURANT_IMAGE : "Fotos · CASCADE"
-    RESTAURANT ||--o{ OPENING_HOUR : "Zeitfenster · CASCADE"
     RESTAURANT ||--o{ ORDERING_OPTION : "Bestellwege · CASCADE"
     RESTAURANT }o--o{ CUISINE : "restaurant_cuisine"
     RESTAURANT ||--o{ PARTNER_WAITLIST_ENTRY : "zugeordnet · SET NULL"
@@ -211,7 +210,6 @@ beiden Fremdschlüsseln.
 | `submittedBy` | ManyToOne | `User` | `SET NULL` · Index `IDX_EB95123F79F7D87D` |
 | `images` | OneToMany | `RestaurantImage` | `cascade: persist+remove`, `orphanRemoval`, `OrderBy sortOrder ASC` |
 | `orderingOptions` | OneToMany | `OrderingOption` | `cascade: persist+remove`, `orphanRemoval` |
-| `openingHours` | OneToMany | `OpeningHour` | `cascade: persist+remove`, `orphanRemoval`, `OrderBy dayOfWeek ASC, openTime ASC` |
 
 **Konstanten**
 
@@ -236,7 +234,6 @@ geteilt — die Schwelle steht genau einmal im Projekt.
 | `setSpokenLanguages()` | `static` | akzeptiert `Language[]` **oder** `string[]` |
 | `getCoverImage()` | `?RestaurantImage` | erstes Bild nach `sortOrder` |
 | `getGalleryImages()` | `Collection` | alle Bilder außer dem Coverbild |
-| `getOpeningHoursForDay(int)` | `OpeningHour[]` | alle Zeitfenster eines Wochentags |
 
 > **Die drei Zustände der Maße.** `true` heißt „breit genug", `false` heißt
 > „gemessen und zu schmal", `null` heißt „nie ausgemessen". Nur deshalb kann die
@@ -268,25 +265,13 @@ löscht sie beim Entfernen mit und sortiert die verbleibenden per
 
 ---
 
-### OpeningHour
+### OpeningHour — entfernt
 
-`src/Entity/OpeningHour.php` · Tabelle `opening_hour` · `OpeningHourRepository`
-
-| Property | Spalte | Typ | Null | Default | Anmerkung |
-|---|---|---|---|---|---|
-| `id` | `id` | `integer` PK | – | AUTO | |
-| `dayOfWeek` | `day_of_week` | `int` | nein | `1` | 1 = Montag … 7 = Sonntag |
-| `openTime` | `open_time` | `time` | **ja** | `null` | |
-| `closeTime` | `close_time` | `time` | **ja** | `null` | |
-
-**Relation:** `restaurant` ManyToOne → `Restaurant`, `inversedBy: 'openingHours'`,
-`nullable: false`, `ON DELETE CASCADE`.
-
-> **Ein Tag kann mehrere Zeitfenster haben.** Der frühere Unique-Constraint auf
-> `(restaurant, day)` ist in `Version20260619000000` gefallen, ebenso die Spalte
-> `is_closed`. Mittag und Abend sind zwei Datensätze; **ein geschlossener Tag hat
-> gar keinen**. Wer auf `is_closed` prüft, sucht ein Feld, das es seit Juni 2026
-> nicht mehr gibt.
+Bis 2026-12-05 Tabelle `opening_hour` (Zeitfenster je Wochentag, mehrere pro Tag,
+`ON DELETE CASCADE` am Restaurant). Gelöscht mit `Version20261205140000`, siehe
+Migrations-Historie. Die API liefert `isOpenNow`, `openingHours` und
+`nextOpeningTime` weiter als feste Werte (`false`, `[]`, `null`), weil die iOS-App
+sie als Pflichtfelder dekodiert.
 
 ---
 
@@ -1198,7 +1183,7 @@ eigenen öffentlichen Methoden.
 
 | Methode | Rückgabe | Zweck |
 |---|---|---|
-| `findTopRated(int $limit = 6)` | `Restaurant[]` | beste Bewertungen für die Startseite, mit `openingHours` + `cuisines` eager geladen |
+| `findTopRated(int $limit = 6)` | `Restaurant[]` | beste Bewertungen für die Startseite, mit `cuisines` eager geladen |
 | `findPaginated(string $sort, int $page, int $limit, array $filters)` | `Paginator` | die Hauptlisten-Abfrage — siehe unten |
 | `countVerified()` | `int` | Anzahl verifizierter Häuser |
 | `countCreatedSince(\DateTimeImmutable)` | `int` | Neuzugänge seit Datum (Admin-Dashboard) |
@@ -1206,14 +1191,14 @@ eigenen öffentlichen Methoden.
 | `findBySubmitter(User)` | `Restaurant[]` | Einreichungen eines Nutzers, neueste zuerst |
 | `findMetricRows(?\DateTimeImmutable $createdUntil)` | `list<array>` | Rohdaten als Arrays für die Open-Startup-Auswertung; der Zeitfilter erlaubt nachträglich erzeugte Monats-Snapshots |
 | `findAllForExport()` | `Restaurant[]` | vollständiger Datensatz für den CC-BY-Export |
-| `findForCards(array $ids)` | `list<Restaurant>` | **Feature 17:** Karten zu Nummern, die eine eigene Abfrage geliefert hat (Favoriten, Listen) — mit `openingHours` + `cuisines` per Join, **ohne** `setMaxResults()` (BF-64), Reihenfolge aus `$ids`, unbekannte Nummern fallen weg |
+| `findForCards(array $ids)` | `list<Restaurant>` | **Feature 17:** Karten zu Nummern, die eine eigene Abfrage geliefert hat (Favoriten, Listen) — mit `cuisines` per Join, **ohne** `setMaxResults()` (BF-64), Reihenfolge aus `$ids`, unbekannte Nummern fallen weg |
 
 **`findPaginated()` im Detail**
 
 Sortierung über `$sort`: `name` (A–Z), `newest` (`createdAt` DESC), sonst
 `rating` DESC als Vorgabe.
 
-Fünfzehn kombinierbare Filterschlüssel (der fünfzehnte seit Feature 17):
+Vierzehn kombinierbare Filterschlüssel (`open` entfiel 2026-12-05 mit den Öffnungszeiten; ein übergebener Wert wird nicht mehr gelesen):
 
 | Schlüssel | Wirkung |
 |---|---|
@@ -1223,15 +1208,10 @@ Fünfzehn kombinierbare Filterschlüssel (der fünfzehnte seit Feature 17):
 | `city` | `LIKE %…%` auf `city` **oder** auf der amtlichen Schreibweise, wenn die Eingabe denselben Ort anders schreibt („Luxemburg“, „Lëtzebuerg“, „Esch sur Alzette“; `CantonResolver::officialSpelling()`, seit 2026-11-30). Ortsteile („Kirchberg“) werden bewusst nicht auf ihre Gemeinde erweitert |
 | `cuisine` | Liste von `Cuisine`-IDs (JOIN) |
 | `lang` | gesprochene Sprachen, **UND**-verknüpft — das Haus muss alle gewählten sprechen |
-| `open` | gerade geöffnet |
 | `favorites_of` | nur Lokale, die dieses Konto gemerkt hat (`EXISTS`-Unterabfrage auf `favorite`). ⚠ Wirkt nur mit einem **`User`-Objekt**, nie mit einem Wert aus der Anfrage — `RestaurantController::index()` setzt es aus der Sitzung, und nur für Angemeldete mit `?favorites=1` (17/AK-38, AK-39, AK-52) |
 
-Zwei Stellen verdienen Aufmerksamkeit:
+Eine Stelle verdient Aufmerksamkeit:
 
-- **`open`** joint die Öffnungszeiten für **heute und gestern** und vergleicht die
-  Uhrzeit in `Europe/Luxembourg`. Der Gestern-Zweig fängt Zeitfenster ab, die über
-  Mitternacht laufen. Wegen der mehreren Zeitfenster pro Tag steht auf der
-  Abfrage `distinct()`.
 - **`lang`** nutzt die eigene DQL-Funktion `JSON_CONTAINS`
   (`App\Doctrine\JsonContainsFunction`, registriert in
   `config/packages/doctrine.yaml`), weil die Sprachen in einer JSON-Spalte liegen.
@@ -1392,7 +1372,7 @@ Einträge werden nur über eine Liste gelesen, die der Aufrufer zuvor über
 
 ### Ohne eigene Methoden
 
-`OpeningHourRepository`, `OrderingOptionRepository`
+`OrderingOptionRepository`
 
 ---
 
@@ -1426,8 +1406,8 @@ Ergebnis-Array.** Lägen sie darin und wären nur im Template verborgen, wären 
 **Der offene Datensatz enthält keine E-Mail-Adressen und Telefonnummern.** Ein
 Sammelabzug davon wäre eine Adressliste, kein Barrierefreiheits-Datensatz.
 
-**Es gibt kein Soft-Delete.** Gelöschte Restaurants sind weg; ihre Fotos,
-Öffnungszeiten und Bestellwege gehen per `ON DELETE CASCADE` mit — seit Feature 17
+**Es gibt kein Soft-Delete.** Gelöschte Restaurants sind weg; ihre Fotos
+und Bestellwege gehen per `ON DELETE CASCADE` mit — seit Feature 17
 auch die Favoriten, Listeneinträge und Notizen aller Konten dazu. Was
 eigenständig weiterlebt — wer eingereicht, wer verifiziert hat — wird auf `null`
 gesetzt.
@@ -1540,3 +1520,9 @@ Reine Datenmigration: `DELETE FROM ordering_option WHERE platform = 'goosty'`. D
 Domain leitet auf eine Glücksspielseite weiter; live betraf es einen Link (Snooze Belval).
 Kein Fenster beim Ausrollen: `platform` ist `VARCHAR`, der neue Code liest eine
 verbliebene Zeile ohne Fehler. `down()` wirft — die Adressen sind weg.
+
+**`Version20261205140000`** (2026-12-05) — Öffnungszeiten entfernt: `DROP TABLE
+opening_hour`. Betreiberentscheidung — die Zeiten veralteten schneller, als jemand sie
+nachtrug, und ohne Zeiten stand dauerhaft „Geschlossen“ auf der Karte. `down()` legt
+nur die **leere** Tabelle wieder an; die Zeiten selbst stehen in den Sicherungen von
+vor dem Ausrollen. Kein Fenster: Der neue Code kennt die Tabelle nicht mehr.

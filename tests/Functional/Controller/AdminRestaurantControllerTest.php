@@ -59,21 +59,23 @@ final class AdminRestaurantControllerTest extends AbstractWebTestCase
         self::assertResponseIsSuccessful();
     }
 
-    public function testIndexNenntOhneOeffnungszeitenKeinenOffenStatus(): void
+    /** Seit 2026-12 keine Öffnungszeiten: keine Statusspalte, kein Feld im Formular. */
+    public function testKeineOeffnungszeitenInListeUndFormular(): void
     {
         $client = static::createClient();
         $this->loginAs($client, 'admin@endlech.lu');
-        $name = 'Admin Ohne Zeiten '.uniqid();
-        $this->em($client)->persist((new Restaurant())->setName($name)->setCity('Esch-sur-Alzette'));
-        $this->em($client)->flush();
 
-        $seite = $client->request('GET', self::LOCALE.'/admin/restaurants?q='.urlencode($name));
-
+        $liste = $client->request('GET', self::LOCALE.'/admin/restaurants');
         self::assertResponseIsSuccessful();
-        $zeile = $seite->filter('tbody tr')->reduce(static fn ($tr) => str_contains($tr->text(), $name));
-        self::assertCount(1, $zeile);
-        self::assertStringNotContainsString('Geschlossen', $zeile->text());
-        self::assertStringNotContainsString('Geöffnet', $zeile->text());
+        $koepfe = $liste->filter('thead th')->each(static fn ($th) => trim($th->text()));
+        self::assertNotContains('Status', $koepfe);
+        self::assertStringNotContainsString('Geschlossen', $liste->filter('tbody')->text());
+        self::assertStringNotContainsString('Geöffnet', $liste->filter('tbody')->text());
+
+        $formular = $client->request('GET', self::LOCALE.'/admin/restaurants/neu');
+        self::assertResponseIsSuccessful();
+        self::assertCount(0, $formular->filter('[name^="restaurant[openingHours]"], [data-controller="opening-hours-form"]'));
+        self::assertStringNotContainsString('Öffnungszeiten', $formular->text());
     }
 
     public function testNewFormLoads(): void

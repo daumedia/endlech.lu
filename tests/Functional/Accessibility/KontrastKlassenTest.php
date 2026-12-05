@@ -58,16 +58,17 @@ final class KontrastKlassenTest extends AbstractWebTestCase
     /**
      * BF-216: Die kleine Schrift der Detailseite trägt keine der gemessenen Farben unter 4,5 : 1 mehr —
      * Merkmalskacheln `text-green-600` auf `green-50` (3,07 : 1) und `text-amber-600` auf `amber-50`
-     * (3,08 : 1, Maß unter dem Mindestwert), „(heute)“ `text-purple-500` auf `purple-50` (3,83 : 1),
-     * „Keine Öffnungszeiten angegeben“ `text-gray-400` auf Weiß (2,6 : 1). Über alle Lokale der
-     * Fixtures, weil jede Fassung (Merkmal da/nicht da, Maß zu eng, keine Zeiten) woanders steht.
+     * (3,08 : 1, Maß unter dem Mindestwert), „(heute)“ `text-purple-500` auf `purple-50` (3,83 : 1).
+     * Über alle Lokale der Fixtures, weil jede Fassung (Merkmal da/nicht da, Maß zu eng) woanders steht.
+     * „(heute)“ und „Keine Öffnungszeiten angegeben“ (`text-gray-400`, 2,6 : 1) entfielen 2026-12-05
+     * mit den Öffnungszeiten; die Prüfung auf `text-purple-500` bleibt als Rückfallschutz.
      */
     public function testBf216KleineSchriftDerDetailseiteOhneZuHelleFarben(): void
     {
         $client = static::createClient();
         $ids = $client->getContainer()->get('doctrine')->getConnection()->fetchFirstColumn('SELECT id FROM restaurant ORDER BY id');
         self::assertNotEmpty($ids);
-        $kachelnDa = $ohneZeiten = $zuEng = 0;
+        $kachelnDa = $zuEng = 0;
 
         foreach ($ids as $id) {
             $crawler = $client->request('GET', self::LOCALE.'/restaurants/'.$id);
@@ -77,11 +78,6 @@ final class KontrastKlassenTest extends AbstractWebTestCase
             foreach (['text-green-600', 'text-amber-600', 'text-purple-500'] as $klasse) {
                 self::assertStringNotContainsString($klasse, $html, 'Lokal '.$id);
             }
-            $keineZeiten = $crawler->filterXPath('//p[normalize-space(.)="Keine Öffnungszeiten angegeben"]');
-            if ($keineZeiten->count() > 0) {
-                ++$ohneZeiten;
-                self::assertStringNotContainsString('text-gray-400', (string) $keineZeiten->attr('class'), 'Lokal '.$id);
-            }
             $kachelnDa += $crawler->filter('p.text-xs.text-green-800')->count();
             $zuEng += $crawler->filter('p.text-xs.text-amber-800')->count();
         }
@@ -89,7 +85,6 @@ final class KontrastKlassenTest extends AbstractWebTestCase
         // Jede Fassung kommt in den Fixtures vor — sonst prüfte der Lauf ins Leere.
         self::assertGreaterThan(0, $kachelnDa, 'Merkmalskacheln „vorhanden“');
         self::assertGreaterThan(0, $zuEng, 'Maß unter dem Mindestwert');
-        self::assertGreaterThan(0, $ohneZeiten, 'Lokal ohne Öffnungszeiten');
     }
 
     /**

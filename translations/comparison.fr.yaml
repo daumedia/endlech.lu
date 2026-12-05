@@ -96,7 +96,7 @@ row:
         own: "uniquement au Luxembourg, et c’est délibéré"
     opening_hours:
         label: "Horaires d’ouverture"
-        own: "plusieurs plages par jour, filtre « ouvert maintenant »"
+        own: "non saisis — Google Maps les tient à jour"
     route_planning:
         label: "Itinéraire jusqu’à l’établissement"
         own: "seulement les arrêts à proximité"
@@ -173,7 +173,7 @@ page:
         meta_description: "Wheelmap évalue le monde entier avec un feu tricolore et un statut toilettes. Endlech.lu relève huit critères et des centimètres, au Luxembourg seulement. Les deux jeux de données sont ouverts."
         heading: "Endlech.lu vs Wheelmap"
         subheading: "Un feu tricolore pour le monde face à huit critères pour un pays"
-        fit_own: "vous voulez savoir plus que « est-ce que je peux entrer » — largeur de porte, espace entre les tables, chien d’assistance, éclairage, horaires — et vous cherchez au Luxembourg."
+        fit_own: "vous voulez savoir plus que « est-ce que je peux entrer » — largeur de porte, espace entre les tables, chien d’assistance, éclairage — et vous cherchez au Luxembourg."
         fit_theirs: "vous êtes en déplacement, hors du Luxembourg, ou vous cherchez autre chose qu’un restaurant : une gare, une pharmacie, un cinéma, un musée."
         note:
             step_free_entrance: "le feu tricolore : vert signifie entrée et toutes les pièces de plain-pied, orange au plus une marche jusqu’à 7 cm"
@@ -190,7 +190,6 @@ page:
             editorial_review: "aucune étape de validation ; seules les photos sont modérées"
             venues_luxembourg: "plus d’un million de lieux évalués dans le monde ; Wheelmap ne donne aucun chiffre pour le Luxembourg"
             worldwide: "dans le monde entier, environ un tiers des lieux évalués hors d’Allemagne"
-            opening_hours: "non relevés — chaque lieu a le feu tricolore et le statut toilettes"
             luxembourgish: "32 à 33 langues dont le français ; le luxembourgeois n’en fait pas partie"
             open_dataset: "sous ODbL via OpenStreetMap, avec une interface ouverte"
             open_source: "interface sous licence MIT sur GitHub"
@@ -206,7 +205,7 @@ page:
                 a: "Non. Wheelmap répond à « est-ce que je peux entrer ? » — partout, pour tout type de lieu, avec un feu tricolore. Nous répondons à « comment est-ce à l’intérieur ? » — pour les restaurants du Luxembourg, avec huit critères et des centimètres. Le feu tricolore est exactement l’outil qu’il faut pour une vue d’ensemble mondiale ; il est seulement trop grossier pour décider si vous pouvez aller dans ce restaurant ce soir."
             "2":
                 q: "Pourquoi ne pas simplement vous appuyer sur Wheelmap ?"
-                a: "En partie nous le faisons : nos données sont ouvertes, comme les leurs. Mais le feu tricolore a trois niveaux et la limite des 7 cm ; il nous faut huit critères filtrables séparément, des horaires et des mesures. Ces champs n’existent pas là-bas — chez Wheelmap, les largeurs de porte tiennent dans un commentaire libre."
+                a: "En partie nous le faisons : nos données sont ouvertes, comme les leurs. Mais le feu tricolore a trois niveaux et la limite des 7 cm ; il nous faut huit critères filtrables séparément et des mesures. Ces champs n’existent pas là-bas — chez Wheelmap, les largeurs de porte tiennent dans un commentaire libre."
             "3":
                 q: "Wheelmap est aussi à but non lucratif et ouvert — où est alors la différence ?"
                 a: "Dans la profondeur par lieu et dans la vérification. Wheelmap publie immédiatement ce que quelqu’un saisit ; chez nous, chaque proposition est examinée avant de paraître, et ce que nous avons vérifié nous-mêmes porte une marque. C’est plus lent et cela couvre moins. Les deux sont un choix, pas une supériorité."

@@ -56,7 +56,6 @@ final class RestaurantController extends AbstractController
             'lighting'       => $request->query->getBoolean('lighting', false),
             'changing_table'   => $request->query->getBoolean('changing_table', false),
             'disabled_parking' => $request->query->getBoolean('disabled_parking', false),
-            'open'             => $request->query->getBoolean('open', false),
             'vegan'      => $request->query->getBoolean('vegan', false),
             'vegetarian' => $request->query->getBoolean('vegetarian', false),
             'halal'      => $request->query->getBoolean('halal', false),

@@ -195,18 +195,12 @@ class Restaurant
     #[ORM\OneToMany(mappedBy: 'restaurant', targetEntity: OrderingOption::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
     private Collection $orderingOptions;
 
-    /** @var Collection<int, OpeningHour> */
-    #[ORM\OneToMany(mappedBy: 'restaurant', targetEntity: OpeningHour::class, cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['dayOfWeek' => 'ASC', 'openTime' => 'ASC'])]
-    private Collection $openingHours;
-
     public function __construct()
     {
         $this->createdAt = new \DateTimeImmutable();
         $this->cuisines = new ArrayCollection();
         $this->images = new ArrayCollection();
         $this->orderingOptions = new ArrayCollection();
-        $this->openingHours = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -764,47 +758,5 @@ class Restaurant
         }
 
         return $this;
-    }
-
-    /** @return Collection<int, OpeningHour> */
-    public function getOpeningHours(): Collection
-    {
-        return $this->openingHours;
-    }
-
-    public function addOpeningHour(OpeningHour $openingHour): static
-    {
-        if (!$this->openingHours->contains($openingHour)) {
-            $this->openingHours->add($openingHour);
-            $openingHour->setRestaurant($this);
-        }
-
-        return $this;
-    }
-
-    public function removeOpeningHour(OpeningHour $openingHour): static
-    {
-        if ($this->openingHours->removeElement($openingHour)) {
-            if ($openingHour->getRestaurant() === $this) {
-                $openingHour->setRestaurant(null);
-            }
-        }
-
-        return $this;
-    }
-
-    /**
-     * @return OpeningHour[]
-     */
-    public function getOpeningHoursForDay(int $day): array
-    {
-        $slots = [];
-        foreach ($this->openingHours as $oh) {
-            if ($oh->getDayOfWeek() === $day) {
-                $slots[] = $oh;
-            }
-        }
-
-        return $slots;
     }
 }

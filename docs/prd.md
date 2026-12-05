@@ -135,10 +135,11 @@ zeigen.
 **Bedarf:** vor dem Losfahren wissen, ob es geht.
 
 **Heutiger Weg:** `/restaurants` mit vierzehn kombinierbaren Filtern (Rollstuhl,
-WC, Assistenzhund, Beleuchtung, Wickeltisch, Behindertenparkplatz, aktuell
-geöffnet, Stadt, Küche, Sprachen, vegan/vegetarisch/halal, nur verifizierte) →
-Detailseite mit Öffnungszeiten, Kontakt, Fotos, Türbreite, Tischabstand und
-Haltestellen in der Nähe.
+WC, Assistenzhund, Beleuchtung, Wickeltisch, Behindertenparkplatz, Stadt,
+Küche, Sprachen, vegan/vegetarisch/halal, nur verifizierte) → Detailseite mit
+Kontakt, Fotos, Türbreite, Tischabstand und Haltestellen in der Nähe.
+Öffnungszeiten führt Endlech.lu seit 2026-12-05 bewusst nicht mehr — sie
+veralteten schneller, als jemand sie nachtrug; aktuell sind sie bei Google Maps.
 
 **Offener Punkt:** Kein Konto nötig, aber auch keine Möglichkeit, ~~Favoriten zu
 speichern oder~~ eine eigene Erfahrung zu hinterlassen.
@@ -278,7 +279,7 @@ die Daten-Endpunkte sind bewusst sprachfrei.
 |---|---|
 | `/` | Startseite: Hero, „So funktioniert's", die sechs bestbewerteten Häuser |
 | `/restaurants` | Liste mit vierzehn Filtern, drei Sortierungen, Seitenblättern (6 pro Seite) |
-| `/restaurants/{id}` | Detailseite: Barrierefreiheit, Maße, Öffnungszeiten, Kontakt, Fotogalerie, Bestellwege, Haltestellen in der Nähe |
+| `/restaurants/{id}` | Detailseite: Barrierefreiheit, Maße, Kontakt, Fotogalerie, Bestellwege, Haltestellen in der Nähe |
 | `/criteria` | Kriterienkatalog — wonach bewertet wird |
 | `/about` | Über Endlech: Mission, Person, Zeitleiste |
 | `/legal` | Impressum und Datenschutz |

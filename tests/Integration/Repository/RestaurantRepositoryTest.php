@@ -3,7 +3,6 @@
 namespace App\Tests\Integration\Repository;
 
 use App\Entity\Cuisine;
-use App\Entity\OpeningHour;
 use App\Entity\Restaurant;
 use App\Entity\User;
 use App\Enum\Language;
@@ -221,30 +220,6 @@ final class RestaurantRepositoryTest extends KernelTestCase
 
         self::assertContains($yes->getId(), $ids);
         self::assertNotContains($no->getId(), $ids);
-    }
-
-    public function testOpenFilterIncludesOpenAndExcludesClosed(): void
-    {
-        $now = new \DateTimeImmutable('now', new \DateTimeZone('Europe/Luxembourg'));
-        $today = (int) $now->format('N');
-
-        // Slot 00:00–23:59:59 deckt fast jeden Zeitpunkt von "heute" ab (deterministisch,
-        // unabhängig von der Uhrzeit des Testlaufs; die SQL-Nachtschicht-Logik selbst
-        // wird in OpeningHoursServiceTest gesondert geprüft).
-        $open = $this->newRestaurant('Immer Offen');
-        $open->addOpeningHour(
-            (new OpeningHour())->setDayOfWeek($today)
-                ->setOpenTime(new \DateTime('00:00:00'))
-                ->setCloseTime(new \DateTime('23:59:59'))
-        );
-        $closed = $this->newRestaurant('Ohne Zeiten'); // keine Slots => geschlossen
-
-        $this->persist($open, $closed);
-
-        $ids = $this->ids($this->repo->findPaginated('rating', 1, 200, ['open' => 1]));
-
-        self::assertContains($open->getId(), $ids);
-        self::assertNotContains($closed->getId(), $ids);
     }
 
     public function testCombinedFiltersAreAndedTogether(): void

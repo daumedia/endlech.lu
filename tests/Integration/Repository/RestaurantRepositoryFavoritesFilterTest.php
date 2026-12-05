@@ -6,7 +6,6 @@ namespace App\Tests\Integration\Repository;
 
 use App\Entity\Cuisine;
 use App\Entity\Favorite;
-use App\Entity\OpeningHour;
 use App\Entity\Restaurant;
 use App\Entity\User;
 use App\Repository\RestaurantRepository;
@@ -47,7 +46,7 @@ final class RestaurantRepositoryFavoritesFilterTest extends KernelTestCase
             $this->lokal('Fav Treppe 3'),
         ];
 
-        // ⚠ Mehrere Öffnungszeiten und Küchen am ersten Treffer: Ohne fetchJoinCollection
+        // ⚠ Mehrere Küchen am ersten Treffer: Ohne fetchJoinCollection
         // begrenzte `setMaxResults()` Zeilen statt Lokale (BF-64) — Seite 1 der Größe 1 wäre
         // dann zwar richtig, aber die Zählung und Seite 2 nicht.
         $this->mitKartenDaten($this->favoriten[0]);
@@ -188,12 +187,6 @@ final class RestaurantRepositoryFavoritesFilterTest extends KernelTestCase
 
     private function mitKartenDaten(Restaurant $lokal): void
     {
-        foreach ([1, 2, 3] as $tag) {
-            $lokal->addOpeningHour((new OpeningHour())
-                ->setDayOfWeek($tag)
-                ->setOpenTime(new \DateTime('11:00'))
-                ->setCloseTime(new \DateTime('14:00')));
-        }
         foreach (['eins', 'zwei'] as $nummer) {
             $kueche = (new Cuisine())->setName('Favoritenkueche '.$nummer)->setSlug('favoritenkueche-'.$nummer);
             $this->em->persist($kueche);

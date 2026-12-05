@@ -91,25 +91,6 @@ home:
         text: "Para iPhone e iPad está a decorrer uma versão de teste; para Android estamos a recolher o interesse. Inscreva-se e nós avisamos."
         cta: "Inscrever-se na lista de espera"
 
-opening_hours:
-    title: "Horário de funcionamento"
-    today: "Hoje"
-    closed: "Fechado"
-    no_hours: "Horário de funcionamento não indicado"
-    opens_at: "Próxima abertura: %day%, às %time%"
-    opens_today_at: "Abre hoje às %time%"
-    day_1: "Segunda-feira"
-    day_2: "Terça-feira"
-    day_3: "Quarta-feira"
-    day_4: "Quinta-feira"
-    day_5: "Sexta-feira"
-    day_6: "Sábado"
-    day_7: "Domingo"
-
-status:
-    open: "Aberto"
-    closed: "Fechado"
-
 tristate:
     "yes": "Sim"
     "no": "Não"
@@ -213,7 +194,6 @@ filter:
     cuisine_placeholder: "p. ex. italiana"
     cuisine_hint: "Mantenha Ctrl/Cmd premido para selecionar várias"
     status: "Estado"
-    only_open: "Só estabelecimentos abertos"
     only_verified: "Só estabelecimentos verificados"
     needs: "Necessidades"
     wheelchair: "Cadeira de rodas (sem degraus)"
@@ -236,7 +216,6 @@ pagination:
     page_of: "Página %current% de %last%"
 
 chip:
-    open: "Aberto"
     verified: "Verificado"
     wheelchair: "Acessível em cadeira de rodas"
     toilet: "Casa de banho acessível"
@@ -529,7 +508,6 @@ admin:
             city: "Localidade"
             cuisine: "Cozinha"
             rating: "Avaliação"
-            status: "Estado"
             accessibility: "Acessibilidade"
             dietary: "Alimentação"
             ordering: "Encomendas"
@@ -575,9 +553,6 @@ admin:
         add_note: "+ Adicionar nota"
         location: "Localização e transportes públicos"
         location_hint: "As coordenadas GPS permitem procurar automaticamente paragens nas proximidades."
-        opening_hours: "Horário de funcionamento"
-        opening_hours_hint: "Adicione por dia quantos intervalos horários quiser (p. ex., almoço e jantar). Um dia sem intervalos horários é considerado fechado."
-        add_opening_slot: "＋ Adicionar intervalo horário"
         cancel: "Cancelar"
     suggestion:
         title: "Sugestões de restaurantes"

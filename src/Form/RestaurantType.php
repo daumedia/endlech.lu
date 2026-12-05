@@ -285,18 +285,6 @@ class RestaurantType extends AbstractType
                     new Valid(),
                 ],
             ])
-            ->add('openingHours', CollectionType::class, [
-                'label' => 'admin.form.opening_hours',
-                'entry_type' => OpeningHourType::class,
-                'allow_add' => true,
-                'allow_delete' => true,
-                'prototype' => true,
-                'by_reference' => false,
-                'required' => false,
-                'constraints' => [
-                    new Valid(),
-                ],
-            ])
             ->add('accessibilityNotes', CollectionType::class, [
                 'label' => 'form.accessibility_notes',
                 'entry_type' => TextType::class,

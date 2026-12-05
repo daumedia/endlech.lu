@@ -282,7 +282,7 @@ Der Grundstein — rund 30 Vorkommen in dieser oder einer nahen Form:
 | Leerzustand | `bg-white rounded-xl border border-gray-200 p-8 text-center text-gray-500` — **ohne** Schatten |
 
 **Verschachtelung:** `bg-white` ist die Karte, `bg-gray-50 border border-gray-100`
-das Element darin (Passkey-Eintrag, Haltestelle, Tageszeile der Öffnungszeiten).
+das Element darin (Passkey-Eintrag, Haltestelle).
 `bg-gray-50` ist zugleich der Seitenhintergrund — eine Karte hebt sich also durch
 Weiß ab, nicht durch Schatten allein.
 
@@ -442,7 +442,6 @@ Abzeichen in der Detailansicht zeigen.
 | `_cookie_banner.html.twig` | – | `role="dialog" aria-modal="false"` |
 | `_form_field.html.twig` | `field`, `help`, `autofocus`, `rows` | siehe oben |
 | `_tristate_field` / `_tristate_value` | `field`/`value`, `emoji`, `label` | Eingabe bzw. Anzeige |
-| `_opening_hours.html.twig` | `restaurant`, `todayDayOfWeek` | heutiger Tag `bg-purple-50 border-purple-200` |
 | `_nearby_stops.html.twig` | `nearbyStops`, `restaurant` | Linien als Pillen |
 | `_waitlist_success` / `_waitlist_confirmation` | siehe Datei | von beiden Wartelisten geteilt |
 | `_language_switcher` / `_admin_language_switcher` | – | helle bzw. dunkle Fassung desselben Menüs |
@@ -651,7 +650,6 @@ Zwölf eigene Controller in `assets/controllers/`, automatisch registriert über
 | `image_sort_controller` | Restaurantbilder per Drag & Drop sortieren (SortableJS) |
 | `language_switcher_controller` | Sprachmenü, pflegt `aria-expanded` |
 | `nav_dropdown_controller` | schließt das `<details>`-Menü bei Escape und Außenklick |
-| `opening_hours_form_controller` | Zeitfenster pro Wochentag hinzufügen und entfernen |
 | `organisation_type_controller` | typspezifische Formularblöcke umschalten, Wechsel in einer Live-Region ansagen |
 | `passkey_ui_controller` | Sichtbarkeit, Ladezustand und übersetzte Fehlertexte rund um WebAuthn |
 | `suggestion_wizard_controller` | fünfstufiger Vorschlags-Wizard samt Prüfung der Pflichtfragen |

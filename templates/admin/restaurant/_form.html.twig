@@ -51,45 +51,6 @@
         </label>
     </fieldset>
 
-    {# --- Öffnungszeiten (mehrere Zeitslots pro Tag) --- #}
-    <fieldset>
-        <legend class="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4">{{ 'admin.form.opening_hours'|trans }}</legend>
-        <p class="text-xs text-gray-400 mb-3">{{ 'admin.form.opening_hours_hint'|trans }}</p>
-
-        <div data-controller="opening-hours-form"
-             data-opening-hours-form-prototype-value="{{ form_widget(form.openingHours.vars.prototype)|e('html_attr') }}"
-             class="space-y-3">
-            {% for day in 1..7 %}
-                <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-semibold text-gray-700">{{ ('opening_hours.day_' ~ day)|trans }}</span>
-                        <button type="button" data-action="opening-hours-form#addSlot"
-                                data-opening-hours-form-day-param="{{ day }}"
-                                class="text-sm font-semibold text-purple-600 hover:text-purple-800 transition">
-                            {{ 'admin.form.add_opening_slot'|trans }}
-                        </button>
-                    </div>
-                    <div data-day="{{ day }}" class="space-y-2">
-                        {% for slot in form.openingHours %}
-                            {% if slot.vars.data.dayOfWeek == day %}
-                                <div class="flex items-center gap-2" data-opening-hours-form-target="slot">
-                                    {{ form_widget(slot.dayOfWeek) }}
-                                    {{ form_widget(slot.openTime) }}
-                                    <span class="text-gray-400 text-sm">–</span>
-                                    {{ form_widget(slot.closeTime) }}
-                                    <button type="button" data-action="opening-hours-form#removeSlot"
-                                            class="text-red-500 hover:text-red-700 text-sm font-bold px-2 py-1 shrink-0 transition">
-                                        ✕
-                                    </button>
-                                </div>
-                            {% endif %}
-                        {% endfor %}
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
-    </fieldset>
-
     {# --- Barrierefreiheit --- #}
     <fieldset class="space-y-3">
         <legend class="text-lg font-bold text-gray-700 border-b border-gray-200 pb-2 mb-4">{{ 'admin.form.accessibility'|trans }}</legend>

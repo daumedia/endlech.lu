@@ -96,7 +96,7 @@ row:
         own: "Luxembourg only, deliberately"
     opening_hours:
         label: "Opening hours"
-        own: "several time slots per day, an “open now” filter"
+        own: "not recorded — Google Maps keeps them current"
     route_planning:
         label: "Directions to the venue"
         own: "only nearby public transport stops"
@@ -173,7 +173,7 @@ page:
         meta_description: "Wheelmap rates the world with a traffic light and a toilet status. Endlech.lu records eight features and centimetres, for Luxembourg only. Both datasets are open."
         heading: "Endlech.lu vs Wheelmap"
         subheading: "One traffic light for the world against eight features for one country"
-        fit_own: "you want to know more than “can I get in” — door width, table spacing, assistance dogs, lighting, opening hours — and you are looking in Luxembourg."
+        fit_own: "you want to know more than “can I get in” — door width, table spacing, assistance dogs, lighting — and you are looking in Luxembourg."
         fit_theirs: "you are travelling, outside Luxembourg, or looking for something other than a restaurant: a station, a pharmacy, a cinema, a museum."
         note:
             step_free_entrance: "the traffic light: green means entrance and all rooms step-free, yellow at most one step up to 7 cm"
@@ -190,7 +190,6 @@ page:
             editorial_review: "no approval step; only the photos are moderated"
             venues_luxembourg: "over one million rated places worldwide; Wheelmap gives no figure for Luxembourg"
             worldwide: "worldwide, about a third of rated places outside Germany"
-            opening_hours: "not recorded — each place has the traffic light and the toilet status"
             luxembourgish: "32 to 33 languages including French; Luxembourgish is not among them"
             open_dataset: "under ODbL via OpenStreetMap, plus an open interface"
             open_source: "front end under the MIT licence on GitHub"
@@ -206,7 +205,7 @@ page:
                 a: "No. Wheelmap answers “can I get in?” — worldwide, for any kind of place, with a traffic light. We answer “what is it like inside?” — for restaurants in Luxembourg, with eight features and centimetres. The traffic light is exactly the right tool for a worldwide overview; it is only too coarse for deciding whether you can go to this restaurant tonight."
             "2":
                 q: "Why not simply build on Wheelmap?"
-                a: "In part we do: our data is open, as theirs is. But the traffic light has three levels and the 7 cm limit; we need eight individually filterable features, opening hours and measurements. Those fields do not exist there — on Wheelmap, door widths sit in a free-text comment."
+                a: "In part we do: our data is open, as theirs is. But the traffic light has three levels and the 7 cm limit; we need eight individually filterable features and measurements. Those fields do not exist there — on Wheelmap, door widths sit in a free-text comment."
             "3":
                 q: "Wheelmap is non-profit and open too — so where is the difference?"
                 a: "In the depth per place and in the checking. Wheelmap publishes immediately what someone enters; with us every submission is looked at before it appears, and what we checked ourselves carries a mark. That is slower and covers less. Both are a choice, not a superiority."

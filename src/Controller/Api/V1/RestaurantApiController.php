@@ -32,10 +32,14 @@ final class RestaurantApiController extends AbstractController
 
     private const SORTS = ['rating', 'name', 'newest'];
 
-    /** Bool-Filter, die 1:1 an RestaurantRepository::findPaginated() durchgereicht werden. */
+    /**
+     * Bool-Filter, die 1:1 an RestaurantRepository::findPaginated() durchgereicht werden.
+     * `open` gibt es seit 2026-12 nicht mehr (keine Öffnungszeiten); ein `?open=1` älterer
+     * App-Fassungen wird still übergangen und liefert die ungefilterte Liste.
+     */
     private const BOOL_FILTERS = [
         'verified', 'wheelchair', 'toilet', 'dogs', 'lighting', 'changing_table',
-        'disabled_parking', 'open', 'vegan', 'vegetarian', 'halal',
+        'disabled_parking', 'vegan', 'vegetarian', 'halal',
     ];
 
     public function __construct(

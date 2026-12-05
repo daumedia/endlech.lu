@@ -91,25 +91,6 @@ home:
         text: "A test build is running for iPhone and iPad; for Android we are gathering demand. Sign up and we will let you know."
         cta: "Join the waiting list"
 
-opening_hours:
-    title: "Opening Hours"
-    today: "Today"
-    closed: "Closed"
-    no_hours: "No opening hours specified"
-    opens_at: "Opens %day% at %time%"
-    opens_today_at: "Opens today at %time%"
-    day_1: "Monday"
-    day_2: "Tuesday"
-    day_3: "Wednesday"
-    day_4: "Thursday"
-    day_5: "Friday"
-    day_6: "Saturday"
-    day_7: "Sunday"
-
-status:
-    open: "Open"
-    closed: "Closed"
-
 tristate:
     "yes": "Yes"
     "no": "No"
@@ -213,7 +194,6 @@ filter:
     cuisine_placeholder: "e.g. Italian"
     cuisine_hint: "Hold Ctrl/Cmd for multiple selection"
     status: "Status"
-    only_open: "Open now only"
     only_verified: "Verified only"
     needs: "Accessibility"
     wheelchair: "Wheelchair (step-free)"
@@ -236,7 +216,6 @@ pagination:
     page_of: "Page %current% of %last%"
 
 chip:
-    open: "Open"
     verified: "Verified"
     wheelchair: "Wheelchair Accessible"
     toilet: "Accessible Toilet"
@@ -529,7 +508,6 @@ admin:
             city: "City"
             cuisine: "Cuisine"
             rating: "Rating"
-            status: "Status"
             accessibility: "Accessibility"
             dietary: "Dietary"
             ordering: "Ordering"
@@ -575,9 +553,6 @@ admin:
         add_note: "+ Add note"
         location: "Location & Public Transport"
         location_hint: "GPS coordinates enable the automatic search for nearby stops."
-        opening_hours: "Opening Hours"
-        opening_hours_hint: "Add as many time slots per day as needed (e.g. lunch and dinner). A day without any slot counts as closed."
-        add_opening_slot: "＋ Add time slot"
         cancel: "Cancel"
     suggestion:
         title: "Restaurant Suggestions"
