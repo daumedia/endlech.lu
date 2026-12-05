@@ -11,14 +11,14 @@ use PHPUnit\Framework\Attributes\DataProvider;
  * Die Presseseite (Feature 05).
  *
  * Geprüft wird, was eine Redaktion tatsächlich vorfindet: Antwortet die Seite in
- * jeder Sprache, sind alle sieben Abschnitte da, steht die Kurzbeschreibung im
+ * jeder Sprache, sind alle acht Abschnitte da, steht die Kurzbeschreibung im
  * Kopf, und bleibt der Sprachwechsel auf der Seite statt auf der Startseite zu
  * landen.
  */
 final class PressControllerTest extends AbstractWebTestCase
 {
-    /** Die sieben Abschnitte, die AK-42 in jeder Sprache verlangt. */
-    private const ABSCHNITTE = ['boilerplate', 'fakten', 'material', 'person', 'zitate', 'meldungen', 'kontakt'];
+    /** Die Abschnitte, die AK-42 in jeder Sprache verlangt (seit AK-45 acht). */
+    private const ABSCHNITTE = ['boilerplate', 'fakten', 'material', 'person', 'zitate', 'medien', 'meldungen', 'kontakt'];
 
     /** @return iterable<string, array{string}> */
     public static function sprachen(): iterable
@@ -38,9 +38,9 @@ final class PressControllerTest extends AbstractWebTestCase
         self::assertResponseIsSuccessful();
     }
 
-    /** AK-42: alle sieben Abschnitte in jeder Sprache — keine Sprachfassung ist halb. */
+    /** AK-42: alle Abschnitte in jeder Sprache — keine Sprachfassung ist halb. */
     #[DataProvider('sprachen')]
-    public function testAlleSiebenAbschnitteStehenInJederSprache(string $locale): void
+    public function testAlleAbschnitteStehenInJederSprache(string $locale): void
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/'.$locale.'/presse');
@@ -133,6 +133,47 @@ final class PressControllerTest extends AbstractWebTestCase
             'Der leere Zustand nennt seinen Grund nicht.',
         );
         self::assertGreaterThan(0, $abschnitt->filter('a[href="#kontakt"]')->count());
+    }
+
+    /**
+     * AK-45: Ein Bericht steht mit Medium, Datum und Titel im Wortlaut, der Titel in
+     * der Sprache des Beitrags ausgezeichnet.
+     *
+     * ⚠ Das `lang` am Titel ist der Kern: Ohne es liest ein Screenreader auf der
+     * deutschen Seite einen englischen Titel mit deutscher Aussprache (WCAG 3.1.2).
+     */
+    public function testEinBerichtStehtImWortlautUndInSeinerSprache(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', self::LOCALE.'/presse');
+
+        $bericht = $crawler->filter('section#medien li')->first();
+        self::assertCount(1, $bericht, 'Im Abschnitt „In den Medien" steht kein Bericht.');
+
+        $titel = $bericht->filter('h3[lang="en"]');
+        self::assertCount(1, $titel, 'Der Titel trägt nicht die Sprache des Beitrags.');
+        self::assertSame('Wheelchair-friendly restaurants in Luxembourg', trim($titel->text()));
+
+        $link = $titel->filter('a');
+        self::assertStringStartsWith('https://www.luxtimes.lu/', (string) $link->attr('href'));
+        self::assertSame('en', $link->attr('hreflang'));
+        self::assertNull($link->attr('target'), 'Der Bericht öffnet ungefragt ein neues Fenster.');
+
+        self::assertStringContainsString('Luxembourg Times', $bericht->text());
+        self::assertSame('2026-12-03', $bericht->filter('time')->attr('datetime'));
+        self::assertStringContainsString('3. Dezember 2026', $bericht->filter('time')->text());
+        self::assertStringContainsString('Sprache: Englisch', $bericht->text());
+    }
+
+    /** AK-45: Steht die Seite in der Sprache des Beitrags, entfällt der Sprachhinweis. */
+    public function testInDerSpracheDesBeitragsFehltDerSprachhinweis(): void
+    {
+        $client = static::createClient();
+        $crawler = $client->request('GET', '/en/presse');
+
+        $bericht = $crawler->filter('section#medien li')->first();
+        self::assertStringNotContainsString('Language:', $bericht->text());
+        self::assertStringContainsString('December 3, 2026', $bericht->filter('time')->text());
     }
 
     /** AK-39: Zusatzparameter in der Adresse ändern nichts und erzeugen keinen Fehler. */

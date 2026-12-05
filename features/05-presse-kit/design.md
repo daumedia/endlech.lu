@@ -35,7 +35,7 @@ Prüfläufe.
 
 | Route | Pfad | Zweck | Zugang |
 |---|---|---|---|
-| `app_press_index` | `/{_locale}/presse` | die Presseseite mit allen sieben Abschnitten | öffentlich |
+| `app_press_index` | `/{_locale}/presse` | die Presseseite mit allen acht Abschnitten (seit AK-45) | öffentlich |
 | `app_press_redirect` | `/presse` (sprachfrei) | leitet auf `app_press_index` in der Vorgabesprache | öffentlich |
 | — | `/presse/presse-kit-endlech-lu.zip` | das Materialpaket | öffentlich, **statische Datei** — keine Route, kein Controller |
 
@@ -106,7 +106,7 @@ durch Nachbesserung.
 | leer | **tritt an einer Stelle wirklich auf:** keine Pressemitteilung. Der Abschnitt bleibt stehen und zeigt den Hinweis plus Verweis auf den Pressekontakt (AK-27). Boilerplate, Fakten, Material, Person und Zitate können nicht leer sein — sie stehen fest im Quelltext, und die Prüfläufe erzwingen Mindestzahlen |
 | ladend | tritt nicht auf — serverseitig gerendert, kein Nachladen, kein Skript |
 | Fehler | (a) Zwischenspeicher leer → die Zahlen werden einmal berechnet, kein sichtbarer Unterschied. (b) **Paketdatei fehlt** → die Seite rendert vollständig, an der Stelle des Download-Knopfes steht der Hinweis auf den Pressekontakt. Kein toter Link, keine nackte Fehlerseite (EC-04) |
-| gefüllt | alle sieben Abschnitte |
+| gefüllt | alle acht Abschnitte |
 
 Der Fehlerfall (b) ist der Grund, warum die Paketgröße **zur Laufzeit von der Datei
 gelesen** wird und nicht im Katalog steht: Wer die Größe kennt, weiß auch, ob die Datei
@@ -381,7 +381,7 @@ Sie sind Teil des Entwurfs, weil sechs Kriterien anders nicht nachweisbar sind.
 | `tests/Unit/Press/PressRegistryTest.php` | AK-07, AK-18, AK-25, AK-24 | Mindestzahlen und Vollständigkeit: drei Längen, fünf Materialarten je einmal, mindestens zwei Zitate, Fotocredit am Porträt |
 | `tests/Unit/Translation/PressCatalogueTest.php` | AK-08, AK-30, AK-37 | hält jeden in `App\Press\` genannten Schlüssel gegen alle vier Kataloge (der Bestandsscanner sieht dynamische Schlüssel nicht) und zählt die Wörter der drei Beschreibungstexte gegen die Grenzen aus `BoilerplateLength` |
 | `tests/Unit/Press/PressPackageTest.php` | AK-17, AK-18, AK-19, AK-22, EC-04 | öffnet die committete Paketdatei und vergleicht ihre Einträge mit `PressRegistry::assets()` plus der Bedingungsdatei. **Braucht `ext-zip`** |
-| `tests/Functional/Controller/PressControllerTest.php` | AK-02, AK-05, AK-06, AK-16, AK-20, AK-26, AK-27, AK-38, AK-39, AK-42, AK-43, AK-44 | Antwortcodes in vier Sprachen, sieben Abschnitts-`id`s je Sprache, leerer Meldungszustand, keine fremden Hosts im Markup, Zusatzparameter ohne Wirkung, Kurzbeschreibung und kanonische Adresse je Sprache |
+| `tests/Functional/Controller/PressControllerTest.php` | AK-02, AK-05, AK-06, AK-16, AK-20, AK-26, AK-27, AK-38, AK-39, AK-42, AK-43, AK-44 | Antwortcodes in vier Sprachen, acht Abschnitts-`id`s je Sprache, Bericht mit `lang`/`hreflang` (AK-45), leerer Meldungszustand, keine fremden Hosts im Markup, Zusatzparameter ohne Wirkung, Kurzbeschreibung und kanonische Adresse je Sprache |
 | `tests/Functional/Controller/OperatorDetailsTest.php` | AK-15 | rendert `/presse` und `/legal` und vergleicht Name, Anschrift und Verantwortlichen zeichengenau |
 | `tests/Integration/Press/PressFactsTest.php` | AK-12, AK-13, AK-14 | dieselben Zahlen wie `OpenStatsService::platform()`; ein zweiter Aufruf rechnet nicht erneut |
 | `tests/Functional/AccessibilityStructureTest.php` (erweitert) | AK-32, AK-34 | `/presse` in der Routenliste — eine H1, Sprunglink, `main#hauptinhalt`, `html lang` |
@@ -437,7 +437,7 @@ Aus `spec.md` der Reihe nach durchgegangen, nicht aus dem Gedächtnis.
 | AK-31 | folgt aus AK-30: nur ein vollständiger Katalog verhindert den stillen Rückfall auf die Fallback-Kette | |
 | AK-32 | `/presse` in `AccessibilityStructureTest::publicRoutes()` | |
 | AK-33 | Faktenblatt als Beschreibungsliste, Vorschaukacheln als umbrechendes Raster, Text über `container mx-auto px-4` | Entscheidung 10; keine Tabelle, kein Scrollbereich |
-| AK-34 | eine H1 im Kopfband, sieben H2 (je Abschnitt), Karten als H3 | von AK-32 mitgeprüft |
+| AK-34 | eine H1 im Kopfband, acht H2 (je Abschnitt), Karten als H3 | von AK-32 mitgeprüft |
 | AK-35 | Alternativtext aus `PressAsset.labelKey` — die Variantenbezeichnung, nicht der Dateiname | |
 | AK-36 | das Faktenblatt speist sich aus einer geschlossenen Parameterliste; `PressFacts` gibt ein festes Array zurück | `PressControllerTest` prüft die Menge der ausgegebenen Angaben |
 | AK-37 | die Angabe steht in genau einem Katalogschlüssel (`press.bio`); `PressCatalogueTest` prüft, dass kein weiterer Schlüssel der Domain sie enthält | damit ist der Widerruf tatsächlich eine Textstelle und nicht drei |
@@ -445,7 +445,7 @@ Aus `spec.md` der Reihe nach durchgegangen, nicht aus dem Gedächtnis.
 | AK-39 | der Controller liest keinen Query-Parameter | Prüflauf mit Zusatzparameter |
 | AK-40 | statische Auslieferung durch den Webserver; `public/.htaccess` leitet nur nicht existierende Pfade an `index.php` | Prüflauf: der Router kennt keine Route auf die Paketdatei |
 | AK-41 | die Seite als Ganzes — kein einzelner Baustein | **Abnahme von Hand** in `sdd-qa`, siehe Prüfläufe |
-| AK-42 | sieben Abschnitts-`id`s, in allen vier Sprachen geprüft | Entscheidung 13 |
+| AK-42 | acht Abschnitts-`id`s, in allen vier Sprachen geprüft | Entscheidung 13 |
 | AK-43 | Block `meta_description` im Presse-Template, Text aus der Domain `press` | Entscheidung 16; am 2026-08-30 in die Spec nachgetragen |
 | AK-44 | Block `canonical` auf die eigene Adresse; die `hreflang`-Schleife in `base.html.twig` greift automatisch, weil die Route keinen Parameter trägt | dito |
 

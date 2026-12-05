@@ -53,6 +53,7 @@ final class PressController extends AbstractController
             'boilerplates' => $this->registry->boilerplates(),
             'assets' => $this->registry->assets(),
             'quotes' => $this->registry->quotes(),
+            'coverage' => $this->registry->coverage(),
             'releases' => $this->registry->releases(),
             'facts' => $this->facts->all(),
             'package' => $this->package,

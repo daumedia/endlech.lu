@@ -90,6 +90,11 @@ quotes:
     q1: "Barrierefreiheit soll kein Zufall sein. Wer im Rollstuhl sitzt, will vor dem Losfahren wissen, ob es geht – nicht erst vor der Tür."
     q2: "Wären unsere Bewertungen käuflich, wären sie wertlos. Deshalb bleiben Eintrag, Daten und Punktzahl kostenlos – für jedes Restaurant, ob Partner oder nicht."
 
+coverage:
+    section_title: "In den Medien"
+    intro: "Was andere über Endlech.lu geschrieben haben."
+    language: "Sprache: %language%"
+
 releases:
     section_title: "Meldungen"
     empty_title: "Noch keine Pressemitteilung"

@@ -1,0 +1,37 @@
+{# Berichte über Endlech.lu in anderen Medien.
+
+   ⚠ Titel, Medium und Name stehen im Wortlaut des Mediums, nicht übersetzt
+   (siehe App\Press\PressCoverage). Deshalb trägt der Titel `lang` in der Sprache
+   des Beitrags — ein Screenreader läse einen englischen Titel sonst mit der
+   Aussprache der Seite vor (WCAG 3.1.2).
+
+   ⚠ Der Link öffnet im selben Tab, ohne `target`: Ein neues Fenster ohne
+   Ankündigung nimmt Screenreader-Nutzern den Zurück-Weg.
+
+   ⚠ Kein Vorschaubild vom Server des Mediums — die Seite lädt nichts von fremden
+   Servern (AK-38, PressEdgeCaseTest). #}
+<section id="medien" class="bg-gray-50 py-16 scroll-mt-24" aria-labelledby="medien-titel">
+    <div class="container mx-auto px-4 max-w-3xl">
+        <h2 id="medien-titel" class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{{ 'coverage.section_title'|trans({}, 'press') }}</h2>
+        <p class="text-gray-800 leading-relaxed mb-8">{{ 'coverage.intro'|trans({}, 'press') }}</p>
+
+        <ol class="space-y-6">
+            {% for bericht in coverage %}
+                <li class="rounded-xl border-2 border-gray-300 bg-white p-6">
+                    <p class="text-sm text-gray-600 mb-1">
+                        <span class="font-semibold text-gray-900">{{ bericht.outlet }}</span>
+                        {% if bericht.author %} · {{ bericht.author }}{% endif %}
+                        · <time datetime="{{ bericht.date|date('Y-m-d') }}">{{ bericht.date|format_date('long') }}</time>
+                    </p>
+                    <h3 class="text-lg font-bold text-gray-900" lang="{{ bericht.language }}">
+                        <a href="{{ bericht.url }}" hreflang="{{ bericht.language }}"
+                           class="text-cyan-800 underline underline-offset-2 hover:text-cyan-900 focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">{{ bericht.headline }}</a>
+                    </h3>
+                    {% if bericht.language != app.request.locale %}
+                        <p class="text-sm text-gray-600 mt-1">{{ 'coverage.language'|trans({'%language%': bericht.language|language_name}, 'press') }}</p>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

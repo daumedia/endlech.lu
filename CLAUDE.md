@@ -602,6 +602,12 @@ Vollständigkeit, nicht Gleichheit). Als Twig-Globals, weil zwei Controller sie 
 dass kein anderer Schlüssel sie enthält → ihr Widerruf ist eine Textstelle. Sie im Boilerplate zu wiederholen ist
 naheliegend und macht genau diese Zusage kaputt.
 
+**Bericht eines Mediums eintragen** (Abschnitt „In den Medien", AK-45): ein `new PressCoverage(…)` in
+`PressRegistry::coverage()`, neueste zuerst — nur Beiträge, die Endlech.lu namentlich nennen. Titel, Medium und Name
+im Wortlaut, **nicht** in den Katalog (fremder Text wird nicht übersetzt). ⚠ `language` ist Pflicht: Daraus entstehen
+`lang` am Titel (sonst liest ein Screenreader einen englischen Titel mit Seitenaussprache) und der Sprachhinweis.
+Kein Vorschaubild vom Medium (AK-38), kein `target="_blank"`.
+
 ⚠️ **Wortgrenzen der Beschreibungstexte stehen im Enum `BoilerplateLength`, nicht im Prüflauf** (sonst prüft er
 gegen sich selbst). Gezählt **je Sprache**: Französisch braucht 15–20 % mehr Wörter, ein deutscher 28-Wort-Text
 sprengt die Grenze in der Übersetzung.
