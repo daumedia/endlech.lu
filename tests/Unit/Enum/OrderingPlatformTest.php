@@ -42,7 +42,6 @@ final class OrderingPlatformTest extends TestCase
         yield 'just_eat' => [OrderingPlatform::JUST_EAT, 'images/platforms/just-eat.svg'];
         yield 'wolt' => [OrderingPlatform::WOLT, 'images/platforms/wolt.svg'];
         yield 'wedely' => [OrderingPlatform::WEDELY, 'images/platforms/wedely.svg'];
-        yield 'goosty' => [OrderingPlatform::GOOSTY, 'images/platforms/goosty.svg'];
         yield 'phone' => [OrderingPlatform::PHONE, null];
         yield 'website' => [OrderingPlatform::WEBSITE, null];
         yield 'other' => [OrderingPlatform::OTHER, null];

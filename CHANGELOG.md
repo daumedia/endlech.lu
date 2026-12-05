@@ -7,6 +7,9 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Goosty entfernt:** Die Domain `goosty.lu` leitet seit Anfang Dezember auf eine Glücksspielseite weiter; der
+  Lieferdienst besteht nicht mehr. Goosty steht nicht mehr zur Auswahl, das Logo ist entfernt, und eine Migration löscht
+  die vorhandenen Bestelllinks (live einer, bei Snooze Belval).
 - **Datenschutzerklärung:** Der Abschnitt „Speicherdauer“ nennt die täglichen Datenbank-Sicherungen und sagt, dass
   gelöschte Daten dort in der Regel höchstens sieben Tage bleiben, in allen fünf Sprachen. Kontodaten verschwinden nach
   der Löschung „unmittelbar aus der Anwendung“, nicht mehr nur „unmittelbar“ (BE-03).
