@@ -1139,8 +1139,8 @@ nur hier.
 
 ### OrderingPlatform
 
-Werte: `uber_eats`, `deliveroo`, `just_eat`, `wolt`, `wedely`, `goosty`, `phone`,
-`website`, `other`
+Werte: `uber_eats`, `deliveroo`, `just_eat`, `wolt`, `wedely`, `phone`, `website`,
+`other`. `goosty` bis 2026-12-05 (Dienst eingestellt, siehe Migrations-Historie)
 Methoden: `transKey()`, `label()`, `emoji()`, `actionTransKey()`,
 `actionLabel()`, `logoPath()`
 
@@ -1534,3 +1534,9 @@ werfen diese Seiten zwischen Containertausch und Migration einen Fehler. Weg: de
 einmalige Pre-Deployment-Befehl aus `CLAUDE.md`, „Deployment“ — oder das kurze Fenster
 bewusst in Kauf nehmen (17, `design.md`, Abschnitt Migration). Gäste trifft es nicht:
 Für sie fragt keine Seite die neuen Tabellen ab.
+
+**`Version20261205120000`** (2026-12-05) — Goosty als Bestellplattform gestrichen.
+Reine Datenmigration: `DELETE FROM ordering_option WHERE platform = 'goosty'`. Die
+Domain leitet auf eine Glücksspielseite weiter; live betraf es einen Link (Snooze Belval).
+Kein Fenster beim Ausrollen: `platform` ist `VARCHAR`, der neue Code liest eine
+verbliebene Zeile ohne Fehler. `down()` wirft — die Adressen sind weg.

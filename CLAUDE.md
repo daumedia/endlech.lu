@@ -870,8 +870,12 @@ eine Karte zeigte). Bei Begrenzung gehört `assertCount(min($limit, $bestand), �
 ## Entity: OrderingOption (Issue #43)
 Felder: id, platform (VARCHAR 20 aus `App\Enum\OrderingPlatform`), url (VARCHAR 500), restaurant (ManyToOne
 CASCADE DELETE). Restaurant `$orderingOptions` (OneToMany, cascade persist+remove, orphanRemoval). Enum-Cases:
-`uber_eats`, `deliveroo`, `just_eat`, `wolt`, `wedely`, `goosty`, `phone`, `website`, `other`; Helper `label()`,
-`emoji()`, `actionLabel()`, `logoPath()` (SVG oder null). SVG-Logos `public/images/platforms/` (6 Marken). Form
+`uber_eats`, `deliveroo`, `just_eat`, `wolt`, `wedely`, `phone`, `website`, `other`; Helper `label()`,
+`emoji()`, `actionLabel()`, `logoPath()` (SVG oder null). SVG-Logos `public/images/platforms/` (5 Marken).
+⚠ **Goosty gibt es seit 2026-12-05 nicht mehr** — `goosty.lu` leitet auf eine Glücksspielseite weiter, die Migration
+`Version20261205120000` löscht alle Zeilen. Wer eine Plattform streicht, löscht ihre Zeilen mit: `platform` ist ein
+schlichtes `VARCHAR`, eine verwaiste Zeile blendet die Detailseite aus, die API gibt sie aber weiter aus, und das
+Admin-Formular lässt sich nicht mehr speichern. Form
 `OrderingOptionType` als CollectionType in `RestaurantType` (`by_reference: false`). Migration `Version20260314200000`.
 
 ## Entity: RestaurantSuggestion
@@ -1104,7 +1108,7 @@ ein Kompatibilitätsbruch).
 - **Restaurants:** 11 Luxembourg (`RestaurantFixtures`) mit allen Accessibility-, Payment-, Dietary-,
   Verification-, Kontakt-/Social-Feldern, Ordering-Options und Koordinaten. 3 verifiziert (Pizzeria Bella Vista,
   Sushi Zen, Green Bowl); 7 mit Ordering-Options (+ Burger & Co., Le Jardin Brasserie, Trattoria Roma; Plattformen
-  inkl. Wolt/Wedely/Goosty). Kontaktdaten variieren. Alle 11 mit echten Koordinaten; Brasserie du Grund mit
+  inkl. Wolt/Wedely). Kontaktdaten variieren. Alle 11 mit echten Koordinaten; Brasserie du Grund mit
   `nearbyStopsNote`. Zusätzlich `doorWidthCm`/`tableSpacingCm`: vier ohne Maß, zwei dokumentiert unter 90 cm.
 - **User:** `admin@endlech.lu`/`admin123` (ROLE_ADMIN, verified), `user@endlech.lu`/`user123` (ROLE_USER, verified),
   `unverified@endlech.lu`/`unverified123` (ROLE_USER, unverified). References `UserFixtures::REFERENCE_ADMIN/USER/UNVERIFIED`.

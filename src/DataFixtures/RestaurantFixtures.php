@@ -244,7 +244,6 @@ class RestaurantFixtures extends Fixture implements DependentFixtureInterface
                 'orderingOptions'        => [
                     [OrderingPlatform::DELIVEROO, 'https://deliveroo.lu/menu/luxembourg/sushi-zen'],
                     [OrderingPlatform::JUST_EAT, 'https://www.just-eat.lu/menu/sushi-zen'],
-                    [OrderingPlatform::GOOSTY, 'https://goosty.lu/sushi-zen'],
                 ],
             ],
             [
