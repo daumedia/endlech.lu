@@ -87,6 +87,11 @@ quotes:
     q1: "Accessibility should not be a matter of luck. If you use a wheelchair, you want to know before setting off whether it will work – not once you are at the door."
     q2: "If our ratings were for sale, they would be worthless. That is why listing, data and score stay free – for every restaurant, partner or not."
 
+coverage:
+    section_title: "In the media"
+    intro: "What others have written about Endlech.lu."
+    language: "Language: %language%"
+
 releases:
     section_title: "Announcements"
     empty_title: "No press release yet"

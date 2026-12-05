@@ -8,6 +8,7 @@ use App\Press\BoilerplateLength;
 use App\Press\PressAssetKind;
 use App\Press\PressRegistry;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Intl\Languages;
 
 /**
  * Struktur des Presse-Kits (Feature 05).
@@ -124,6 +125,46 @@ final class PressRegistryTest extends TestCase
         rsort($sortiert);
 
         self::assertSame($sortiert, $daten, 'Die Meldungen stehen nicht mit der neuesten zuerst.');
+    }
+
+    /** AK-45: Berichte stehen absteigend — der neueste zuerst. */
+    public function testBerichteStehenAbsteigend(): void
+    {
+        $daten = array_map(
+            static fn ($b) => $b->date->getTimestamp(),
+            $this->registry->coverage(),
+        );
+        $sortiert = $daten;
+        rsort($sortiert);
+
+        self::assertSame($sortiert, $daten, 'Die Berichte stehen nicht mit dem neuesten zuerst.');
+    }
+
+    /**
+     * AK-45: Jeder Bericht trägt Medium, Titel, eine gültige Sprache und eine
+     * HTTPS-Adresse.
+     *
+     * ⚠ Die Sprache wird gegen die Intl-Sprachliste geprüft, nicht gegen die
+     * Sprachen der Website: Ein Bericht darf auch auf Niederländisch erschienen
+     * sein. Ein Tippfehler wie `eng` ergäbe aber ein `lang`, das kein Screenreader
+     * kennt, und einen leeren Sprachhinweis.
+     */
+    public function testJederBerichtIstVollstaendig(): void
+    {
+        foreach ($this->registry->coverage() as $bericht) {
+            self::assertNotSame('', trim($bericht->outlet));
+            self::assertNotSame('', trim($bericht->headline));
+            self::assertTrue(Languages::exists($bericht->language), sprintf(
+                '„%s" ist kein Sprachcode (%s).', $bericht->language, $bericht->headline,
+            ));
+            self::assertStringStartsWith('https://', $bericht->url, sprintf(
+                'Der Bericht „%s" verweist nicht auf eine HTTPS-Adresse.', $bericht->headline,
+            ));
+            self::assertNotFalse(filter_var($bericht->url, \FILTER_VALIDATE_URL));
+            if (null !== $bericht->author) {
+                self::assertNotSame('', trim($bericht->author));
+            }
+        }
     }
 
     /**

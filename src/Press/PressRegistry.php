@@ -108,6 +108,33 @@ final readonly class PressRegistry
     }
 
     /**
+     * Berichte über Endlech.lu in anderen Medien, neueste zuerst.
+     *
+     * Aufgenommen wird, was Endlech.lu **namentlich nennt** — ein Beitrag über
+     * Barrierefreiheit, in dem die Plattform nicht vorkommt, ist kein Bericht über
+     * sie. Ein Eintrag ist ein Commit, wie bei den Meldungen (Decision Log #6).
+     *
+     * ⚠ **Einträge bleiben stehen, auch wenn der Beitrag später hinter einer
+     * Bezahlschranke oder unter neuer Adresse liegt.** Dass berichtet wurde, bleibt
+     * wahr; wer eine tote Adresse findet, ersetzt die Adresse, nicht den Eintrag.
+     *
+     * @return list<PressCoverage>
+     */
+    public function coverage(): array
+    {
+        return [
+            new PressCoverage(
+                date: new \DateTimeImmutable('2026-12-03'),
+                outlet: 'Luxembourg Times',
+                headline: 'Wheelchair-friendly restaurants in Luxembourg',
+                language: 'en',
+                url: 'https://www.luxtimes.lu/yourluxembourg/foodandnightlife/wheelchair-friendly-restaurants-in-luxembourg/164965390.html',
+                author: 'Sarita Rao',
+            ),
+        ];
+    }
+
+    /**
      * Meldungen, neueste zuerst.
      *
      * Eine leere Liste ist ein gültiger Zustand und kein Fehler: Solange keine

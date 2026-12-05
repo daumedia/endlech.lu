@@ -180,6 +180,13 @@ Jedes Kriterium ist ohne Codekenntnis prüfbar.
   wird, dann steht der Abschnitt trotzdem da und sagt, dass bislang keine Meldung
   veröffentlicht wurde — mit einem Verweis auf den Pressekontakt. Die Seite zeigt weder eine
   leere Liste noch einen Fehler.
+- **AK-45** · *(Nachtrag 2026-12-05)* Angenommen, ein fremdes Medium hat über Endlech.lu
+  berichtet und die Plattform dabei namentlich genannt, wenn man den Abschnitt „In den
+  Medien" liest, dann steht der Bericht dort mit Medium, Datum in der Sprache der Seite,
+  Autorin oder Autor (falls genannt) und dem Titel **im Wortlaut** als Verweis auf den
+  Beitrag, die neuesten zuerst. Der Titel ist in der Sprache des Beitrags ausgezeichnet
+  (`lang`), und weicht sie von der Sprache der Seite ab, steht sie dabei. Es wird nichts
+  vom Server des Mediums geladen (AK-38).
 
 ### Kontakt
 
@@ -442,6 +449,7 @@ zwei Nummern für dieselbe Prüfung machen den Testbericht doppeldeutig.
 | 15 | Paketerzeugung | fertige Datei im Repo | kein Rechenaufwand pro Aufruf, kein Limiter nötig (AK-40). Der Preis ist das mögliche Veralten — dagegen AK-17 und OF-07 |
 | 17 | Kurzbeschreibung und kanonische Adresse | aufgenommen als AK-43 und AK-44 | am 2026-08-30 beim Entwurf entschieden. Die Blöcke existieren seit Feature `03` und wären eine Zeile — aber was kein Kriterium hat, prüft `sdd-qa` nicht und der nächste Umbau entfernt es unbemerkt. Eine Presseseite wird über eine Suchmaschine gefunden oder gar nicht |
 | 16 | Abnahmekriterien | alle vier Vorschläge übernommen | in Runde 4 ohne Einzelauswahl geblieben; sie widersprechen einander nicht und decken je einen anderen Fehlerfall |
+| 18 | Berichterstattung anderer Medien | eigener Abschnitt „In den Medien" (`#medien`), aufgenommen als AK-45 am 2026-12-05 | Anlass: Luxembourg Times, 2026-12-03. Getrennt von „Meldungen", weil der Wortlaut nicht von uns stammt — Titel und Medium werden nicht übersetzt, kein Auszug (eine Auswahl aus fremdem Text müsste jemand verantworten), kein Vorschaubild (fremder Server bzw. ohne Nutzungsrecht). Ein Eintrag ist ein Commit wie bei den Meldungen (#6) |
 
 ---
 

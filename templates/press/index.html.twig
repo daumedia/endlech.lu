@@ -9,7 +9,7 @@
    assets/styles/app.css greift auf den Selektor `section.bg-linear-to-r`; als
    <div> druckte es weiß auf weiß (EC-05).
 
-   ⚠ Die sieben Abschnitts-ids sind Vertrag, nicht Dekoration: Sie tragen die
+   ⚠ Die acht Abschnitts-ids sind Vertrag, nicht Dekoration: Sie tragen die
    Sprungmarken oben, erlauben den Verweis auf einen einzelnen Abschnitt aus einer
    Mail an eine Redaktion, und PressControllerTest prüft sie in allen vier
    Sprachen (AK-42).
@@ -40,6 +40,7 @@
                         'material': 'material.section_title',
                         'person': 'person.section_title',
                         'zitate': 'quotes.section_title',
+                        'medien': 'coverage.section_title',
                         'meldungen': 'releases.section_title',
                         'kontakt': 'contact.section_title'
                     } %}
@@ -60,6 +61,7 @@
     {% include 'press/_material.html.twig' %}
     {% include 'press/_person.html.twig' %}
     {% include 'press/_quotes.html.twig' %}
+    {% include 'press/_coverage.html.twig' %}
     {% include 'press/_releases.html.twig' %}
     {% include 'press/_contact.html.twig' %}
 {% endblock %}

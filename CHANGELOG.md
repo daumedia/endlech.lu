@@ -21,6 +21,9 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
   nichts, weil im Bestand die französische Schreibweise steht. Der Filter sucht jetzt zusätzlich danach, auf der Website
   und in `/api/v1/restaurants`; Treffer fallen keine weg. Ortsteile wie „Kirchberg“ bleiben beim wörtlichen Vergleich
   (Growth-Wiedervorlage W-2026-W49-02).
+- **Presse-Seite nennt Berichte über Endlech.lu:** Neuer Abschnitt „In den Medien“ auf `/presse`, in allen fünf
+  Sprachen. Erster Eintrag ist der Beitrag der Luxembourg Times vom 3. Dezember 2026. Titel im Wortlaut mit Angabe der
+  Sprache (`lang`), kein Bild vom Server des Mediums (Feature 05, AK-45).
 - **Sicherheitsupdate Symfony 8.1, Twig 3.31 und WebAuthn 5.3.17:** Symfony 8.0 bekommt seit Juli 2026 keine
   Korrekturen mehr; Dependabot meldete eine kritische und 13 hohe Lücken, `composer audit` 133 Advisories in 30
   Paketen. Mit dem neuesten 8.0 (8.0.15) blieben 88 offen, mit 8.1.12 keine. Mitgezogen: Twig 3.22 → 3.31.1,

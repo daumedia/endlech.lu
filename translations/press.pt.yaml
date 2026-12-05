@@ -86,6 +86,11 @@ quotes:
     q1: "A acessibilidade não deve ser obra do acaso. Quem anda de cadeira de rodas quer saber, antes de sair, se vai ser possível – e não só quando já está à porta."
     q2: "Se as nossas avaliações estivessem à venda, não teriam qualquer valor. Por isso, o registo, os dados e a pontuação continuam gratuitos – para todos os restaurantes, sejam parceiros ou não."
 
+coverage:
+    section_title: "Na imprensa"
+    intro: "O que outros escreveram sobre o Endlech.lu."
+    language: "Língua: %language%"
+
 releases:
     section_title: "Comunicados"
     empty_title: "Ainda não há comunicados de imprensa"
