@@ -12,7 +12,9 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
   Detailseite, der Filter „Nur geöffnete Lokale“, die Statusspalte und das Eingabefeld im Admin; eine Migration löscht
   die Tabelle (`Version20261205140000`). Die Vergleichsseite zu Google Maps nennt Öffnungszeiten bei uns „nicht
   erfasst“. In `/api/v1` bleiben `isOpenNow` (`false`), `openingHours` (`[]`) und `nextOpeningTime` (`null`), weil die
-  iOS-App sie als Pflichtfelder liest; `?open=1` filtert nichts mehr aus.
+  iOS-App sie als Pflichtfelder liest; `?open=1` filtert nichts mehr aus. Auf `/roadmap` nennt die angedachte KI-Suche
+  kein „mittags offen“ mehr als Beispiel, sondern „mit Rollstuhl, vegetarisch, in Esch“ — nur Angaben, die erfasst
+  werden, in allen fünf Sprachen.
 - **Goosty entfernt:** Die Domain `goosty.lu` leitet seit Anfang Dezember auf eine Glücksspielseite weiter; der
   Lieferdienst besteht nicht mehr. Goosty steht nicht mehr zur Auswahl, das Logo ist entfernt, und eine Migration löscht
   die vorhandenen Bestelllinks (live einer, bei Snooze Belval).

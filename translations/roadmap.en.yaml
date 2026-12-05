@@ -61,7 +61,7 @@ item:
         reason: "A direct line for questions no form covers. Who answers, and how quickly, has to be settled first."
     ai_filter:
         title: "AI-assisted search"
-        reason: "A search that answers “wheelchair, quiet, open at lunchtime”. What exactly it should be able to do is not yet defined."
+        reason: "A search that answers “wheelchair, vegetarian, in Esch”. What exactly it should be able to do is not yet defined."
     android_and_logins:
         title: "Android app, Google and Apple sign-in"
         reason: "Noted because it was asked for. None of the three has been justified or prioritised so far."

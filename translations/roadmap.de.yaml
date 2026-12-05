@@ -67,7 +67,7 @@ item:
         reason: "Ein direkter Draht für Fragen, die kein Formular abdeckt. Vorher ist zu klären, wer antwortet und wie schnell."
     ai_filter:
         title: "KI-gestützte Suche"
-        reason: "Eine Suche, die auf „mit Rollstuhl, ruhig, mittags offen“ antwortet. Was genau sie können soll, ist noch nicht festgelegt."
+        reason: "Eine Suche, die auf „mit Rollstuhl, vegetarisch, in Esch“ antwortet. Was genau sie können soll, ist noch nicht festgelegt."
     android_and_logins:
         title: "Android-App, Google- und Apple-Anmeldung"
         reason: "Notiert, weil danach gefragt wurde. Keiner der drei Punkte ist bisher begründet oder eingeordnet."
