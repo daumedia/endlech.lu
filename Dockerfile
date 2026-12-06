@@ -21,7 +21,9 @@
 # lautlos das alte PHP aus. Ein geänderter Tag erzwingt das Herunterladen.
 # Gesetzt am 2026-10-22 für CVE-2026-109618/-109619 (Pre-Auth-RCE, „PHP2Shell“,
 # gefixt in 8.4.27). Bei jeder PHP-Sicherheitsmeldung von Hand anheben.
-ARG PHP_VERSION=8.4.27
+# 2026-12-06 auf 8.4.28 (19.11.2026): schließt die RCEs über Sessions
+# (CVE-2026-126714, CVE-2026-115560) und den Zeitzonen-Cache (CVE-2026-129496).
+ARG PHP_VERSION=8.4.28
 ARG FRANKENPHP_VERSION=1
 
 # ---------------------------------------------------------------------------

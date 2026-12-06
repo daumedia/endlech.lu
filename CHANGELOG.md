@@ -7,6 +7,12 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Sicherheitsupdate PHP 8.4.28 (Wartung 06.12.2026):** Das `Dockerfile` pinnt `ARG PHP_VERSION=8.4.28` statt 8.4.27.
+  8.4.28 (19.11.2026) schließt u. a. die RCEs über Sessions (CVE-2026-126714, CVE-2026-115560) und den Zeitzonen-Cache
+  (CVE-2026-129496). Erst die App, dann den Worker ausrollen; beide laufen aus demselben Image. `composer audit` und
+  `importmap:audit` waren schon sauber. Dazu `npm audit fix` ohne `--force`, nur im Lockfile: cross-spawn 7.1.2
+  (kritisch, nur unter Windows) und minimatch 11.0.10 (niedrig); npm ist hier nur Prüfwerkzeug, ins Image geht nichts
+  davon.
 - **Keine Öffnungszeiten mehr:** Endlech.lu führt keine Öffnungszeiten mehr — sie veralteten schneller, als jemand
   sie nachtrug. Weg sind der Kasten auf der Detailseite, „Geöffnet“/„Geschlossen“ auf Karten, Startseite und
   Detailseite, der Filter „Nur geöffnete Lokale“, die Statusspalte und das Eingabefeld im Admin; eine Migration löscht
