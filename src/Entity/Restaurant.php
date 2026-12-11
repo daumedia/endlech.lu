@@ -30,9 +30,15 @@ class Restaurant
     #[ORM\Column(length: 100)]
     private string $city = '';
 
-    /** @var Collection<int, Cuisine> */
+    /**
+     * Alphabetisch auf jedem Weg (nachgeladen und per Join): Ohne `OrderBy` folgten die Etiketten der
+     * Zeilenreihenfolge der Abfrage und wechselten zwischen zwei Abrufen derselben Seite (BF-229).
+     *
+     * @var Collection<int, Cuisine>
+     */
     #[ORM\ManyToMany(targetEntity: Cuisine::class, cascade: ['persist'])]
     #[ORM\JoinTable(name: 'restaurant_cuisine')]
+    #[ORM\OrderBy(['name' => 'ASC'])]
     private Collection $cuisines;
 
     #[ORM\Column(length: 10)]

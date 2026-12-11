@@ -1,0 +1,27 @@
+Zeichen                            Kat  DI  isBl  INVIS  | Name      Zitat     Beschr.   | Absätze Twig-Zitat  Lücke    
+U+0020 Leerzeichen                 Zs   – ja    –    | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+00A0 geschütztes Leerzeichen    Zs   – ja    –    | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+202F schmales geschütztes       Zs   – ja    –    | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+200B Nullbreite                  Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+3000 ideografisches              Zs   – ja    –    | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+00AD weiches Trennzeichen        Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+2060 Wortverbinder               Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+FEFF BOM                         Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+180E mongol. Vokaltrenner        Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+E0020 Tag-Leerzeichen            Cf   ja  ja    ja     | gemeldet  gemeldet  gemeldet  | 0        Kasten      –       
+U+034F Grapheme-Joiner             Mn   ja  nein  ja     | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+FE0F Variantenwähler 16         Mn   ja  nein  ja     | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+E0100 Variantenwähler 17        Mn   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+3164 Hangul-Füller              Lo   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+FFA0 halbbreiter Hangul-Füller  Lo   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+115F Hangul-Choseong-Füller     Lo   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+1160 Hangul-Jungseong-Füller    Lo   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+17B4 Khmer-Vokal AQ              Mn   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+180B mongol. Variantenwähler    Mn   ja  nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+U+2800 leeres Braille-Muster       So   – nein  –    | still     still     still     | 1        Kasten      Name+Zitat+Beschr.
+"0" (Ziffer null)                  Nd   – nein  –    | still     still     still     | 1        weg         Zitat fehlt auf der Seite
+
+Zeichen mit Lücke: 11 von 21
+Legende: Kat = Unicode-Kategorie; DI = Default_Ignorable_Code_Point; isBl = Sponsor::isBlank(); INVIS = trifft
+SponsorRules::INVISIBLE_PATTERN (die Regel zählt das Zeichen für die Betragsprüfung als unsichtbar); Absätze = Zahl
+der Absätze, die die Seite für `de` bildet; Twig-Zitat = `{% if sponsor.quote %}` zeigt den Kasten oder nicht.

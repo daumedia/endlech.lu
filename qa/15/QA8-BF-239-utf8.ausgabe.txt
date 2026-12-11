@@ -1,0 +1,8 @@
+NUL "\0"                       isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313e003c2f68313e
+BEL "\x07"                     isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313e073c2f68313e
+ESC "\x1B"                     isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313e1b3c2f68313e
+DEL "\x7F"                     isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313e7f3c2f68313e
+C1 U+0080                      isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313ec2803c2f68313e
+Latin-1 "\xC9cole"             isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313eefbfbd636f6c653c2f68313e
+Latin-1 "\xA0"                 isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313eefbfbd3c2f68313e
+abgeschnittenes UTF-8 "\xC3"   isBlank=false Name: still                                    Zitat: still                                    Twig: 3c68313eefbfbd3c2f68313e

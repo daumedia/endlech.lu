@@ -1,0 +1,48 @@
+// QA 15, sechste Prüfung — wertet m-*.json aus. Aufruf: node auswerten.cjs <datei.json> [titel]
+const fs = require('fs');
+const [, , datei, titel] = process.argv;
+const { fremd, ergebnisse } = JSON.parse(fs.readFileSync(datei, 'utf8'));
+const z = (xs) => xs.length;
+const knoepfe = ergebnisse.flatMap((e) => e.knoepfe.map((k) => ({ ...k, sprache: e.sprache, seite: e.seite, breite: e.breite })));
+const web = knoepfe.filter((k) => k.art === 'website');
+const prof = knoepfe.filter((k) => k.art === 'profil');
+const out = [];
+out.push(`# ${titel || datei}`);
+out.push(`Messungen (Seite × Sprache × Breite): ${z(ergebnisse)} · Status ≠ 200: ${z(ergebnisse.filter((e) => e.status !== 200))} · fremde Aufrufe: ${z(fremd)}`);
+const ueber = ergebnisse.filter((e) => e.ueberlauf > 0);
+out.push(`Seitenüberlauf > 0: ${z(ueber)}` + (ueber.length ? ' — ' + [...new Set(ueber.map((e) => `${e.sprache}/${e.seite}@${e.breite}+${e.ueberlauf}`))].slice(0, 30).join(', ') : ''));
+out.push(`Knöpfe der Linkzeile: ${z(knoepfe)} (Website ${z(web)}, Profil ${z(prof)})`);
+for (const [name, xs] of [['Website', web], ['Profil', prof]]) {
+    const radien = [...new Set(xs.map((k) => k.radius + 'px@h' + k.hoehe))];
+    const kg = xs.filter((k) => k.kollGlyphe > 0.05), kz = xs.filter((k) => k.kollZeile > 0.05);
+    out.push(`  ${name}: Kollision Glyphenzeile ${z(kg)} (tiefste ${Math.max(0, ...kg.map((k) => k.kollGlyphe))} px), Kollision Zeilenbox ${z(kz)} (tiefste ${Math.max(0, ...kz.map((k) => k.kollZeile))} px), Text über Rahmen ${z(xs.filter((k) => k.ueberRahmen > 0.5))}, über Liste ${z(xs.filter((k) => k.ueberListe > 0.5))}, über Bildschirm ${z(xs.filter((k) => k.ueberBild > 0.5))}, Zeilen max ${Math.max(0, ...xs.map((k) => k.zeilen))}`);
+    const ein = xs.filter((k) => k.zeilen === 1);
+    out.push(`    einzeilig: ${z(ein)}, Höhe/Radius: ${[...new Set(ein.map((k) => 'h' + k.hoehe + '/r' + k.radius))].join(', ')}`);
+    const mehr = xs.filter((k) => k.zeilen > 1);
+    out.push(`    mehrzeilig: ${z(mehr)}, Radius: ${[...new Set(mehr.map((k) => k.radius))].sort((a, b) => a - b).join(', ')}`);
+    const fälle = {};
+    for (const k of kg) {
+        const key = `${k.seite}`;
+        (fälle[key] ||= []).push(`${k.sprache}@${k.breite}:${k.zeilen}Z/${k.kollGlyphe}px`);
+    }
+    for (const [s, f] of Object.entries(fälle)) out.push(`    Glyphen-Kollision ${s}: ${f.length} — ${f.slice(0, 12).join(' ')}${f.length > 12 ? ' …' : ''}`);
+    const fz = {};
+    for (const k of kz) (fz[k.seite] ||= []).push(`${k.sprache}@${k.breite}:${k.zeilen}Z/${k.kollZeile}px`);
+    for (const [s, f] of Object.entries(fz)) out.push(`    Zeilenbox-Kollision ${s}: ${f.length} — ${f.slice(0, 8).join(' ')}${f.length > 8 ? ' …' : ''}`);
+}
+// Zeilenzahl je Name bei 320/640/1280 (de)
+const tab = {};
+for (const k of web.filter((k) => k.sprache === 'de' && [320, 640, 1280].includes(k.breite))) (tab[k.seite] ||= {})[k.breite] = `${k.zeilen}Z/h${k.hoehe}`;
+out.push('Website-Knopf (de) Zeilen/Höhe bei 320 | 640 | 1280:');
+for (const [s, v] of Object.entries(tab)) out.push(`  ${s}: ${v[320]} | ${v[640]} | ${v[1280]}`);
+// allgemeine Formen
+const formen = ergebnisse.flatMap((e) => e.formen.map((f) => ({ ...f, ort: `${e.sprache}/${e.seite}@${e.breite}` })));
+out.push(`Allgemein — Elemente mit Radius, deren Text die innere Rundung schneidet: ${z(formen)}`);
+const nachEl = {};
+for (const f of formen) (nachEl[f.el.replace(/ „.*$/, '')] ||= []).push(`${f.ort}:${f.koll}px`);
+for (const [el, f] of Object.entries(nachEl)) out.push(`  ${el}: ${f.length} — ${f.slice(0, 10).join(' ')}${f.length > 10 ? ' …' : ''}`);
+// Kacheln
+const kacheln = {};
+for (const e of ergebnisse) for (const k of e.kacheln) kacheln[k] = (kacheln[k] || 0) + 1;
+out.push('Logokacheln (Maß: Anzahl): ' + Object.entries(kacheln).map(([k, v]) => `${k}: ${v}`).join(', '));
+console.log(out.join('\n'));

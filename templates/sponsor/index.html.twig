@@ -38,15 +38,21 @@
             {% if active is empty %}
                 <p class="text-gray-700 leading-relaxed">{{ 'sponsor.index.none'|trans }}</p>
             {% else %}
-                <ul class="grid gap-4 sm:grid-cols-2">
+                {# `grid-cols-1` statt der impliziten `auto`-Spalte: minmax(0, 1fr) — ein überlanges Wort im
+                   Namen weitet die Spalte nicht über den Rand (BF-231). #}
+                <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {% for sponsor in active %}
                         {% set _seit = sponsor_current_period(sponsor).startDate|format_date(pattern: 'LLLL y', locale: app.request.locale) %}
                         <li>
                             {# Ein Link je Karte: Das Logo ist hier Schmuck (leeres alt), der Name trägt den Link. #}
                             <a href="{{ path('app_sponsor_show', {slug: sponsor.slug}) }}"
-                               class="flex items-center gap-4 rounded-xl border-2 border-gray-300 bg-white p-4 hover:border-cyan-700 motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
+                               class="flex flex-wrap items-center gap-4 rounded-xl border-2 border-gray-300 bg-white p-4 hover:border-cyan-700 motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
                                 {{ include('sponsor/_logo.html.twig', {sponsor: sponsor, link: false, decorative: true}) }}
-                                <span>
+                                {# BF-231: Der Namensbereich ist so breit wie sein längstes Wort (`w-min`) und wächst von
+                                   dort (`grow`). Passt das Wort nicht neben die Kachel, rückt der Name darunter
+                                   (`flex-wrap`) — so bricht kein gewöhnlicher Name mitten im Wort. Nur ein Wort, breiter
+                                   als die ganze Karte, bricht (`min-w-0 wrap-break-word`, Muster BF-219). #}
+                                <span class="w-min min-w-0 grow wrap-break-word">
                                     <span class="block font-semibold text-gray-900">{{ sponsor.name }}</span>
                                     <span class="block text-sm text-gray-700">{{ 'sponsor.show.label_active'|trans({'%periods%': 'sponsor.period.open'|trans({'%start%': _seit})}) }}</span>
                                 </span>

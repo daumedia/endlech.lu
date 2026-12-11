@@ -1,0 +1,17 @@
+de wp: - link "Website von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.":
+  - /url: https://wp.example || - link "Instagram von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.":
+  - /url: https://www.instagram.com/wp/
+  - text: Instagram || - link "Facebook von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.":
+  - /url: https://www.facebook.com/wp
+  - text: Facebook || - link "LinkedIn von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.":
+  - /url: https://lu.linkedin.com/company/wp
+  - text: LinkedIn
+en zeichen: - link "Website of Café « L’Ëmil » & <Söhne> \"Test\"":
+  - /url: https://zeichen.example || - link "Café « L’Ëmil » & <Söhne> \"Test\" on Instagram":
+  - /url: https://www.instagram.com/zeichen/
+  - text: Instagram || - link "Café « L’Ëmil » & <Söhne> \"Test\" on Facebook":
+  - /url: https://www.facebook.com/zeichen
+  - text: Facebook || - link "Café « L’Ëmil » & <Söhne> \"Test\" on LinkedIn":
+  - /url: https://lu.linkedin.com/company/zeichen
+  - text: LinkedIn
+Zugänglicher Name gleich vor/nach dem Bau: 20 von 20 Seiten

@@ -1,0 +1,5 @@
+Zitat „0“ (Satz „null“ des eigenen Servers, /de/sponsoren/nullzitat):
+HTTP 200; <blockquote> auf der Seite: 0; Überschrift „In eigenen Worten“: 0
+SponsorRules::violations() für denselben Eintrag:
+array (
+)

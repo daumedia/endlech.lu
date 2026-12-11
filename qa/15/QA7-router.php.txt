@@ -1,0 +1,107 @@
+<?php
+
+// QA 15, siebte Prüfung (2026-12-11, Nachprüfung BF-236) — NICHT im Repository.
+// Abgeleitet aus /tmp/endlech-vorlage-15/router.php (Kopie unter /tmp/qa15e/router-vorlage-kopie.php, Original
+// unverändert). Startet die Anwendung im Testprofil mit eigenem Kernel (Cache und Protokoll unter /tmp/qa15e) und
+// setzt je Anfrage ERFUNDENE Testsponsoren. Szenario über `?satz=` oder Cookie `qa_satz`:
+//   qa7 (Vorgabe) | leer | nurehemalig | ende | unsichtbar (H-30)
+// Uhr über `?uhr=` oder Cookie `qa_uhr` (z. B. `2027-03-31 23:59:00` oder `2027-03-31 22:30:00 UTC`).
+// Aufruf: ENDLECH_ROOT=… php -S 127.0.0.1:8191 -t <root>/public router.php
+
+declare(strict_types=1);
+
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Tests\Support\Sponsor\InMemorySponsorSource;
+use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\HttpFoundation\Request;
+
+$root = (string) getenv('ENDLECH_ROOT');
+$pfad = (string) parse_url($_SERVER['REQUEST_URI'], \PHP_URL_PATH);
+if ('/' !== $pfad && is_file($root.'/public'.$pfad)) {
+    return false;
+}
+
+require $root.'/vendor/autoload.php';
+require __DIR__.'/QaKernel.php';
+$_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
+(new Dotenv())->bootEnv($root.'/.env');
+
+$kernel = new QaKernel('test', true);
+$kernel->boot();
+$container = $kernel->getContainer()->get('test.service_container');
+
+// ERFUNDENE Beispieldaten — keine echten Firmen, keine echten Personen.
+$beschreibung = [];
+foreach (['lb' => 'Beschreiwung', 'de' => 'Beschreibung', 'fr' => 'Description', 'en' => 'Description', 'pt' => 'Descrição'] as $sprache => $wort) {
+    $beschreibung[$sprache] = "{$wort} QA7 ({$sprache}) <script>alert('qa7')</script> & \"Anführung\" <b>fett</b>\n\n\u{00A0}\nZweiter Absatz ({$sprache}).";
+}
+$profile = static fn (string $slug): array => [
+    'linkedin' => 'https://lu.linkedin.com/company/'.$slug,
+    'instagram' => 'https://www.instagram.com/'.$slug.'/',
+    'facebook' => 'https://www.facebook.com/'.$slug,
+];
+$zitat300 = mb_substr(str_repeat('L’accessibilité ne se discute pas, elle se construit ensemble. ', 6), 0, 300);
+$einfach = static fn (string $slug, string $name, string $logo, string $beginn): Sponsor => new Sponsor(
+    $slug, $name, $logo, [new SponsorPeriod($beginn)], 'https://'.$slug.'.example',
+);
+
+$satz = [
+    new Sponsor('alpha', 'Alpha Assurances S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')],
+        'https://alpha.example/?ref=abc&x=1', $zitat300, 'fr', $beschreibung, $profile('alpha')),
+    new Sponsor('zeta', 'Ecole Zeta', 'breit.webp', [new SponsorPeriod('2026-02-01')], 'https://zeta.example'),
+    new Sponsor('ecole', 'École Ëmil & Fils S.à r.l.', 'quadrat.png', [new SponsorPeriod('2026-02-01')], 'https://ecole.example',
+        'Mir sinn dobäi.', 'lb'),
+    new Sponsor('nurprofil', 'Nur Profil SARL', 'acme.png', [new SponsorPeriod('2026-03-01')], null, null, null, null, $profile('nurprofil')),
+    new Sponsor('nackt', 'Nackt GmbH', 'breit.webp', [new SponsorPeriod('2026-04-01')]),
+    $einfach('s07', 'Sieben S.A.', 'quadrat.png', '2026-05-01'),
+    $einfach('s08', 'Acht S.A.', 'acme.png', '2026-06-01'),
+    $einfach('s09', 'Neun S.A.', 'breit.webp', '2026-07-01'),
+    $einfach('s10', 'Zehn S.A.', 'quadrat.png', '2026-08-01'),
+    new Sponsor('pause', 'Pause & Retour a.s.b.l.', 'acme.png',
+        [new SponsorPeriod('2025-01-01', '2025-06-30'), new SponsorPeriod('2026-09-01')], 'https://pause.example'),
+    $einfach('s11', 'Elf S.A.', 'breit.webp', '2026-10-01'),
+    $einfach('s12', 'Zwölf S.A.', 'quadrat.png', '2026-11-01'),
+    $einfach('dreizehn', 'Dreizehn S.A.', 'acme.png', '2027-06-01'),
+    // ehemalige: jüngstes Ende zuerst (AK-15); Website und Profile dürfen nicht erscheinen (AK-21, AK-54)
+    new Sponsor('ehem-alt', 'Ehemals Alt GmbH', 'quadrat.png', [new SponsorPeriod('2024-01-01', '2025-12-31')],
+        'https://ehem-alt.example', 'Wir waren dabei.', 'de', $beschreibung, $profile('ehem-alt')),
+    new Sponsor('ehem-jung', 'Ehemals Jung SA', 'breit.webp', [new SponsorPeriod('2025-06-01', '2027-03-31')], 'https://ehem-jung.example'),
+    // künftig (AK-23)
+    new Sponsor('morgen', 'Morgen GmbH', 'quadrat.png', [new SponsorPeriod('2027-06-16')], 'https://morgen.example'),
+    // endet gestern und ist am selben Tag entfernt (EC-08) — Eintrag steht noch
+    new Sponsor('entfernt-sarl', 'Entfernt S.à r.l.', 'quadrat.png', [new SponsorPeriod('2025-06-01', '2027-06-14')], 'https://entfernt.example'),
+];
+$auswahl = (string) ($_GET['satz'] ?? $_COOKIE['qa_satz'] ?? 'qa7');
+if ('leer' === $auswahl) {
+    $satz = [];
+}
+if ('nurehemalig' === $auswahl) {
+    $satz = [new Sponsor('ehem-alt', 'Ehemals Alt GmbH', 'quadrat.png', [new SponsorPeriod('2024-01-01', '2025-12-31')])];
+}
+if ('ende' === $auswahl) {
+    // AK-24: Ende am 31. März
+    $satz = [new Sponsor('maerz', 'Märzende S.A.', 'acme.png', [new SponsorPeriod('2026-04-01', '2027-03-31')], 'https://maerz.example')];
+}
+if ('unsichtbar' === $auswahl) {
+    // H-30: Beschreibung in `de` und Zitat nur aus geschützten Leerzeichen (U+00A0)
+    $satz = [new Sponsor('unsichtbar', 'Unsichtbar S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], 'https://unsichtbar.example',
+        "\u{00A0}", 'fr', [...array_fill_keys(['lb', 'fr', 'en', 'pt'], 'Wir bauen Rampen.'), 'de' => "\u{00A0}"])];
+}
+$container->get(InMemorySponsorSource::class)->replace($satz, ['entfernt-sarl']);
+
+$uhr = (string) ($_GET['uhr'] ?? $_COOKIE['qa_uhr'] ?? '');
+if ('' !== $uhr && 1 === preg_match('/^[0-9: -]+( UTC)?$/', $uhr)) {
+    $clock = $container->get('app.sponsor_clock');
+    \assert($clock instanceof MockClock);
+    // `modify()` übergeht eine Zeitzone im Text — eine UTC-Angabe deshalb als Zeitstempel setzen.
+    $clock->modify(str_ends_with($uhr, ' UTC') ? '@'.strtotime($uhr) : $uhr);
+}
+
+$request = Request::createFromGlobals();
+$response = $kernel->handle($request);
+$response->send();
+$kernel->terminate($request, $response);
+
+return true;

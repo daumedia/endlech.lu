@@ -1,0 +1,11 @@
+<?php
+// QA9: alle Zeichen aus Sponsor::GLYPHLESS (Tag-Bereich E0000–E0FFF nur in Stichproben), ohne \s — Liste für die Breitenmessung im Browser.
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+$re = '/(?!\s)['.App\Sponsor\Sponsor::GLYPHLESS.']/u';
+$liste = [];
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    if ($cp >= 0xE0000 && $cp <= 0xE0FFF && !in_array($cp, [0xE0001, 0xE0020, 0xE007F, 0xE0100, 0xE01EF, 0xE0FFF], true)) continue;
+    if (preg_match($re, mb_chr($cp, 'UTF-8'))) $liste[] = $cp;
+}
+echo json_encode($liste);

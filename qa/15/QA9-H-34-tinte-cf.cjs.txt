@@ -1,0 +1,25 @@
+// QA9: Zeichnen die sichtbaren Formatzeichen (\p{Cf}) Tinte, die Sponsor::isBlank() als leer führt?
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = process.env.CHROME;
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const p = await b.newPage();
+  await p.context().addCookies([{ name: 'cookie_consent', value: 'declined', url: 'http://127.0.0.1:8211' }]);
+  await p.goto('http://127.0.0.1:8211/de/sponsoren', { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  const cps = [0x0600, 0x0601, 0x0604, 0x06DD, 0x0890, 0x08E2, 0x110BD, 0xFFF9, 0x200B, 0x00AD, 0x2800, 0x3164, 0x41];
+  const r = await p.evaluate((cps) => {
+    const font = getComputedStyle(document.querySelector('h1')).fontFamily;
+    return cps.map((cp) => {
+      const c = document.createElement('canvas'); c.width = 120; c.height = 60;
+      const x = c.getContext('2d'); x.font = '32px ' + font; x.fillStyle = '#000';
+      x.fillText(String.fromCodePoint(cp), 20, 40);
+      const d = x.getImageData(0, 0, 120, 60).data; let n = 0;
+      for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+      return 'U+' + cp.toString(16).toUpperCase().padStart(4, '0') + ': Tinte ' + n + ' px (32 px, ' + font.split(',')[0] + ')';
+    });
+  }, cps);
+  console.log(r.join('\n'));
+  await b.close();
+})();

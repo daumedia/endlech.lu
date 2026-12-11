@@ -1,0 +1,13 @@
+<?php
+// Ergänzung zu betrag.php: Muster vor dem Bau NACH derselben Normalisierung wie SponsorRules; dazu „Euro“ vorn.
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\{Sponsor, SponsorPeriod, SponsorRules};
+$alt = '/€|(?<!\p{L})eur(?:os?)?(?!\p{L})/iu';
+$unsichtbar = (new ReflectionClassConstant(SponsorRules::class, 'INVISIBLE_PATTERN'))->getValue();
+$norm = fn (string $t): string => Normalizer::normalize(preg_replace($unsichtbar, '', $t), Normalizer::FORM_KC);
+$melde = function (string $t): bool {
+    $s = new Sponsor('x', 'X', 'q01.png', [new SponsorPeriod('2026-01-01')], description: ['lb' => 'ok', 'de' => $t, 'fr' => 'ok', 'en' => 'ok', 'pt' => 'ok']);
+    return [] !== array_filter(SponsorRules::violations([$s], [], '/tmp/qa15b/logos', ['lb','de','fr','en','pt']), fn ($v) => str_contains($v, 'Eurobetrag'));
+};
+foreach (['50 TEuro','20 kEuro','50TEUR','(5 TEUR)','5 T-EUR','Euro-Cent','Eurocents','99 Euro'."\u{00AD}".'cent','ＴＥＵＲ 5','5 Mio. EUR','Europreis 500','Eurobetrag 500','Eurobeträge'] as $f)
+    printf("%-22s alt (normalisiert): %-5s jetzt: %s\n", json_encode($f, JSON_UNESCAPED_UNICODE), preg_match($alt, $norm($f)) ? 'ja' : 'nein', $melde($f) ? 'gemeldet' : 'erlaubt');

@@ -1,0 +1,27 @@
+# QA 15, sechste Prüfung: Server-HTML arbeit (8181) gegen vorher (8182), alle Sponsorenseiten × fünf Sprachen.
+# Normalisiert: Nonce, CSRF-Token, `rounded-3xl` -> `rounded-full` (der einzige erwartete Unterschied).
+import re, urllib.request, sys
+SEITEN = ['acme','steuer','wp','grund','rollstuhl','zeichen','w40','w60','w80','wwww','wkurz','akzent','asso','nur-profil','nackt','ehem-lang','ehem-80']
+def hole(port, pfad):
+    req = urllib.request.Request(f'http://127.0.0.1:{port}{pfad}', headers={'Cookie': 'cookie_consent=declined'})
+    with urllib.request.urlopen(req) as r:
+        return r.status, r.read().decode('utf-8')
+def norm(s):
+    s = re.sub(r'nonce="[^"]*"', 'nonce="X"', s)
+    s = re.sub(r'(name="_token"|data-csrf[^=]*)="[^"]*"', r'\1="X"', s)
+    s = re.sub(r'value="[A-Za-z0-9_\-\.]{20,}"', 'value="X"', s)
+    return s
+gleich = unterschied = 0; klassen = 0
+for sp in ['lb','de','fr','en','pt']:
+    for slug in SEITEN:
+        p = f'/{sp}/sponsoren/{slug}'
+        sa, a = hole(8181, p); sv, v = hole(8182, p)
+        klassen += a.count(' rounded-3xl ')
+        if sa == sv == 200 and norm(a).replace(' rounded-3xl ', ' rounded-full ') == norm(v):
+            gleich += 1
+        else:
+            unterschied += 1
+            import difflib
+            d = [l for l in difflib.unified_diff(norm(v).splitlines(), norm(a).replace(' rounded-3xl ', ' rounded-full ').splitlines(), lineterm='', n=0) if l[:1] in '+-' and not l.startswith(('+++','---'))]
+            print('UNTERSCHIED', p, sa, sv, d[:6])
+print(f'Seiten gleich bis auf rounded-3xl/rounded-full: {gleich} von {gleich+unterschied}; Vorkommen rounded-3xl im Arbeitsstand: {klassen}')

@@ -1,0 +1,37 @@
+<?php
+// QA9: Welche Zeichen entfernte INVISIBLE_PATTERN vor dem siebten Bau, und welche entfernt es jetzt nicht mehr?
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\Sponsor;
+$alt = '/[\p{Cf}\x{034F}\x{FE00}-\x{FE0F}]/u';
+$neu = '/(?!\s)['.Sponsor::GLYPHLESS.']/u';
+$verloren = [];
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    $c = mb_chr($cp, 'UTF-8');
+    $a = preg_match($alt, $c) === 1;
+    $n = preg_match($neu, $c) === 1;
+    if ($a && !$n) $verloren[] = sprintf('U+%04X %s', $cp, IntlChar::charName($cp));
+}
+echo "Vom alten Muster entfernt, vom neuen nicht: ".count($verloren)."\n";
+foreach ($verloren as $v) echo "  $v\n";
+// Zeichen in \s (unter /u), die GLYPHLESS kennt (also bewusst stehen bleiben)
+echo "\nIn GLYPHLESS und zugleich \\s (bleiben stehen):\n";
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    $c = mb_chr($cp, 'UTF-8');
+    if (preg_match('/['.Sponsor::GLYPHLESS.']/u', $c) && preg_match('/\s/u', $c)) printf("  U+%04X %s\n", $cp, IntlChar::charName($cp));
+}
+// Wirkung auf die Betragsregel über die öffentliche Schnittstelle
+echo "\nBetragsregel über SponsorRules::violations():\n";
+$dir = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+$logo = basename(glob($dir.'/*.png')[0]);
+$locales = ['lb','de','fr','en','pt'];
+foreach (["\u{180E}" => 'U+180E', "\x0B" => 'U+000B', "\x0C" => 'U+000C', "\u{0085}" => 'U+0085', "\u{2028}" => 'U+2028', "\u{2029}" => 'U+2029', "\u{200B}" => 'U+200B (Kontrolle)', '' => 'ohne (Kontrolle)'] as $x => $label) {
+    foreach (["Beitrag 500 E{$x}UR im Jahr", "Beitrag 500 Eu{$x}ro im Jahr", "Beitrag 500 T{$x}EUR"] as $t) {
+        $d = array_fill_keys($locales, $t);
+        $s = new Sponsor('probe', 'Probe S.A.', $logo, [new App\Sponsor\SponsorPeriod('2027-01-01')], description: $d);
+        $v = App\Sponsor\SponsorRules::violations([$s], [], $dir, $locales);
+        $hit = count(array_filter($v, fn($m) => str_contains($m, 'Eurobetrag')));
+        printf("  %-22s %-34s gemeldet in %d von 5 Sprachen\n", $label, json_encode($t, JSON_UNESCAPED_UNICODE), $hit);
+    }
+}

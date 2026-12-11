@@ -1,0 +1,272 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+................................................................. 65 / 84 ( 77%)
+...................                                               84 / 84 (100%)
+
+Time: 00:03.131, Memory: 72.50 MB
+
+Bf229Kuechen Reihenfolge (App\Tests\Integration\Repository\Bf229KuechenReihenfolge)
+ ✔ Nachgeladen
+ ✔ In der liste
+ ✔ In den karten
+
+Collect Controller (App\Tests\Functional\Usage\CollectController)
+ ✔ Geprueft weitergeleitet und antwort durchgereicht
+ ✔ Hinter dem proxy zaehlt die adresse des besuchers
+ ✔ Untergeschobene adresse im rumpf wird ersetzt
+ ✔ Widerspruch wird nie weitergeleitet with data set "Do Not Track"
+ ✔ Widerspruch wird nie weitergeleitet with data set "Global Privacy Control"
+ ✔ Verstoss wird abgewiesen ohne grund
+ ✔ Kaputtes json und uebergroesser rumpf
+ ✔ Ohne zaehl eingang nichts weitergeleitet
+ ✔ Nur der zaehlweg fuehrt zu umami with data set "GET auf den Zählweg"
+ ✔ Nur der zaehlweg fuehrt zu umami with data set "Umami-Anmeldung über den Zählweg"
+ ✔ Nur der zaehlweg fuehrt zu umami with data set "Umami-Schnittstelle"
+ ✔ Nur der zaehlweg fuehrt zu umami with data set "Umami-Anmeldung"
+ ✔ Nur der zaehlweg fuehrt zu umami with data set "Umami-Oberfläche"
+
+Organisation Controller (App\Tests\Functional\Controller\OrganisationController)
+ ✔ Landing page renders all sections
+ ✔ Type page renders with preselected type with data set "Gemeinden"
+ ✔ Type page renders with preselected type with data set "Unternehmen"
+ ✔ Unknown type slug returns 404
+ ✔ Vereine leitet dauerhaft auf unternehmen weiter
+ ✔ Sponsoring schliesst nur bewertete betriebe aus
+ ✔ Keine seite bietet noch einen beirat an
+ ✔ Bf 151 jede seite schickt an die absenderoute
+ ✔ Overview links to all type pages
+ ✔ Type can be preselected via query
+ ✔ Commune submission stores type specific fields
+ ✔ Ak 37 company submission stores sponsorship term
+ ✔ Ak 37 ohne laufzeit ist erlaubt
+ ✔ Ak 38 altes format als laufzeit wird abgelehnt
+ ✔ Ak 38 altes feld wird abgelehnt
+ ✔ Ak 37 zwei laufzeiten werden abgelehnt
+ ✔ Company submission stores both interest lists
+ ✔ Beirat ist keine auswahl mehr
+ ✔ Frueherer vereinstyp wird abgelehnt
+ ✔ Cross type fields are rejected
+ ✔ Own type fields are accepted
+ ✔ Missing type is rejected
+ ✔ Invalid submission focuses first error
+ ✔ Honeypot is silently discarded
+ ✔ Turbo request returns stream
+ ✔ Confirmation activates entry and notifies team
+ ✔ Unknown token returns 404
+ ✔ Ak 13 zielgruppentext steht nur auf der unterseite
+ ✔ Ak 04 unbekannter slug ergibt 404
+ ✔ Ak 05 alle feldgruppen stehen im markup
+ ✔ Bf 129 eigene meldung bei erschoepftem kontingent
+
+Restaurant Controller (App\Tests\Functional\Controller\RestaurantController)
+ ✔ Index loads
+ ✔ Index with sort and filters
+ ✔ Filterpanel ist am telefon zugeklappt und direkt hinter seinem schalter
+ ✔ Zuruecksetzen steht am telefon ueber den ergebnissen
+ ✔ Language filter does not error
+ ✔ City filter survives invalid utf 8
+ ✔ Invalid sort falls back gracefully
+ ✔ Sort by name renders cards alphabetically
+ ✔ Sort by rating renders repository order
+ ✔ Sort by newest shows freshly created first
+ ✔ Show loads
+ ✔ Show kurzbeschreibung nennt nur vorhandene merkmale
+ ✔ Show kurzbeschreibung ohne merkmale behauptet nichts
+ ✔ Nirgends mehr oeffnungszeiten oder offen status
+ ✔ Parameter open wird uebergangen
+ ✔ Show unknown returns 404
+
+Tracker Tag (App\Tests\Functional\Usage\TrackerTag)
+ ✔ Restaurantliste traegt das skript mit allen attributen
+ ✔ Keine fremde ressource im seitenkopf
+ ✔ Anmeldung und registrierung tragen das skript
+ ✔ Verwaltung und profil tragen kein skript
+ ✔ Token seite traegt kein skript
+ ✔ Zaehlskript ist eine datei und keine route
+
+Umami Forwarder (App\Tests\Unit\Usage\UmamiForwarder)
+ ✔ Sendet genau die erlaubten kopfzeilen und den rumpf
+ ✔ Keine kopfzeile aus der anfrage und keine ungueltigen werte
+ ✔ Unterbrecher greift nach fehlschlag und loest sich
+ ✔ Belegter platz sendet nicht und wartet nur kurz
+ ✔ Platz wird nach fehlschlag frei
+ ✔ Nach gescheitertem vorgaenger wird nicht gesendet
+ ✔ Defekte sperre wird wie ein ausfall behandelt
+ ✔ Fehler beim freigeben bricht nichts ab
+ ✔ Serverfehler setzt den unterbrecher
+ ✔ Protokoll verraet weder ziel noch besucher
+ ✔ Ohne ziel wird nichts gesendet
+ ✔ Ipv 6 adresse geht mit
+ ✔ Ungueltige antwort wird nicht durchgereicht
+ ✔ Client dienst ist curl ohne autokonfiguration
+ ✔ Begruendung steht unmittelbar ueber dem dienst
+
+OK (84 tests, 454 assertions)
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+...............................................................  63 / 120 ( 52%)
+.........................................................       120 / 120 (100%)
+
+Time: 00:09.679, Memory: 76.50 MB
+
+Press Controller (App\Tests\Functional\Controller\PressController)
+ ✔ Die seite antwortet in allen vier sprachen with data set "lb"
+ ✔ Die seite antwortet in allen vier sprachen with data set "de"
+ ✔ Die seite antwortet in allen vier sprachen with data set "fr"
+ ✔ Die seite antwortet in allen vier sprachen with data set "en"
+ ✔ Die seite antwortet in allen vier sprachen with data set "pt"
+ ✔ Alle abschnitte stehen in jeder sprache with data set "lb"
+ ✔ Alle abschnitte stehen in jeder sprache with data set "de"
+ ✔ Alle abschnitte stehen in jeder sprache with data set "fr"
+ ✔ Alle abschnitte stehen in jeder sprache with data set "en"
+ ✔ Alle abschnitte stehen in jeder sprache with data set "pt"
+ ✔ Der sprachfreie kurzlink leitet auf die seite
+ ✔ Der sprachwechsel bleibt auf der presseseite
+ ✔ Die seite traegt einen eigenen fenstertitel
+ ✔ Kurzbeschreibung und kanonische adresse with data set "lb"
+ ✔ Kurzbeschreibung und kanonische adresse with data set "de"
+ ✔ Kurzbeschreibung und kanonische adresse with data set "fr"
+ ✔ Kurzbeschreibung und kanonische adresse with data set "en"
+ ✔ Kurzbeschreibung und kanonische adresse with data set "pt"
+ ✔ Ohne meldung steht der hinweis statt einer leeren liste
+ ✔ Ein bericht steht im wortlaut und in seiner sprache
+ ✔ In der sprache des beitrags fehlt der sprachhinweis
+ ✔ Zusatzparameter aendern nichts
+ ✔ Keine weiteren angaben zur person
+
+Press Edge Case (App\Tests\Functional\Controller\PressEdgeCase)
+ ✔ Keine fremde ressource wird geladen
+ ✔ Die seite braucht kein java script
+ ✔ Das kopfband ist ein section und bleibt im druck lesbar
+ ✔ Die ueberschriften springen nicht
+ ✔ Jede aktion traegt eine mindesthoehe
+ ✔ Ohne paket steht der kontaktweg an seiner stelle
+ ✔ Jede vorschau traegt eine bezeichnung als alternativtext with data set "lb"
+ ✔ Jede vorschau traegt eine bezeichnung als alternativtext with data set "de"
+ ✔ Jede vorschau traegt eine bezeichnung als alternativtext with data set "fr"
+ ✔ Jede vorschau traegt eine bezeichnung als alternativtext with data set "en"
+ ✔ Jede vorschau traegt eine bezeichnung als alternativtext with data set "pt"
+
+Press Facts (App\Tests\Integration\Press\PressFacts)
+ ✔ Die zahlen stammen aus derselben quelle wie die transparenzseite
+ ✔ Ein neues restaurant erhoeht die zahl
+ ✔ Der zweite aufruf liest aus dem zwischenspeicher
+ ✔ Kein bestand ergibt null und keinen fehler
+
+Press Figures Consistency (App\Tests\Functional\Controller\PressFiguresConsistency)
+ ✔ Die seite zeigt dieselben zahlen wie der offene endpunkt
+
+Press Package (App\Tests\Unit\Press\PressPackage)
+ ✔ Der paketinhalt entspricht der materialliste
+ ✔ Das paket traegt einen sprechenden namen und laesst sich oeffnen
+ ✔ Die nutzungsbedingungen liegen im paket
+
+Press Package Routing (App\Tests\Unit\Press\PressPackageRouting)
+ ✔ Keine route zeigt auf das paket
+ ✔ Der pressecontroller reicht keine datei durch
+
+Press Registry (App\Tests\Unit\Press\PressRegistry)
+ ✔ Drei beschreibungstexte in drei laengen
+ ✔ Die wortgrenzen sind plausibel
+ ✔ Jede materialart genau einmal
+ ✔ Jedes material traegt pfad format und bezeichnung
+ ✔ Das portraet traegt einen bildnachweis
+ ✔ Mindestens zwei zitate mit name und funktion
+ ✔ Meldungen stehen absteigend
+ ✔ Berichte stehen absteigend
+ ✔ Jeder bericht ist vollstaendig
+ ✔ Jede materialdatei liegt unter public
+
+Qa10Sitemap Bestand (App\Tests\Functional\Seo\Qa10SitemapBestand)
+ ✔ Ak 10 ohne restaurants nur die festen seiten je sprache
+ ✔ Ak 08 neues restaurant in allen sprachen
+ ✔ Ak 09 geloeschtes restaurant faellt heraus
+ ✔ Bf 147 seitenzahl nur auf seiten die blaettern
+ ✔ Bf 147 detailseite board und ausschluss ueber http
+
+Robots Header (App\Tests\Functional\Seo\RobotsHeader)
+ ✔ Jeder ausschlussweg traegt die kopfzeile
+ ✔ Keine verzeichnisseite ist ausgeschlossen
+
+Robots Txt (App\Tests\Integration\Seo\RobotsTxt)
+ ✔ Die datei nennt die sitemap
+ ✔ Verwaltung profil und schnittstelle sind gesperrt
+ ✔ Sitemap seiten und offene daten sind erlaubt
+ ✔ Ausschlusswege sind nicht gesperrt
+ ✔ Keine sperre der ganzen seite
+ ✔ Kein platzhalter
+
+Seo Head (App\Tests\Functional\Seo\SeoHead)
+ ✔ Jede sitemap seite nennt ihre adresse und ihre sprachen
+ ✔ Restaurantliste nennt die richtige massgebliche adresse with data set "Sortierung"
+ ✔ Restaurantliste nennt die richtige massgebliche adresse with data set "Filter"
+ ✔ Restaurantliste nennt die richtige massgebliche adresse with data set "Seite 2 mit Sortierung"
+ ✔ Restaurantliste nennt die richtige massgebliche adresse with data set "Seite 1"
+ ✔ Restaurantliste nennt die richtige massgebliche adresse with data set "Seite 0"
+ ✔ Ungueltige seitenzahl liefert keine seite und keinen verweis
+ ✔ Folgeseite traegt ihre seitenzahl in den sprachverweisen
+ ✔ Seite jenseits der letzten nennt sich selbst
+ ✔ Anmeldeseite ohne canonical
+
+Seo Registry (App\Tests\Unit\Seo\SeoRegistry)
+ ✔ Die festen seiten decken sich mit der tabelle der spec
+ ✔ Sechzehn ausschluesse ohne doppelung
+ ✔ Die drei listen sind disjunkt
+ ✔ Keine verwaltungs profil oder schnittstellen route wird angeboten
+ ✔ Restaurantseiten tragen nur ihre nummer
+ ✔ Einordnung einzelner routen
+
+Seo Route Coverage (App\Tests\Integration\Seo\SeoRouteCoverage)
+ ✔ Jede oeffentliche route ist genau einer klasse zugeordnet
+ ✔ Blaetternde seiten stimmen mit den controllern ueberein
+ ✔ Jeder eingetragene name ist eine route
+
+Seo Url Builder (App\Tests\Integration\Seo\SeoUrlBuilder)
+ ✔ Absolute adressen mit sprachsegment
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Sortierung"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Filter"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite 2 mit Sortierung"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite 1"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite 0"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite abc"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "negative Seite"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite als Liste"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite mit Anhang"
+ ✔ Nur die seitenzahl ab zwei ueberlebt with data set "Seite 12"
+ ✔ Sprachverweise umfassen alle sprachen und die vorgabe
+ ✔ Sprachverweise behalten die seitenzahl
+ ✔ Anfrage ueber www und http aendert die adresse nicht
+
+Sitemap Controller (App\Tests\Functional\Seo\SitemapController)
+ ✔ Die sitemap antwortet als gueltiges xml
+ ✔ Jede adresse der sitemap antwortet mit 200
+ ✔ Abruf ueber www und http aendert die adressen nicht
+ ✔ Keine sitemap unter einem sprachpraefix
+ ✔ Speicherdauer und max age halten sechzig minuten ein
+
+Sitemap Generator (App\Tests\Integration\Seo\SitemapGenerator)
+ ✔ Einundzwanzig plus restaurants je sprache
+ ✔ Die sitemap besteht die schema pruefung
+ ✔ Die datei beginnt mit der xml deklaration
+ ✔ Jeder eintrag nennt alle sprachen und die vorgabe
+ ✔ Keine adresse traegt ein fragezeichen
+ ✔ Kein datum keine prioritaet keine haeufigkeit
+ ✔ Keine ausgeschlossene adresse kein token kein at
+ ✔ Ohne restaurants genau die festen seiten
+ ✔ Eine scheiternde abfrage wirft und speichert nichts
+ ✔ Gespeicherte fassung uebersteht einen datenbankausfall
+ ✔ Die fassung wird gespeichert und wiederverwendet
+
+Sitemap Sponsor (App\Tests\Integration\Seo\SitemapSponsor)
+ ✔ Ak 41 uebersicht in allen sprachen
+ ✔ Ak 41 aktive und ehemalige in allen sprachen
+ ✔ Ak 41 kuenftige und entfernte fehlen
+ ✔ Ak 23 ab dem beginn steht der sponsor drin
+
+OK (120 tests, 2805 assertions)

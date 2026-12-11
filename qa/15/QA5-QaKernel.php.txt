@@ -1,0 +1,44 @@
+<?php
+
+// QA 15 (2026-12-11, fünfte Prüfung, BF-234): Testkernel mit eigenem Cache/Log außerhalb des Repositorys.
+// QA15C_VARIANTE: arbeit (Arbeitsstand) | vorher (Linkzeile wie vor dem dritten Bau) | main (Vorlage von main).
+// Die Varianten legen nur einen Vorlagenpfad VOR das Projekt — im Repository wird nichts geändert.
+
+use Symfony\Component\Config\Loader\LoaderInterface;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+
+final class QaKernel extends App\Kernel
+{
+    private static function variante(): string
+    {
+        $v = (string) getenv('QA15C_VARIANTE');
+
+        return (1 === preg_match('/^[a-z0-9]+$/', $v) && is_dir('/tmp/qa15c/tpl-'.$v)) ? $v : 'arbeit';
+    }
+
+    public function getProjectDir(): string
+    {
+        return '/Users/michaelferreira/DEV/SaaS/endlech';
+    }
+
+    public function getCacheDir(): string
+    {
+        return '/tmp/qa15c/cache/'.self::variante().'/'.$this->environment;
+    }
+
+    public function getLogDir(): string
+    {
+        return '/tmp/qa15c/log/'.self::variante();
+    }
+
+    public function registerContainerConfiguration(LoaderInterface $loader): void
+    {
+        parent::registerContainerConfiguration($loader);
+        $variante = self::variante();
+        if ('arbeit' !== $variante) {
+            $loader->load(static function (ContainerBuilder $c) use ($variante): void {
+                $c->loadFromExtension('twig', ['paths' => ['/tmp/qa15c/tpl-'.$variante => null]]);
+            });
+        }
+    }
+}

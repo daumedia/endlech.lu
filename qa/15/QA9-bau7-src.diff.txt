@@ -1,0 +1,104 @@
+--- /tmp/qa15f/Sponsor.php.orig	2026-12-11 21:57:52
++++ src/Sponsor/Sponsor.php	2026-12-11 23:07:18
+@@ -23,6 +23,21 @@
+ final readonly class Sponsor
+ {
+     /**
++     * Zeichen ohne Glyphe (BF-238), als Inhalt einer Zeichenklasse: Steuerzeichen (`\p{Cc}`), Formatzeichen
++     * (`\p{Cf}` — Nullbreite, weiches Trennzeichen, Richtungsmarken, BOM, Tag-Zeichen), die übrigen
++     * Default_Ignorable_Code_Points aus Unicode — Grapheme-Joiner U+034F, Hangul-Füller U+115F, U+1160, U+3164, U+FFA0,
++     * Khmer-Vokale U+17B4/U+17B5, mongolische Variantenwähler U+180B–U+180F, Variantenwähler U+FE00–U+FE0F und
++     * U+E0100–U+E01EF samt der reservierten Stellen U+2065, U+FFF0–U+FFF8 und U+E0000–U+E0FFF — und das leere
++     * Braille-Muster U+2800.
++     *
++     * ⚠ **Ausgeschrieben statt `\p{DI}`:** Die Eigenschaft kennt PCRE2 erst ab 10.40; mit einer älteren Bibliothek
++     * scheiterte das Muster beim Übersetzen, `preg_match()` gäbe `false`, und jeder Text gälte als nicht leer.
++     * `SponsorRulesTest` gleicht die Liste mit ICU ab.
++     */
++    public const string GLYPHLESS = '\p{Cc}\p{Cf}\x{034F}\x{115F}\x{1160}\x{17B4}\x{17B5}\x{180B}-\x{180F}\x{2065}'
++        .'\x{2800}\x{3164}\x{FE00}-\x{FE0F}\x{FFA0}\x{FFF0}-\x{FFF8}\x{E0000}-\x{E0FFF}';
++
++    /**
+      * @param string              $slug        letzter Teil der Adresse, nur a–z, 0–9 und Bindestrich
+      * @param string              $name        Anzeigename, höchstens 80 Zeichen
+      * @param string              $logo        Dateiname unter `assets/images/sponsors/`, PNG oder WebP
+@@ -56,18 +71,30 @@
+ 
+     /**
+      * Ein Text ohne sichtbares Zeichen: nur Leerraum (`\s`), Trennzeichen wie geschütztes oder ideografisches
+-     * Leerzeichen (`\p{Z}`) und Formatzeichen wie die Nullbreite (`\p{Cf}`) — was `trim()` und Twigs `trim` nicht
+-     * kennen. Dieselbe Regel für die Absätze der Seite und die Leerprüfung in `SponsorRules` (BF-198, BF-237): Was die
+-     * Seite als leer behandelt, meldet der Prüflauf als leer.
++     * Leerzeichen (`\p{Z}`) und Zeichen ohne Glyphe (`GLYPHLESS`) — was `trim()` und Twigs `trim` nicht kennen.
++     * Dieselbe Regel für die Absätze der Seite, das Zitat (`hasQuote()`) und die Leerprüfung in `SponsorRules` (BF-198,
++     * BF-237, BF-238): Was die Seite als leer behandelt, meldet der Prüflauf als leer.
++     *
++     * Ungültiges UTF-8 gilt als nicht leer (das Muster passt dann nicht); `SponsorRules` meldet es eigens (BF-239).
+      */
+     public static function isBlank(string $text): bool
+     {
+-        return 1 === preg_match('/^[\s\p{Z}\p{Cf}]*$/u', $text);
++        return 1 === preg_match('/^[\s\p{Z}'.self::GLYPHLESS.']*$/u', $text);
+     }
+ 
+     /**
++     * Ob das Zitat auf der Seite steht: vereinbart und mit sichtbarem Text (AK-16, AK-20). Die Vorlage fragt hier statt
++     * Twigs Wahrheitswert, der ein Zitat „0“ verschluckte und eines aus geschütztem Leerzeichen als leeren Kasten zeigte
++     * (BF-238, H-32) — so sperrt die Seite einen leeren Kasten auch dann, wenn der Prüflauf übersprungen wurde.
++     */
++    public function hasQuote(): bool
++    {
++        return null !== $this->quote && !self::isBlank($this->quote);
++    }
++
++    /**
+      * Die Kurzbeschreibung als Absätze: je Zeile einer, Leerzeilen fallen weg (EC-13, BF-198) — auch solche aus
+-     * geschütztem Leerzeichen, Geviertleerzeichen oder Formatzeichen (`isBlank()`).
++     * geschütztem Leerzeichen, Geviertleerzeichen oder Zeichen ohne Glyphe (`isBlank()`).
+      *
+      * @return list<string> leer, wenn keine Beschreibung vereinbart ist oder sie nur aus Leerraum besteht
+      */
+--- /tmp/qa15f/SponsorRules.php.orig	2026-12-11 21:57:52
++++ src/Sponsor/SponsorRules.php	2026-12-11 23:06:14
+@@ -38,11 +38,13 @@
+     private const string AMOUNT_PATTERN = '/€|(?<!\p{L})(?:[tkm]?eur(?:os?)?|euro-?cents?)(?!\p{L})/iu';
+ 
+     /**
+-     * Unsichtbare Zeichen, die „Eu­ro“ für die Regel trennen: alle Formatzeichen (`\p{Cf}` — weiches Trennzeichen,
+-     * Breite-null-Zeichen, Richtungsmarken und -steuerung, unsichtbare Operatoren), dazu der Grapheme-Joiner und
+-     * die Variantenwähler. Breite Formen („ＥＵＲ“) bildet danach NFKC auf gewöhnliche Buchstaben ab.
++     * Unsichtbare Zeichen, die „Eu­ro“ für die Regel trennen: dieselbe Menge, die `Sponsor::isBlank()` als „ohne
++     * Glyphe“ kennt (`Sponsor::GLYPHLESS` — Formatzeichen wie weiches Trennzeichen und Nullbreite, Steuerzeichen,
++     * Grapheme-Joiner, Variantenwähler, Hangul-Füller …, BF-238), **ohne Leerraum**: Ein Zeilenumbruch trennt Wörter,
++     * fiele er weg, wäre aus „le⏎EUR“ das erlaubte „leEUR“ geworden. Breite Formen („ＥＵＲ“) bildet danach NFKC auf
++     * gewöhnliche Buchstaben ab.
+      */
+-    private const string INVISIBLE_PATTERN = '/[\p{Cf}\x{034F}\x{FE00}-\x{FE0F}]/u';
++    private const string INVISIBLE_PATTERN = '/(?!\s)['.Sponsor::GLYPHLESS.']/u';
+ 
+     /**
+      * @param list<Sponsor> $sponsors
+@@ -74,8 +76,11 @@
+             }
+ 
+             // BF-237: leer heißt „nichts Sichtbares“ — `trim()` ließe einen Namen aus geschütztem Leerzeichen durch.
++            // BF-239: ungültiges UTF-8 zuerst, wie bei der Kurzbeschreibung — die Seite zeigte an seiner Stelle „�“.
+             $name = trim($sponsor->name);
+-            if (Sponsor::isBlank($sponsor->name)) {
++            if (!mb_check_encoding($sponsor->name, 'UTF-8')) {
++                $violations[] = $who.': Name ist kein gültiges UTF-8.';
++            } elseif (Sponsor::isBlank($sponsor->name)) {
+                 $violations[] = $who.': Name fehlt.';
+             } elseif (mb_strlen($name) > self::NAME_MAX) {
+                 $violations[] = \sprintf('%s: Name %d Zeichen, erlaubt %d.', $who, mb_strlen($name), self::NAME_MAX);
+@@ -95,7 +100,9 @@
+ 
+             if (null !== $sponsor->quote) {
+                 $length = mb_strlen(trim($sponsor->quote));
+-                if (Sponsor::isBlank($sponsor->quote)) {
++                if (!mb_check_encoding($sponsor->quote, 'UTF-8')) {
++                    $violations[] = $who.': Zitat ist kein gültiges UTF-8.';
++                } elseif (Sponsor::isBlank($sponsor->quote)) {
+                     $violations[] = $who.': Zitat ist leer — dann ganz weglassen (AK-20).';
+                 } elseif ($length > self::QUOTE_MAX) {
+                     $violations[] = \sprintf('%s: Zitat %d Zeichen, erlaubt %d (AK-19).', $who, $length, self::QUOTE_MAX);

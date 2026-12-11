@@ -1,0 +1,5 @@
+lb Absatz Zweite Zeile: 1 | Absatz mit Langwort: 1 | <br> im main: 0 | <Söhne> roh: False | &lt;Söhne&gt;: 8 | <script im main: 0
+de Absatz Zweite Zeile: 1 | Absatz mit Langwort: 1 | <br> im main: 0 | <Söhne> roh: False | &lt;Söhne&gt;: 8 | <script im main: 0
+fr Absatz Zweite Zeile: 1 | Absatz mit Langwort: 1 | <br> im main: 0 | <Söhne> roh: False | &lt;Söhne&gt;: 8 | <script im main: 0
+en Absatz Zweite Zeile: 1 | Absatz mit Langwort: 1 | <br> im main: 0 | <Söhne> roh: False | &lt;Söhne&gt;: 8 | <script im main: 0
+pt Absatz Zweite Zeile: 1 | Absatz mit Langwort: 1 | <br> im main: 0 | <Söhne> roh: False | &lt;Söhne&gt;: 8 | <script im main: 0

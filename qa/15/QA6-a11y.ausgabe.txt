@@ -1,0 +1,7 @@
+# QA 15, sechste Prüfung: axe-core 4.13.0 auf <main>, WCAG 2.x A/AA, 320 und 1280 px; Tab-Folge der Linkzeile
+axe-Läufe: 50, Verstöße gesamt: 0
+Tab-Folge lb/grund@320 ab „Wofür das Geld“-Link: Websäit vun Grundstücksv → Instagram → Facebook → LinkedIn → Sponsor ginn → → All Sponsoren
+Tab-Folge de/grund@320 ab „Wofür das Geld“-Link: Website von Grundstücksv → Instagram → Facebook → LinkedIn → Sponsor werden → → Alle Sponsoren
+Tab-Folge fr/grund@320 ab „Wofür das Geld“-Link: Site web de Grundstücksv → Instagram → Facebook → LinkedIn → Devenir sponsor → → Tous les sponsors
+Tab-Folge en/grund@320 ab „Wofür das Geld“-Link: Website of Grundstücksve → Instagram → Facebook → LinkedIn → Become a sponsor → → All sponsors
+Tab-Folge pt/grund@320 ab „Wofür das Geld“-Link: Website de Grundstücksve → Instagram → Facebook → LinkedIn → Tornar-se patrocinador → → Todos os patrocinadores

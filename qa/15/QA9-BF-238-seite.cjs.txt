@@ -1,0 +1,86 @@
+// QA 15, neunte Prüfung (Wiederholung aus der achten) (2026-12-11) — BF-238 (Rest aus BF-237): Wie sieht die Seite aus, wenn Name, Zitat und Beschreibung nur aus
+// Zeichen bestehen, die die Leerprüfung nicht kennt? NICHT im Repository; als Nachweis kopiert nach qa/15/QA9-BF-238-seite.cjs.txt.
+// Gegen den eigenen Server 127.0.0.1:8211, Satz „rest“ (siehe qa/15/QA8-router.php.txt). „Tinte“ = Pixel, die Chromium für
+// den vom Sponsor gelieferten Text in der berechneten Schrift der Stelle zeichnet (Canvas, gleiche Schriftauswahl).
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8211';
+const z = [];
+
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const ctx = await b.newContext({ viewport: { width: 375, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'rest', url: BASIS }]);
+  const page = await ctx.newPage();
+  const tinte = (sel, text) => page.evaluate(([sel, text]) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    const c = new OffscreenCanvas(2000, 200);
+    const g = c.getContext('2d');
+    g.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    g.textBaseline = 'top';
+    g.fillStyle = '#000';
+    g.fillText(text, 10, 10);
+    const d = g.getImageData(0, 0, 2000, 200).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+    return { pixel: n, breite: Math.round(g.measureText(text).width) };
+  }, [sel, text]);
+
+  const faelle = [
+    ['hangul', 'ㅤㅤㅤ', 'ㅤ', 'U+3164 Hangul-Füller'],
+    ['braille', 'Braille S.A.', '⠀⠀', 'U+2800 leeres Braille-Muster'],
+    ['cgj', 'CGJ S.A.', '͏', 'U+034F Grapheme-Joiner'],
+    ['vs', 'VS S.A.', '️', 'U+FE0F Variantenwähler'],
+    ['halbbreit', 'Halbbreit S.A.', 'ﾠ', 'U+FFA0 halbbreiter Hangul-Füller'],
+    ['khmer', 'Khmer S.A.', '឴', 'U+17B4 Khmer-Vokal'],
+    ['nbsp', 'NBSP S.A.', ' ', 'U+00A0 (Klasse aus BF-237, Prüflauf rot)'],
+  ];
+  for (const [slug, name, zeichen, was] of faelle) {
+    await page.goto(`${BASIS}/de/sponsoren/${slug}`, { waitUntil: 'load' });
+    const t1 = await tinte('h1', name);
+    const tq = await tinte('blockquote p', zeichen);
+    const kontrolle = await tinte('blockquote p', 'Wir sind dabei.');
+    const ueber = await page.evaluate(() => {
+      const h = [...document.querySelectorAll('main h2')].find((e) => e.textContent.startsWith('Über'));
+      if (!h) return null;
+      const ps = [...h.parentElement.querySelectorAll('p')];
+      return { titel: h.textContent, absaetze: ps.length, text: ps.map((p) => [...p.textContent].map((c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ')) };
+    });
+    const zitatKasten = await page.evaluate(() => {
+      const f = document.querySelector('main figure');
+      if (!f) return null;
+      const r = f.getBoundingClientRect();
+      return { hoehe: Math.round(r.height), breite: Math.round(r.width), text: f.querySelector('blockquote').textContent.trim() };
+    });
+    z.push(`${was} (/de/sponsoren/${slug}):`);
+    z.push(`  h1 „${name}“: Tinte ${t1 ? t1.pixel : '–'} px${name.startsWith('ㅤ') ? ' (Name nur aus dem Zeichen)' : ' (lesbarer Name, Kontrolle)'}`);
+    z.push(`  Zitatkasten: ${zitatKasten ? `${zitatKasten.breite}×${zitatKasten.hoehe} px, Inhalt „${zitatKasten.text}“, Tinte des Zitats ${tq.pixel} px (Kontrolle „Wir sind dabei.“: ${kontrolle.pixel} px)` : 'fehlt'}`);
+    z.push(`  Abschnitt „Über …“: ${ueber ? `da, ${ueber.absaetze} Absatz mit ${ueber.text.join(' | ')}` : 'fehlt'}`);
+    if (slug === 'hangul' || slug === 'cgj') {
+      await page.locator('main').screenshot({ path: `/tmp/qa15g/bilder/QA9-BF-238-${slug}-de-375px.png` });
+    }
+  }
+
+  // Footer und Übersicht: Wie heißt der Link des Sponsors mit dem Hangul-Namen im Barrierebaum?
+  await page.goto(`${BASIS}/de/sponsoren`, { waitUntil: 'load' });
+  const cdp = await ctx.newCDPSession(page);
+  const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+  const links = nodes.filter((n) => n.role && n.role.value === 'link');
+  const zuHangul = await page.evaluate(() => [...document.querySelectorAll('a[href$="/sponsoren/hangul"]')].map((a) => ({
+    ort: a.closest('footer') ? 'Footer' : 'Übersicht', text: a.textContent.trim(), img: a.querySelector('img') ? a.querySelector('img').alt : null,
+  })));
+  const namen = links.filter((n) => (n.name && n.name.value || '').includes('ㅤ'))
+    .map((n) => JSON.stringify(n.name.value) + ' → ' + [...n.name.value].map((c) => 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' '));
+  z.push('');
+  z.push(`/de/sponsoren: Links auf /sponsoren/hangul: ${JSON.stringify(zuHangul)}`);
+  z.push(`  Linknamen im Barrierebaum mit U+3164: ${namen.length ? namen.join(' ; ') : 'keine'}`);
+  await page.locator('main').screenshot({ path: '/tmp/qa15g/bilder/QA9-BF-238-uebersicht-de-375px.png' });
+  await b.close();
+  fs.writeFileSync('/tmp/qa15g/rest.ausgabe.txt', z.join('\n') + '\n');
+  console.log(z.join('\n'));
+})();

@@ -1,0 +1,33 @@
+// QA 15, neunte Prüfung — Breite, die Chromium für jedes Zeichen aus Sponsor::GLYPHLESS (ohne Leerraum) in der Schrift der
+// Kurzbeschreibung setzt (zwischen zwei Buchstaben, Range über dem Textknoten). NICHT im Repository; Nachweis qa/15/QA9-glyphless-breite.*
+'use strict';
+const path = require('path'); const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8211';
+const liste = JSON.parse(fs.readFileSync('/tmp/qa15g/glyphless-liste.json', 'utf8'));
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const ctx = await b.newContext({ viewport: { width: 375, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'betrag', url: BASIS }]);
+  const page = await ctx.newPage();
+  await page.goto(`${BASIS}/de/sponsoren/kontrolle`, { waitUntil: 'networkidle' });
+  const r = await page.evaluate((liste) => {
+    // Breite = Differenz der Spannenbreite „fünfzig<X>Euro“ − „fünfzigEuro“ (Cluster mit dem Vorgänger zählen so richtig mit)
+    const p = document.querySelector('main section div.space-y-3 > p');
+    const span = document.createElement('span'); span.style.whiteSpace = 'pre';
+    p.replaceChildren(span);
+    const breite = (text) => { span.textContent = text; return span.getBoundingClientRect().width; };
+    const basis = breite('fünfzigEuro');
+    const aus = [];
+    for (const cp of liste) {
+      const w = breite('fünfzig' + String.fromCodePoint(cp) + 'Euro') - basis;
+      if (Math.abs(w) > 0.5) aus.push([cp, Math.round(w * 100) / 100]);
+    }
+    return { breit: aus, leerzeichen: Math.round((breite('fünfzig Euro') - basis) * 100) / 100 };
+  }, liste);
+  console.log(`Geprüft: ${liste.length} Zeichen aus GLYPHLESS ohne \\s (Tag-Bereich in Stichproben), Schrift Inter 16 px, Leerzeichen ${r.leerzeichen} px`);
+  console.log(`Mit Vorschub > 0,5 px gesetzt (Breite „fünfzig<X>Euro“ minus „fünfzigEuro“): ${r.breit.length}`);
+  for (const [cp, w] of r.breit) console.log(`  U+${cp.toString(16).toUpperCase().padStart(4, '0')}  ${w} px`);
+  await b.close();
+})();

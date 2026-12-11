@@ -1,0 +1,10 @@
+Leerzeichen                            Regel meldet: Sponsor `probe`: Kurzbeschreibung in `de` ist leer.          Absätze auf /de: 0, auf /fr: 1
+NBSP (U+00A0)                          Regel meldet: — nichts —                                               Absätze auf /de: 0, auf /fr: 1
+schmales NBSP (U+202F)                 Regel meldet: — nichts —                                               Absätze auf /de: 0, auf /fr: 1
+Nullbreite (U+200B)                    Regel meldet: — nichts —                                               Absätze auf /de: 0, auf /fr: 1
+NBSP + Zeilenumbruch                   Regel meldet: — nichts —                                               Absätze auf /de: 0, auf /fr: 1
+Ideografisches Leerzeichen (U+3000)    Regel meldet: — nichts —                                               Absätze auf /de: 0, auf /fr: 1
+
+Name und Zitat:
+NBSP (U+00A0)          Name nur daraus → — nichts — | Zitat nur daraus → — nichts —
+Nullbreite (U+200B)    Name nur daraus → — nichts — | Zitat nur daraus → — nichts —

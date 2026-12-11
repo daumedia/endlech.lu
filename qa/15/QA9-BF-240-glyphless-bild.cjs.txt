@@ -1,0 +1,20 @@
+// QA 15, neunte Prüfung — Bilder: wie zeigt Chromium „ab fünfzig<X>Euro“ für ausgewählte Zeichen ohne Glyphe? NICHT im Repository.
+'use strict';
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8211';
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const ctx = await b.newContext({ viewport: { width: 375, height: 900 }, deviceScaleFactor: 2 });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'betrag', url: BASIS }]);
+  const page = await ctx.newPage();
+  await page.goto(`${BASIS}/de/sponsoren/kontrolle`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => {
+    const p = document.querySelector('main section div.space-y-3');
+    const z = [['Leerzeichen (Kontrolle)', 0x20], ['U+2800', 0x2800], ['U+3164', 0x3164], ['U+FFA0', 0xFFA0], ['U+0007 BEL', 0x07], ['U+0081', 0x81], ['U+180E', 0x180E], ['U+17B4', 0x17B4], ['ohne (Kontrolle)', null]];
+    p.replaceChildren(...z.map(([n, cp]) => { const e = document.createElement('p'); e.textContent = `${n}: ab fünfzig${cp === null ? '' : String.fromCodePoint(cp)}Euro`; return e; }));
+  });
+  await page.locator('main section div.space-y-3').first().screenshot({ path: '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/QA9-BF-240-zeichen-ohne-glyphe-de-375px.png' });
+  await b.close();
+})();

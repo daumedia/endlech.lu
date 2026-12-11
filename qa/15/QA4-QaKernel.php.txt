@@ -1,0 +1,18 @@
+<?php
+// QA 15 (2026-12-11, vierte Prüfung): Testkernel mit eigenem Cache/Log und zusätzlichen Logos aus /tmp.
+use Symfony\Component\Config\Loader\LoaderInterface;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+
+final class QaKernel extends App\Kernel
+{
+    public function getProjectDir(): string { return '/Users/michaelferreira/DEV/SaaS/endlech'; }
+    public function getCacheDir(): string { return '/tmp/qa15b/cache/'.$this->environment; }
+    public function getLogDir(): string { return '/tmp/qa15b/log'; }
+    public function registerContainerConfiguration(LoaderInterface $loader): void
+    {
+        parent::registerContainerConfiguration($loader);
+        $loader->load(static function (ContainerBuilder $c): void {
+            $c->loadFromExtension('framework', ['asset_mapper' => ['paths' => ['/tmp/qa15b/logos/' => 'images/sponsors']]]);
+        });
+    }
+}

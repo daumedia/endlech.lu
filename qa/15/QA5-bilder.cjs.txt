@@ -1,0 +1,37 @@
+// QA 15, fünfte Prüfung: Bilder der Linkzeile (Arbeitsstand gegen Stand vor dem dritten Bau)
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const ZIEL = '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/';
+const faelle = [
+  // [port, pfad, breite, datei, fokus]
+  [8171, '/de/sponsoren/wp', 320, 'QA5-BF-234-linkzeile-wp-320px.png', false],
+  [8172, '/de/sponsoren/wp', 320, 'QA5-BF-234-linkzeile-wp-320px-vorher.png', false],
+  [8171, '/de/sponsoren/steuer', 320, 'QA5-H-23-steuer-320px.png', false],
+  [8172, '/de/sponsoren/steuer', 320, 'QA5-H-23-steuer-320px-vorher.png', false],
+  [8171, '/fr/sponsoren/grund', 320, 'QA5-BF-234-linkzeile-grund-fr-320px-fokus.png', true],
+  [8171, '/de/sponsoren/w80', 640, 'QA5-BF-234-linkzeile-80-zeichen-640px.png', false],
+  [8172, '/de/sponsoren/w80', 640, 'QA5-BF-234-linkzeile-80-zeichen-640px-vorher.png', false],
+  [8171, '/de/sponsoren/wwww', 320, 'QA5-BF-234-linkzeile-80xW-320px.png', false],
+  [8171, '/pt/sponsoren/rollstuhl', 1280, 'QA5-BF-234-linkzeile-rollstuhl-pt-1280px.png', false],
+  [8171, '/en/sponsoren/nur-profil', 320, 'QA5-EC-14-nur-profil-320px.png', false],
+];
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  for (const [port, pfad, w, datei, fokus] of faelle) {
+    const c = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2 });
+    await c.addCookies([{ name: 'cookie_consent', value: 'declined', domain: '127.0.0.1', path: '/' }, { name: 'qa_satz', value: 'qa5', domain: '127.0.0.1', path: '/' }]);
+    const p = await c.newPage();
+    await p.goto(`http://127.0.0.1:${port}${pfad}`, { waitUntil: 'load' });
+    if (fokus) await p.focus('main a[rel~="sponsored"]');
+    const box = await p.evaluate(() => {
+      const ul = document.querySelector('main a[rel~="sponsored"]').closest('ul');
+      const r = ul.getBoundingClientRect();
+      return { y: r.top + window.scrollY, h: r.height, sw: document.documentElement.scrollWidth };
+    });
+    await p.screenshot({ path: ZIEL + datei, fullPage: true, clip: { x: 0, y: Math.max(0, box.y - 24), width: Math.max(w, box.sw), height: box.h + 48 } });
+    console.log(datei, `scrollWidth ${box.sw} bei ${w}`);
+    await c.close();
+  }
+  await b.close();
+})();

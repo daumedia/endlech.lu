@@ -1,0 +1,149 @@
+// QA 15, fünfte Prüfung (BF-234): Überlauf, Linkzeile, Kacheln und fremde Aufrufe je Seite × Breite × Sprache.
+// Aufruf: NODE_GLOBAL=/opt/homebrew/lib/node_modules node messung.cjs <basis-url> <ausgabe.json> [nur-sponsorenseiten]
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const BASE = process.argv[2];
+const OUT = process.argv[3];
+const NUR_SHOW = process.argv[4] === 'show';
+const LANGS = ['lb', 'de', 'fr', 'en', 'pt'];
+const WIDTHS = [320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280];
+const AKTIV = ['acme', 'steuer', 'wp', 'grund', 'rollstuhl', 'ecole', 'zeichen', 'w40', 'w60', 'w80', 'wwww', 'asso', 'lux', 'nur-profil', 'nackt'];
+const EHEM = ['ehem-lang', 'ehem-80'];
+
+function seiten(l) {
+    const s = [...AKTIV, ...EHEM].map((slug) => `/${l}/sponsoren/${slug}`);
+    if (NUR_SHOW) return s;
+    return [...s, `/${l}/sponsoren`, `/${l}/organisationen/unternehmen`, `/${l}/legal`, `/${l}/presse`, `/${l}/open`, `/${l}/`];
+}
+
+function messen() {
+    const de = document.documentElement;
+    const cw = de.clientWidth;
+    const out = { cw, sw: de.scrollWidth, over: de.scrollWidth - cw, offenders: [], knoepfe: [], kacheln: [] };
+    const bereich = (el) => (el.closest('header') ? 'kopf' : el.closest('footer') ? 'footer' : el.closest('main') ? 'main' : 'sonst');
+    const beschreibe = (el) => `${el.tagName.toLowerCase()}.${(el.getAttribute('class') || '').trim().split(/\s+/).slice(0, 4).join('.')} „${(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40)}“`;
+    for (const el of document.body.querySelectorAll('*')) {
+        const r = el.getBoundingClientRect();
+        if (r.width <= 1 || r.height <= 1) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (r.right > cw + 0.5 || r.left < -0.5) {
+            out.offenders.push({ wo: bereich(el), el: beschreibe(el), right: Math.round(r.right), left: Math.round(r.left) });
+        }
+    }
+    out.offenders.sort((a, b) => b.right - a.right);
+    out.offenders = out.offenders.slice(0, 4);
+
+    // Linkzeile der Sponsorenseite: jeder Knopf mit rel=sponsored
+    for (const a of document.querySelectorAll('main a[rel~="sponsored"]')) {
+        const ul = a.closest('ul');
+        const ra = a.getBoundingClientRect();
+        const ru = ul ? ul.getBoundingClientRect() : ra;
+        const cs = getComputedStyle(a);
+        const bw = parseFloat(cs.borderLeftWidth);
+        const textEl = a.querySelector('span.min-w-0') || a;
+        // Textzeilen (ohne den Pfeil)
+        const range = document.createRange();
+        const textKnoten = [...textEl.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim() !== '');
+        const zeilen = [];
+        for (const t of textKnoten) {
+            range.selectNodeContents(t);
+            for (const z of range.getClientRects()) if (z.width > 0) zeilen.push(z);
+        }
+        const fs = parseFloat(getComputedStyle(textEl).fontSize);
+        const lh = parseFloat(getComputedStyle(textEl).lineHeight) || fs * 1.5;
+        // Rahmenkollision: Ecken der Glyphenbox gegen die abgerundete Innenkante
+        const R = Math.min(parseFloat(cs.borderTopLeftRadius), ra.height / 2, ra.width / 2) - bw;
+        const L = ra.left + bw, T = ra.top + bw, Rt = ra.right - bw, B = ra.bottom - bw;
+        let eindringen = 0;
+        let textUeber = 0;
+        for (const z of zeilen) {
+            const inset = Math.max(0, (lh - fs) / 2);
+            const pts = [[z.left, z.top + inset], [z.right, z.top + inset], [z.left, z.bottom - inset], [z.right, z.bottom - inset]];
+            for (const [x, y] of pts) {
+                textUeber = Math.max(textUeber, x - Rt, L - x);
+                const cx = x < L + R ? L + R : x > Rt - R ? Rt - R : null;
+                const cy = y < T + R ? T + R : y > B - R ? B - R : null;
+                if (cx !== null && cy !== null) {
+                    const d = Math.hypot(x - cx, y - cy) - R;
+                    if (d > eindringen) eindringen = d;
+                }
+            }
+        }
+        // Wortbrüche im Text: Wort über mehrere Zeilen, obwohl es in die verfügbare Breite passte?
+        const brueche = [];
+        const ctx = document.createElement('canvas').getContext('2d');
+        const tcs = getComputedStyle(textEl);
+        ctx.font = `${tcs.fontWeight} ${tcs.fontSize} ${tcs.fontFamily}`;
+        const pfeil = a.querySelector('span[aria-hidden="true"]');
+        const pfeilB = pfeil ? pfeil.getBoundingClientRect().width + parseFloat(cs.columnGap || cs.gap || 0) : 0;
+        const verfuegbar = ru.width - 2 * bw - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - pfeilB;
+        for (const t of textKnoten) {
+            const re = /\S+/g;
+            let m;
+            while ((m = re.exec(t.textContent))) {
+                range.setStart(t, m.index);
+                range.setEnd(t, m.index + m[0].length);
+                const n = [...range.getClientRects()].filter((z) => z.width > 0).length;
+                if (n > 1) {
+                    const natur = ctx.measureText(m[0]).width;
+                    brueche.push({ wort: m[0].slice(0, 30), natur: Math.round(natur), verfuegbar: Math.round(verfuegbar), unnoetig: natur <= verfuegbar - 1 });
+                }
+            }
+        }
+        out.knoepfe.push({
+            text: (a.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 50),
+            aria: a.getAttribute('aria-label'),
+            w: Math.round(ra.width), h: Math.round(ra.height),
+            ueberUl: Math.round(Math.max(ra.right - ru.right, ru.left - ra.left)),
+            ueberViewport: Math.round(ra.right - cw),
+            zeilen: zeilen.length,
+            textUeber: Math.round(textUeber * 10) / 10,
+            eindringen: Math.round(eindringen * 10) / 10,
+            brueche,
+            pfeilNeben: pfeil ? Math.round(pfeil.getBoundingClientRect().left - Math.max(...zeilen.map((z) => z.right), 0)) : null,
+        });
+    }
+    // Logokacheln
+    for (const img of document.querySelectorAll('img[src*="/sponsors/"]')) {
+        const k = img.parentElement.getBoundingClientRect();
+        out.kacheln.push(`${Math.round(k.width)}x${Math.round(k.height)}@${bereich(img)}`);
+    }
+    return out;
+}
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: EXE });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const host = new URL(BASE).hostname;
+    await ctx.addCookies([
+        { name: 'cookie_consent', value: 'declined', domain: host, path: '/' },
+        { name: 'qa_satz', value: 'qa5', domain: host, path: '/' },
+    ]);
+    const page = await ctx.newPage();
+    const fremd = new Set();
+    page.on('request', (r) => {
+        const h = new URL(r.url()).hostname;
+        if (h !== host) fremd.add(r.url());
+    });
+    const ergebnisse = [];
+    for (const l of LANGS) {
+        for (const p of seiten(l)) {
+            await page.setViewportSize({ width: 1280, height: 900 });
+            const resp = await page.goto(BASE + p, { waitUntil: 'load' });
+            const status = resp.status();
+            for (const w of WIDTHS) {
+                await page.setViewportSize({ width: w, height: 900 });
+                await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+                const m = await page.evaluate(messen);
+                ergebnisse.push({ l, p, w, status, ...m });
+            }
+        }
+        process.stderr.write(`${l} fertig\n`);
+    }
+    fs.writeFileSync(OUT, JSON.stringify({ basis: BASE, fremd: [...fremd], ergebnisse }, null, 0));
+    await browser.close();
+})();

@@ -1,0 +1,2 @@
+OK, but some tests were skipped!
+Tests: 52, Assertions: 64, Skipped: 40.

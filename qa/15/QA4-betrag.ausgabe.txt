@@ -1,0 +1,41 @@
+Muster neu: /€|(?<!\p{L})(?:[tkm]?eur(?:os?)?|euro-?cents?)(?!\p{L})/iu
+
+Fall | altes Muster | Prüflauf jetzt
+"Wir haben 50 TEUR in Rampen investiert." | nein  | gemeldet
+"Ein Beitrag von 20 kEUR."               | nein  | gemeldet
+"Umsatz 2 MEUR."                         | nein  | gemeldet
+"Je Gast 99 Eurocent."                   | nein  | gemeldet
+"50 TEuro"                               | nein  | gemeldet
+"20 kEuro"                               | nein  | gemeldet
+"50TEUR"                                 | nein  | gemeldet
+"(5 TEUR)"                               | nein  | gemeldet
+"5 T-EUR"                                | ja    | gemeldet
+"Euro-Cent"                              | ja    | gemeldet
+"Eurocents"                              | nein  | gemeldet
+"99 Euro­cent"                          | ja    | gemeldet
+"ＴＥＵＲ 5"                         | nein  | gemeldet
+"5 Mio. EUR"                             | ja    | gemeldet
+"5 Tsd. €"                             | ja    | gemeldet
+"EUR50"                                  | ja    | gemeldet
+"5 MioEUR"                               | nein  | erlaubt
+"5 TsdEUR"                               | nein  | erlaubt
+"99 cêntimos"                           | nein  | erlaubt
+"99 centimes"                            | nein  | erlaubt
+"99 Cent"                                | nein  | erlaubt
+"Eurobeitrag von 500"                    | nein  | erlaubt
+"Teuro"                                  | nein  | gemeldet
+"auteur"                                 | nein  | erlaubt
+"secteur"                                | nein  | erlaubt
+"moteur"                                 | nein  | erlaubt
+"lecteur"                                | nein  | erlaubt
+"meurtre"                                | nein  | erlaubt
+"Keurig"                                 | nein  | erlaubt
+"Steuer"                                 | nein  | erlaubt
+"teuer"                                  | nein  | erlaubt
+"Meurer"                                 | nein  | erlaubt
+"Europa"                                 | nein  | erlaubt
+"heure"                                  | nein  | erlaubt
+"leur"                                   | nein  | erlaubt
+"Eure"                                   | nein  | erlaubt
+"Euroschlüssel"                         | nein  | erlaubt
+"Neuer Kurs"                             | nein  | erlaubt

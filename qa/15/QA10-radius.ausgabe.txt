@@ -1,0 +1,18 @@
+Seitenaufrufe: 160 (320/375/768/1280 px × lb/de/fr/en/pt × 8 Seiten)
+Elemente mit Eckradius, Fläche oder Rahmen und Text: 3020; davon mit Schrift in der Rundung: 0
+
+Linkzeile der Sponsorenseiten (Website und Profile): 140 Knöpfe; Klassen rounded-3xl: 140
+  Zeilen/Höhe/genutzter Radius: 3 Z h68 r24: 7 · 1 Z h48 r24: 133
+  einzeilig: 133, davon 48 px hoch mit 24 px Radius: 133
+
+rounded-full mit Text: 780 Elemente; einzeilig 767, mehrzeilig 13; Kollision 0
+  lb /presse a „Presspak eroflueden (ZIP · 1,0 MB)“: 320px 2 Z 288×48 r24 Kollision 0
+  de /presse a „Presse-Paket herunterladen (ZIP · 1,0 MB)“: 320px 2 Z 288×48 r24 Kollision 0; 375px 2 Z 343×48 r24 Kollision 0
+  fr /presse a „Télécharger le kit de presse (ZIP · 1,0 MB)“: 320px 2 Z 288×48 r24 Kollision 0; 375px 2 Z 343×48 r24 Kollision 0
+  fr /open a „⬇ Télécharger le jeu de données“: 320px 3 Z 288×72 r36 Kollision 0
+  en /organisationen/unternehmen a „Enquire about working together“: 320px 2 Z 288×72 r36 Kollision 0
+  en /presse a „Download press kit (ZIP · 1.0 MB)“: 320px 2 Z 288×48 r24 Kollision 0
+  pt /presse p „Para imprensa e meios de comunicação“: 320px 2 Z 288×52 r26 Kollision 0
+  pt /presse a „Transferir o kit de imprensa (ZIP · 1,0 MB)“: 320px 2 Z 288×48 r24 Kollision 0; 375px 2 Z 343×48 r24 Kollision 0
+  pt /open a „⬇ Transferir conjunto de dados“: 320px 3 Z 288×72 r36 Kollision 0
+  pt /open a „⬇ Conjunto de dados em JSON“: 320px 3 Z 288×74 r37 Kollision 0

@@ -1,0 +1,13 @@
+Seitenüberlauf (px) / Höhe des Website-Knopfs (px), Sprache de
+steuerberatung-muller  arbeitsstand 320:0/h92  375:0/h92  414:0/h68  640:0/h48  700:0/h48  768:0/h48  1280:0/h48
+steuerberatung-muller  vorschlag    320:0/h92  375:0/h92  414:0/h68  640:0/h48  700:0/h48  768:0/h48  1280:0/h48
+wpg-hoffmann           arbeitsstand 320:+23/h92  375:0/h92  414:0/h92  640:0/h68  700:0/h48  768:0/h48  1280:0/h48
+wpg-hoffmann           vorschlag    320:0/h116  375:0/h92  414:0/h92  640:0/h68  700:0/h48  768:0/h48  1280:0/h48
+grundstueck            arbeitsstand 320:+21/h116  375:0/h116  414:0/h92  640:0/h68  700:0/h68  768:0/h68  1280:0/h68
+grundstueck            vorschlag    320:0/h140  375:0/h116  414:0/h92  640:0/h68  700:0/h68  768:0/h68  1280:0/h68
+rindfleisch            arbeitsstand 320:+351/h92  375:+296/h92  414:+257/h92  640:+31/h92  700:0/h92  768:0/h68  1280:0/h68
+rindfleisch            vorschlag    320:0/h116  375:0/h116  414:0/h116  640:0/h92  700:0/h92  768:0/h68  1280:0/h68
+kfz                    arbeitsstand 320:+422/h68  375:+367/h68  414:+328/h68  640:+102/h68  700:+42/h68  768:0/h68  1280:0/h68
+kfz                    vorschlag    320:0/h140  375:0/h116  414:0/h116  640:0/h92  700:0/h92  768:0/h68  1280:0/h68
+acme                   arbeitsstand 320:0/h48  375:0/h48  414:0/h48  640:0/h48  700:0/h48  768:0/h48  1280:0/h48
+acme                   vorschlag    320:0/h48  375:0/h48  414:0/h48  640:0/h48  700:0/h48  768:0/h48  1280:0/h48

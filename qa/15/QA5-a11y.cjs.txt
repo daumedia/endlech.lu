@@ -1,0 +1,41 @@
+// QA 15, fünfte Prüfung: Zugänglichkeitsname, Tab-Reihenfolge, Textabstände (WCAG 1.4.12) und axe auf der Sponsorenseite
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const AXE = fs.readFileSync(path.join(process.env.NODE_GLOBAL, 'axe-core/axe.min.js'), 'utf8');
+const ABSTAND = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  for (const port of [8171, 8172]) {
+    console.log(`=== Port ${port} (${port === 8171 ? 'Arbeitsstand' : 'Stand vor dem dritten Bau'})`);
+    for (const l of ['lb', 'de', 'fr', 'en', 'pt']) {
+      for (const slug of ['wp', 'grund', 'asso']) {
+        const c = await b.newContext({ viewport: { width: 320, height: 900 } });
+        await c.addCookies([{ name: 'cookie_consent', value: 'declined', domain: '127.0.0.1', path: '/' }, { name: 'qa_satz', value: 'qa5', domain: '127.0.0.1', path: '/' }]);
+        const p = await c.newPage();
+        await p.goto(`http://127.0.0.1:${port}/${l}/sponsoren/${slug}`, { waitUntil: 'load' });
+        // Zugänglicher Name des Website-Links (Accessibility-Baum)
+        const snap = await p.locator('main ul').first().ariaSnapshot();
+        const name = (snap.match(/- link "([^"]+)"/) || [])[1];
+        // Tab-Reihenfolge innerhalb der Linkzeile
+        await p.focus('main a[rel~="sponsored"]');
+        const folge = [];
+        for (let i = 0; i < 4; i++) {
+          folge.push(await p.evaluate(() => document.activeElement.getAttribute('aria-label') || document.activeElement.textContent.trim().replace(/\s+/g, ' ').slice(0, 22)));
+          await p.keyboard.press('Tab');
+        }
+        const fokusSichtbar = await p.evaluate(() => { const a = document.querySelector('main a[rel~="sponsored"]'); a.focus(); const cs = getComputedStyle(a); return `${cs.outlineStyle} ${cs.outlineWidth} ${cs.outlineColor}`; });
+        // Textabstände nach WCAG 1.4.12
+        await p.addStyleTag({ content: ABSTAND });
+        const ueber = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        // axe, nur Hauptbereich
+        await p.addScriptTag({ content: AXE });
+        const axe = await p.evaluate(async () => { const r = await axe.run('main', { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }); return r.violations.map((v) => `${v.id}(${v.nodes.length})`); });
+        if (slug === 'wp' || ueber > 0 || axe.length) console.log(`${l} ${slug}: Name „${name}“ · Tab ${folge.map((f) => f.slice(0, 22)).join(' → ')} · Fokus ${fokusSichtbar} · Textabstand-Überlauf ${ueber} · axe ${axe.join(', ') || 'keine'}`);
+        await c.close();
+      }
+    }
+  }
+  await b.close();
+})();

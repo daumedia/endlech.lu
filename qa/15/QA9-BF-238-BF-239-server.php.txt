@@ -1,0 +1,76 @@
+<?php
+// QA 15, neunte Prüfung (2026-12-11) — Prüfungen zum siebten Fehlerauftrag (BF-238 b, H-32, BF-239) gegen den eigenen
+// Server 127.0.0.1:8211 (Router /tmp/qa15g/router.php, Satz „glyph“ und „steuer“) und gegen SponsorRules direkt.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA9-server-glyph.php.txt.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Sponsor\SponsorRules;
+use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\Yaml\Yaml;
+
+const BASIS = 'http://127.0.0.1:8211';
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+$ok = $fehler = 0;
+function pruefe(string $ak, bool $b, string $was): void { global $ok, $fehler; $b ? $ok++ : $fehler++; printf("%s %-8s %s\n", $b ? 'OK  ' : 'FEHL', $ak, $was); }
+function holen(string $pfad, string $satz): array {
+    $ctx = stream_context_create(['http' => ['header' => "Cookie: qa_satz={$satz}; cookie_consent=declined\r\n", 'ignore_errors' => true, 'follow_location' => 0]]);
+    $rumpf = (string) file_get_contents(BASIS.$pfad, false, $ctx);
+    preg_match('#^HTTP/\S+ (\d{3})#', $http_response_header[0] ?? '', $m);
+    return [(int) ($m[1] ?? 0), $rumpf];
+}
+$kat = [];
+foreach (SPRACHEN as $s) { $kat[$s] = Yaml::parseFile("/Users/michaelferreira/DEV/SaaS/endlech/translations/messages.$s.yaml"); }
+$titel = fn (string $s): string => $kat[$s]['sponsor']['show']['quote_title'];
+
+foreach (SPRACHEN as $s) {
+    foreach (['null' => true, 'text' => true, 'nbsp' => false, 'zwsp' => false, 'hangul' => false, 'cgj' => false, 'braille' => false, 'mvs' => false, 'bel' => false, 'vs17' => false] as $slug => $erwartet) {
+        [$code, $html] = holen("/$s/sponsoren/$slug", 'glyph');
+        $c = new Crawler($html);
+        $zitate = $c->filter('main blockquote');
+        $h2 = $c->filter('main h2')->each(fn ($n) => trim($n->text()));
+        $mitTitel = in_array($titel($s), $h2, true);
+        if ($erwartet) {
+            $text = $zitate->count() ? trim($zitate->text('', false)) : '';
+            pruefe('AK-16', 200 === $code && 1 === $zitate->count() && $mitTitel && ('null' === $slug ? str_contains($text, '0') : str_contains($text, 'Wir sind dabei.')),
+                "/$s/sponsoren/$slug: HTTP $code, ".$zitate->count().' blockquote, Überschrift „'.$titel($s).'“ '.($mitTitel ? 'da' : 'fehlt').', Text '.json_encode($text, JSON_UNESCAPED_UNICODE));
+        } else {
+            pruefe('AK-20', 200 === $code && 0 === $zitate->count() && !$mitTitel && 0 === $c->filter('main figure')->count(),
+                "/$s/sponsoren/$slug: HTTP $code, ".$zitate->count().' blockquote, '.$c->filter('main figure')->count().' figure, Überschrift „'.$titel($s).'“ '.($mitTitel ? 'da' : 'fehlt'));
+        }
+    }
+    // EC-13/BF-198/BF-238: Zeilen ohne sichtbares Zeichen fallen als Absatz weg
+    [$code, $html] = holen("/$s/sponsoren/text", 'glyph');
+    $absaetze = (new Crawler($html))->filter('main section div.space-y-3 > p')->each(fn ($n) => $n->text('', false));
+    $erw = 'de' === $s ? ['Erster Absatz.', 'Zweiter Absatz.'] : ['Wir bauen Rampen.'];
+    pruefe('EC-13', $absaetze === $erw, "/$s/sponsoren/text: Absätze ".json_encode($absaetze, JSON_UNESCAPED_UNICODE));
+}
+// Name ohne sichtbares Zeichen: laut Abschlussbericht keine eigene Sperre auf der Seite (nur der Prüflauf)
+[$code, $html] = holen('/de/sponsoren/leername', 'glyph');
+$h1 = (new Crawler($html))->filter('h1');
+printf("INFO     /de/sponsoren/leername: HTTP %d, h1 %s (Seite sperrt einen leeren Namen nicht selbst — Abschlussbericht, Annahme 5)\n", $code, json_encode($h1->count() ? $h1->text('', false) : null, JSON_UNESCAPED_UNICODE));
+// BF-239 auf der Seite (Prüflauf ist das Tor, die Seite zeigt weiter „�“)
+[$code, $html] = holen('/de/sponsoren/latin', 'steuer');
+$h1 = (new Crawler($html))->filter('h1');
+printf("INFO     /de/sponsoren/latin: HTTP %d, h1 %s\n", $code, json_encode($h1->count() ? $h1->text('', false) : null, JSON_UNESCAPED_UNICODE));
+
+// Prüflauf: dieselben Einträge gegen SponsorRules
+$dir = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+$p = [new SponsorPeriod('2026-01-01')];
+$regel = function (Sponsor $sp) use ($dir): array { return SponsorRules::violations([$sp], [], $dir, SPRACHEN); };
+foreach (['0' => [], 'Wir sind dabei.' => []] as $zitat => $_) {
+    $v = $regel(new Sponsor('probe', 'Probe S.A.', 'acme.png', $p, null, (string) $zitat, 'fr'));
+    pruefe('AK-27', [] === $v, 'Zitat '.json_encode((string) $zitat).': keine Meldung '.json_encode($v, JSON_UNESCAPED_UNICODE));
+}
+foreach (["\u{00A0}", "\u{200B}", "\u{3164}\u{3164}", "\u{034F}", "\u{2800}", "\u{180E}", "\x07", "\u{E0100}"] as $zitat) {
+    $v = $regel(new Sponsor('probe', 'Probe S.A.', 'acme.png', $p, null, $zitat, 'fr'));
+    pruefe('AK-27', [] !== $v && str_contains(implode(' ', $v), 'Zitat ist leer'), 'Zitat '.json_encode($zitat).': '.json_encode($v, JSON_UNESCAPED_UNICODE));
+}
+foreach (["\u{3164}\u{3164}\u{3164}" => 'Name fehlt', "\xC9cole Latin S.A." => 'Name ist kein gültiges UTF-8', "\xA0" => 'Name ist kein gültiges UTF-8', "\x07\x07" => 'Name fehlt', "\0" => 'Name fehlt'] as $name => $meldung) {
+    $v = $regel(new Sponsor('probe', $name, 'acme.png', $p));
+    pruefe('AK-27', 1 === count($v) && str_contains($v[0], $meldung), 'Name '.json_encode(mb_convert_encoding($name, 'UTF-8', 'UTF-8')).': '.json_encode($v, JSON_UNESCAPED_UNICODE));
+}
+$v = $regel(new Sponsor('probe', 'Probe S.A.', 'acme.png', $p, null, "D\xE9j\xE0 l\xE0.", 'fr'));
+pruefe('AK-27', 1 === count($v) && str_contains($v[0], 'Zitat ist kein gültiges UTF-8'), 'Zitat Latin-1: '.json_encode($v, JSON_UNESCAPED_UNICODE));
+printf("\nErgebnis: %d bestanden, %d fehlgeschlagen\n", $ok, $fehler);

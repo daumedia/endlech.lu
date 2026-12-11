@@ -1685,6 +1685,8 @@ sponsor:
         label_active: "Patrocinador %periods%"
         label_former: "Antigo patrocinador · %periods%"
         quote_title: "Nas suas próprias palavras"
+        quote_open: "«"
+        quote_close: "»"
         website: "Website de %name%"
         about_title: "Sobre %name%"
         profile_label: "%platform% de %name%"

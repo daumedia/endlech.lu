@@ -1,0 +1,125 @@
+== G0 Arbeitsstand
+OK (160 tests, 464 assertions)
+== G1 isBlank wie vor dem Bau: '' === trim($text)
+65:        return '' === trim($text);
+FAILURES!
+Tests: 160, Assertions: 459, Failures: 15.
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@Nullbreite U+200B with data ('​')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@gemischt mit gewöhnlichem Leerraum with data ('  	​ ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@ideografisches Leerzeichen U+3000 with data ('　')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@schmales geschütztes Leerzeichen U+202F with data (' ')
+== G2 isBlank ohne \p{Cf}
+65:        return 1 === preg_match('/^[\s\p{Z}]*$/u', $text);
+FAILURES!
+Tests: 160, Assertions: 463, Failures: 4.
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@Nullbreite U+200B with data ('​')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@gemischt mit gewöhnlichem Leerraum with data ('  	​ ')
+== G3 SponsorRules wieder mit trim() (isBlank unverändert)
+0
+FAILURES!
+Tests: 160, Assertions: 464, Failures: 15.
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+   1 Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@Nullbreite U+200B with data ('​')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@gemischt mit gewöhnlichem Leerraum with data ('  	​ ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@ideografisches Leerzeichen U+3000 with data ('　')
+   1 SponsorRulesTest::testBf237NameAusUnsichtbarenZeichenFehlt@schmales geschütztes Leerzeichen U+202F with data (' ')
+== G4 isBlank ohne Anker (jedes enthaltene unsichtbare Zeichen gilt als leer)
+65:        return 1 === preg_match('/[\s\p{Z}\p{Cf}]/u', $text);
+FAILURES!
+Tests: 160, Assertions: 391, Failures: 35.
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Abkürzung allein with data ('Ein Betrag in EUR.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Abkürzung mit Schrägstrich with data ('50 EUR/Monat.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Abkürzung nach Zahl mit Punkt with data ('Rund 1.000.EUR')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Wort fr mit geschütztem Leerzeichen with data ('Nous versons 500 euros.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Wort in Anführungszeichen with data ('Unser „Euro“-Beitrag.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Wort in Großbuchstaben with data ('FÜNFHUNDERT EURO IM MONAT.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Wort mit Breite-null-Leerzeichen with data ('Wir zahlen 500 Eu​ro.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Wort pt in Klammern with data ('(quinhentos euros)')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Zeichen allein am Satzende with data ('Unser Beitrag in €.')
+   1 Qa15Nachpruefung3Test::testBf196WeitereSchreibungenWerdenGemeldet@Zeichen mit Strich-Null with data ('Wir geben 500,– € für Rampen.')
+   1 Qa15Nachpruefung3Test::testBf196WoerterMitEurInnenBleibenErlaubt
+   1 Qa15Nachpruefung3Test::testBf197NullInBeschreibungUndProfilZugleich
+   1 Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Eurocent with data ('Je Gast 99 Eurocent.')
+   1 Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Kilo-Euro (kEUR) with data ('Ein Beitrag von 20 kEUR.')
+   1 Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Millionen Euro (MEUR) with data ('Umsatz 2 MEUR.')
+   1 Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Tausend Euro (TEUR) with data ('Wir haben 50 TEUR in Rampen i...tiert.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@Eurocent mit weichem Trennzeichen (pt) with data ('pt', 'Apenas 99 Euro­cent por visita.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@Eurocents ohne Bindestrich (en) with data ('en', 'Only 99 Eurocents per guest.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@Kilo-Euro ausgeschrieben (lb) with data ('lb', 'Mir ginn 20 kEuro all Joer.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@Kurzform in Klammern (fr) with data ('fr', 'Un soutien annuel (5 TEUR) po...ampes.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@TEUR in voller Breite (de) with data ('de', 'Ein Beitrag von 5 ＴＥＵＲ.')
+   1 Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@Tausend Euro ausgeschrieben (de) with data ('de', 'Wir geben 50 TEuro für Rampen.')
+   1 Qa15Nachpruefung4Test::testBf233WoerterMitTkmVorEurBleibenErlaubt
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+   1 Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+   1 Qa15Nachpruefung7Test::testKontrolleGewoehnlichesLeerzeichenWirdGemeldet
+   1 Qa15NachpruefungTest::testAk51GrenzeVon500ZeichenJeSprache
+   1 Qa15NachpruefungTest::testAk53UeblicheProfiladressenBleibenGueltig
+   1 SponsorRulesTest::testAk10ZwoelfLogosZusammenHoechstens150Kb
+   1 SponsorRulesTest::testBf196WoerterMitEurUndLaufzeitwoerterBleibenErlaubt
+   1 SponsorRulesTest::testBf237UnsichtbareZeichenImTextBleibenErlaubt
+   1 SponsorRulesTest::testGueltigerEintragHatKeinenVerstoss
+== zurück
+identisch
+OK (160 tests, 464 assertions)
+
+== G5 isBlank ohne \p{Z} (Behauptung des Abschlussberichts: grün, weil \s unter /u die Unicode-Leerzeichen abdeckt)
+65:        return 1 === preg_match('/^[\s\p{Cf}]*$/u', $text);
+OK (160 tests, 464 assertions)
+
+Aufbau: git worktree unter /tmp/qa15f/wt (HEAD d2897a6) + Arbeitsstand kopiert (src/ und tests/ per diff -rq identisch);
+eigener vendor/composer, damit App\ aus dem Worktree geladen wird (Reflection: /private/tmp/qa15f/wt/src/Sponsor/Sponsor.php);
+Lauf je Variante: php bin/phpunit-qa tests/Unit/Sponsor (160 Tests, ohne Qa15Nachpruefung8Test). Nach jeder Variante zurückkopiert, diff identisch.
+
+== Nachtrag: dieselben Varianten gegen tests/Functional/Sponsor/SponsorShowTest.php (22 Tests; im Worktree var/typescript, var/tailwind und assets/vendor aus dem Arbeitsstand kopiert)
+== G1 trim wie vor dem Bau, SponsorShowTest
+        return '' === trim($text);
+1) App\Tests\Functional\Sponsor\SponsorShowTest::testEc13BeschreibungWirdAlsTextGezeigt
+Tests: 22, Assertions: 110, Failures: 1.
+== G4 ohne Anker, SponsorShowTest
+        return 1 === preg_match('/[\s\p{Z}\p{Cf}]/u', $text);
+1) App\Tests\Functional\Sponsor\SponsorShowTest::testAk49BeschreibungInDerSeitensprache@lb with data ('lb')
+2) App\Tests\Functional\Sponsor\SponsorShowTest::testAk49BeschreibungInDerSeitensprache@de with data ('de')
+3) App\Tests\Functional\Sponsor\SponsorShowTest::testAk49BeschreibungInDerSeitensprache@fr with data ('fr')
+4) App\Tests\Functional\Sponsor\SponsorShowTest::testAk49BeschreibungInDerSeitensprache@en with data ('en')
+5) App\Tests\Functional\Sponsor\SponsorShowTest::testAk49BeschreibungInDerSeitensprache@pt with data ('pt')
+6) App\Tests\Functional\Sponsor\SponsorShowTest::testAk50OhneBeschreibungKeinAbschnitt
+7) App\Tests\Functional\Sponsor\SponsorShowTest::testAk54EhemaligBehaeltBeschreibungOhneProfile
+8) App\Tests\Functional\Sponsor\SponsorShowTest::testEc13BeschreibungWirdAlsTextGezeigt
+Tests: 22, Assertions: 81, Failures: 8.
+== G2 ohne Cf, SponsorShowTest
+        return 1 === preg_match('/^[\s\p{Z}]*$/u', $text);
+OK (22 tests, 111 assertions)
+zurück: identisch
+
+Summe über 182 Tests (160 Unit + 22 SponsorShowTest): G1 trim 15+1 = 16 rot, G2 ohne Cf 4+0 = 4 rot, G4 ohne Anker 35+8 = 43 rot, G5 ohne Z grün — wie im Abschlussbericht.
+== G5 ohne Z, SponsorShowTest
+        return 1 === preg_match('/^[\s\p{Cf}]*$/u', $text);
+OK (22 tests, 111 assertions)
+zurück: identisch

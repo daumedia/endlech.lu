@@ -331,7 +331,7 @@ limit, filters)`): `sort=rating|name|newest`; `page=N` (6/Seite, Doctrine `Pagin
 ## Entity: Cuisine (Issue #77)
 Felder: id, name (VARCHAR 80 unique), slug (VARCHAR 100 unique). `__toString()` → name (für EntityType).
 `CuisineRepository`: `findAllSorted()`, `search(query, limit)`, `findOrCreateByName(name)`. Restaurant hat
-`$cuisines` (ManyToMany, cascade persist, JoinTable `restaurant_cuisine`); Helper `getCuisineNames(): string`.
+`$cuisines` (ManyToMany, cascade persist, JoinTable `restaurant_cuisine`, **`OrderBy name`** — ohne folgten die Etiketten der Zeilenreihenfolge, BF-229); Helper `getCuisineNames(): string`.
 API: `CuisineApiController` (`GET /api/cuisines/search?q=…`, `POST /api/cuisines`, Admin-only). Form: `EntityType`
 + Tom Select (`tom_select_controller.ts`, `remove_button`-Plugin, Load/Create). Fixtures: 20 Küchen-Typen.
 Migration `Version20260323000000` (erstellt Tabellen, migriert Daten, entfernt `cuisine` VARCHAR).
@@ -781,8 +781,10 @@ Logodatei nach `assets/images/sponsors/`, danach `php bin/phpunit tests/Unit/Spo
 ausrollen. **Nichts sonst** — kein Katalog (Name und Zitat werden nicht übersetzt), keine Sitemap, kein Prüflauf.
 **Beenden:** Ende in den Zeitraum schreiben (`new SponsorPeriod('2027-03-01', '2027-12-31')`), gern im Voraus — der
 Sponsor verschwindet am Folgetag von selbst aus dem Footer und bleibt als ehemalig genannt. **Entfernen** (nur auf
-Wunsch, binnen 30 Tagen, AK-43): Eintrag und Logodatei löschen, Slug in `removedSlugs()` — die Adresse leitet dann mit
-301 auf `/sponsoren`.
+Wunsch, binnen 30 Tagen, AK-43): Eintrag und Logodatei löschen, Slug in `removedSlugs()`, danach `php bin/phpunit tests/Unit/Sponsor` — die
+Adresse leitet dann mit 301 auf `/sponsoren`. ⚠ Ein Slug in `removedSlugs()` gewinnt auch über einen stehengebliebenen
+Eintrag (BF-188, `SponsorDirectory::listed()`); eine liegengebliebene Logodatei meldet nur der Prüflauf (BF-189) —
+AssetMapper veröffentlicht jede Datei im Verzeichnis.
 
 **Seit der Überarbeitung (2026-10-28):** optional `description: ['lb' => …, 'de' => …, 'fr' => …, 'en' => …, 'pt' => …]`
 (alle Sprachen aus `translation.yaml` oder keine, je ≤ 500 Zeichen, kein Eurobetrag, jede Fassung vom Sponsor
@@ -811,6 +813,13 @@ im Testlauf unter `images/sponsors/` gemappt (`asset_mapper.yaml`, `when@test`).
 SVG führte direkt aufgerufen eingebettete Skripte im Ursprung `endlech.lu` aus.
 ⚠ **Logos unter `assets/`, nicht `public/images/`.** Der Service Worker liefert `/images/` cache-first; ein getauschtes
 Logo bliebe stehen (die Falle aus Feature 05). Über AssetMapper trägt die Datei ihre Prüfsumme im Namen (EC-06).
+⚠ **Jedes Flex-Element, in dem ein Sponsorname steht, trägt `min-w-0`, ein `inline-flex`/`inline-block` darum
+`max-w-full`, und Text steht nie direkt in einer Flex-Zeile** (BF-231, BF-232, BF-234; davor BF-219). `break-word` am
+`body` senkt die Mindestbreite eines Flex-Elements nicht — derselbe Überlauf kam viermal zurück, jedes Mal an der
+nächsten Stelle derselben Seite. `SponsorNamenUmbruchTest` läuft jeden Namen bis zum `body` hoch; die Wirkung misst nur
+ein Browser (320 px, ein Name mit einem 31-Zeichen-Wort, die ganze Seite). Ein Knopf, der so umbricht, trägt
+`rounded-3xl` statt `rounded-full` (BF-235: der Halbkreis schnitt ab fünf Zeilen durch die Schrift; Radius-Tabelle in
+`docs/design-system.md`).
 ⚠ **Kein Verzeichnis `public/sponsoren`** (BF-100). `/sponsoren` ist die 21. feste Seite in `SeoRegistry`; die Seiten
 der Sponsoren werden abgeleitet (`SeoRegistry::SPONSOR_ROUTE`, `derivedRoutes()`).
 ⚠ **Der Website-Link trägt `rel="sponsored noopener"`** und fehlt bei ehemaligen Sponsoren (eine verfallene Domain

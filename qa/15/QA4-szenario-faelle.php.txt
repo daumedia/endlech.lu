@@ -1,0 +1,16 @@
+<?php
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod as P;
+$alle = static fn (string $t) => ['lb' => "LB: $t", 'de' => "DE: $t", 'fr' => "FR: $t", 'en' => "EN: $t", 'pt' => "PT: $t"];
+return ['entries' => [
+    new Sponsor('voll', 'Voll & Söhne S.à r.l.', 'q01.png', [new P('2024-01-01', '2024-12-31'), new P('2026-06-01')],
+        website: 'https://voll.example/pfad?x=1', quote: 'Parce que « l’accessibilité » nous concerne tous.', quoteLocale: 'fr',
+        description: $alle("Erste Zeile <script>alert(1)</script> & \"Zitat\"\n\n\u{00A0}\nZweite <b>fett</b>\r\nDritte"),
+        profiles: ['linkedin' => 'https://lu.linkedin.com/company/voll', 'instagram' => 'https://www.instagram.com/voll/', 'facebook' => 'https://www.facebook.com/voll']),
+    new Sponsor('nackt', 'Nackt SA', 'q02.png', [new P('2026-02-01')]),
+    new Sponsor('nur-profil', 'Nur Profil SA', 'q03.webp', [new P('2026-03-01')], profiles: ['linkedin' => 'https://www.linkedin.com/company/np']),
+    new Sponsor('ehemals-profil', 'Ehemals Profil AG', 'q04.png', [new P('2025-01-01', '2026-12-31')], website: 'https://ehemals.example',
+        description: $alle('Beschreibung bleibt.'), profiles: ['instagram' => 'https://www.instagram.com/ehemals/']),
+    new Sponsor('leerzeichen', 'Leerzeichen GmbH', 'q05.png', [new P('2026-04-01')], description: ['lb' => "\u{00A0}\u{2003}", 'de' => "\u{200B}", 'fr' => 'ok', 'en' => 'ok', 'pt' => 'ok']),
+    new Sponsor('morgen', 'Morgen GmbH', 'q16.png', [new P('2027-06-16')]),
+], 'removed' => ['entfernt']];

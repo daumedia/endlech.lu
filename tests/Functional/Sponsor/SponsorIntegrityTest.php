@@ -33,7 +33,9 @@ final class SponsorIntegrityTest extends AbstractWebTestCase
         $antwort = (string) $client->getResponse()->getContent();
 
         if (str_starts_with((string) $client->getResponse()->headers->get('Content-Type'), 'application/json')) {
-            return $antwort;
+            // Der Zeitpunkt der Erzeugung ist kein Inhalt über ein Restaurant. Liegen die beiden Abrufe beiderseits
+            // einer Sekundengrenze, unterschied er sich, und der Vergleich wurde zufällig rot (2026-12-11 im Basislauf).
+            return (string) preg_replace('/"generatedAt":"[^"]*"/', '"generatedAt":"…"', $antwort);
         }
 
         // Feature 17: Das Herz trägt ein Sicherheitstoken, das je Anfrage neu ausgegeben wird.

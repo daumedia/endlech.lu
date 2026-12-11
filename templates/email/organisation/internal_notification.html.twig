@@ -36,10 +36,17 @@
                 {label: 'Zeitrahmen', value: entry.timeframe ? entry.timeframe.transKey|trans({}, null, 'de') : '—'}
             ]) %}
         {% else %}
-            {# Feature 15: die Laufzeit übersetzt, alte Formate mit Vermerk (AK-38, AK-39). #}
+            {# Feature 15: die Laufzeit übersetzt, alte Formate mit Vermerk (AK-38, AK-39) — die Zeile
+               nur, wenn es frühere Angaben gibt (BF-195: vorher in jeder neuen Meldung leer). #}
             {% set rows = rows|merge([
-                {label: 'Sponsoring', value: entry.sponsorshipTerm ? entry.sponsorshipTerm.transKey|trans({}, null, 'de') : '—'},
-                {label: 'Sponsoring (' ~ 'admin.waitlist.legacy_sponsorship'|trans({}, null, 'de') ~ ')', value: entry.legacySponsorshipInterests|length ? entry.legacySponsorshipInterests|map(v => ('organisation.sponsorship.' ~ v)|trans({}, null, 'de'))|join(', ') : '—'},
+                {label: 'Sponsoring', value: entry.sponsorshipTerm ? entry.sponsorshipTerm.transKey|trans({}, null, 'de') : '—'}
+            ]) %}
+            {% if entry.legacySponsorshipInterests|length %}
+                {% set rows = rows|merge([
+                    {label: 'Sponsoring – ' ~ 'admin.waitlist.legacy_sponsorship'|trans({}, null, 'de'), value: entry.legacySponsorshipInterests|map(v => ('organisation.sponsorship.' ~ v)|trans({}, null, 'de'))|join(', ')}
+                ]) %}
+            {% endif %}
+            {% set rows = rows|merge([
                 {label: 'Ohne Geld', value: entry.collaborationInterests|length ? entry.collaborationInterests|join(', ') : '—'}
             ]) %}
         {% endif %}

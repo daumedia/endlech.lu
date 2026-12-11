@@ -1,0 +1,149 @@
+# ohne QA15_REPRO
+
+OK, but some tests were skipped!
+Tests: 11, Assertions: 8, Skipped: 10.
+
+# mit QA15_REPRO=1
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+.FFFFFFFFFF                                                       11 / 11 (100%)
+
+Time: 00:00.007, Memory: 18.00 MB
+
+There were 10 failures:
+
+1) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` ist leer.',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:85
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+2) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` ist leer.',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:85
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+3) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` ist leer.',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:85
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+4) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` ist leer.',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:85
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+5) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30BeschreibungAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` ist leer.',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:85
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+6) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@geschütztes Leerzeichen U+00A0 with data (' ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:96
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+7) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@schmales geschütztes Leerzeichen U+202F with data (' ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:96
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+8) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@Nullbreite U+200B with data ('​')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:96
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+9) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@ideografisches Leerzeichen U+3000 with data ('　')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:96
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+10) App\Tests\Unit\Sponsor\Qa15Nachpruefung7Test::testH30ZitatAusUnsichtbarenZeichenGiltAlsLeer@zwei Zeilen aus U+00A0 with data (' \n ')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung7Test.php:96
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 11, Assertions: 18, Failures: 10.

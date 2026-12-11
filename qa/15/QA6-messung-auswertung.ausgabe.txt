@@ -1,0 +1,142 @@
+# QA 15, sechste Prüfung (2026-12-11): Messreihe Chromium (Playwright), Skripte QA6-messung.cjs.txt / QA6-auswerten.cjs.txt
+# Glyphenzeile = Range-Rechteck des Textes; Zeilenbox = auf line-height erweitert. Kollision = Ecke des Rechtecks außerhalb der inneren Rundung (genutzter Radius nach CSS-Eckenregel minus Rahmen).
+# 15 Breiten: 320 360 375 390 414 480 540 600 640 700 768 800 900 1024 1280 · fünf Sprachen · Textabstände WCAG 1.4.12: 320 375 768 1280
+
+# Arbeitsstand (rounded-3xl), alle Seiten
+Messungen (Seite × Sprache × Breite): 1725 · Status ≠ 200: 0 · fremde Aufrufe: 0
+Seitenüberlauf > 0: 0
+Knöpfe der Linkzeile: 4125 (Website 975, Profil 3150)
+  Website: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 8
+    einzeilig: 364, Höhe/Radius: h48/r24
+    mehrzeilig: 611, Radius: 24
+  Profil: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 1
+    einzeilig: 3150, Höhe/Radius: h48/r24
+    mehrzeilig: 0, Radius: 
+Website-Knopf (de) Zeilen/Höhe bei 320 | 640 | 1280:
+  sponsoren/acme: 1Z/h48 | 1Z/h48 | 1Z/h48
+  sponsoren/steuer: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/wp: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/grund: 5Z/h140 | 2Z/h68 | 1Z/h48
+  sponsoren/rollstuhl: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/zeichen: 2Z/h68 | 1Z/h48 | 1Z/h48
+  sponsoren/w40: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/w60: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/w80: 5Z/h140 | 3Z/h92 | 3Z/h92
+  sponsoren/wwww: 8Z/h212 | 4Z/h116 | 4Z/h116
+  sponsoren/wkurz: 6Z/h164 | 3Z/h92 | 2Z/h68
+  sponsoren/akzent: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/asso: 4Z/h116 | 2Z/h68 | 2Z/h68
+Allgemein — Elemente mit Radius, deren Text die innere Rundung schneidet: 0
+Logokacheln (Maß: Anzahl): 240x96: 1275, 144x56: 22725
+
+# vorher (rounded-full), Linkzeile
+Messungen (Seite × Sprache × Breite): 1050 · Status ≠ 200: 0 · fremde Aufrufe: 0
+Seitenüberlauf > 0: 0
+Knöpfe der Linkzeile: 4125 (Website 975, Profil 3150)
+  Website: Kollision Glyphenzeile 65 (tiefste 19.4 px), Kollision Zeilenbox 170 (tiefste 21 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 8
+    einzeilig: 364, Höhe/Radius: h48/r24
+    mehrzeilig: 611, Radius: 34, 46, 58, 70, 82, 94, 106
+    Glyphen-Kollision sponsoren/grund: 5 — lb@320:5Z/4.8px de@320:5Z/4.8px fr@320:5Z/4.8px en@320:5Z/4.8px pt@320:5Z/4.8px
+    Glyphen-Kollision sponsoren/w80: 5 — lb@320:5Z/4.8px de@320:5Z/4.8px fr@320:5Z/4.8px en@320:5Z/4.8px pt@320:5Z/4.8px
+    Glyphen-Kollision sponsoren/wwww: 35 — lb@320:8Z/19.4px lb@360:7Z/14.5px lb@375:6Z/9.6px lb@390:6Z/9.6px lb@414:6Z/9.6px lb@480:5Z/4.8px lb@540:5Z/4.8px de@320:8Z/19.4px de@360:7Z/14.5px de@375:6Z/9.6px de@390:6Z/9.6px de@414:6Z/9.6px …
+    Glyphen-Kollision sponsoren/wkurz: 20 — lb@320:6Z/9.6px lb@360:5Z/4.8px lb@375:5Z/4.8px lb@390:5Z/4.8px de@320:6Z/9.6px de@360:5Z/4.8px de@375:5Z/4.8px de@390:5Z/4.8px fr@320:6Z/9.6px fr@360:5Z/4.8px fr@375:5Z/4.8px fr@390:5Z/4.8px …
+    Zeilenbox-Kollision sponsoren/wp: 5 — lb@320:4Z/1.7px de@320:4Z/1.7px fr@320:4Z/1.7px en@320:4Z/1.7px pt@320:4Z/1.7px
+    Zeilenbox-Kollision sponsoren/grund: 15 — lb@320:5Z/6.4px lb@360:4Z/1.7px lb@375:4Z/1.7px de@320:5Z/6.4px de@360:4Z/1.7px de@375:4Z/1.7px fr@320:5Z/6.4px fr@360:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/w60: 5 — lb@320:4Z/1.7px de@320:4Z/1.7px fr@320:4Z/1.7px en@320:4Z/1.7px pt@320:4Z/1.7px
+    Zeilenbox-Kollision sponsoren/w80: 25 — lb@320:5Z/6.4px lb@360:4Z/1.7px lb@375:4Z/1.7px lb@390:4Z/1.7px lb@414:4Z/1.7px de@320:5Z/6.4px de@360:4Z/1.7px de@375:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/wwww: 75 — lb@320:8Z/21px lb@360:7Z/16.1px lb@375:6Z/11.2px lb@390:6Z/11.2px lb@414:6Z/11.2px lb@480:5Z/6.4px lb@540:5Z/6.4px lb@600:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/wkurz: 25 — lb@320:6Z/11.2px lb@360:5Z/6.4px lb@375:5Z/6.4px lb@390:5Z/6.4px lb@414:4Z/1.7px de@320:6Z/11.2px de@360:5Z/6.4px de@375:5Z/6.4px …
+    Zeilenbox-Kollision sponsoren/akzent: 5 — lb@320:4Z/1.7px de@320:4Z/1.7px fr@320:4Z/1.7px en@320:4Z/1.7px pt@320:4Z/1.7px
+    Zeilenbox-Kollision sponsoren/asso: 15 — lb@320:4Z/1.7px lb@360:4Z/1.7px lb@375:4Z/1.7px de@320:4Z/1.7px de@360:4Z/1.7px de@375:4Z/1.7px fr@320:4Z/1.7px fr@360:4Z/1.7px …
+  Profil: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 1
+    einzeilig: 3150, Höhe/Radius: h48/r24
+    mehrzeilig: 0, Radius: 
+Website-Knopf (de) Zeilen/Höhe bei 320 | 640 | 1280:
+  sponsoren/acme: 1Z/h48 | 1Z/h48 | 1Z/h48
+  sponsoren/steuer: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/wp: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/grund: 5Z/h140 | 2Z/h68 | 1Z/h48
+  sponsoren/rollstuhl: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/zeichen: 2Z/h68 | 1Z/h48 | 1Z/h48
+  sponsoren/w40: 3Z/h92 | 1Z/h48 | 1Z/h48
+  sponsoren/w60: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/w80: 5Z/h140 | 3Z/h92 | 3Z/h92
+  sponsoren/wwww: 8Z/h212 | 4Z/h116 | 4Z/h116
+  sponsoren/wkurz: 6Z/h164 | 3Z/h92 | 2Z/h68
+  sponsoren/akzent: 4Z/h116 | 2Z/h68 | 1Z/h48
+  sponsoren/asso: 4Z/h116 | 2Z/h68 | 2Z/h68
+Allgemein — Elemente mit Radius, deren Text die innere Rundung schneidet: 65
+  a.inline-flex.rounded-full.border-2.border-gray-900.hover:bg-gray-900: 65 — lb/sponsoren/grund@320:4.8px lb/sponsoren/w80@320:4.8px lb/sponsoren/wwww@320:19.4px lb/sponsoren/wwww@360:14.5px lb/sponsoren/wwww@375:9.6px lb/sponsoren/wwww@390:9.6px lb/sponsoren/wwww@414:9.6px lb/sponsoren/wwww@480:4.8px lb/sponsoren/wwww@540:4.8px lb/sponsoren/wkurz@320:9.6px …
+Logokacheln (Maß: Anzahl): 240x96: 1050, 144x56: 12600
+
+# Arbeitsstand, alle Seiten, Textabstände WCAG 1.4.12 (320/375/768/1280)
+Messungen (Seite × Sprache × Breite): 460 · Status ≠ 200: 0 · fremde Aufrufe: 0
+Seitenüberlauf > 0: 92 — lb/sponsoren/acme@320+14, lb/sponsoren/acme@768+19, lb/sponsoren/steuer@320+14, lb/sponsoren/steuer@768+19, lb/sponsoren/wp@320+14, lb/sponsoren/wp@768+19, lb/sponsoren/grund@320+14, lb/sponsoren/grund@768+19, lb/sponsoren/rollstuhl@320+14, lb/sponsoren/rollstuhl@768+19, lb/sponsoren/zeichen@320+14, lb/sponsoren/zeichen@768+19, lb/sponsoren/w40@320+14, lb/sponsoren/w40@768+19, lb/sponsoren/w60@320+14, lb/sponsoren/w60@768+19, lb/sponsoren/w80@320+14, lb/sponsoren/w80@768+19, lb/sponsoren/wwww@320+14, lb/sponsoren/wwww@768+19, lb/sponsoren/wkurz@320+14, lb/sponsoren/wkurz@768+19, lb/sponsoren/akzent@320+14, lb/sponsoren/akzent@768+19, lb/sponsoren/asso@320+14, lb/sponsoren/asso@768+19, lb/sponsoren/nur-profil@320+14, lb/sponsoren/nur-profil@768+19, lb/sponsoren/nackt@320+14, lb/sponsoren/nackt@768+19
+Knöpfe der Linkzeile: 1100 (Website 260, Profil 840)
+  Website: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 9
+    einzeilig: 55, Höhe/Radius: h48/r24
+    mehrzeilig: 205, Radius: 24
+  Profil: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 1
+    einzeilig: 840, Höhe/Radius: h48/r24
+    mehrzeilig: 0, Radius: 
+Website-Knopf (de) Zeilen/Höhe bei 320 | 640 | 1280:
+  sponsoren/acme: 2Z/h68 | undefined | 1Z/h48
+  sponsoren/steuer: 3Z/h92 | undefined | 1Z/h48
+  sponsoren/wp: 4Z/h116 | undefined | 2Z/h68
+  sponsoren/grund: 5Z/h140 | undefined | 2Z/h68
+  sponsoren/rollstuhl: 4Z/h116 | undefined | 1Z/h48
+  sponsoren/zeichen: 3Z/h92 | undefined | 1Z/h48
+  sponsoren/w40: 4Z/h116 | undefined | 1Z/h48
+  sponsoren/w60: 4Z/h116 | undefined | 2Z/h68
+  sponsoren/w80: 5Z/h140 | undefined | 3Z/h92
+  sponsoren/wwww: 9Z/h236 | undefined | 4Z/h116
+  sponsoren/wkurz: 8Z/h212 | undefined | 3Z/h92
+  sponsoren/akzent: 5Z/h140 | undefined | 2Z/h68
+  sponsoren/asso: 6Z/h164 | undefined | 2Z/h68
+Allgemein — Elemente mit Radius, deren Text die innere Rundung schneidet: 0
+Logokacheln (Maß: Anzahl): 240x96: 340, 144x56: 6060
+
+# vorher, Linkzeile, Textabstände WCAG 1.4.12 (320/375/768/1280)
+Messungen (Seite × Sprache × Breite): 280 · Status ≠ 200: 0 · fremde Aufrufe: 0
+Seitenüberlauf > 0: 56 — lb/sponsoren/acme@320+14, lb/sponsoren/acme@768+19, lb/sponsoren/steuer@320+14, lb/sponsoren/steuer@768+19, lb/sponsoren/wp@320+14, lb/sponsoren/wp@768+19, lb/sponsoren/grund@320+14, lb/sponsoren/grund@768+19, lb/sponsoren/rollstuhl@320+14, lb/sponsoren/rollstuhl@768+19, lb/sponsoren/zeichen@320+14, lb/sponsoren/zeichen@768+19, lb/sponsoren/w40@320+14, lb/sponsoren/w40@768+19, lb/sponsoren/w60@320+14, lb/sponsoren/w60@768+19, lb/sponsoren/w80@320+14, lb/sponsoren/w80@768+19, lb/sponsoren/wwww@320+14, lb/sponsoren/wwww@768+19, lb/sponsoren/wkurz@320+14, lb/sponsoren/wkurz@768+19, lb/sponsoren/akzent@320+14, lb/sponsoren/akzent@768+19, lb/sponsoren/asso@320+14, lb/sponsoren/asso@768+19, lb/sponsoren/nur-profil@320+14, lb/sponsoren/nur-profil@768+19, fr/sponsoren/acme@768+33, fr/sponsoren/steuer@768+33
+Knöpfe der Linkzeile: 1100 (Website 260, Profil 840)
+  Website: Kollision Glyphenzeile 50 (tiefste 24.4 px), Kollision Zeilenbox 100 (tiefste 25.9 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 9
+    einzeilig: 55, Höhe/Radius: h48/r24
+    mehrzeilig: 205, Radius: 34, 46, 58, 70, 82, 94, 106, 118
+    Glyphen-Kollision sponsoren/grund: 10 — lb@320:5Z/4.8px lb@375:5Z/4.8px de@320:5Z/4.8px de@375:5Z/4.8px fr@320:5Z/4.8px fr@375:5Z/4.8px en@320:5Z/4.8px en@375:5Z/4.8px pt@320:5Z/4.8px pt@375:5Z/4.8px
+    Glyphen-Kollision sponsoren/w80: 10 — lb@320:5Z/4.8px lb@375:5Z/4.8px de@320:5Z/4.8px de@375:5Z/4.8px fr@320:5Z/4.8px fr@375:5Z/4.8px en@320:5Z/4.8px en@375:5Z/4.8px pt@320:5Z/4.8px pt@375:5Z/4.8px
+    Glyphen-Kollision sponsoren/wwww: 10 — lb@320:9Z/24.4px lb@375:7Z/14.5px de@320:9Z/24.4px de@375:7Z/14.5px fr@320:9Z/24.4px fr@375:7Z/14.5px en@320:9Z/24.4px en@375:7Z/14.5px pt@320:9Z/24.4px pt@375:7Z/14.5px
+    Glyphen-Kollision sponsoren/wkurz: 10 — lb@320:8Z/19.4px lb@375:5Z/4.8px de@320:8Z/19.4px de@375:5Z/4.8px fr@320:8Z/19.4px fr@375:5Z/4.8px en@320:8Z/19.4px en@375:5Z/4.8px pt@320:8Z/19.4px pt@375:5Z/4.8px
+    Glyphen-Kollision sponsoren/akzent: 5 — lb@320:5Z/4.8px de@320:5Z/4.8px fr@320:5Z/4.8px en@320:5Z/4.8px pt@320:5Z/4.8px
+    Glyphen-Kollision sponsoren/asso: 5 — lb@320:6Z/9.6px de@320:6Z/9.6px fr@320:6Z/9.6px en@320:6Z/9.6px pt@320:6Z/9.6px
+    Zeilenbox-Kollision sponsoren/wp: 10 — lb@320:4Z/1.7px lb@375:4Z/1.7px de@320:4Z/1.7px de@375:4Z/1.7px fr@320:4Z/1.7px fr@375:4Z/1.7px en@320:4Z/1.7px en@375:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/grund: 10 — lb@320:5Z/6.4px lb@375:5Z/6.4px de@320:5Z/6.4px de@375:5Z/6.4px fr@320:5Z/6.4px fr@375:5Z/6.4px en@320:5Z/6.4px en@375:5Z/6.4px …
+    Zeilenbox-Kollision sponsoren/rollstuhl: 5 — lb@320:4Z/1.7px de@320:4Z/1.7px fr@320:4Z/1.7px en@320:4Z/1.7px pt@320:4Z/1.7px
+    Zeilenbox-Kollision sponsoren/w40: 5 — lb@320:4Z/1.7px de@320:4Z/1.7px fr@320:4Z/1.7px en@320:4Z/1.7px pt@320:4Z/1.7px
+    Zeilenbox-Kollision sponsoren/w60: 10 — lb@320:4Z/1.7px lb@375:4Z/1.7px de@320:4Z/1.7px de@375:4Z/1.7px fr@320:4Z/1.7px fr@375:4Z/1.7px en@320:4Z/1.7px en@375:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/w80: 10 — lb@320:5Z/6.4px lb@375:5Z/6.4px de@320:5Z/6.4px de@375:5Z/6.4px fr@320:5Z/6.4px fr@375:5Z/6.4px en@320:5Z/6.4px en@375:5Z/6.4px …
+    Zeilenbox-Kollision sponsoren/wwww: 20 — lb@320:9Z/25.9px lb@375:7Z/16.1px lb@768:4Z/1.7px lb@1280:4Z/1.7px de@320:9Z/25.9px de@375:7Z/16.1px de@768:4Z/1.7px de@1280:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/wkurz: 10 — lb@320:8Z/21px lb@375:5Z/6.4px de@320:8Z/21px de@375:5Z/6.4px fr@320:8Z/21px fr@375:5Z/6.4px en@320:8Z/21px en@375:5Z/6.4px …
+    Zeilenbox-Kollision sponsoren/akzent: 10 — lb@320:5Z/6.4px lb@375:4Z/1.7px de@320:5Z/6.4px de@375:4Z/1.7px fr@320:5Z/6.4px fr@375:4Z/1.7px en@320:5Z/6.4px en@375:4Z/1.7px …
+    Zeilenbox-Kollision sponsoren/asso: 10 — lb@320:6Z/11.2px lb@375:4Z/1.7px de@320:6Z/11.2px de@375:4Z/1.7px fr@320:6Z/11.2px fr@375:4Z/1.7px en@320:6Z/11.2px en@375:4Z/1.7px …
+  Profil: Kollision Glyphenzeile 0 (tiefste 0 px), Kollision Zeilenbox 0 (tiefste 0 px), Text über Rahmen 0, über Liste 0, über Bildschirm 0, Zeilen max 1
+    einzeilig: 840, Höhe/Radius: h48/r24
+    mehrzeilig: 0, Radius: 
+Website-Knopf (de) Zeilen/Höhe bei 320 | 640 | 1280:
+  sponsoren/acme: 2Z/h68 | undefined | 1Z/h48
+  sponsoren/steuer: 3Z/h92 | undefined | 1Z/h48
+  sponsoren/wp: 4Z/h116 | undefined | 2Z/h68
+  sponsoren/grund: 5Z/h140 | undefined | 2Z/h68
+  sponsoren/rollstuhl: 4Z/h116 | undefined | 1Z/h48
+  sponsoren/zeichen: 3Z/h92 | undefined | 1Z/h48
+  sponsoren/w40: 4Z/h116 | undefined | 1Z/h48
+  sponsoren/w60: 4Z/h116 | undefined | 2Z/h68
+  sponsoren/w80: 5Z/h140 | undefined | 3Z/h92
+  sponsoren/wwww: 9Z/h236 | undefined | 4Z/h116
+  sponsoren/wkurz: 8Z/h212 | undefined | 3Z/h92
+  sponsoren/akzent: 5Z/h140 | undefined | 2Z/h68
+  sponsoren/asso: 6Z/h164 | undefined | 2Z/h68
+Allgemein — Elemente mit Radius, deren Text die innere Rundung schneidet: 50
+  a.inline-flex.rounded-full.border-2.border-gray-900.hover:bg-gray-900: 50 — lb/sponsoren/grund@320:4.8px lb/sponsoren/grund@375:4.8px lb/sponsoren/w80@320:4.8px lb/sponsoren/w80@375:4.8px lb/sponsoren/wwww@320:24.4px lb/sponsoren/wwww@375:14.5px lb/sponsoren/wkurz@320:19.4px lb/sponsoren/wkurz@375:4.8px lb/sponsoren/akzent@320:4.8px lb/sponsoren/asso@320:9.6px …
+Logokacheln (Maß: Anzahl): 240x96: 280, 144x56: 3360
+

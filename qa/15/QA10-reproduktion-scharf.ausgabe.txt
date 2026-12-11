@@ -1,0 +1,208 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+....FFFFFFFFFFFFFFF                                               19 / 19 (100%)
+
+Time: 00:00.011, Memory: 18.00 MB
+
+There were 15 failures:
+
+1) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+FFF9 vor „Euro“ with data ('Mitgliedschaft ab fünfzig￹Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+2) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+FFFA vor „Euro“ with data ('Mitgliedschaft ab fünfzig￺Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+3) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+FFFB vor „Euro“ with data ('Mitgliedschaft ab fünfzig￻Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+4) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+0890 vor „Euro“ with data ('Mitgliedschaft ab fünfzig࢐Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+5) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+0891 vor „Euro“ with data ('Mitgliedschaft ab fünfzig࢑Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+6) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+08E2 vor „Euro“ with data ('Mitgliedschaft ab fünfzig࣢Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+7) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+110CD vor „Euro“ with data ('Mitgliedschaft ab fünfzig𑃍Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+8) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+13430 vor „Euro“ with data ('Mitgliedschaft ab fünfzig𓐰Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+9) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+1343F vor „Euro“ with data ('Mitgliedschaft ab fünfzig𓐿Eur...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+10) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241FormatzeichenMitLueckeVerklebtNichtZumWort@U+FFF9 vor „EUR“ with data ('Unser Beitrag￹EUR 500 im Jahr.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:89
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+11) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241ZeichenOhneBreiteImWortNachLueckeWirdGemeldet@U+2800 vor „Euro“, U+180B in „Eu·ro“ with data ('Mitgliedschaft ab fünfzig⠀Eu᠋...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:111
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+12) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241ZeichenOhneBreiteImWortNachLueckeWirdGemeldet@U+2800 vor „Euro“, U+17B4 in „Eu·ro“ with data ('Mitgliedschaft ab fünfzig⠀Eu឴...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:111
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+13) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241ZeichenOhneBreiteImWortNachLueckeWirdGemeldet@U+2800 vor „Euro“, U+E0100 in „Eu·ro“ with data ('Mitgliedschaft ab fünfzig⠀Eu󠄀...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:111
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+14) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241ZeichenOhneBreiteImWortNachLueckeWirdGemeldet@U+2800 vor „Euro“, U+0008 in „Eu·ro“ with data (Binary String: 0x4d6974676c696...e61742e)
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:111
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+15) App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testBf241ZeichenOhneBreiteImWortNachLueckeWirdGemeldet@U+3164 vor „Euro“, U+180B in „Eu·ro“ with data ('Mitgliedschaft ab fünfzigㅤEu᠋...Monat.')
+Failed asserting that two arrays are identical.
+--- Expected
++++ Actual
+@@ @@
+-Array &0 [
+-    0 => 'Sponsor `probe`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
+-]
++Array &0 []
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung10Test.php:111
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 19, Assertions: 29, Failures: 15.

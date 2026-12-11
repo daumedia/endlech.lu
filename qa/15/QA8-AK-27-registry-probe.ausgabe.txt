@@ -1,0 +1,23 @@
+== A: Zitat nur aus geschütztem Leerzeichen (Klasse aus BF-237)
+    public function entries(): array
+    {
+        return [
+            new Sponsor(slug: "probe-a", name: "Probe A S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "\u{00A0}", quoteLocale: "fr"),
+        ];
+    }
+Sponsor `probe-a`: Zitat ist leer — dann ganz weglassen (AK-20).
++    0 => 'Sponsor `probe-a`: Zitat ist leer — dann ganz weglassen (AK-20).',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== B: Name aus Hangul-Füller U+3164, Zitat aus Grapheme-Joiner U+034F, Beschreibung de aus leerem Braille-Muster U+2800
+    public function entries(): array
+    {
+        return [
+            new Sponsor(slug: "probe-b", name: "\u{3164}\u{3164}", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "\u{034F}", quoteLocale: "fr", description: ["lb" => "Mir bauen Rampen.", "de" => "\u{2800}", "fr" => "Nous construisons des rampes.", "en" => "We build ramps.", "pt" => "Construímos rampas."]),
+        ];
+    }
+OK (2 tests, 2 assertions)
+
+== zurück
+identisch

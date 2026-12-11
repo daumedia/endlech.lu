@@ -389,6 +389,17 @@ Aus `~/.claude/sdd/sicherheit.md`, einzeln durchgegangen:
   Zeiträume), Rechtsgrundlage Vertrag, Entfernung auf Wunsch binnen 30 Tagen (AK-43), Hinweis auf
   den öffentlichen Quelltext-Verlauf (OF-01). Wird eine Aufgabe im Aufgabenplan; `/sdd-betrieb`
   prüft ihn vor dem Deploy.
+- **OF-04** · **Die Betragsregel (AK-51, BF-196) meldet auch „Euro“ ohne Betrag.** Sie meldet jedes
+  alleinstehende „€“, „EUR“, „Euro“, „euros“ — gewollt, weil ein Betrag auch ohne Zahl daneben stehen
+  kann („ab fünfzig Euro“). Sie trifft damit aber auch Sätze ohne Preis: „Euro-Zone“, „Euro 2024“,
+  „Euro-WC-Schlüssel“ / „Euro key“ — Letzteres ist auf dieser Plattform ein naheliegendes Wort (der
+  Schlüssel für barrierefreie Toiletten). Bis zu einer Entscheidung formuliert der Sponsor um (der
+  Prüflauf ist rot, nichts geht still durch). Ausnahme für ausgewählte Wörter oder dabei bleiben?
+  Empfehlung: dabei bleiben — eine Ausnahmeliste ist eine weitere Stelle, an der ein Betrag
+  hindurchrutscht. — Betreiber, spätestens bei der ersten Beschreibung, die darauf stößt. *Aufgefallen
+  im Bau des Fehlerauftrags 2026-12-11 (Code-Review).*
+  ✔ **Beantwortet 2026-12-11 (Betreiber): dabei bleiben.** Keine Ausnahme für einzelne Wörter; trifft die
+  Regel einen Satz ohne Preis, formuliert der Sponsor um („Schlüssel für barrierefreie Toiletten“).
 
 ## Decision Log
 

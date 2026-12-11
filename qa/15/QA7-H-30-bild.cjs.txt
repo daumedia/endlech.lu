@@ -1,0 +1,15 @@
+// QA 15, siebte Prüfung — Bild zu H-30. NICHT im Repository.
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+(async () => {
+  const b = await chromium.launch({ executablePath: path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing') });
+  for (const s of ['de', 'fr']) {
+    const c = await b.newContext({ viewport: { width: 375, height: 900 } });
+    await c.addCookies([{ name: 'cookie_consent', value: 'declined', url: 'http://127.0.0.1:8191' }, { name: 'qa_satz', value: 'unsichtbar', url: 'http://127.0.0.1:8191' }]);
+    const p = await c.newPage();
+    await p.goto(`http://127.0.0.1:8191/${s}/sponsoren/unsichtbar`, { waitUntil: 'load' });
+    await p.locator('main').screenshot({ path: `/tmp/qa15e/bilder/QA7-H-30-unsichtbar-${s}-375px.png` });
+    await c.close();
+  }
+  await b.close();
+})();

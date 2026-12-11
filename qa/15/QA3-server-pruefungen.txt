@@ -1,0 +1,127 @@
+QA Feature 15 · 2026-12-11 · Server-Prüfläufe ohne JavaScript (Playwright-Anfragen gegen den Testkernel mit austauschbarer Quelle und Uhr)
+Aufbau: php -S 127.0.0.1:8151 mit Router, der je Anfrage ein Szenario (Sponsoren, entfernte Slugs, Uhrzeit) in InMemorySponsorSource und app.sponsor_clock legt. Testdatenbank endlech_test, nur gelesen.
+
+== Inhalt (inhalt.mjs, Szenarien voll/leer) ==
+OK   AK-41 — Sitemap 200, 235 Einträge, /sponsoren ×5, Sponsorenseiten 75 (= 15 × 5), Slugs: alpha-sarl, assurances, beispiel, breit-sa, dunkel-sa, ehemals, emil-fils, frueh, kapitaen, nur-profil, pause, quadrat-sa, sponsor-12, sponsor-13, zeta-sa; morgen/entfernt fehlen: true
+OK   AK-01/02/03/05/06 — 235 Seiten der Sitemap (5 Sprachen, darunter Startseite, Liste, alle Detailseiten, /open, /legal): Überschrift in Seitensprache, genau 12 Logos in der Reihenfolge alpha-sarl > emil-fils > zeta-sa > breit-sa > quadrat-sa > dunkel-sa > assurances > pause > beispiel > kapitaen > nur-profil > sponsor-12, Link auf /xx/sponsoren/<slug> ohne target, alt = Name, loading=lazy, Links „Alle Sponsoren“ + „Sponsor werden →“; Abweichungen: keine
+OK   AK-04 (alt) — alt der ersten drei: Alpha S.à r.l. | Ëmil & Fils S.à r.l. | Zeta SA
+OK   AK-12 lb — 13 Karten, Reihenfolge wie Footer + sponsor-13 am Ende: alpha-sarl,emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13; Beispiel „Alpha S.à r.l. Sponsor zënter Januar 2026“
+OK   AK-15 lb — Ehemalige: Ehemals GmbH Januar 2025 – Juni 2027 / Früh SA Januar 2024 – Juni 2025
+OK   AK-13 lb (gefüllt) — kein „derzeit keine“ bei aktiven Sponsoren
+OK   AK-12 de — 13 Karten, Reihenfolge wie Footer + sponsor-13 am Ende: alpha-sarl,emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13; Beispiel „Alpha S.à r.l. Sponsor seit Januar 2026“
+OK   AK-15 de — Ehemalige: Ehemals GmbH Januar 2025 – Juni 2027 / Früh SA Januar 2024 – Juni 2025
+OK   AK-13 de (gefüllt) — kein „derzeit keine“ bei aktiven Sponsoren
+OK   AK-12 fr — 13 Karten, Reihenfolge wie Footer + sponsor-13 am Ende: alpha-sarl,emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13; Beispiel „Alpha S.à r.l. Sponsor depuis janvier 2026“
+OK   AK-15 fr — Ehemalige: Ehemals GmbH janvier 2025 – juin 2027 / Früh SA janvier 2024 – juin 2025
+OK   AK-13 fr (gefüllt) — kein „derzeit keine“ bei aktiven Sponsoren
+OK   AK-12 en — 13 Karten, Reihenfolge wie Footer + sponsor-13 am Ende: alpha-sarl,emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13; Beispiel „Alpha S.à r.l. Sponsor since January 2026“
+OK   AK-15 en — Ehemalige: Ehemals GmbH January 2025 – June 2027 / Früh SA January 2024 – June 2025
+OK   AK-13 en (gefüllt) — kein „derzeit keine“ bei aktiven Sponsoren
+OK   AK-12 pt — 13 Karten, Reihenfolge wie Footer + sponsor-13 am Ende: alpha-sarl,emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13; Beispiel „Alpha S.à r.l. Patrocinador desde janeiro 2026“
+OK   AK-15 pt — Ehemalige: Ehemals GmbH janeiro 2025 – junho 2027 / Früh SA janeiro 2024 – junho 2025
+OK   AK-13 pt (gefüllt) — kein „derzeit keine“ bei aktiven Sponsoren
+OK   AK-16/18/19 lb — 200, h1 „Alpha S.à r.l.“, <html lang=lb>, blockquote lang=fr, Zitat „„Parce que l’accessibilité nous concerne tous.““, gezeichnet „— Alpha S.à r.l.“
+OK   BF-191 lb — Anführungszeichen "„"…"“"
+OK   AK-49 lb — „Iwwer Alpha S.à r.l.“, erster Absatz „LB-ALPHA Mir bauen Rampen.“, keine andere Sprachfassung im Hauptbereich
+OK   BF-198/EC-13 lb — 3 Absätze ("LB-ALPHA Mir bauen Rampe", "Zweet Zeil", "Drëtt Absaz"), kein <br>, 0 <script>/<b> im Hauptbereich
+OK   AK-17 lb — Website-Link https://example.com/alpha?x=1 rel="sponsored noopener" Attribute class,href,rel
+OK   AK-52 lb — Profillinks Instagram→https://www.instagram.com/alpha/ [Instagram vun Alpha S.à r.l.]; Facebook→https://www.facebook.com/alpha [Facebook vun Alpha S.à r.l.]; LinkedIn→https://lu.linkedin.com/company/alpha [LinkedIn vun Alpha S.à r.l.]
+OK   AK-16/18/19 de — 200, h1 „Alpha S.à r.l.“, <html lang=de>, blockquote lang=fr, Zitat „„Parce que l’accessibilité nous concerne tous.““, gezeichnet „— Alpha S.à r.l.“
+OK   BF-191 de — Anführungszeichen "„"…"“"
+OK   AK-49 de — „Über Alpha S.à r.l.“, erster Absatz „DE-ALPHA Wir bauen Rampen.“, keine andere Sprachfassung im Hauptbereich
+OK   BF-198/EC-13 de — 3 Absätze ("DE-ALPHA Wir bauen Rampe", "Zweite Zeile", "Dritter Absatz <script>a"), kein <br>, 0 <script>/<b> im Hauptbereich
+OK   AK-17 de — Website-Link https://example.com/alpha?x=1 rel="sponsored noopener" Attribute class,href,rel
+OK   AK-52 de — Profillinks Instagram→https://www.instagram.com/alpha/ [Instagram von Alpha S.à r.l.]; Facebook→https://www.facebook.com/alpha [Facebook von Alpha S.à r.l.]; LinkedIn→https://lu.linkedin.com/company/alpha [LinkedIn von Alpha S.à r.l.]
+OK   AK-16/18/19 fr — 200, h1 „Alpha S.à r.l.“, <html lang=fr>, blockquote lang=fr, Zitat „« Parce que l’accessibilité nous concerne tous. »“, gezeichnet „— Alpha S.à r.l.“
+OK   BF-191 fr — Anführungszeichen "« "…" »"
+OK   AK-49 fr — „À propos de Alpha S.à r.l.“, erster Absatz „FR-ALPHA Nous construisons des rampes.“, keine andere Sprachfassung im Hauptbereich
+OK   BF-198/EC-13 fr — 3 Absätze ("FR-ALPHA Nous construiso", "Deuxième ligne", "Troisième paragraphe"), kein <br>, 0 <script>/<b> im Hauptbereich
+OK   AK-17 fr — Website-Link https://example.com/alpha?x=1 rel="sponsored noopener" Attribute class,href,rel
+OK   AK-52 fr — Profillinks Instagram→https://www.instagram.com/alpha/ [Instagram de Alpha S.à r.l.]; Facebook→https://www.facebook.com/alpha [Facebook de Alpha S.à r.l.]; LinkedIn→https://lu.linkedin.com/company/alpha [LinkedIn de Alpha S.à r.l.]
+OK   AK-16/18/19 en — 200, h1 „Alpha S.à r.l.“, <html lang=en>, blockquote lang=fr, Zitat „“Parce que l’accessibilité nous concerne tous.”“, gezeichnet „— Alpha S.à r.l.“
+OK   BF-191 en — Anführungszeichen "“"…"”"
+OK   AK-49 en — „About Alpha S.à r.l.“, erster Absatz „EN-ALPHA We build ramps.“, keine andere Sprachfassung im Hauptbereich
+OK   BF-198/EC-13 en — 3 Absätze ("EN-ALPHA We build ramps.", "Second line", "Third paragraph"), kein <br>, 0 <script>/<b> im Hauptbereich
+OK   AK-17 en — Website-Link https://example.com/alpha?x=1 rel="sponsored noopener" Attribute class,href,rel
+OK   AK-52 en — Profillinks Instagram→https://www.instagram.com/alpha/ [Alpha S.à r.l. on Instagram]; Facebook→https://www.facebook.com/alpha [Alpha S.à r.l. on Facebook]; LinkedIn→https://lu.linkedin.com/company/alpha [Alpha S.à r.l. on LinkedIn]
+OK   AK-16/18/19 pt — 200, h1 „Alpha S.à r.l.“, <html lang=pt>, blockquote lang=fr, Zitat „«Parce que l’accessibilité nous concerne tous.»“, gezeichnet „— Alpha S.à r.l.“
+OK   BF-191 pt — Anführungszeichen "«"…"»"
+OK   AK-49 pt — „Sobre Alpha S.à r.l.“, erster Absatz „PT-ALPHA Construímos rampas.“, keine andere Sprachfassung im Hauptbereich
+OK   BF-198/EC-13 pt — 3 Absätze ("PT-ALPHA Construímos ram", "Segunda linha", "Terceiro parágrafo"), kein <br>, 0 <script>/<b> im Hauptbereich
+OK   AK-17 pt — Website-Link https://example.com/alpha?x=1 rel="sponsored noopener" Attribute class,href,rel
+OK   AK-52 pt — Profillinks Instagram→https://www.instagram.com/alpha/ [Instagram de Alpha S.à r.l.]; Facebook→https://www.facebook.com/alpha [Facebook de Alpha S.à r.l.]; LinkedIn→https://lu.linkedin.com/company/alpha [LinkedIn de Alpha S.à r.l.]
+OK   AK-20/AK-50/EC-14 — Ëmil & Fils: 0 Zitatblock, 0 Link nach außen, h2: Wofür das Geld verwendet wird | Was Ëmil & Fils S.à r.l. dafür nicht bekommt
+OK   EC-05 — h1 „Ëmil & Fils S.à r.l.“, <title> „Ëmil & Fils S.à r.l. · Sponsoren · Endlech.lu“
+OK   EC-14 (nur Profil) — Nur Profil SA: LinkedIn→https://www.linkedin.com/company/nurprofil
+OK   AK-21/AK-54 lb — 200, Links nach außen: 0, Beschreibung da, Website/Profil nicht im Dokument; Kopf: Fréiere Sponsor ·
+OK   AK-21/AK-54 de — 200, Links nach außen: 0, Beschreibung da, Website/Profil nicht im Dokument; Kopf: Ehemaliger Sponsor ·
+OK   AK-21/AK-54 fr — 200, Links nach außen: 0, Beschreibung da, Website/Profil nicht im Dokument; Kopf: Ancien sponsor · janvier 2025 – juin 2027 À propos de
+OK   AK-21/AK-54 en — 200, Links nach außen: 0, Beschreibung da, Website/Profil nicht im Dokument; Kopf: Former sponsor ·
+OK   AK-21/AK-54 pt — 200, Links nach außen: 0, Beschreibung da, Website/Profil nicht im Dokument; Kopf: Antigo patrocinador · janeiro 2025 – junho 2027
+OK   AK-25 — Pause & Wiederkehr: „Sponsor Januar 2024 – Dezember 2024 und seit Juni 2026“
+OK   AK-22/23 /de/sponsoren/gibt-es-nicht — 404
+OK   AK-22/23 /de/sponsoren/ALPHA-SARL — 404
+OK   AK-22/23 /de/sponsoren/alpha-sarl- — 404
+OK   AK-22/23 /de/sponsoren/alpha_sarl — 404
+OK   AK-22/23 /de/sponsoren/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa — 404
+OK   AK-22/23 /de/sponsoren/..%2F..%2Fetc%2Fpasswd — 404
+OK   AK-22/23 /de/sponsoren/%3Cscript%3E — 404
+OK   AK-22/23 /de/sponsoren/morgen — 404
+OK   AK-22/23 /fr/sponsoren/morgen — 404
+OK   AK-43 de — 301 → /de/sponsoren
+OK   AK-43 fr — 301 → /fr/sponsoren
+OK   AK-23 (heute unsichtbar) — Morgen GmbH (Beginn 2027-06-16) weder in Footer, Übersicht, Faktenblatt, Unternehmensseite noch Sitemap
+OK   AK-30 lb — Link „Wien eis finanzéiert →“ → /lb/sponsoren im Block Finanzen; kein Sponsorname im Block
+OK   AK-30 de — Link „Wer uns finanziert →“ → /de/sponsoren im Block Finanzen; kein Sponsorname im Block
+OK   AK-30 fr — Link „Qui nous finance →“ → /fr/sponsoren im Block Finanzen; kein Sponsorname im Block
+OK   AK-30 en — Link „Who funds us →“ → /en/sponsoren im Block Finanzen; kein Sponsorname im Block
+OK   AK-30 pt — Link „Quem nos financia →“ → /pt/sponsoren im Block Finanzen; kein Sponsorname im Block
+OK   AK-31 lb — Logoreihe 12: gleiche Auswahl und Reihenfolge wie der Footer
+OK   AK-31 de — Logoreihe 12: gleiche Auswahl und Reihenfolge wie der Footer
+OK   BF-193 — Überschrift: Diese Sponsoren unterstützen Endlech.lu bereits
+OK   AK-31 fr — Logoreihe 12: gleiche Auswahl und Reihenfolge wie der Footer
+OK   AK-31 en — Logoreihe 12: gleiche Auswahl und Reihenfolge wie der Footer
+OK   AK-31 pt — Logoreihe 12: gleiche Auswahl und Reihenfolge wie der Footer
+OK   AK-32 lb — Faktenblatt: „13 aktiv Sponsoren · All Sponsoren“
+OK   AK-32 de — Faktenblatt: „13 aktive Sponsoren · Alle Sponsoren“
+OK   AK-32 fr — Faktenblatt: „13 sponsors actifs · Tous les sponsors“
+OK   AK-32 en — Faktenblatt: „13 active sponsors · All sponsors“
+OK   AK-32 pt — Faktenblatt: „13 patrocinadores ativos · Todos os patrocinadores“
+OK   AK-40 /de/sponsoren — canonical https://endlech.lu/de/sponsoren; lb=https://endlech.lu/lb/sponsoren de=https://endlech.lu/de/sponsoren fr=https://endlech.lu/fr/sponsoren en=https://endlech.lu/en/sponsoren pt=https://endlech.lu/pt/sponsoren x-default=https://endlech.lu/lb/sponsoren
+OK   AK-40 /fr/sponsoren/emil-fils — canonical https://endlech.lu/fr/sponsoren/emil-fils; lb=https://endlech.lu/lb/sponsoren/emil-fils de=https://endlech.lu/de/sponsoren/emil-fils fr=https://endlech.lu/fr/sponsoren/emil-fils en=https://endlech.lu/en/sponsoren/emil-fils pt=https://endlech.lu/pt/sponsoren/emil-fils x-default=https://endlech.lu/lb/sponsoren/emil-fils
+OK   AK-14 — Footer, Übersichtskarten, Logoreihe, Faktenblatt-Zeile, fünf Sponsorenseiten × 5 Sprachen: Treffer keine
+OK   AK-07 lb — Footer: „Sponsoren Sponsor ginn →“
+OK   AK-13 lb — „Endlech.lu huet de Moment keng Sponsoren.“, kein Listenraster
+OK   AK-32 leer lb — Faktenblatt: „De Moment keng · All Sponsoren“
+OK   AK-31 leer lb — keine Logoreihe
+OK   AK-07 de — Footer: „Sponsoren Sponsor werden →“
+OK   AK-13 de — „Endlech.lu hat derzeit keine Sponsoren.“, kein Listenraster
+OK   AK-32 leer de — Faktenblatt: „Derzeit keine · Alle Sponsoren“
+OK   AK-31 leer de — keine Logoreihe
+OK   AK-07 fr — Footer: „Sponsors Devenir sponsor →“
+OK   AK-13 fr — „Endlech.lu n'a actuellement aucun sponsor.“, kein Listenraster
+OK   AK-32 leer fr — Faktenblatt: „Aucun actuellement · Tous les sponsors“
+OK   AK-31 leer fr — keine Logoreihe
+OK   AK-07 en — Footer: „Sponsors Become a sponsor →“
+OK   AK-13 en — „Endlech.lu currently has no sponsors.“, kein Listenraster
+OK   AK-32 leer en — Faktenblatt: „None at present · All sponsors“
+OK   AK-31 leer en — keine Logoreihe
+OK   AK-07 pt — Footer: „Patrocinadores Tornar-se patrocinador →“
+OK   AK-13 pt — „O Endlech.lu não tem atualmente patrocinadores.“, kein Listenraster
+OK   AK-32 leer pt — Faktenblatt: „Nenhum de momento · Todos os patrocinadores“
+OK   AK-31 leer pt — keine Logoreihe
+
+== AK-08/AK-09 (vergleich.mjs) ==
+OK   AK-08 — 44 Abrufe (Startseite ×3, Liste in 4 Sortierungen, Seite 2, 10 Filterkombinationen, 11 Detailseiten, API-Liste ×2 + 11 API-Details, /open.json, Datensatz CSV + JSON) mit 13 aktiven Sponsoren und ohne Sponsor: 44 identisch nach Entfernen des Footer-Bereichs (und der je Anfrage neuen Nonce/Token/generatedAt); Abweichend: keine; Grundrauschen voll↔voll: keins
+OK   AK-09 — <main> von 11 Detailseiten × 5 Sprachen ohne Sponsorname, -link, -logo: Treffer keine
+
+== BF-188 und Tageswechsel (zeit.mjs) ==
+OK   BF-188 alpha-sarl — Eintrag steht, Slug in removedSlugs(): Footer false, Übersicht false, Sitemap false, Logoreihe false, Faktenblatt „12 aktive Sponsoren“, Seite 301 → /de/sponsoren (Ziel nennt ihn nicht: true)
+OK   BF-188 ehemals — Eintrag steht, Slug in removedSlugs(): Footer false, Übersicht false, Sitemap false, Logoreihe false, Faktenblatt „12 aktive Sponsoren“, Seite 301 → /de/sponsoren (Ziel nennt ihn nicht: true)
+OK   BF-188 Footer rückt nach — Footer: emil-fils,zeta-sa,breit-sa,quadrat-sa,dunkel-sa,assurances,pause,beispiel,kapitaen,nur-profil,sponsor-12,sponsor-13
+OK   BF-188 Sitemap — 65 Sponsorenseiten (13 × 5), weder alpha-sarl noch ehemals
+OK   AK-24 / EC-12 — Ende 2027-06-14: am 14.06. 23:59 im Footer true, unter „Bisher“ false; am 15.06. 00:00:30 Footer false, unter „Bisher“ true, Seite 200; 00:59 Footer false, „Bisher“ true — ohne Neustart, nur die Uhr
+(AK-23 im vollen Szenario aus der Wertung genommen: 'morgen' ist dort der 14. aktive Sponsor und fällt nach AK-02/AK-06 aus Footer und Logoreihe — Prüfung falsch angesetzt, wiederholt mit vier Sponsoren:)
+OK   AK-23 heute (15.06. 23:59:59) — Footer/Übersicht/Logoreihe in keiner der fünf Sprachen, Sitemap false, Seite 404/404/404/404/404, Faktenblatt „2 aktive Sponsoren“
+OK   AK-23 ab Beginn (16.06. 00:00:30) — Footer/Übersicht/Logoreihe in allen fünf Sprachen, Sitemap true, Seite 200/200/200/200/200, Faktenblatt „3 aktive Sponsoren“ (vorher „2 aktive Sponsoren“) — nur die Uhr gestellt, kein Neustart
+OK   AK-23 00:59 — 00:59: Footer true, Sitemap true

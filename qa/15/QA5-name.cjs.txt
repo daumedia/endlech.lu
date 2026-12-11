@@ -1,0 +1,24 @@
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  const c = await b.newContext({ viewport: { width: 320, height: 900 } });
+  await c.addCookies([{ name: 'cookie_consent', value: 'declined', domain: '127.0.0.1', path: '/' }, { name: 'qa_satz', value: 'qa5', domain: '127.0.0.1', path: '/' }]);
+  const p = await c.newPage();
+  let gleich = 0, anders = [];
+  for (const l of ['lb', 'de', 'fr', 'en', 'pt']) for (const slug of ['wp', 'grund', 'zeichen', 'nur-profil']) {
+    const namen = {};
+    for (const port of [8171, 8172]) {
+      await p.goto(`http://127.0.0.1:${port}/${l}/sponsoren/${slug}`);
+      const links = p.locator('main a[rel~="sponsored"]');
+      const n = await links.count(); const arr = [];
+      for (let i = 0; i < n; i++) arr.push((await links.nth(i).ariaSnapshot()).trim());
+      namen[port] = arr.join(' || ');
+    }
+    if (namen[8171] === namen[8172]) gleich++; else anders.push(`${l} ${slug}: ${namen[8171]} ≠ ${namen[8172]}`);
+    if (l === 'de' && slug === 'wp' || l === 'en' && slug === 'zeichen') console.log(`${l} ${slug}: ${namen[8171]}`);
+  }
+  console.log(`Zugänglicher Name gleich vor/nach dem Bau: ${gleich} von ${gleich + anders.length} Seiten`); anders.forEach((a) => console.log('  ANDERS', a));
+  await b.close();
+})();

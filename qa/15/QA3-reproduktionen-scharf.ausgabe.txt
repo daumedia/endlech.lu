@@ -1,0 +1,41 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+............FFFF..                                                18 / 18 (100%)
+
+Time: 00:00.011, Memory: 18.00 MB
+
+There were 4 failures:
+
+1) App\Tests\Unit\Sponsor\Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Tausend Euro (TEUR) with data ('Wir haben 50 TEUR in Rampen i...tiert.')
+Kein Verstoß gemeldet für: Wir haben 50 TEUR in Rampen investiert.
+Failed asserting that actual size 0 matches expected size 1.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung3Test.php:152
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+2) App\Tests\Unit\Sponsor\Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Kilo-Euro (kEUR) with data ('Ein Beitrag von 20 kEUR.')
+Kein Verstoß gemeldet für: Ein Beitrag von 20 kEUR.
+Failed asserting that actual size 0 matches expected size 1.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung3Test.php:152
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+3) App\Tests\Unit\Sponsor\Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Millionen Euro (MEUR) with data ('Umsatz 2 MEUR.')
+Kein Verstoß gemeldet für: Umsatz 2 MEUR.
+Failed asserting that actual size 0 matches expected size 1.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung3Test.php:152
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+4) App\Tests\Unit\Sponsor\Qa15Nachpruefung3Test::testBf233EuroMitMengenzeichenWirdGemeldet@Eurocent with data ('Je Gast 99 Eurocent.')
+Kein Verstoß gemeldet für: Je Gast 99 Eurocent.
+Failed asserting that actual size 0 matches expected size 1.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Unit/Sponsor/Qa15Nachpruefung3Test.php:152
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 18, Assertions: 54, Failures: 4.

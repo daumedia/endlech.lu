@@ -1,0 +1,108 @@
+// QA 15, vierte Prüfung (2026-12-11): Überlauf, Kachelgrößen und Wortbrüche auf allen Seiten mit Logokachel,
+// fünf Sprachen, 15 Breiten von 320 bis 1280 px. Aufruf: node messung.mjs <szenario> <ausgabe.json> [seiten…]
+import { createRequire } from 'module';
+import path from 'path';
+import fs from 'fs';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const BASE = 'http://127.0.0.1:8161';
+const scenario = process.argv[2];
+const out = process.argv[3];
+const pages = process.argv.slice(4);
+const LOCALES = (process.env.LOCALES || 'lb,de,fr,en,pt').split(',');
+const WIDTHS = (process.env.WIDTHS || '320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280').split(',').map(Number);
+
+const measure = () => {
+    const vw = document.documentElement.clientWidth;
+    const res = { vw, scrollWidth: document.documentElement.scrollWidth, overflow: document.documentElement.scrollWidth - vw };
+    // Elemente, deren rechte Kante über den Rand ragt (nur die äußersten, ohne Nachfahren eines bereits gemeldeten)
+    const over = [];
+    if (res.overflow > 0) {
+        for (const el of document.querySelectorAll('body *')) {
+            const r = el.getBoundingClientRect();
+            if (r.width > 0 && r.right > vw + 0.5 && !over.some(o => o.el.contains(el))) {
+                over.push({ el, desc: el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + '.' + (el.className && el.className.baseVal === undefined ? String(el.className).split(/\s+/).slice(0, 6).join('.') : ''), right: Math.round(r.right), text: (el.textContent || '').trim().slice(0, 60) });
+            }
+        }
+    }
+    res.over = over.slice(0, 6).map(({ el, ...o }) => o);
+    // Überlauf je Bereich: rechteste Kante aller Nachfahren minus Fensterbreite
+    res.region = {};
+    for (const sel of ['header', 'main', 'footer']) {
+        const root = document.querySelector(sel); if (!root) continue;
+        let mx = 0; for (const e of root.querySelectorAll('*')) { const r = e.getBoundingClientRect(); if (r.width > 1 && r.right > mx) mx = r.right; }
+        res.region[sel] = Math.max(0, Math.round(mx - vw));
+    }
+    // Kacheln: feste Fläche aus _logo.html.twig
+    res.tiles = [...document.querySelectorAll('a.rounded-lg.bg-white, span.rounded-lg.bg-white')].filter(e => /\bw-(36|60)\b/.test(e.className)).map(e => {
+        const r = e.getBoundingClientRect(); const img = e.querySelector('img'); const ir = img ? img.getBoundingClientRect() : { width: -1, height: -1 };
+        const where = e.closest('footer') ? 'footer' : e.closest('#aktive-sponsoren') ? 'index' : e.closest('form, .max-w-2xl') ? 'org' : 'show';
+        return { where, w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10, imgW: Math.round(ir.width), imgH: Math.round(ir.height), left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY) };
+    });
+    // Namen: Wortbrüche je Wort
+    const nameEls = [];
+    const add = (el, role) => el && nameEls.push({ el, role });
+    document.querySelectorAll('main h1').forEach(e => add(e, 'h1'));
+    document.querySelectorAll('#aktive-sponsoren a span.block.font-semibold').forEach(e => add(e, 'karte'));
+    document.querySelectorAll('#ehemalige-sponsoren li a').forEach(e => add(e, 'ehemalig'));
+    document.querySelectorAll('main figcaption').forEach(e => add(e, 'zeichnung'));
+    document.querySelectorAll('main h2').forEach(e => add(e, 'h2'));
+    document.querySelectorAll('main a[rel~="sponsored"]').forEach(e => add(e, 'link-aussen'));
+    const canvas = document.createElement('canvas').getContext('2d');
+    res.breaks = [];
+    for (const { el, role } of nameEls) {
+        const cs = getComputedStyle(el);
+        canvas.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        // verfügbare Zeilenbreite: Inhaltsbreite des nächsten Blocks bzw. der Karte/des Kopfbands
+        const box = role === 'karte' ? el.closest('a') : role === 'h1' ? el.closest('.container') : role === 'link-aussen' ? el.closest('ul') : el.parentElement;
+        const bs = getComputedStyle(box);
+        const avail = box.getBoundingClientRect().width - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - parseFloat(bs.borderLeftWidth) - parseFloat(bs.borderRightWidth);
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+            const re = /\S+/g; let m;
+            while ((m = re.exec(n.data))) {
+                const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+                const tops = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)));
+                if (tops.size > 1) {
+                    const natural = canvas.measureText(m[0]).width;
+                    res.breaks.push({ role, word: m[0], lines: tops.size, natural: Math.round(natural), avail: Math.round(avail), noetig: natural > avail + 1 });
+                }
+            }
+        }
+    }
+    // Überdeckung: Kachel und Text im Kopfband bzw. in der Karte
+    res.overlap = [];
+    for (const t of document.querySelectorAll('main span.rounded-lg.bg-white')) {
+        const tr = t.getBoundingClientRect();
+        const sib = t.nextElementSibling; if (!sib) continue;
+        const sr = sib.getBoundingClientRect();
+        if (sr.left < tr.right - 0.5 && sr.right > tr.left + 0.5 && sr.top < tr.bottom - 0.5 && sr.bottom > tr.top + 0.5) res.overlap.push({ tile: [tr.left, tr.right, tr.top, tr.bottom].map(Math.round), text: [sr.left, sr.right, sr.top, sr.bottom].map(Math.round) });
+    }
+    return res;
+};
+
+const browser = await chromium.launch({ executablePath: EXE, headless: true });
+const ctx = await browser.newContext({ extraHTTPHeaders: { 'X-QA-Scenario': scenario }, viewport: { width: 1280, height: 900 } });
+const fremd = new Set();
+ctx.on('request', r => { const u = new URL(r.url()); if (u.hostname !== '127.0.0.1') fremd.add(r.url()); });
+const page = await ctx.newPage();
+const results = [];
+for (const loc of LOCALES) {
+    for (const p of pages) {
+        const url = `${BASE}/${loc}${p}`;
+        await page.setViewportSize({ width: 1280, height: 900 });
+        const resp = await page.goto(url, { waitUntil: 'load' });
+        await page.evaluate(() => document.fonts.ready);
+        for (const w of WIDTHS) {
+            await page.setViewportSize({ width: w, height: 900 });
+            await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+            const m = await page.evaluate(measure);
+            results.push({ loc, page: p, status: resp.status(), width: w, ...m });
+        }
+    }
+    process.stderr.write(`${loc} fertig\n`);
+}
+fs.writeFileSync(out, JSON.stringify({ scenario, fremd: [...fremd], results }, null, 1));
+await browser.close();

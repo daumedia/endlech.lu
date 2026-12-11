@@ -1,0 +1,26 @@
+const d = require(process.argv[2]);
+const R = d.results;
+console.log('Szenario', d.scenario, '· Messungen', R.length, '· Status', [...new Set(R.map(r => r.status))].join(','), '· fremde Aufrufe', d.fremd.length);
+// Überlauf je Bereich
+const ovMain = R.filter(r => (r.region.main || 0) > 0 || (r.region.footer || 0) > 0);
+console.log('\nÜberlauf in main/footer:', ovMain.length);
+const grp = {};
+for (const r of ovMain) { const k = r.page; (grp[k] ||= []).push(`${r.loc}@${r.width}:main+${r.region.main}/footer+${r.region.footer} ${JSON.stringify(r.over.filter(o=>!/gap-3\.lg:gap-4/.test(o.desc)).map(o=>o.desc+'→'+o.right+' «'+o.text.replace(/\s+/g,' ').slice(0,40)+'»'))}`); }
+for (const [k, v] of Object.entries(grp)) { console.log(' ', k, v.length); v.slice(0, 40).forEach(x => console.log('    ', x)); }
+const ovHdr = R.filter(r => (r.region.header || 0) > 0);
+const hk = {}; for (const r of ovHdr) { const k = `${r.loc}@${r.width}`; hk[k] = r.region.header; }
+console.log('\nÜberlauf nur Kopfzeile (Sprache@Breite → px):', JSON.stringify(hk));
+// Kacheln
+const tileBad = [];
+for (const r of R) for (const t of r.tiles) { const want = t.where === 'show' ? [240, 96] : [144, 56]; if (Math.abs(t.w - want[0]) > 0.5 || Math.abs(t.h - want[1]) > 0.5 || t.imgW <= 0) tileBad.push(`${r.page} ${r.loc}@${r.width} ${t.where} ${t.w}x${t.h} img ${t.imgW}x${t.imgH}`); }
+console.log('\nKacheln abweichend:', tileBad.length); tileBad.slice(0, 30).forEach(x => console.log('   ', x));
+const tileCount = {}; for (const r of R) for (const t of r.tiles) tileCount[t.where] = (tileCount[t.where] || 0) + 1;
+console.log('Kacheln gemessen je Ort:', JSON.stringify(tileCount));
+// Überdeckung
+const ol = R.filter(r => r.overlap.length); console.log('\nÜberdeckung Kachel/Text:', ol.length); ol.slice(0,10).forEach(r => console.log('   ', r.page, r.loc, r.width, JSON.stringify(r.overlap)));
+// Wortbrüche
+const unnoetig = []; const noetig = {};
+for (const r of R) for (const b of r.breaks) { if (b.noetig) { const k = `${b.role}:${b.word}`; (noetig[k] ||= new Set()).add(r.width); } else unnoetig.push(`${r.page} ${r.loc}@${r.width} ${b.role} «${b.word}» natürlich ${b.natural} verfügbar ${b.avail} Zeilen ${b.lines}`); }
+console.log('\nUnnötige Wortbrüche (Wort passte auf eine Zeile):', unnoetig.length); unnoetig.slice(0, 60).forEach(x => console.log('   ', x));
+console.log('\nNötige Wortbrüche (Wort breiter als verfügbare Zeile), Rolle:Wort → Breiten:');
+for (const [k, v] of Object.entries(noetig)) console.log('   ', k.slice(0, 110), [...v].sort((a,b)=>a-b).join(','));

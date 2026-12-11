@@ -1,0 +1,138 @@
+Szenario namen · Messungen 1350 · Status 200 · fremde Aufrufe 0
+
+Überlauf in main/footer: 105
+  /sponsoren/wpg-hoffmann 5
+     lb@320:main+23/footer+0 ["li.→343 «Websäit vun Wirtschaftsprüfungsgesellsch»"]
+     de@320:main+23/footer+0 ["li.→343 «Website von Wirtschaftsprüfungsgesellsch»"]
+     fr@320:main+23/footer+0 ["li.→343 «Site web de Wirtschaftsprüfungsgesellsch»"]
+     en@320:main+23/footer+0 ["li.→343 «Website of Wirtschaftsprüfungsgesellscha»"]
+     pt@320:main+23/footer+0 ["li.→343 «Website de Wirtschaftsprüfungsgesellscha»"]
+  /sponsoren/rindfleisch 45
+     lb@320:main+351/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@360:main+311/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@375:main+296/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@390:main+281/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@414:main+257/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@480:main+191/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@600:main+71/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@640:main+31/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     lb@660:main+11/footer+0 ["li.→671 «Websäit vun Rindfleischetikettierungsübe»"]
+     de@320:main+351/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@360:main+311/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@375:main+296/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@390:main+281/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@414:main+257/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@480:main+191/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@600:main+71/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@640:main+31/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     de@660:main+11/footer+0 ["li.→671 «Website von Rindfleischetikettierungsübe»"]
+     fr@320:main+351/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@360:main+311/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@375:main+296/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@390:main+281/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@414:main+257/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@480:main+191/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@600:main+71/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@640:main+31/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     fr@660:main+11/footer+0 ["li.→671 «Site web de Rindfleischetikettierungsübe»"]
+     en@320:main+351/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@360:main+311/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@375:main+296/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@390:main+281/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@414:main+257/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@480:main+191/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@600:main+71/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@640:main+31/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     en@660:main+11/footer+0 ["li.→671 «Website of Rindfleischetikettierungsüber»"]
+     pt@320:main+351/footer+0 ["li.→671 «Website de Rindfleischetikettierungsüber»"]
+     pt@360:main+311/footer+0 ["li.→671 «Website de Rindfleischetikettierungsüber»"]
+     pt@375:main+296/footer+0 ["li.→671 «Website de Rindfleischetikettierungsüber»"]
+     pt@390:main+281/footer+0 ["li.→671 «Website de Rindfleischetikettierungsüber»"]
+  /sponsoren/kfz 50
+     lb@320:main+422/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@360:main+382/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@375:main+367/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@390:main+352/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@414:main+328/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@480:main+262/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@600:main+142/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@640:main+102/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@660:main+82/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     lb@700:main+42/footer+0 ["li.→742 «Websäit vun Kraftfahrzeughaftpflichtvers»"]
+     de@320:main+422/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@360:main+382/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@375:main+367/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@390:main+352/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@414:main+328/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@480:main+262/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@600:main+142/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@640:main+102/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@660:main+82/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     de@700:main+42/footer+0 ["li.→742 «Website von Kraftfahrzeughaftpflichtvers»"]
+     fr@320:main+422/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@360:main+382/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@375:main+367/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@390:main+352/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@414:main+328/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@480:main+262/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@600:main+142/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@640:main+102/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@660:main+82/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     fr@700:main+42/footer+0 ["li.→742 «Site web de Kraftfahrzeughaftpflichtvers»"]
+     en@320:main+422/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@360:main+382/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@375:main+367/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@390:main+352/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@414:main+328/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@480:main+262/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@600:main+142/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@640:main+102/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@660:main+82/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+     en@700:main+42/footer+0 ["li.→742 «Website of Kraftfahrzeughaftpflichtversi»"]
+  /sponsoren/grundstueck 5
+     lb@320:main+21/footer+0 ["li.→341 «Websäit vun Grundstücksverwaltungs- und »"]
+     de@320:main+21/footer+0 ["li.→341 «Website von Grundstücksverwaltungs- und »"]
+     fr@320:main+21/footer+0 ["li.→341 «Site web de Grundstücksverwaltungs- und »"]
+     en@320:main+21/footer+0 ["li.→341 «Website of Grundstücksverwaltungs- und P»"]
+     pt@320:main+21/footer+0 ["li.→341 «Website de Grundstücksverwaltungs- und P»"]
+
+Überlauf nur Kopfzeile (Sprache@Breite → px): {}
+
+Kacheln abweichend: 0
+Kacheln gemessen je Ort: {"index":975,"footer":16200,"show":1125,"org":900}
+
+Überdeckung Kachel/Text: 0
+
+Unnötige Wortbrüche (Wort passte auf eine Zeile): 5
+    /sponsoren lb@320 karte «Projektentwicklungsgesellschaft» natürlich 253 verfügbar 252 Zeilen 2
+    /sponsoren de@320 karte «Projektentwicklungsgesellschaft» natürlich 253 verfügbar 252 Zeilen 2
+    /sponsoren fr@320 karte «Projektentwicklungsgesellschaft» natürlich 253 verfügbar 252 Zeilen 2
+    /sponsoren en@320 karte «Projektentwicklungsgesellschaft» natürlich 253 verfügbar 252 Zeilen 2
+    /sponsoren pt@320 karte «Projektentwicklungsgesellschaft» natürlich 253 verfügbar 252 Zeilen 2
+
+Nötige Wortbrüche (Wort breiter als verfügbare Zeile), Rolle:Wort → Breiten:
+    karte:Wirtschaftsprüfungsgesellschaft 320
+    karte:Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesellschaft 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    karte:Kraftfahrzeughaftpflichtversicherungsgesellschaftsvertragsabschlussbevollmächtig 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    ehemalig:Unternehmensberatungsgesellschaft 320
+    h1:Steuerberatungsgesellschaft 320,360,375,390,414
+    h2:Steuerberatungsgesellschaft 320,360
+    h1:Wirtschaftsprüfungsgesellschaft 320,360,375,390,414,480
+    h2:Wirtschaftsprüfungsgesellschaft 320,360,375,390,414
+    h1:Versicherungsgesellschaft 320,360,375,390,414
+    h2:Versicherungsgesellschaft 320
+    h1:Kommunikationsberatung 320,360,375,390
+    h2:Kommunikationsberatung 320
+    h1:Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesellschaft 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    zeichnung:Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesellschaft 320,360,375,390,414,480
+    h2:Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesellschaft 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    h1:Kraftfahrzeughaftpflichtversicherungsgesellschaftsvertragsabschlussbevollmächtig 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    zeichnung:Kraftfahrzeughaftpflichtversicherungsgesellschaftsvertragsabschlussbevollmächtig 320,360,375,390,414,480,600,640
+    h2:Kraftfahrzeughaftpflichtversicherungsgesellschaftsvertragsabschlussbevollmächtig 320,360,375,390,414,480,600,640,660,700,768,800,900,1024,1280
+    h1:Grundstücksverwaltungs- 320,360,375,390,414
+    h1:Projektentwicklungsgesellschaft 320,360,375,390,414,480
+    h2:Grundstücksverwaltungs- 320
+    h2:Projektentwicklungsgesellschaft 320,360,375,390,414
+    h1:Unternehmensberatungsgesellschaft 320,360,375,390,414,480
+    zeichnung:Unternehmensberatungsgesellschaft 320
+    h2:Unternehmensberatungsgesellschaft 320,360,375,390,414

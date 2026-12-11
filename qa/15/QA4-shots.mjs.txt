@@ -1,0 +1,21 @@
+import { createRequire } from 'module'; import path from 'path';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const b = await chromium.launch({ executablePath: EXE });
+const jobs = JSON.parse(process.argv[2]);
+for (const [sc, url, w, file, sel, full] of jobs) {
+  const ctx = await b.newContext({ extraHTTPHeaders: { 'X-QA-Scenario': sc }, viewport: { width: w, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: 'http://127.0.0.1:8161' }]);
+  const p = await ctx.newPage(); await p.goto('http://127.0.0.1:8161' + url, { waitUntil: 'load' });
+  if (sel) { await p.$eval(sel, e => e.scrollIntoView({ block: 'center' })); await p.waitForTimeout(400); }
+  await p.evaluate(() => { document.querySelectorAll('[data-controller="cookie-consent"] [data-cookie-consent-target="banner"]').forEach(e => e.remove()); });
+  await p.evaluate(() => document.fonts.ready);
+  if (sel && full === 'vp') { await p.screenshot({ path: 'shots/' + file }); }
+  else if (sel) { const el = await p.$(sel); await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(300); await el.screenshot({ path: 'shots/' + file }); }
+  else await p.screenshot({ path: 'shots/' + file, fullPage: !!full });
+  const sw = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  console.log(file, sw.join('/'));
+  await ctx.close();
+}
+await b.close();

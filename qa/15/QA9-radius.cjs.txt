@@ -1,0 +1,120 @@
+// QA 15, siebte Prüfung (2026-12-11) — Radius-Regel aus BF-235/BF-236 am Bestand nachgemessen. NICHT im Repository.
+// Zeilen = Textbänder ohne senkrechte Überlappung (nur Textknoten, ohne sr-only/aria-hidden-freie Prüfung der Form);
+// Kollision = Tiefe, mit der ein Glyphenrechteck aus der inneren Rundung ragt (Logik aus qa/15/QA6-messung.cjs.txt).
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8211';
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+const SEITEN = ['/', '/sponsoren', '/sponsoren/alpha', '/sponsoren/nurprofil', '/sponsoren/ehem-alt', '/organisationen/unternehmen', '/presse', '/open'];
+const BREITEN = [320, 375, 768, 1280];
+
+function messen() {
+    const px = (v) => parseFloat(v) || 0;
+    function radien(r, cs) {
+        const rr = (prop) => { const t = cs[prop].split(' ').map(px); return [t[0], t.length > 1 ? t[1] : t[0]]; };
+        let tl = rr('borderTopLeftRadius'), tr = rr('borderTopRightRadius'), br = rr('borderBottomRightRadius'), bl = rr('borderBottomLeftRadius');
+        const w = r.width, h = r.height;
+        const f = Math.min(tl[0] + tr[0] > 0 ? w / (tl[0] + tr[0]) : Infinity, bl[0] + br[0] > 0 ? w / (bl[0] + br[0]) : Infinity,
+            tl[1] + bl[1] > 0 ? h / (tl[1] + bl[1]) : Infinity, tr[1] + br[1] > 0 ? h / (tr[1] + br[1]) : Infinity);
+        if (f < 1) { [tl, tr, br, bl] = [tl, tr, br, bl].map((c) => [c[0] * f, c[1] * f]); }
+        return { tl, tr, br, bl };
+    }
+    function glyphen(el) {
+        const out = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+            if (!n.textContent.trim()) continue;
+            const p = n.parentElement;
+            if (!p || p.closest('.sr-only, [hidden], script, style, template')) continue;
+            const pcs = getComputedStyle(p);
+            if (pcs.visibility === 'hidden' || pcs.display === 'none') continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            for (const q of range.getClientRects()) if (q.width >= 0.5 && q.height >= 0.5) out.push({ l: q.left, t: q.top, r: q.right, b: q.bottom });
+        }
+        return out;
+    }
+    function zeilen(rechtecke) {
+        const s = [...rechtecke].sort((a, b) => a.t - b.t);
+        let n = 0, unten = -Infinity;
+        for (const q of s) { const mitte = (q.t + q.b) / 2; if (mitte > unten) { n++; unten = q.b; } else { unten = Math.max(unten, q.b); } }
+        return n;
+    }
+    function kollision(r, cs, rad, q) {
+        const bt = px(cs.borderTopWidth), bR = px(cs.borderRightWidth), bb = px(cs.borderBottomWidth), bL = px(cs.borderLeftWidth);
+        const ecken = [
+            { rad: rad.tl, cx: r.left + rad.tl[0], cy: r.top + rad.tl[1], a: rad.tl[0] - bL, b: rad.tl[1] - bt, x: q.l, y: q.t, sx: -1, sy: -1 },
+            { rad: rad.tr, cx: r.right - rad.tr[0], cy: r.top + rad.tr[1], a: rad.tr[0] - bR, b: rad.tr[1] - bt, x: q.r, y: q.t, sx: 1, sy: -1 },
+            { rad: rad.br, cx: r.right - rad.br[0], cy: r.bottom - rad.br[1], a: rad.br[0] - bR, b: rad.br[1] - bb, x: q.r, y: q.b, sx: 1, sy: 1 },
+            { rad: rad.bl, cx: r.left + rad.bl[0], cy: r.bottom - rad.bl[1], a: rad.bl[0] - bL, b: rad.bl[1] - bb, x: q.l, y: q.b, sx: -1, sy: 1 },
+        ];
+        let tief = 0;
+        for (const e of ecken) {
+            if (e.rad[0] <= 0 || e.rad[1] <= 0) continue;
+            const dx = (e.x - e.cx) * e.sx, dy = (e.y - e.cy) * e.sy;
+            if (dx <= 0 || dy <= 0) continue;
+            const a = Math.max(e.a, 0.01), b = Math.max(e.b, 0.01);
+            const k = Math.sqrt((dx / a) ** 2 + (dy / b) ** 2);
+            if (k > 1) tief = Math.max(tief, (k - 1) * Math.min(a, b));
+        }
+        return tief;
+    }
+    const aus = [];
+    for (const el of document.body.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        if (!(px(cs.borderTopLeftRadius) > 0)) continue;
+        const hatRahmen = ['Top', 'Right', 'Bottom', 'Left'].some((s) => px(cs['border' + s + 'Width']) > 0 && !/rgba\(.*, 0\)$/.test(cs['border' + s + 'Color']));
+        const hatFlaeche = !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) || cs.backgroundImage !== 'none';
+        if (!hatRahmen && !hatFlaeche) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        const g = glyphen(el).filter((q) => !(q.l < r.left - 1 || q.r > r.right + 1 || q.t < r.top - 1 || q.b > r.bottom + 1));
+        if (!g.length) continue;
+        const rad = radien(r, cs);
+        const klasse = ((el.getAttribute('class') || '').match(/(?:^|\s)(rounded-[a-z0-9]+)(?=\s|$)/) || [, '?'])[1];
+        aus.push({
+            klasse, tag: el.tagName.toLowerCase(), text: (el.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 45),
+            zeilen: zeilen(g), h: Math.round(r.height), w: Math.round(r.width), genutzt: Math.round(rad.tl[0] * 10) / 10,
+            koll: Math.round(Math.max(...g.map((q) => kollision(r, cs, rad, q))) * 10) / 10,
+            linkzeile: el.matches('main a[rel~="sponsored"]') && !el.querySelector('img'),
+        });
+    }
+    return aus;
+}
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: CHROME });
+    const alle = [];
+    for (const breite of BREITEN) for (const s of SPRACHEN) for (const p of SEITEN) {
+        const ctx = await browser.newContext({ viewport: { width: breite, height: 900 } });
+        await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'qa7', url: BASIS }]);
+        const page = await ctx.newPage();
+        await page.goto(`${BASIS}/${s}${p}`, { waitUntil: 'load' });
+        for (const e of await page.evaluate(messen)) alle.push({ breite, s, p, ...e });
+        await ctx.close();
+    }
+    await browser.close();
+    const z = [];
+    const lz = alle.filter((e) => e.linkzeile);
+    const gruppe = (liste, f) => { const g = {}; for (const e of liste) { const k = f(e); g[k] = (g[k] || 0) + 1; } return Object.entries(g).map(([k, v]) => `${k}: ${v}`).join(' · '); };
+    z.push(`Seitenaufrufe: ${BREITEN.length * SPRACHEN.length * SEITEN.length} (${BREITEN.join('/')} px × ${SPRACHEN.join('/')} × ${SEITEN.length} Seiten)`);
+    z.push(`Elemente mit Eckradius, Fläche oder Rahmen und Text: ${alle.length}; davon mit Schrift in der Rundung: ${alle.filter((e) => e.koll > 0.05).length}`);
+    for (const e of alle.filter((x) => x.koll > 0.05)) z.push(`  KOLLISION ${e.s} ${e.p} ${e.breite}px ${e.klasse} „${e.text}“ ${e.zeilen} Z, ${e.w}×${e.h}, r ${e.genutzt}, ${e.koll} px`);
+    z.push('', `Linkzeile der Sponsorenseiten (Website und Profile): ${lz.length} Knöpfe; Klassen ${gruppe(lz, (e) => e.klasse)}`);
+    z.push(`  Zeilen/Höhe/genutzter Radius: ${gruppe(lz, (e) => `${e.zeilen} Z h${e.h} r${e.genutzt}`)}`);
+    z.push(`  einzeilig: ${lz.filter((e) => e.zeilen === 1).length}, davon 48 px hoch mit 24 px Radius: ${lz.filter((e) => e.zeilen === 1 && e.h === 48 && e.genutzt === 24).length}`);
+    const rf = alle.filter((e) => e.klasse === 'rounded-full');
+    const rfm = rf.filter((e) => e.zeilen > 1);
+    z.push('', `rounded-full mit Text: ${rf.length} Elemente; einzeilig ${rf.length - rfm.length}, mehrzeilig ${rfm.length}; Kollision ${rf.filter((e) => e.koll > 0.05).length}`);
+    const eindeutig = new Map();
+    for (const e of rfm) { const k = `${e.s} ${e.p} ${e.tag} „${e.text}“`; if (!eindeutig.has(k)) eindeutig.set(k, []); eindeutig.get(k).push(`${e.breite}px ${e.zeilen} Z ${e.w}×${e.h} r${e.genutzt} Kollision ${e.koll}`); }
+    for (const [k, v] of eindeutig) z.push(`  ${k}: ${v.join('; ')}`);
+    fs.writeFileSync('/tmp/qa15g/radius.ausgabe.txt', z.join('\n') + '\n');
+    fs.writeFileSync('/tmp/qa15g/radius.json', JSON.stringify(alle));
+    console.log(z.slice(0, 8).join('\n'));
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -1,0 +1,9 @@
+Überstand Kopfband (px) / Zeilen im h1 / Text neben oder unter der Kachel
+steuerberatung-muller  ohne (nichts)         640:0/1Z/unter  768:0/1Z/unter  1024:0/1Z/unter  1280:0/1Z/unter
+steuerberatung-muller  ohne wrap-break-word  640:0/1Z/unter  768:0/1Z/unter  1024:0/1Z/unter  1280:0/1Z/unter
+steuerberatung-muller  ohne sm:w-min         640:0/1Z/unter  768:0/1Z/unter  1024:0/1Z/unter  1280:0/1Z/unter
+steuerberatung-muller  ohne min-w-0          640:0/1Z/unter  768:0/1Z/unter  1024:0/1Z/unter  1280:0/1Z/unter
+kfz                    ohne (nichts)         640:0/3Z/unter  768:0/3Z/unter  1024:0/3Z/unter  1280:0/3Z/unter
+kfz                    ohne wrap-break-word  640:0/3Z/unter  768:0/3Z/unter  1024:0/3Z/unter  1280:0/3Z/unter
+kfz                    ohne sm:w-min         640:0/3Z/unter  768:0/3Z/unter  1024:0/3Z/unter  1280:0/3Z/unter
+kfz                    ohne min-w-0          640:+622/1Z/unter  768:+744/1Z/unter  1024:+616/1Z/unter  1280:+488/1Z/unter

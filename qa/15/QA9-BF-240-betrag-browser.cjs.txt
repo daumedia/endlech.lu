@@ -1,0 +1,35 @@
+// QA 15, neunte Prüfung (2026-12-11) — Wie zeigt die Sponsorenseite Beschreibungen, die die Betragsregel seit dem siebten Bau
+// durchlässt? NICHT im Repository; als Nachweis kopiert nach qa/15/QA9-betrag-browser.cjs.txt.
+// Gegen den eigenen Server 127.0.0.1:8211, Satz „betrag“ (Router /tmp/qa15g/router.php). Gemessen wird die Breite, die
+// Chromium für das jeweilige Zeichen in der Schrift des Absatzes setzt (Range über dem Textknoten), dazu Bilder.
+'use strict';
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8211';
+const BILD = '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/';
+
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const ctx = await b.newContext({ viewport: { width: 375, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'betrag', url: BASIS }]);
+  const page = await ctx.newPage();
+  for (const [slug, zeichen, name] of [['braille', '⠀', 'U+2800 leeres Braille-Muster'], ['mvs', '᠎', 'U+180E mongolischer Vokaltrenner'], ['kontrolle', ' ', 'Leerzeichen (Kontrolle)'], ['kontrolle2', null, 'ohne (Kontrolle)']]) {
+    for (const sprache of ['de', 'fr']) {
+      const r = await page.goto(`${BASIS}/${sprache}/sponsoren/${slug}`, { waitUntil: 'networkidle' });
+      const m = await page.evaluate((zeichen) => {
+        const p = document.querySelector('main section div.space-y-3 > p');
+        const t = p.firstChild;
+        const breite = (von, bis) => { const r = document.createRange(); r.setStart(t, von); r.setEnd(t, bis); return Math.round(r.getBoundingClientRect().width * 100) / 100; };
+        const i = zeichen === null ? -1 : t.data.indexOf(zeichen);
+        return { text: p.textContent, innerText: p.innerText, zeichenBreite: i < 0 ? null : breite(i, i + zeichen.length), leerzeichenBreite: (() => { const j = t.data.indexOf(' '); return breite(j, j + 1); })(), schrift: getComputedStyle(p).fontFamily.split(',')[0] };
+      }, zeichen);
+      console.log(`${sprache} ${slug.padEnd(10)} HTTP ${r.status()} ${name}: Zeichenbreite ${m.zeichenBreite} px, Leerzeichen ${m.leerzeichenBreite} px, Schrift ${m.schrift}, sichtbarer Text ${JSON.stringify(m.innerText)}`);
+      if (sprache === 'de') {
+        const abschnitt = page.locator('main section div.space-y-3').first();
+        await abschnitt.screenshot({ path: `${BILD}QA9-BF-240-betrag-${slug}-de-375px.png` });
+      }
+    }
+  }
+  await b.close();
+})();

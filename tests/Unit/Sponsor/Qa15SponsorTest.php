@@ -20,10 +20,10 @@ use Symfony\Component\Clock\MockClock;
  * mit UTC-Zeitpunkten, dazu die Nacht der Herbstumstellung (EC-02 nennt „die Nacht der Sommerzeitumstellung“, der Bau
  * prüft nur das Frühjahr).
  *
- * Die Reproduktionen (BF-188, BF-189) prüfen das richtige Verhalten, waren beim Schreiben rot und überspringen sich,
- * solange der Befund offen ist. Scharf: `QA15_REPRO=1 php bin/phpunit tests/Unit/Sponsor/Qa15SponsorTest.php`.
- * Wer den Befund behebt, entfernt den Aufruf `self::offen(…)`; setzt die Reparatur an anderer Stelle an als hier
- * angenommen, darf der Aufruf der Prüfung folgen — die Zusicherung bleibt.
+ * Die Reproduktionen (BF-188, BF-189) prüfen das richtige Verhalten und waren beim Schreiben rot. Beide Befunde sind
+ * seit 2026-12-11 behoben, die Reproduktionen laufen scharf. `self::offen(…)` bleibt für künftige Reproduktionen: Wer
+ * einen Befund behebt, entfernt den Aufruf; setzt die Reparatur an anderer Stelle an als angenommen, darf der Aufruf
+ * der Prüfung folgen — die Zusicherung bleibt.
  */
 final class Qa15SponsorTest extends TestCase
 {
@@ -81,7 +81,6 @@ final class Qa15SponsorTest extends TestCase
      */
     public function testBf188EntfernterSlugGewinntUeberEinenStehengebliebenenEintrag(): void
     {
-        self::offen('BF-188');
         $directory = self::directory('2027-06-15 08:00:00', [
             new Sponsor('acme', 'Acme', 'acme.png', [new SponsorPeriod('2026-03-01')]),
             new Sponsor('ehemals', 'Ehemals', 'e.png', [new SponsorPeriod('2025-01-01', '2026-12-31')]),
@@ -101,13 +100,17 @@ final class Qa15SponsorTest extends TestCase
      */
     public function testBf189LiegengebliebeneLogodateiFaelltImPrueflaufAuf(): void
     {
-        self::offen('BF-189');
         $verzeichnis = sys_get_temp_dir().'/qa15-logos-'.bin2hex(random_bytes(4));
         mkdir($verzeichnis);
         copy(__DIR__.'/../../Fixtures/Sponsor/logos/acme.png', $verzeichnis.'/acme.png');
 
         try {
-            $verstoesse = SponsorRules::violations([], ['acme'], $verzeichnis, ['lb', 'de', 'fr', 'en', 'pt']);
+            // Behoben 2026-12-11: Die Prüfung steht in `unlistedLogos()`, die `SponsorRegistryTest` neben `violations()`
+            // ruft — `violations()` bekommt in den übrigen Prüfläufen geteilte Verzeichnisse mit weiteren Logos.
+            $verstoesse = [
+                ...SponsorRules::violations([], ['acme'], $verzeichnis, ['lb', 'de', 'fr', 'en', 'pt']),
+                ...SponsorRules::unlistedLogos([], $verzeichnis),
+            ];
         } finally {
             unlink($verzeichnis.'/acme.png');
             rmdir($verzeichnis);

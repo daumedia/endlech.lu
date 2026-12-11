@@ -1,0 +1,14 @@
+<?php
+$dims = [[256,80],[640,80],[200,200],[300,100],[256,80],[400,60],[160,160],[256,128],[320,80],[256,80],[512,64],[200,100],[256,80],[300,90],[256,80],[220,220]];
+foreach ($dims as $i => [$w,$h]) {
+    $im = imagecreatetruecolor($w, $h);
+    $dark = $i === 3; // ein dunkles Logo (AK-29)
+    $bg = $dark ? imagecolorallocate($im, 20, 20, 30) : imagecolorallocate($im, 240, 240, 250);
+    imagefill($im, 0, 0, $bg);
+    $fg = imagecolorallocate($im, ($i*53)%200, ($i*97)%200, ($i*31)%200);
+    imagefilledrectangle($im, (int)($w*0.1), (int)($h*0.2), (int)($w*0.9), (int)($h*0.8), $fg);
+    imagestring($im, 5, 6, 4, sprintf('L%02d', $i+1), imagecolorallocate($im, 255,255,255));
+    $f = sprintf('/tmp/qa15b/logos/q%02d.%s', $i+1, $i % 4 === 2 ? 'webp' : 'png');
+    $i % 4 === 2 ? imagewebp($im, $f, 80) : imagepng($im, $f, 9);
+    printf("%s %d B\n", basename($f), filesize($f));
+}

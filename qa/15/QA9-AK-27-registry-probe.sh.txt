@@ -1,0 +1,37 @@
+#!/bin/bash
+# QA 15, neunte Prüfung — SponsorRegistryTest gegen eine vorübergehend ersetzte Registry, nur im Worktree /tmp/qa15g/wt.
+# NICHT im Repository; als Nachweis kopiert nach qa/15/QA9-AK-27-registry-probe.sh.txt.
+set -u
+WT=/tmp/qa15g/wt
+REG=$WT/src/Sponsor/SponsorRegistry.php
+probe () {
+  local titel="$1" eintrag="$2"
+  echo "== $titel"
+  python3 - "$REG" "$eintrag" <<'PY'
+import sys
+p, e = sys.argv[1], sys.argv[2]
+s = open('/tmp/qa15g/SponsorRegistry.php.orig', encoding='utf-8').read()
+s = s.replace("""    public function entries(): array
+    {
+        return [
+        ];
+    }""", """    public function entries(): array
+    {
+        return [
+            %s,
+        ];
+    }""" % e, 1)
+open(p, 'w', encoding='utf-8').write(s)
+PY
+  grep -A4 "function entries" "$REG" | sed -n 4p | cut -c1-260
+  (cd $WT && php -d memory_limit=-1 vendor/bin/phpunit tests/Unit/Sponsor/SponsorRegistryTest.php 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "Sponsor \`|^OK|^Tests:|FAILURES" )
+  echo
+}
+probe "A: Beschreibung mit leerem Braille-Muster U+2800 statt Leerzeichen vor „Euro“ (BF-240)" 'new Sponsor(slug: "probe-a", name: "Probe A S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{2800}Euro im Monat."))'
+probe "B: Beschreibung mit U+180E in „EUR“ (BF-240)" 'new Sponsor(slug: "probe-b", name: "Probe B S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Unser Paket kostet 500 E\u{180E}UR im Jahr."))'
+probe "C: Kontrolle derselbe Satz mit Leerzeichen" 'new Sponsor(slug: "probe-c", name: "Probe C S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig Euro im Monat."))'
+probe "D: Name U+3164 ×2, Zitat U+034F, Beschreibung de U+2800 (QA8-Probe B, BF-238)" 'new Sponsor(slug: "probe-d", name: "\u{3164}\u{3164}", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "\u{034F}", quoteLocale: "fr", description: ["lb" => "Mir bauen Rampen.", "de" => "\u{2800}", "fr" => "Nous construisons des rampes.", "en" => "We build ramps.", "pt" => "Construímos rampas."])'
+probe "E: Name und Zitat in Latin-1 (BF-239)" 'new Sponsor(slug: "probe-e", name: "\xC9cole Latin S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "D\xE9j\xE0 l\xE0.", quoteLocale: "fr")'
+probe "F: Zitat „0“ (gültig, BF-238 b)" 'new Sponsor(slug: "probe-f", name: "Probe F S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "0", quoteLocale: "fr")'
+cp /tmp/qa15g/SponsorRegistry.php.orig "$REG"
+echo "== zurück"; cmp -s /tmp/qa15g/SponsorRegistry.php.orig /Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRegistry.php && cmp -s "$REG" /Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRegistry.php && echo "Registry im Worktree und im Repository identisch mit dem Original"

@@ -17,8 +17,9 @@
    eine verfallene Domain gehörte Jahre später womöglich einem Fremden (EC-11).
 
    Überarbeitung 2026-10-28: „Über <Name>" zeigt die Kurzbeschreibung in der Seitensprache
-   (AK-49) — anders als das Zitat übersetzt und vom Sponsor freigegeben. Escaping, dann
-   `nl2br` (EC-13), nie `|raw`. Die Profillinks stehen in der Linkzeile neben der Website, als
+   (AK-49) — anders als das Zitat übersetzt und vom Sponsor freigegeben. Je Zeile ein eigenes
+   `<p>`, Leerzeilen fallen weg (`Sponsor::descriptionParagraphs()`), Twig maskiert jede (EC-13, BF-198) — kein `nl2br`: ein `<br>` im selben Absatz liest ein
+   Screenreader als einen einzigen Absatz. Nie `|raw`. Die Profillinks stehen in der Linkzeile neben der Website, als
    Text ohne Plattformsymbol (nichts wird von dort geladen, AK-55), und fehlen wie die
    Website bei ehemaligen Sponsoren (AK-54). #}
 
@@ -33,10 +34,14 @@
 
     {# === KOPFBAND ========================================================= #}
     <section class="bg-linear-to-r from-cyan-700 to-purple-800 text-white py-16">
-        <div class="container mx-auto px-4 max-w-3xl flex flex-col gap-6 sm:flex-row sm:items-center">
+        <div class="container mx-auto px-4 max-w-3xl flex flex-col gap-6 sm:flex-row sm:flex-wrap sm:items-center">
             {# Der Name steht daneben als Überschrift — das Logo ist hier Schmuck (leeres alt). #}
             {{ include('sponsor/_logo.html.twig', {sponsor: sponsor, size: 'lg', link: false, decorative: true}) }}
-            <div>
+            {# BF-232: Die Kachel ist fest (BF-192) — also muss der Text nachgeben. Ab `sm` ist er so breit wie sein
+               längstes Wort (`w-min`) und wächst von dort (`grow`); passt das Wort nicht neben die Kachel, rückt der
+               Name darunter (`sm:flex-wrap`). Nur ein Wort, breiter als die Spalte, bricht (`min-w-0 wrap-break-word`).
+               Ohne das lief die Seite bei „Steuerberatungsgesellschaft …“ zwischen 640 und 900 px über. #}
+            <div class="min-w-0 wrap-break-word sm:w-min sm:grow">
                 <h1 class="text-3xl md:text-4xl font-bold leading-tight">{{ sponsor.name }}</h1>
                 <p class="mt-2 text-lg text-cyan-50">
                     {% if is_active %}
@@ -51,20 +56,26 @@
 
     <section class="bg-white py-16">
         <div class="container mx-auto px-4 max-w-3xl space-y-10">
-            {% set _beschreibung = sponsor.descriptionIn(app.request.locale) %}
-            {% if _beschreibung %}
+            {% set _absaetze = sponsor.descriptionParagraphs(app.request.locale) %}
+            {% if _absaetze is not empty %}
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900 mb-4">{{ 'sponsor.show.about_title'|trans({'%name%': sponsor.name}) }}</h2>
-                    <p class="text-gray-800 leading-relaxed">{{ _beschreibung|nl2br }}</p>
+                    <div class="space-y-3 text-gray-800 leading-relaxed">
+                        {% for _absatz in _absaetze %}
+                            <p>{{ _absatz }}</p>
+                        {% endfor %}
+                    </div>
                 </div>
             {% endif %}
 
-            {% if sponsor.quote %}
+            {# BF-238, H-32: dieselbe Regel wie der Prüflauf — ein Zitat „0“ steht da, eines ohne sichtbares Zeichen nicht. #}
+            {% if sponsor.hasQuote() %}
                 <div>
                     <h2 class="text-2xl font-bold text-gray-900 mb-4">{{ 'sponsor.show.quote_title'|trans }}</h2>
                     <figure class="rounded-xl border-l-4 border-purple-700 bg-gray-50 p-6">
                         <blockquote lang="{{ sponsor.quoteLocale }}" class="text-lg text-gray-900 leading-relaxed">
-                            <p>„{{ sponsor.quote }}“</p>
+                            {# Die Zeichen folgen der Seitensprache, das Zitat bleibt in seiner (BF-191). #}
+                            <p>{{ 'sponsor.show.quote_open'|trans }}{{ sponsor.quote }}{{ 'sponsor.show.quote_close'|trans }}</p>
                         </blockquote>
                         <figcaption class="mt-3 text-sm font-semibold text-gray-700">— {{ sponsor.name }}</figcaption>
                     </figure>
@@ -81,24 +92,30 @@
 
             {% set _profile = is_active ? sponsor.profileLinks : [] %}
             {% if is_active and (sponsor.website or _profile is not empty) %}
+                {# BF-234: Der Knopf trägt den Namen — bei einem langen Wort darf er nicht breiter werden als die Spalte.
+                   `li` ist Flex-Element (`min-w-0`), `a` steht wie ein Wort in der Zeile (`max-w-full`), und der Text
+                   bekommt ein eigenes Element mit `min-w-0` (als anonymes Flex-Element ließe er sich nicht kleiner
+                   machen). Er bricht dann über das `break-word` am `body`; die Profilknöpfe sind gleich gebaut.
+                   BF-235: `rounded-3xl` (24 px) statt `rounded-full` — einzeilig (48 px hoch) dieselbe Pille, mehrzeilig
+                   schnitt der Halbkreis ab fünf Zeilen durch die erste und letzte Zeile. #}
                 <ul class="flex flex-wrap gap-3">
                     {% if sponsor.website %}
-                        <li>
+                        <li class="min-w-0 max-w-full">
                             <a href="{{ sponsor.website }}" rel="sponsored noopener"
-                               class="inline-flex items-center gap-2 min-h-[48px] rounded-full border-2 border-gray-900 px-6 py-2 font-semibold text-gray-900 hover:bg-gray-900 hover:text-white motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
-                                {{ 'sponsor.show.website'|trans({'%name%': sponsor.name}) }}
+                               class="inline-flex min-w-0 max-w-full items-center gap-2 min-h-[48px] rounded-3xl border-2 border-gray-900 px-6 py-2 font-semibold text-gray-900 hover:bg-gray-900 hover:text-white motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
+                                <span class="min-w-0">{{ 'sponsor.show.website'|trans({'%name%': sponsor.name}) }}</span>
                                 <span aria-hidden="true">↗</span>
                             </a>
                         </li>
                     {% endif %}
                     {% for profil in _profile %}
-                        <li>
+                        <li class="min-w-0 max-w-full">
                             {# Sichtbar der Plattformname, angesagt „Instagram von <Name>" — der sichtbare
                                Text steckt im Namen (WCAG 2.5.3). #}
                             <a href="{{ profil.url }}" rel="sponsored noopener"
                                aria-label="{{ 'sponsor.show.profile_label'|trans({'%platform%': profil.platform.label, '%name%': sponsor.name}) }}"
-                               class="inline-flex items-center gap-2 min-h-[48px] rounded-full border-2 border-gray-300 px-6 py-2 font-semibold text-gray-900 hover:border-gray-900 motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
-                                {{- profil.platform.label -}}
+                               class="inline-flex min-w-0 max-w-full items-center gap-2 min-h-[48px] rounded-3xl border-2 border-gray-300 px-6 py-2 font-semibold text-gray-900 hover:border-gray-900 motion-safe:transition focus:outline-2 focus:outline-offset-2 focus:outline-cyan-700">
+                                <span class="min-w-0">{{- profil.platform.label -}}</span>
                             </a>
                         </li>
                     {% endfor %}

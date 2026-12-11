@@ -1,0 +1,19 @@
+<?php
+// QA 15, achte Prüfung — Nachstellung zweier Behauptungen des code-reviewer-Agenten (Steuerzeichen, ungültiges UTF-8).
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA8-BF-239-utf8.php.txt.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\{Sponsor, SponsorPeriod, SponsorRules};
+$L = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+$S = ['lb', 'de', 'fr', 'en', 'pt'];
+$twig = new Twig\Environment(new Twig\Loader\ArrayLoader(['t' => '<h1>{{ name }}</h1>']));
+foreach ([
+    'NUL "\0"' => "\0", 'BEL "\x07"' => "\x07", 'ESC "\x1B"' => "\x1B", 'DEL "\x7F"' => "\x7F", 'C1 U+0080' => "\u{0080}",
+    'Latin-1 "\xC9cole"' => "\xC9cole", 'Latin-1 "\xA0"' => "\xA0", 'abgeschnittenes UTF-8 "\xC3"' => "\xC3",
+] as $was => $z) {
+    $nameV = SponsorRules::violations([new Sponsor('probe', $z, 'acme.png', [new SponsorPeriod('2026-01-01')])], [], $L, $S);
+    $zitatV = SponsorRules::violations([new Sponsor('probe', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], quote: $z, quoteLocale: 'fr')], [], $L, $S);
+    $html = $twig->render('t', ['name' => $z]);
+    printf("%-30s isBlank=%-5s Name: %-40s Zitat: %-40s Twig: %s\n", $was, var_export(Sponsor::isBlank($z), true),
+        [] === $nameV ? 'still' : implode(' | ', $nameV), [] === $zitatV ? 'still' : implode(' | ', $zitatV), bin2hex($html));
+}

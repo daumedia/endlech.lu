@@ -1,0 +1,22 @@
+<?php
+$root = '/Users/michaelferreira/DEV/SaaS/endlech';
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if ('/' !== $uri && is_file($root.'/public'.$uri) && !str_ends_with($uri, '.php')) {
+    return false;
+}
+require $root.'/vendor/autoload.php';
+require __DIR__.'/QaKernel.php';
+$_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
+(new Symfony\Component\Dotenv\Dotenv())->bootEnv($root.'/.env');
+$kernel = new QaKernel('test', true);
+$kernel->boot();
+$tc = $kernel->getContainer()->get('test.service_container');
+$name = preg_replace('/[^a-z0-9_-]/', '', $_SERVER['HTTP_X_QA_SCENARIO'] ?? ($_COOKIE['qa_scenario'] ?? 'leer'));
+$file = __DIR__.'/scen/'.$name.'.php';
+$s = is_file($file) ? require $file : ['entries' => [], 'removed' => []];
+$tc->get(App\Tests\Support\Sponsor\InMemorySponsorSource::class)->replace($s['entries'], $s['removed'] ?? []);
+if (!empty($s['now'])) { $tc->get('app.sponsor_clock')->modify($s['now']); }
+$request = Symfony\Component\HttpFoundation\Request::createFromGlobals();
+$response = $kernel->handle($request);
+$response->send();
+$kernel->terminate($request, $response);

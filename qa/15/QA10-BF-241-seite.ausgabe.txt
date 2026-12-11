@@ -1,0 +1,22 @@
+Probe            sichtbarer Text (innerText)              unsichtbare Zeichen: Vorschub      Abstand Wort→„E“
+kontrolle        200 "Ab fünfzig Euro im Monat."                —   4.48 px
+braillepur       200 "Ab fünfzig⠀Euro im Monat."                U+2800 10.95 px   10.92 px
+braillevs        200 "Ab fünfzig⠀Eu󠄀ro im Monat."              U+2800 10.95 px, U+E0100 9.47 px   10.92 px
+braillefvs       200 "Ab fünfzig⠀Eu᠋ro im Monat."               U+2800 10.95 px, U+180B 0.00 px   10.92 px
+braillekhmer     200 "Ab fünfzig⠀Eu឴ro im Monat."               U+2800 10.95 px, U+17B4 0.00 px   10.92 px
+braille115f      200 "Ab fünfzig⠀Euᅟro im Monat."               U+2800 10.95 px, U+115F 0.00 px   10.92 px
+braillebs        200 "Ab fünfzig⠀Eu\bro im Monat."              U+2800 10.95 px, U+0008 0.00 px   10.92 px
+hangulvs         200 "Ab fünfzigㅤEu󠄀ro im Monat."              U+3164 13.55 px, U+E0100 9.47 px   -0.02 px
+belvs            200 "Ab fünfzig\u0007Eu󠄀ro im Monat."         U+0007 5.34 px, U+E0100 9.48 px   5.31 px
+braillebraille   200 "Ab fünfzig⠀Eu⠀ro im Monat."               U+2800 10.95 px, U+2800 10.95 px   10.92 px
+vsallein         200 "Ab fünfzig Eu󠄀ro im Monat."              U+E0100 9.47 px   4.48 px
+cffff9           200 "Ab fünfzig￹Euro im Monat."                U+FFF9 9.64 px   9.63 px
+cf13430          200 "Ab fünfzig𓐰Euro im Monat."               U+13430 10.52 px   10.48 px
+cf0890           200 "Ab fünfzig࢐Euro im Monat."                U+0890 10.50 px   10.50 px
+cf1bca0          200 "Ab fünfzig𛲠Euro im Monat."               U+1BCA0 18.06 px   18.03 px
+vt               200 "Unser Paket kostet 500 E\u000bUR im Jahr." U+000B 5.34 px   4.50 px
+nel              200 "Unser Paket kostet 500 EUR im Jahr."     U+0085 16.02 px   4.50 px
+ff               200 "Unser Paket kostet 500 E\fUR im Jahr."    U+000C 5.34 px   4.50 px
+mvs              200 "Unser Paket kostet 500 E᠎UR im Jahr."     U+180E 0.00 px   4.50 px
+lm02bc           200 "Unser Paket kostet 500ʼEUR im Jahr."      U+02BC 4.17 px   0.00 px
+akteurvs         200 "Jeder Ak󠄀teur zählt."                    U+E0100 8.80 px   n/a px

@@ -1,0 +1,8 @@
+de braille    HTTP 200 U+2800 leeres Braille-Muster: Zeichenbreite 10.94 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Mitgliedschaft ab fünfzig⠀Euro im Monat."
+fr braille    HTTP 200 U+2800 leeres Braille-Muster: Zeichenbreite 10.94 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Mitgliedschaft ab fünfzig⠀Euro im Monat."
+de mvs        HTTP 200 U+180E mongolischer Vokaltrenner: Zeichenbreite 0 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Unser Paket kostet 500 E᠎UR im Jahr."
+fr mvs        HTTP 200 U+180E mongolischer Vokaltrenner: Zeichenbreite 0 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Unser Paket kostet 500 E᠎UR im Jahr."
+de kontrolle  HTTP 200 Leerzeichen (Kontrolle): Zeichenbreite 4.5 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Mitgliedschaft ab fünfzig Euro im Monat."
+fr kontrolle  HTTP 200 Leerzeichen (Kontrolle): Zeichenbreite 4.5 px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Mitgliedschaft ab fünfzig Euro im Monat."
+de kontrolle2 HTTP 200 ohne (Kontrolle): Zeichenbreite null px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Unser Paket kostet 500 EUR im Jahr."
+fr kontrolle2 HTTP 200 ohne (Kontrolle): Zeichenbreite null px, Leerzeichen 4.5 px, Schrift Inter, sichtbarer Text "Unser Paket kostet 500 EUR im Jahr."

@@ -198,13 +198,6 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    # Eigener HTTP-Client für die Weiterleitung an Umami (Feature 11).
-    #
-    # ⚠ `autoconfigure: false` ist der Punkt. Mit Autokonfiguration bekäme der Client über
-    # LoggerAwareInterface den Logger, und der Kanal `http_client` schriebe bei einem Fehler
-    # die Adresse des zweiten VPS ins Protokoll — also den Standort der Überwachung.
-    # Der cURL-Client bleibt, wie er gebaut und gemessen ist (ein Platz, Zeitlimit, Unterbrecher);
-    # die Schlüsselbindung, für die er einmal gewählt wurde, ist am 2026-09-14 entfallen.
     # Sponsoren (Feature 15). Die Einträge stehen im Quelltext (SponsorRegistry); die
     # Schnittstelle erlaubt dem Testlauf, sie zu ersetzen — die echte Liste ist heute leer
     # und ändert sich mit jedem Vertrag (Entscheidung #1 in features/15-sponsoren/design.md).
@@ -216,6 +209,13 @@ services:
     app.sponsor_clock:
         alias: clock
 
+    # Eigener HTTP-Client für die Weiterleitung an Umami (Feature 11).
+    #
+    # ⚠ `autoconfigure: false` ist der Punkt. Mit Autokonfiguration bekäme der Client über
+    # LoggerAwareInterface den Logger, und der Kanal `http_client` schriebe bei einem Fehler
+    # die Adresse des zweiten VPS ins Protokoll — also den Standort der Überwachung.
+    # Der cURL-Client bleibt, wie er gebaut und gemessen ist (ein Platz, Zeitlimit, Unterbrecher);
+    # die Schlüsselbindung, für die er einmal gewählt wurde, ist am 2026-09-14 entfallen.
     app.usage.umami_client:
         class: Symfony\Component\HttpClient\CurlHttpClient
         autowire: false

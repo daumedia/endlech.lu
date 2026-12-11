@@ -90,4 +90,26 @@ final class WaitlistLegacyTest extends AbstractWebTestCase
         self::assertStringContainsString('Workshops finanzieren', $html);
         self::assertStringContainsString('Frühere Angabe', $html);
     }
+
+    /**
+     * BF-195 · Die interne Meldung führt die Zeile mit früheren Angaben nur, wenn es welche gibt — vorher stand in jeder
+     * neuen Meldung „Sponsoring (Frühere Angabe (vor dem Paket)): —“, immer leer, mit doppelter Klammer.
+     */
+    public function testBf195AltzeileNurMitAltwertenUndMitEinfacherKlammer(): void
+    {
+        $client = static::createClient();
+        $neu = (string) $this->eintrag($client, [SponsorshipTerm::MONTHLY->value])->getConfirmationToken();
+        $client->request('GET', self::LOCALE.'/organisationen/confirmation/'.$neu);
+        $html = (string) self::getMailerMessage()?->getHtmlBody();
+
+        self::assertStringContainsString('Ja, monatlich', $html);
+        self::assertStringNotContainsString('Frühere Angabe', $html, 'Leere Altzeile in einer neuen Meldung.');
+
+        $alt = (string) $this->eintrag($client, ['workshops'])->getConfirmationToken();
+        $client->request('GET', self::LOCALE.'/organisationen/confirmation/'.$alt);
+        $html = (string) self::getMailerMessage()?->getHtmlBody();
+
+        self::assertStringContainsString('Frühere Angabe (vor dem Paket)', $html);
+        self::assertDoesNotMatchRegularExpression('/\([^()<>]*\([^()<>]*\)[^()<>]*\)/u', $html, 'Klammer in der Klammer.');
+    }
 }

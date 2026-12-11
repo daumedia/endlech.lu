@@ -1,0 +1,307 @@
+// QA 15, siebte Prüfung (2026-12-11, Nachprüfung BF-236) — Browserprüfungen gegen 127.0.0.1:8191.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA7-browser.cjs.txt.
+// Aufruf: NODE_GLOBAL=/opt/homebrew/lib/node_modules node /tmp/qa15e/browser.cjs
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8191';
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+const BILDER = '/tmp/qa15e/bilder';
+const AXE = fs.readFileSync(path.join(process.env.NODE_GLOBAL, 'axe-core/axe.min.js'), 'utf8');
+fs.mkdirSync(BILDER, { recursive: true });
+
+const zeilen = [];
+let ok = 0;
+let fehl = 0;
+function pruefe(ak, bedingung, was) {
+  bedingung ? ok++ : fehl++;
+  zeilen.push(`${bedingung ? 'OK  ' : 'FEHL'} ${ak.padEnd(8)} ${was}`);
+}
+
+async function kontext(browser, breite, extra = {}) {
+  const ctx = await browser.newContext({ viewport: { width: breite, height: extra.hoehe || 900 }, ...extra.optionen });
+  await ctx.addCookies([
+    { name: 'cookie_consent', value: 'declined', url: extra.basis || BASIS },
+    { name: 'qa_satz', value: extra.satz || 'qa7', url: extra.basis || BASIS },
+  ]);
+  return ctx;
+}
+
+async function bilderGeladen(page) {
+  await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('img')];
+    imgs.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = r; i.onerror = r; setTimeout(r, 3000); }))));
+  });
+}
+
+(async () => {
+  const browser = await chromium.launch({ executablePath: CHROME });
+
+  // ---------- P1: Footer — Fläche, Verzerrung, heller Grund, Tippfläche, Überlauf (AK-01, AK-02, AK-04, AK-29, EC-04) ----------
+  for (const breite of [320, 390, 768, 1280]) {
+    for (const s of SPRACHEN) {
+      const ctx = await kontext(browser, breite);
+      const page = await ctx.newPage();
+      await page.goto(`${BASIS}/${s}/`, { waitUntil: 'load' });
+      await page.locator('#footer-sponsoren').scrollIntoViewIfNeeded();
+      await bilderGeladen(page);
+      const m = await page.evaluate(() => {
+        const sec = document.querySelector('footer section[aria-labelledby="footer-sponsoren"]');
+        const kacheln = [...sec.querySelector('ul').querySelectorAll('a')];
+        return {
+          ueberlauf: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          kacheln: kacheln.map((a) => {
+            const r = a.getBoundingClientRect();
+            const img = a.querySelector('img');
+            const cs = getComputedStyle(img);
+            const ir = img.getBoundingClientRect();
+            // gezeichnete Bildfläche bei object-fit: contain
+            const nat = img.naturalWidth / img.naturalHeight;
+            const box = ir.width / ir.height;
+            const gezeichnet = nat > box ? [ir.width, ir.width / nat] : [ir.height * nat, ir.height];
+            return {
+              w: Math.round(r.width), h: Math.round(r.height), bg: getComputedStyle(a).backgroundColor,
+              fit: cs.objectFit, nat, verh: gezeichnet[0] / gezeichnet[1], ueberragt: ir.left < r.left - 0.5 || ir.right > r.right + 0.5 || ir.top < r.top - 0.5 || ir.bottom > r.bottom + 0.5,
+              geladen: img.complete && img.naturalWidth > 0,
+            };
+          }),
+        };
+      });
+      const gleich = m.kacheln.every((k) => k.w === 144 && k.h === 56);
+      pruefe('AK-02', m.kacheln.length === 12 && gleich, `${s} ${breite}px: 12 Kacheln, alle 144 × 56 px (${[...new Set(m.kacheln.map((k) => `${k.w}×${k.h}`))].join(', ')})`);
+      pruefe('EC-04', m.kacheln.every((k) => k.fit === 'contain' && Math.abs(k.verh - k.nat) < 0.01 && !k.ueberragt && k.geladen), `${s} ${breite}px: object-fit contain, Seitenverhältnis wie die Datei (${[...new Set(m.kacheln.map((k) => k.nat.toFixed(2)))].join(', ')}), kein Bild ragt aus der Kachel`);
+      pruefe('AK-29', m.kacheln.every((k) => k.bg === 'rgb(255, 255, 255)'), `${s} ${breite}px: jede Kachel auf weißer Fläche im dunklen Footer`);
+      if (breite < 768) pruefe('AK-04', m.kacheln.every((k) => k.w >= 44 && k.h >= 44), `${s} ${breite}px: Tippfläche jeder Kachel ≥ 44 × 44 px`);
+      pruefe('AK-01', m.ueberlauf <= 0, `${s} ${breite}px: Startseite ohne seitlichen Überlauf (${m.ueberlauf})`);
+      if (breite === 1280 && s === 'de') await page.locator('footer').screenshot({ path: `${BILDER}/QA7-AK-01-AK-02-footer-de-1280px.png` });
+      if (breite === 320 && s === 'pt') await page.locator('footer').screenshot({ path: `${BILDER}/QA7-AK-02-AK-29-footer-pt-320px.png` });
+      await ctx.close();
+    }
+  }
+
+  // ---------- P2: Tastatur, Fokus, zugänglicher Name (AK-04) ----------
+  for (const s of SPRACHEN) {
+    const ctx = await kontext(browser, 375);
+    const page = await ctx.newPage();
+    await page.goto(`${BASIS}/${s}/`, { waitUntil: 'load' });
+    const erreicht = [];
+    let fokusOk = true;
+    for (let i = 0; i < 260 && erreicht.length < 12; i++) {
+      await page.keyboard.press('Tab');
+      const info = await page.evaluate(() => {
+        const a = document.activeElement;
+        if (!a || !a.closest('footer section[aria-labelledby="footer-sponsoren"] ul:first-of-type')) return null;
+        const cs = getComputedStyle(a);
+        return { href: a.getAttribute('href'), stil: cs.outlineStyle, breite: parseFloat(cs.outlineWidth), farbe: cs.outlineColor, versatz: parseFloat(cs.outlineOffset) };
+      });
+      if (info) {
+        erreicht.push(info.href.split('/').pop());
+        fokusOk = fokusOk && info.stil !== 'none' && info.breite >= 2 && info.farbe !== 'rgba(0, 0, 0, 0)';
+        if (erreicht.length === 1 && s === 'fr') await page.locator('footer section[aria-labelledby="footer-sponsoren"]').screenshot({ path: `${BILDER}/QA7-AK-04-footer-fokus-fr-375px.png` });
+      }
+    }
+    pruefe('AK-04', erreicht.length === 12, `${s} 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (${erreicht.join(',')})`);
+    pruefe('AK-04', fokusOk, `${s} 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)`);
+    const namen = await page.locator('footer section[aria-labelledby="footer-sponsoren"]').getByRole('link').evaluateAll((els) => els.map((e) => e.textContent.trim() || e.querySelector('img')?.alt));
+    const rolle = await page.locator('footer section[aria-labelledby="footer-sponsoren"]').getByRole('link', { name: 'École Ëmil & Fils S.à r.l.', exact: true }).count();
+    pruefe('AK-04', rolle === 1 && namen.slice(0, 3).join('|') === 'Alpha Assurances S.A.|École Ëmil & Fils S.à r.l.|Ecole Zeta', `${s}: Linkname im Barrierebaum ist der Sponsorname (${namen.slice(0, 3).join(' | ')} …)`);
+    await ctx.close();
+  }
+
+  // ---------- P3: verzögertes Laden und Gewicht (AK-10) ----------
+  for (const s of SPRACHEN) {
+    for (const p of ['/', '/restaurants', '/sponsoren/nackt']) {
+      const ctx = await kontext(browser, 390, { hoehe: 844 });
+      const page = await ctx.newPage();
+      const logos = [];
+      page.on('response', async (r) => {
+        if (r.url().includes('/assets/images/sponsors/')) {
+          let n = 0;
+          try { n = (await r.body()).length; } catch (e) { n = -1; }
+          logos.push({ url: r.url(), n, t: Date.now() });
+        }
+      });
+      await page.goto(`${BASIS}/${s}${p}`, { waitUntil: 'load' });
+      await page.waitForTimeout(1500);
+      const vorher = logos.length;
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(1500);
+      const dateien = [...new Map(logos.map((l) => [l.url, l.n])).entries()];
+      const summe12 = await page.evaluate(() => [...document.querySelectorAll('footer img')].map((i) => i.currentSrc));
+      const gewichtJeBild = Object.fromEntries(dateien);
+      const gesamt = summe12.reduce((acc, src) => acc + (gewichtJeBild[src] || 0), 0);
+      if (p === '/sponsoren/nackt') {
+        pruefe('AK-10', true, `${s} ${p} (kurze Seite, Vorabladen erlaubt): ohne Scrollen ${vorher} Logoabrufe — nur dokumentiert`);
+      } else {
+        pruefe('AK-10', vorher === 0, `${s} ${p} bei 390 × 844 px: ohne Scrollen ${vorher} Logodateien geladen`);
+      }
+      pruefe('AK-10', dateien.length > 0 && dateien.every(([, n]) => n > 0 && n <= 25 * 1024) && gesamt <= 150 * 1024, `${s} ${p}: nach dem Scrollen ${dateien.length} Dateien, je ≤ 25 KB (${dateien.map(([, n]) => n).join('/')} B), 12 Logos zusammen ${gesamt} B ≤ 150 KB`);
+      await ctx.close();
+    }
+  }
+
+  // ---------- P4: nichts von fremden Hosts (AK-42, AK-55) ----------
+  for (const s of SPRACHEN) {
+    for (const p of ['/', '/sponsoren', '/sponsoren/alpha', '/sponsoren/nurprofil', '/sponsoren/ehem-alt', '/organisationen/unternehmen']) {
+      const ctx = await kontext(browser, 1280);
+      const page = await ctx.newPage();
+      const fremd = [];
+      let anzahl = 0;
+      page.on('request', (r) => { anzahl++; const u = new URL(r.url()); if (!['127.0.0.1:8191'].includes(u.host) && !u.protocol.startsWith('data')) fremd.push(r.url()); });
+      await page.goto(`${BASIS}/${s}${p}`, { waitUntil: 'load' });
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+      await page.waitForTimeout(800);
+      pruefe(p.includes('alpha') || p.includes('nurprofil') ? 'AK-55' : 'AK-42', fremd.length === 0, `${s} ${p}: ${anzahl} Abrufe, davon fremd ${fremd.length}${fremd.length ? ' — ' + fremd.slice(0, 3).join(' ') : ''}`);
+      await ctx.close();
+    }
+  }
+
+  // ---------- P5: Zählskript scharf unter dem Namen endlech.lu (AK-46, AK-47, AK-55) ----------
+  const b2 = await chromium.launch({ executablePath: CHROME, args: ['--host-resolver-rules=MAP endlech.lu 127.0.0.1'] });
+  const HOST = 'http://endlech.lu:8191';
+  for (const s of ['de', 'fr']) {
+    for (const ziel of ['website', 'instagram', 'facebook', 'linkedin']) {
+      const ctx = await kontext(b2, 1280, { basis: HOST });
+      const page = await ctx.newPage();
+      const zaehlungen = [];
+      ctx.on('request', (r) => {
+        if (r.url().includes('/api/send')) zaehlungen.push({ t: Date.now(), body: r.postData() });
+      });
+      await ctx.route(/^https:\/\/(alpha\.example|www\.instagram\.com|www\.facebook\.com|lu\.linkedin\.com)\//, (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>extern</title>extern' }));
+      await page.goto(`${HOST}/${s}/sponsoren/alpha`, { waitUntil: 'load' });
+      await page.waitForTimeout(2500);
+      const vorKlick = zaehlungen.length;
+      const nutzlast = zaehlungen[0] ? JSON.parse(zaehlungen[0].body) : null;
+      const link = ziel === 'website' ? page.locator('main a[rel~="sponsored"]:not([aria-label])') : page.locator(`main a[aria-label][href*="${ziel}"]`);
+      const href = await link.getAttribute('href');
+      await link.click();
+      await page.waitForTimeout(2000);
+      const nachKlick = zaehlungen.length - vorKlick;
+      if (ziel === 'website') {
+        const p = nutzlast && nutzlast.payload;
+        const ohnePersonen = p && !JSON.stringify(nutzlast).match(/@|"ip"|userAgent|ehem|s07|nurprofil/i);
+        const pfad = p ? new URL(p.url, 'http://x').pathname : '';
+        pruefe('AK-47', vorKlick === 1 && pfad === `/${s}/sponsoren/alpha` && !(new URL(p.url, 'http://x').search) && p.hostname === 'endlech.lu' && ohnePersonen, `${s}: Seitenaufruf gezählt mit url „${p && p.url}“ (Pfad ${pfad}), hostname „${p && p.hostname}“, ohne E-Mail/IP/User-Agent im Rumpf (${vorKlick} Zählaufruf)`);
+        zeilen.push(`INFO       Rumpf ${s}: ${JSON.stringify(nutzlast)}`);
+      }
+      pruefe(ziel === 'website' ? 'AK-46' : 'AK-55', nachKlick === 0 && page.url() === href, `${s}: Klick auf ${ziel} (${href}) → Ziel geladen, ${nachKlick} Zählaufrufe beim Klick`);
+      await ctx.close();
+    }
+  }
+  await b2.close();
+
+  // ---------- P6: ohne JavaScript (EC-09) ----------
+  for (const s of SPRACHEN) {
+    const ctx = await kontext(browser, 1280, { optionen: { javaScriptEnabled: false } });
+    const page = await ctx.newPage();
+    await page.goto(`${BASIS}/${s}/`, { waitUntil: 'load' });
+    await page.locator('#footer-sponsoren').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    const geladen = await page.evaluate(() => [...document.querySelectorAll('footer section[aria-labelledby="footer-sponsoren"] img')].filter((i) => i.complete && i.naturalWidth > 0).length);
+    await page.locator('footer section[aria-labelledby="footer-sponsoren"] ul a').first().click();
+    await page.waitForLoadState('load');
+    const angekommen = page.url().endsWith(`/${s}/sponsoren/alpha`);
+    const h1 = await page.locator('main h1').textContent();
+    pruefe('EC-09', geladen === 12 && angekommen && h1.trim() === 'Alpha Assurances S.A.', `${s} ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /${s}/sponsoren/alpha („${h1.trim()}“)`);
+    if (s === 'lb') await page.screenshot({ path: `${BILDER}/QA7-EC-09-sponsorenseite-ohne-js-lb-1280px.png`, fullPage: true });
+    await ctx.close();
+  }
+
+  // ---------- P7: Radius-Regel aus BF-235/BF-236 auf den Seiten des Features ----------
+  const RUND = [];
+  for (const breite of [320, 375, 768, 1280]) {
+    for (const s of SPRACHEN) {
+      for (const p of ['/', '/sponsoren', '/sponsoren/alpha', '/sponsoren/nurprofil', '/sponsoren/ehem-alt', '/organisationen/unternehmen', '/presse', '/open']) {
+        const ctx = await kontext(browser, breite);
+        const page = await ctx.newPage();
+        await page.goto(`${BASIS}/${s}${p}`, { waitUntil: 'load' });
+        const r = await page.evaluate(() => {
+          const aus = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const cs = getComputedStyle(el);
+            const rad = parseFloat(cs.borderTopLeftRadius);
+            if (!(rad > 0) || cs.display === 'none' || cs.visibility === 'hidden') continue;
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) continue;
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const tops = new Set([...range.getClientRects()].filter((q) => q.width > 0.5 && q.height > 0.5).map((q) => Math.round(q.top)));
+            const text = (el.innerText || '').trim();
+            if (!text) continue;
+            const genutzt = Math.min(rad, rect.width / 2, rect.height / 2);
+            aus.push({
+              tag: el.tagName.toLowerCase(), klasse: (el.className && el.className.baseVal === undefined ? el.className : '').match(/rounded-\S+/)?.[0] || '?',
+              text: text.slice(0, 40), zeilen: tops.size, h: Math.round(rect.height), w: Math.round(rect.width), genutzt: Math.round(genutzt), fremdtext: !!el.closest('main a[rel~="sponsored"]'),
+            });
+          }
+          return aus;
+        });
+        for (const e of r) RUND.push({ breite, s, p, ...e });
+        await ctx.close();
+      }
+    }
+  }
+  const voll = RUND.filter((e) => e.klasse === 'rounded-full');
+  const vollMehr = voll.filter((e) => e.zeilen > 1);
+  const linkzeile = RUND.filter((e) => e.fremdtext && e.tag === 'a');
+  const einzeilig = linkzeile.filter((e) => e.zeilen === 1);
+  pruefe('BF-236', linkzeile.length > 0 && linkzeile.every((e) => e.klasse === 'rounded-3xl'), `Linkzeile (Website/Profile) auf ${new Set(linkzeile.map((e) => e.s + e.p + e.breite)).size} Seitenaufrufen: ${linkzeile.length} Knöpfe, alle rounded-3xl`);
+  pruefe('BF-236', einzeilig.length > 0 && einzeilig.every((e) => e.h === 48 && e.genutzt === 24), `Tabelle „einzeilig bei 48 px Höhe dieselbe Pille“: ${einzeilig.length} einzeilige Knöpfe, Höhen ${[...new Set(einzeilig.map((e) => e.h))].join('/')} px, genutzter Radius ${[...new Set(einzeilig.map((e) => e.genutzt))].join('/')} px`);
+  const mehr = vollMehr.map((e) => `${e.s} ${e.p} ${e.breite}px ${e.tag} „${e.text}“ ${e.zeilen} Zeilen, ${e.w}×${e.h}, Radius ${e.genutzt}`);
+  zeilen.push(`INFO     rounded-full mit Text: ${voll.length} Elemente auf ${new Set(voll.map((e) => e.s + e.p + e.breite)).size} Seitenaufrufen; davon mehrzeilig: ${vollMehr.length}`);
+  for (const z of [...new Set(mehr)]) zeilen.push(`INFO       ${z}`);
+  fs.writeFileSync('/tmp/qa15e/rund.json', JSON.stringify(RUND));
+
+  // ---------- P8: axe auf den Seiten des Features ----------
+  let laeufe = 0;
+  const verstoesse = [];
+  for (const breite of [320, 1280]) {
+    for (const s of SPRACHEN) {
+      for (const p of ['/sponsoren', '/sponsoren/alpha', '/sponsoren/ehem-alt', '/organisationen/unternehmen', '/']) {
+        const ctx = await kontext(browser, breite);
+        const page = await ctx.newPage();
+        await page.goto(`${BASIS}/${s}${p}`, { waitUntil: 'load' });
+        await bilderGeladen(page);
+        await page.addScriptTag({ content: AXE });
+        const bereich = p === '/' ? ['footer'] : ['main', 'footer'];
+        const e = await page.evaluate(async (inc) => {
+          const r = await axe.run({ include: inc.map((x) => [x]) }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+          return r.violations.map((v) => `${v.id} (${v.nodes.length}): ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`);
+        }, bereich);
+        laeufe++;
+        for (const v of e) verstoesse.push(`${s} ${p} ${breite}px: ${v}`);
+        await ctx.close();
+      }
+    }
+  }
+  pruefe('AK-04', verstoesse.length === 0, `axe-core (WCAG 2.x A/AA) auf main und footer: ${laeufe} Läufe, ${verstoesse.length} Verstöße`);
+  for (const v of verstoesse) zeilen.push(`INFO       ${v}`);
+
+  // ---------- P9: Bilder ----------
+  {
+    const ctx = await kontext(browser, 320);
+    const page = await ctx.newPage();
+    await page.goto(`${BASIS}/pt/sponsoren`, { waitUntil: 'load' });
+    await bilderGeladen(page);
+    await page.screenshot({ path: `${BILDER}/QA7-AK-12-AK-15-uebersicht-pt-320px.png`, fullPage: true });
+    await page.goto(`${BASIS}/de/sponsoren/alpha`, { waitUntil: 'load' });
+    await bilderGeladen(page);
+    await page.screenshot({ path: `${BILDER}/QA7-AK-16-AK-52-alpha-de-320px.png`, fullPage: true });
+    await ctx.close();
+    const c2 = await kontext(browser, 1280);
+    const p2 = await c2.newPage();
+    await p2.goto(`${BASIS}/en/organisationen/unternehmen`, { waitUntil: 'load' });
+    await bilderGeladen(p2);
+    await p2.screenshot({ path: `${BILDER}/QA7-AK-31-AK-33-unternehmen-en-1280px.png`, fullPage: true });
+    await c2.close();
+  }
+
+  await browser.close();
+  zeilen.push('', `Ergebnis: ${ok} bestanden, ${fehl} fehlgeschlagen`);
+  fs.writeFileSync('/tmp/qa15e/browser.ausgabe.txt', zeilen.join('\n') + '\n');
+  console.log(zeilen.slice(-3).join('\n'));
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -98,4 +98,7 @@ final class SponsorIndexTest extends AbstractWebTestCase
         self::assertStringContainsString('Endlech.lu hat derzeit keine Sponsoren.', $main->text());
         self::assertCount(1, $main->filter('#ehemalige-sponsoren li'));
     }
+
+    // BF-192, BF-231: Die Prüfung über Klassen dieser einen Seite ist ersetzt durch
+    // `SponsorKachelInvarianteTest` — dieselbe Regel an jeder Kachel auf jeder Seite (H-19, BF-232).
 }

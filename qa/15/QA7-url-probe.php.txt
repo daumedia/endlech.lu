@@ -1,0 +1,28 @@
+<?php
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\SponsorPlatform;
+$urls = [
+ 'https://evil.example\\@www.instagram.com/',
+ 'https://evil.example\\.instagram.com/',
+ 'https://www.instagram.com@evil.example/',
+ 'https://www.instagram.com.evil.example/',
+ 'https://evilinstagram.com/',
+ 'https://WWW.INSTAGRAM.COM/acme',
+ 'https://www.instagram.com./acme',
+ 'https://www.instagram.com:8443/acme',
+ 'https://instagram.com%2eevil.example/',
+ 'https://xn--instagram-xyz.com/',
+ 'https://www.instagram.com/acme#@evil.example',
+ 'https://www.instagram.com\\@evil.example/',
+ "https://www.instagram.com/acme\n",
+ 'https://user:pass@www.instagram.com/acme',
+ 'https:/www.instagram.com/acme',
+ 'https://www.instagram.com/../../evil',
+];
+foreach ($urls as $u) {
+  $pu = parse_url($u, PHP_URL_HOST);
+  $fv = filter_var($u, FILTER_VALIDATE_URL) !== false;
+  $own = SponsorPlatform::INSTAGRAM->owns($u);
+  $pass = str_starts_with($u, 'https://') && $fv && $own;
+  printf("%-50s host=%-35s filter=%s owns=%s => %s\n", json_encode($u), var_export($pu,true), $fv?'ja':'nein', $own?'ja':'nein', $pass?'DURCH':'gemeldet');
+}

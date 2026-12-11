@@ -1,0 +1,48 @@
+# QA 15, sechste Prüfung: Serverprüfungen ohne JavaScript (QA6-server-pruefung.py.txt)
+## Arbeitsstand (8181)
+Serverprüfungen bestanden: 655, gescheitert: 0
+
+## Gegenprobe vorher (8182, beide Knöpfe rounded-full) — erwartet: nur die 80 Klassenprüfungen scheitern (4 Sponsoren × 4 Knöpfe × 5 Sprachen); Protokoll auf 40 Zeilen gekürzt
+Serverprüfungen bestanden: 575, gescheitert: 80
+FEHL lb/acme Website-Knopf Klassen
+FEHL lb/acme Profilknopf Klassen
+FEHL lb/acme Profilknopf Klassen
+FEHL lb/acme Profilknopf Klassen
+FEHL lb/grund Website-Knopf Klassen
+FEHL lb/grund Profilknopf Klassen
+FEHL lb/grund Profilknopf Klassen
+FEHL lb/grund Profilknopf Klassen
+FEHL lb/zeichen Website-Knopf Klassen
+FEHL lb/zeichen Profilknopf Klassen
+FEHL lb/zeichen Profilknopf Klassen
+FEHL lb/zeichen Profilknopf Klassen
+FEHL lb/wwww Website-Knopf Klassen
+FEHL lb/wwww Profilknopf Klassen
+FEHL lb/wwww Profilknopf Klassen
+FEHL lb/wwww Profilknopf Klassen
+FEHL de/acme Website-Knopf Klassen
+FEHL de/acme Profilknopf Klassen
+FEHL de/acme Profilknopf Klassen
+FEHL de/acme Profilknopf Klassen
+FEHL de/grund Website-Knopf Klassen
+FEHL de/grund Profilknopf Klassen
+FEHL de/grund Profilknopf Klassen
+FEHL de/grund Profilknopf Klassen
+FEHL de/zeichen Website-Knopf Klassen
+FEHL de/zeichen Profilknopf Klassen
+FEHL de/zeichen Profilknopf Klassen
+FEHL de/zeichen Profilknopf Klassen
+FEHL de/wwww Website-Knopf Klassen
+FEHL de/wwww Profilknopf Klassen
+FEHL de/wwww Profilknopf Klassen
+FEHL de/wwww Profilknopf Klassen
+FEHL fr/acme Website-Knopf Klassen
+FEHL fr/acme Profilknopf Klassen
+FEHL fr/acme Profilknopf Klassen
+FEHL fr/acme Profilknopf Klassen
+FEHL fr/grund Website-Knopf Klassen
+FEHL fr/grund Profilknopf Klassen
+FEHL fr/grund Profilknopf Klassen
+FEHL fr/grund Profilknopf Klassen
+## HTML-Vergleich arbeit gegen vorher (QA6-html-vergleich.py.txt)
+Seiten gleich bis auf rounded-3xl/rounded-full: 85 von 85; Vorkommen rounded-3xl im Arbeitsstand: 275

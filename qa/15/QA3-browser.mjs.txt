@@ -1,0 +1,178 @@
+// QA 15 (2026-12-11) · Browserprüfungen mit JavaScript an: AK-02/04/10/28/29/42/46/47/55, BF-192, BF-231, Kopfband.
+import { launch, scenario, check, writeResults, BASE, LOCALES } from './lib.mjs';
+const SHOTS = '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/';
+scenario('voll');
+const browser = await launch();
+const isLogo = (u) => /\/assets\/images\/sponsors\//.test(u);
+
+// ---------- AK-02, AK-04, AK-29: Footer bei 320/375/1280 ----------
+for (const w of [320, 375, 1280]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/de/', { waitUntil: 'load' });
+  await p.locator('section[aria-labelledby="footer-sponsoren"]').scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => [...document.querySelectorAll('section[aria-labelledby="footer-sponsoren"] img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 15000 });
+  const tiles = await p.$$eval('section[aria-labelledby="footer-sponsoren"] ul:first-of-type > li > a', as => as.map(a => {
+    const r = a.getBoundingClientRect(); const img = a.querySelector('img'); const cs = getComputedStyle(img); const ca = getComputedStyle(a);
+    return { w: Math.round(r.width), h: Math.round(r.height), fit: cs.objectFit, alt: img.alt, bg: ca.backgroundColor, nat: img.naturalWidth + '×' + img.naturalHeight };
+  }));
+  const same = tiles.every(t => t.w === 144 && t.h === 56 && t.fit === 'contain');
+  check(`AK-02 Fläche ${w}px`, tiles.length === 12 && same, `12 Kacheln je ${[...new Set(tiles.map(t => t.w + '×' + t.h))].join(',')} px, object-fit ${[...new Set(tiles.map(t => t.fit))]}; Bilder natürlich ${tiles.map(t => t.nat).slice(3, 6).join(', ')} … (8:1, fast quadratisch, dunkel) in derselben Fläche`);
+  check(`AK-29 ${w}px`, tiles.every(t => t.bg === 'rgb(255, 255, 255)'), `jede Kachel Hintergrund ${[...new Set(tiles.map(t => t.bg))]} im dunklen Footer`);
+  // AK-04: Name, Tab-Reihenfolge, Fokusrahmen, Tippfläche
+  const snap = await p.locator('section[aria-labelledby="footer-sponsoren"]').ariaSnapshot();
+  const names = [...snap.matchAll(/link "([^"]+)"/g)].map(m => m[1]);
+  await p.locator('section[aria-labelledby="footer-sponsoren"] a').first().focus();
+  const order = [];
+  for (let i = 0; i < 14; i++) {
+    order.push(await p.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); const r = a.getBoundingClientRect();
+      return { href: a.getAttribute('href'), ow: cs.outlineWidth, os: cs.outlineStyle, oc: cs.outlineColor, w: r.width, h: r.height, focusVisible: a.matches(':focus-visible') }; }));
+    await p.keyboard.press('Tab');
+  }
+  const logoFocus = order.slice(0, 12);
+  check(`AK-04 ${w}px`, names.slice(0, 12).every(n => !/logo|\.png|\.webp/i.test(n)) && names[0] === 'Alpha S.à r.l.' && logoFocus.every(f => f.ow === '2px' && f.os === 'solid' && f.focusVisible && (w >= 768 || (f.w >= 44 && f.h >= 44)))
+    && order[12].href === '/de/sponsoren' && order[13].href === '/de/organisationen/unternehmen',
+    `angesagt: ${names.slice(0, 3).map(n => '„' + n + '“').join(', ')} …; Tab-Folge: 12 Logos in Footer-Reihenfolge, dann ${order[12].href}, ${order[13].href}; Fokusrahmen ${logoFocus[0].ow} ${logoFocus[0].os} ${logoFocus[0].oc}; Tippfläche ${logoFocus[0].w}×${logoFocus[0].h}`);
+  if (w !== 1280) {
+    await p.locator('section[aria-labelledby="footer-sponsoren"] a').nth(5).focus();
+    await p.locator('section[aria-labelledby="footer-sponsoren"]').screenshot({ path: `${SHOTS}QA3-AK-02-AK-04-AK-29-footer-fokus-${w}px.png` });
+  } else {
+    await p.locator('section[aria-labelledby="footer-sponsoren"]').screenshot({ path: `${SHOTS}QA3-AK-02-AK-29-footer-${w}px.png` });
+  }
+  await ctx.close();
+}
+
+// ---------- AK-10: Startseite und Liste bei 390 × 844, kalter Cache ----------
+for (const path of ['/de/', '/de/restaurants', '/de/restaurants?sort=name&page=2']) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 });
+  const p = await ctx.newPage();
+  const logos = [];
+  p.on('response', async (r) => { if (isLogo(r.url())) { let n = 0; try { n = (await r.body()).length; } catch {} logos.push({ u: r.url(), n }); } });
+  await p.goto(BASE + path, { waitUntil: 'load' });
+  await p.waitForTimeout(1500);
+  const before = logos.length;
+  const docH = await p.evaluate(() => document.documentElement.scrollHeight);
+  await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await p.waitForTimeout(2000);
+  const sum = logos.reduce((s, l) => s + l.n, 0); const max = Math.max(...logos.map(l => l.n));
+  check(`AK-10 ${path}`, before === 0 && logos.length === 12 && sum <= 150 * 1024 && max <= 25 * 1024,
+    `Seite ${docH} px hoch; ohne Scrollen ${before} Logodateien geladen; nach dem Scrollen ${logos.length}, zusammen ${(sum / 1024).toFixed(1)} KB, größte ${(max / 1024).toFixed(1)} KB`);
+  await ctx.close();
+}
+
+// ---------- AK-28: Logodatei direkt ----------
+{
+  const ctx = await browser.newContext(); const p = await ctx.newPage();
+  await p.goto(BASE + '/de/sponsoren', { waitUntil: 'load' });
+  const srcs = await p.$$eval('img', is => is.map(i => i.currentSrc).filter(s => s.includes('/images/sponsors/')));
+  const res = [];
+  for (const s of [srcs[0], srcs.find(x => x.endsWith('.webp'))]) {
+    const p2 = await ctx.newPage(); const reqs = []; const errs = [];
+    p2.on('request', r => reqs.push(r.url())); p2.on('pageerror', e => errs.push(String(e)));
+    const r = await p2.goto(s); const ct = r.headers()['content-type'];
+    const scripts = await p2.evaluate(() => document.scripts.length);
+    res.push({ s: s.replace(BASE, ''), ct, scripts, fremd: reqs.filter(u => !u.startsWith(BASE)).length, errs: errs.length });
+    await p2.close();
+  }
+  check('AK-28', res.every(r => /^image\/(png|webp)/.test(r.ct) && r.scripts === 0 && r.fremd === 0 && r.errs === 0), res.map(r => `${r.s}: ${r.ct}, Skripte ${r.scripts}, fremde Aufrufe ${r.fremd}`).join('; '));
+  await ctx.close();
+}
+
+// ---------- AK-42, AK-46, AK-47, AK-55 ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const fremd = []; const sends = []; const outbound = {};
+  ctx.on('request', r => { const u = r.url(); if (!u.startsWith(BASE)) fremd.push(u); if (u.startsWith(BASE + '/api/send')) sends.push({ t: Date.now(), body: r.postData() }); });
+  for (const host of ['https://example.com/**', 'https://www.instagram.com/**', 'https://www.facebook.com/**', 'https://lu.linkedin.com/**']) {
+    await ctx.route(host, (route, req) => { outbound[new URL(req.url()).host] = req.headers()['referer'] ?? '(keiner)'; route.fulfill({ status: 200, contentType: 'text/html', body: '<p>Ziel</p>' }); });
+  }
+  const p = await ctx.newPage();
+  const seen = {};
+  for (const path of ['/de/', '/de/sponsoren', '/de/sponsoren/alpha-sarl', '/de/sponsoren/ehemals', '/de/organisationen/unternehmen']) {
+    const resp = await p.goto(BASE + path, { waitUntil: 'load' });
+    seen[path] = resp.headers()['referrer-policy'];
+    await p.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await p.waitForTimeout(800);
+  }
+  const fremdLaden = fremd.filter(u => !/example\.com|instagram|facebook|linkedin/.test(u));
+  check('AK-42 / AK-55 Laden', fremd.length === 0, `fünf Seiten (Start, Übersicht, aktive und ehemalige Sponsorenseite, Unternehmensseite) mit Scrollen: ${fremd.length} Aufrufe an fremde Adressen; Referrer-Policy ${[...new Set(Object.values(seen))].join(',')}`);
+  // AK-47: Zählaufruf der Sponsorenseite
+  await p.goto(BASE + '/de/sponsoren/alpha-sarl?utm_source=test&email=a@b.lu#x', { waitUntil: 'load' });
+  await p.waitForTimeout(2500);
+  const pv = sends.map(s => { try { return JSON.parse(s.body); } catch { return null; } }).filter(b => b?.payload?.url?.includes('alpha-sarl')).pop();
+  check('AK-47 (Browserseite)', !!pv && pv.payload.url === '/de/sponsoren/alpha-sarl' && !JSON.stringify(pv).includes('a@b.lu'),
+    pv ? `Zählaufruf url „${pv.payload.url}“, title „${pv.payload.title}“, referrer „${pv.payload.referrer ?? ''}“, Felder ${Object.keys(pv.payload).sort().join(',')} — keine Abfrage, keine Adresse` : 'kein Zählaufruf beobachtet');
+  // AK-46 / AK-55: Klick auf Website und Profillink
+  const klicks = [];
+  for (const sel of ['a[rel="sponsored noopener"][href^="https://example.com"]', 'a[href^="https://www.instagram.com"]', 'a[href^="https://lu.linkedin.com"]', 'a[href^="https://www.facebook.com"]']) {
+    await p.goto(BASE + '/de/sponsoren/alpha-sarl', { waitUntil: 'load' }); await p.waitForTimeout(2000);
+    const n0 = sends.length;
+    await Promise.all([p.waitForURL(u => !u.toString().startsWith(BASE)), p.click(sel)]);
+    await p.waitForTimeout(1500);
+    klicks.push({ sel: sel.match(/https:\/\/[^"]+/)[0], neu: sends.length - n0 });
+  }
+  check('AK-46 / AK-55 Klick', klicks.every(k => k.neu === 0), klicks.map(k => `${k.sel}: ${k.neu} Zählaufrufe beim Klick`).join('; '));
+  check('AK-42 Referrer', Object.values(outbound).every(r => r === BASE + '/'), Object.entries(outbound).map(([h, r]) => `${h} erfährt Referer „${r}“`).join('; '));
+  await ctx.close();
+}
+
+// ---------- BF-192: Kacheln auf /sponsoren ----------
+for (const w of [320, 375, 660, 1280]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage();
+  await p.goto(BASE + '/de/sponsoren', { waitUntil: 'load' });
+  const t = await p.$$eval('#aktive-sponsoren li > a > span:first-child', ss => ss.map(s => { const r = s.getBoundingClientRect(); return Math.round(r.width) + '×' + Math.round(r.height); }));
+  check(`BF-192 ${w}px`, t.length === 13 && t.every(x => x === '144×56'), `13 Kacheln: ${[...new Set(t)].join(', ')}`);
+  if (w === 320 || w === 660) await p.locator('#aktive-sponsoren').screenshot({ path: `${SHOTS}QA3-BF-192-BF-231-uebersicht-${w}px.png` });
+  await ctx.close();
+}
+
+// ---------- BF-231: kein seitliches Überlaufen, keine Wortbrüche bei gewöhnlichen Namen ----------
+const wortbrueche = () => {
+  const out = [];
+  for (const el of document.querySelectorAll('#aktive-sponsoren li a > span:last-child > span:first-child, h1')) {
+    const tn = [...el.childNodes].find(n => n.nodeType === 3); if (!tn) continue;
+    const re = /\S+/g; let m;
+    while ((m = re.exec(tn.data))) { const r = document.createRange(); r.setStart(tn, m.index); r.setEnd(tn, m.index + m[0].length);
+      const lines = new Set([...r.getClientRects()].map(x => Math.round(x.top))); if (lines.size > 1) out.push(m[0]); }
+  }
+  return out;
+};
+const pages = ['/sponsoren', '/sponsoren/kapitaen', '/sponsoren/beispiel', '/sponsoren/assurances', '/sponsoren/alpha-sarl', '/organisationen/unternehmen', '/'];
+const ueber = []; const brueche = new Map();
+for (const w of [320, 375, 1280]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage();
+  for (const loc of LOCALES) for (const pg of pages) {
+    await p.goto(BASE + '/' + loc + pg, { waitUntil: 'load' });
+    const { sw, cw } = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+    if (sw > cw) ueber.push(`${w}px /${loc}${pg}: ${sw} > ${cw}`);
+    for (const b of await p.evaluate(wortbrueche)) { const k = `${b} (${pg})`; brueche.set(k, [...(brueche.get(k) ?? []), `${w}/${loc}`]); }
+  }
+  await ctx.close();
+}
+check('BF-231 Überlauf', ueber.length === 0, ueber.length ? ueber.join('; ') : `${3 * 5 * pages.length} Seitenaufrufe (320/375/1280 × 5 Sprachen × ${pages.length} Seiten): scrollWidth nie größer als clientWidth`);
+const gewoehnlich = [...brueche.keys()].filter(k => !k.startsWith('Donaudampf'));
+check('BF-231 Wortbrüche', gewoehnlich.length === 0, `Brüche innerhalb eines Wortes: ${[...brueche.entries()].map(([k, v]) => `„${k}“ bei ${v.length === 15 ? 'allen' : v.join(',')}`).join('; ') || 'keine'}`);
+
+// ---------- Kopfband der Sponsorenseite zwischen 640 und 800 px (Reviewer-Fund 4) ----------
+const kopf = [];
+for (const slug of ['kapitaen', 'beispiel', 'assurances', 'sponsor-13']) for (const w of [600, 639, 640, 660, 700, 740, 767, 768, 800, 1024]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage();
+  await p.goto(BASE + '/de/sponsoren/' + slug, { waitUntil: 'load' });
+  const m = await p.evaluate(() => {
+    const sw = () => document.documentElement.scrollWidth; const cw = document.documentElement.clientWidth;
+    const tile = document.querySelector('section span.w-60'); const h1 = document.querySelector('h1');
+    const a = { sw: sw(), tile: Math.round(tile.getBoundingClientRect().width), h1r: Math.round(h1.getBoundingClientRect().right) };
+    tile.classList.remove('shrink-0');
+    const b = { sw: sw(), tile: Math.round(tile.getBoundingClientRect().width), h1r: Math.round(h1.getBoundingClientRect().right) };
+    return { cw, a, b };
+  });
+  kopf.push({ slug, w, ...m });
+  if (slug === 'beispiel' && w === 660) { await p.reload(); await p.locator('section').first().screenshot({ path: `${SHOTS}QA3-kopfband-beispiel-660px.png` }); }
+  await ctx.close();
+}
+const kopfUeber = kopf.filter(k => k.a.sw > k.cw);
+const kopfRegr = kopf.filter(k => k.a.sw > k.cw && k.b.sw <= k.cw);
+check('Kopfband 600–1024 px', kopfUeber.length === 0, kopfUeber.map(k => `${k.slug} ${k.w}px: scrollWidth ${k.a.sw} > ${k.cw} (Kachel ${k.a.tile}, h1 endet ${k.a.h1r}); ohne shrink-0 ${k.b.sw} (Kachel ${k.b.tile})`).join('; ') || 'kein Überlauf');
+check('Kopfband: Regression durch shrink-0', kopfRegr.length === 0, kopfRegr.map(k => `${k.slug} ${k.w}px`).join(', ') || 'keine Breite, die erst durch shrink-0 überläuft');
+
+await browser.close(); writeResults('/tmp/qa15/browser.txt');
+import fs from 'node:fs'; fs.writeFileSync('/tmp/qa15/kopfband.json', JSON.stringify(kopf, null, 1));

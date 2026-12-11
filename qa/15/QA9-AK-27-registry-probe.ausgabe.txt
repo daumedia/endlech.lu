@@ -1,0 +1,49 @@
+== A: Beschreibung mit leerem Braille-Muster U+2800 statt Leerzeichen vor „Euro“ (BF-240)
+            new Sponsor(slug: "probe-a", name: "Probe A S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{2800}Euro im Monat.")),
+OK (2 tests, 2 assertions)
+
+== B: Beschreibung mit U+180E in „EUR“ (BF-240)
+            new Sponsor(slug: "probe-b", name: "Probe B S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Unser Paket kostet 500 E\u{180E}UR im Jahr.")),
+OK (2 tests, 2 assertions)
+
+== C: Kontrolle derselbe Satz mit Leerzeichen
+            new Sponsor(slug: "probe-c", name: "Probe C S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig Euro im Monat.")),
+Sponsor `probe-c`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).
++    0 => 'Sponsor `probe-c`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).',
++    1 => 'Sponsor `probe-c`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
++    2 => 'Sponsor `probe-c`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).',
++    3 => 'Sponsor `probe-c`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).',
++    4 => 'Sponsor `probe-c`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== D: Name U+3164 ×2, Zitat U+034F, Beschreibung de U+2800 (QA8-Probe B, BF-238)
+            new Sponsor(slug: "probe-d", name: "\u{3164}\u{3164}", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "\u{034F}", quoteLocale: "fr", description: ["lb" => "Mir bauen Rampen.", "de" => "\u{2800}", "fr" => "Nous construisons
+Sponsor `probe-d`: Name fehlt.
+Sponsor `probe-d`: Zitat ist leer — dann ganz weglassen (AK-20).
+Sponsor `probe-d`: Kurzbeschreibung in `de` ist leer.
++    0 => 'Sponsor `probe-d`: Name fehlt.',
++    1 => 'Sponsor `probe-d`: Zitat ist leer — dann ganz weglassen (AK-20).',
++    2 => 'Sponsor `probe-d`: Kurzbeschreibung in `de` ist leer.',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== E: Name und Zitat in Latin-1 (BF-239)
+            new Sponsor(slug: "probe-e", name: "\xC9cole Latin S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "D\xE9j\xE0 l\xE0.", quoteLocale: "fr"),
+Sponsor `probe-e`: Name ist kein gültiges UTF-8.
+Sponsor `probe-e`: Zitat ist kein gültiges UTF-8.
++    0 => 'Sponsor `probe-e`: Name ist kein gültiges UTF-8.',
++    1 => 'Sponsor `probe-e`: Zitat ist kein gültiges UTF-8.',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== F: Zitat „0“ (gültig, BF-238 b)
+            new Sponsor(slug: "probe-f", name: "Probe F S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], quote: "0", quoteLocale: "fr"),
+OK (2 tests, 2 assertions)
+
+== zurück
+Registry im Worktree und im Repository identisch mit dem Original

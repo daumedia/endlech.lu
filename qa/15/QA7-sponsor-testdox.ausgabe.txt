@@ -1,0 +1,598 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+...............................................................  63 / 504 ( 12%)
+............................................................... 126 / 504 ( 25%)
+............................................................... 189 / 504 ( 37%)
+............................................................... 252 / 504 ( 50%)
+............................................................... 315 / 504 ( 62%)
+............................................................... 378 / 504 ( 75%)
+............................................................... 441 / 504 ( 87%)
+............................................................... 504 / 504 (100%)
+
+
+Time: 00:14.077, Memory: 96.50 MB
+
+Accessibility Structure (App\Tests\Functional\AccessibilityStructure)
+ ✔ Exactly one h 1 with data set "home"
+ ✔ Exactly one h 1 with data set "restaurants"
+ ✔ Exactly one h 1 with data set "about"
+ ✔ Exactly one h 1 with data set "partner"
+ ✔ Exactly one h 1 with data set "organisationen"
+ ✔ Exactly one h 1 with data set "open"
+ ✔ Exactly one h 1 with data set "kriterien"
+ ✔ Exactly one h 1 with data set "impressum"
+ ✔ Exactly one h 1 with data set "accessibility"
+ ✔ Exactly one h 1 with data set "vergleich"
+ ✔ Exactly one h 1 with data set "vergleich-google-maps"
+ ✔ Exactly one h 1 with data set "vergleich-wheelmap"
+ ✔ Exactly one h 1 with data set "vergleich-tripadvisor"
+ ✔ Exactly one h 1 with data set "presse"
+ ✔ Exactly one h 1 with data set "sponsoren"
+ ✔ Exactly one h 1 with data set "login"
+ ✔ Exactly one h 1 with data set "register"
+ ✔ Skip link main and lang with data set "home"
+ ✔ Skip link main and lang with data set "restaurants"
+ ✔ Skip link main and lang with data set "about"
+ ✔ Skip link main and lang with data set "partner"
+ ✔ Skip link main and lang with data set "organisationen"
+ ✔ Skip link main and lang with data set "open"
+ ✔ Skip link main and lang with data set "kriterien"
+ ✔ Skip link main and lang with data set "impressum"
+ ✔ Skip link main and lang with data set "accessibility"
+ ✔ Skip link main and lang with data set "vergleich"
+ ✔ Skip link main and lang with data set "vergleich-google-maps"
+ ✔ Skip link main and lang with data set "vergleich-wheelmap"
+ ✔ Skip link main and lang with data set "vergleich-tripadvisor"
+ ✔ Skip link main and lang with data set "presse"
+ ✔ Skip link main and lang with data set "sponsoren"
+ ✔ Skip link main and lang with data set "login"
+ ✔ Skip link main and lang with data set "register"
+
+Bf188Entfernung Gewinnt (App\Tests\Functional\Sponsor\Bf188EntfernungGewinnt)
+ ✔ Faktenblatt zaehlt den entfernten nicht mit
+ ✔ Logoreihe der unternehmensseite nennt ihn nicht
+
+Bf229Kuechen Reihenfolge (App\Tests\Integration\Repository\Bf229KuechenReihenfolge)
+ ✔ Nachgeladen
+ ✔ In der liste
+ ✔ In den karten
+
+Company Page (App\Tests\Functional\Sponsor\CompanyPage)
+ ✔ Ak 33 genau ein paket with data set "lb"
+ ✔ Ak 33 genau ein paket with data set "de"
+ ✔ Ak 33 genau ein paket with data set "fr"
+ ✔ Ak 33 genau ein paket with data set "en"
+ ✔ Ak 33 genau ein paket with data set "pt"
+ ✔ Ak 35 ak 36 ohne geld und ausschlussregel unveraendert with data set "lb"
+ ✔ Ak 35 ak 36 ohne geld und ausschlussregel unveraendert with data set "de"
+ ✔ Ak 35 ak 36 ohne geld und ausschlussregel unveraendert with data set "fr"
+ ✔ Ak 35 ak 36 ohne geld und ausschlussregel unveraendert with data set "en"
+ ✔ Ak 35 ak 36 ohne geld und ausschlussregel unveraendert with data set "pt"
+ ✔ Ak 31 reihe mit den aktiven ueber dem formular
+ ✔ Fokusfarbe der kachel passt zum grund
+ ✔ Ak 31 ohne aktiven sponsor keine reihe
+ ✔ Ak 31 nur auf der unternehmensseite
+ ✔ Ak 37 zwei radios ohne vorauswahl
+
+Footer Sponsors (App\Tests\Functional\Sponsor\FooterSponsors)
+ ✔ Ak 07 ohne sponsor nur sponsor werden
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Startseite"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Restaurantliste"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Restaurant-Detailseite"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "/open"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Impressum"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Startseite lb"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Startseite fr"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Startseite en"
+ ✔ Ak 01 aktive sponsoren auf jeder seite with data set "Startseite pt"
+ ✔ Ak 03 logo fuehrt auf die sponsorenseite in derselben sprache
+ ✔ Ak 04 name ist der linktext und die kachel ist gross genug
+ ✔ Ak 05 nur ehemalige zeigen alle sponsoren ohne logos
+ ✔ Ak 05 mit aktiven beide links
+ ✔ Ak 06 dreizehn aktive zwoelf im footer
+ ✔ Ak 10 logos laden verzoegert mit fester groesse
+
+Footer Structure (App\Tests\Functional\FooterStructure)
+ ✔ Jede linkliste hat eine ueberschrift with data set "lb"
+ ✔ Jede linkliste hat eine ueberschrift with data set "de"
+ ✔ Jede linkliste hat eine ueberschrift with data set "fr"
+ ✔ Jede linkliste hat eine ueberschrift with data set "en"
+ ✔ Jede linkliste hat eine ueberschrift with data set "pt"
+ ✔ Rechtliches steht nur in der rechtsleiste
+ ✔ Herstellerhinweis verlinkt daumedia with data set "lb"
+ ✔ Herstellerhinweis verlinkt daumedia with data set "de"
+ ✔ Herstellerhinweis verlinkt daumedia with data set "fr"
+ ✔ Herstellerhinweis verlinkt daumedia with data set "en"
+ ✔ Herstellerhinweis verlinkt daumedia with data set "pt"
+ ✔ Wortmarke ohne luecke
+
+Heading Order (App\Tests\Functional\Accessibility\HeadingOrder)
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Startseite"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Restaurantliste"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Über uns"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Presse"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Transparenz"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Roadmap"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Changelog"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Ideen-Board"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Impressum"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Sponsoren"
+ ✔ Die ueberschriftenkette hat keine luecke with data set "Unternehmen und Vereine"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Startseite"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Restaurantliste"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Über uns"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Presse"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Transparenz"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Roadmap"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Changelog"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Ideen-Board"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Impressum"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Sponsoren"
+ ✔ Jede seite hat genau eine hauptueberschrift with data set "Unternehmen und Vereine"
+
+Kontrast Klassen (App\Tests\Functional\Accessibility\KontrastKlassen)
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "Startseite"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/open"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/presse"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/vergleich"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/partner"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/organisationen (mit Integritätsblock)"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/organisationen/gemeinden (Integritätsblock)"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/sponsoren"
+ ✔ Bf 203 glas etikett liegt auf dunklem glas with data set "/app"
+ ✔ Bf 216 kleine schrift der detailseite ohne zu helle farben
+ ✔ Titelfoto traegt einen fokusrahmen der auf dem seitengrund sichtbar ist
+
+Organisation Controller (App\Tests\Functional\Controller\OrganisationController)
+ ✔ Landing page renders all sections
+ ✔ Type page renders with preselected type with data set "Gemeinden"
+ ✔ Type page renders with preselected type with data set "Unternehmen"
+ ✔ Unknown type slug returns 404
+ ✔ Vereine leitet dauerhaft auf unternehmen weiter
+ ✔ Sponsoring schliesst nur bewertete betriebe aus
+ ✔ Keine seite bietet noch einen beirat an
+ ✔ Bf 151 jede seite schickt an die absenderoute
+ ✔ Overview links to all type pages
+ ✔ Type can be preselected via query
+ ✔ Commune submission stores type specific fields
+ ✔ Ak 37 company submission stores sponsorship term
+ ✔ Ak 37 ohne laufzeit ist erlaubt
+ ✔ Ak 38 altes format als laufzeit wird abgelehnt
+ ✔ Ak 38 altes feld wird abgelehnt
+ ✔ Ak 37 zwei laufzeiten werden abgelehnt
+ ✔ Company submission stores both interest lists
+ ✔ Beirat ist keine auswahl mehr
+ ✔ Frueherer vereinstyp wird abgelehnt
+ ✔ Cross type fields are rejected
+ ✔ Own type fields are accepted
+ ✔ Missing type is rejected
+ ✔ Invalid submission focuses first error
+ ✔ Honeypot is silently discarded
+ ✔ Turbo request returns stream
+ ✔ Confirmation activates entry and notifies team
+ ✔ Unknown token returns 404
+ ✔ Ak 13 zielgruppentext steht nur auf der unterseite
+ ✔ Ak 04 unbekannter slug ergibt 404
+ ✔ Ak 05 alle feldgruppen stehen im markup
+ ✔ Bf 129 eigene meldung bei erschoepftem kontingent
+
+Organisation Sponsorship Term (App\Tests\Unit\Entity\OrganisationSponsorshipTerm)
+ ✔ Ak 37 laufzeit wird gespeichert und gelesen
+ ✔ Ak 37 leer heisst kein sponsoring
+ ✔ Ak 39 alte formate bleiben lesbar
+ ✔ Ak 39 gemischte werte werden getrennt
+
+Qa15Brevo Laufzeit (App\Tests\Integration\Sponsor\Qa15BrevoLaufzeit)
+ ✔ Die laufzeit geht nicht nach brevo
+
+Qa15Nachpruefung (App\Tests\Unit\Sponsor\Qa15Nachpruefung)
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Benutzerteil vor fremdem Host"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Fragezeichen vor @"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Raute vor @"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Rückstrich vor @ (Browser: Host evil.example)"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Rückstrich im Host"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Tabulator im Host"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Leerzeichen im Host"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Prozentkodierter Punkt im Host"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Plattform als Pfad"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Plattform als Präfix des Hosts"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Plattformname im Host ohne Punkt"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Kyrillisches а (IDN)"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Punycode-Doppelgänger"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Kurzadresse fb.me"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "Kurzadresse lnkd.in"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "javascript:"
+ ✔ Ak 53 tarnadresse wird mit sponsor und plattform abgewiesen with data set "protokollrelativ"
+ ✔ Ak 53 uebliche profiladressen bleiben gueltig
+ ✔ Ak 51 grenze von 500 zeichen je sprache
+ ✔ Ak 51 nur zeilenumbrueche sind leer
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "lb · 500 Euro"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "de · 500 Euro"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "fr · 500 euros"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "en · 500 euros"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "pt · 500 euros"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "de · 50EUR"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "de · 50 EURO"
+ ✔ Bf 196 ausgeschriebener eurobetrag faellt auf with data set "en · 50 eur"
+ ✔ Bf 197 null wird mit sponsor und angabe gemeldet
+
+Qa15Nachpruefung3 (App\Tests\Unit\Sponsor\Qa15Nachpruefung3)
+ ✔ Bf 189 dateien ohne eintrag auch im unterverzeichnis
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Zeichen allein am Satzende"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Zeichen mit Strich-Null"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Abkürzung allein"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Wort in Großbuchstaben"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Wort in Anführungszeichen"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Abkürzung mit Schrägstrich"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Wort fr mit geschütztem Leerzeichen"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Wort pt in Klammern"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Wort mit Breite-null-Leerzeichen"
+ ✔ Bf 196 weitere schreibungen werden gemeldet with data set "Abkürzung nach Zahl mit Punkt"
+ ✔ Bf 196 woerter mit eur innen bleiben erlaubt
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with data set "Tausend Euro (TEUR)"
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with data set "Kilo-Euro (kEUR)"
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with data set "Millionen Euro (MEUR)"
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with data set "Eurocent"
+ ✔ Bf 197 null in beschreibung und profil zugleich
+ ✔ Ak 47 sponsorenseite wird mit eigener adresse gezaehlt
+
+Qa15Nachpruefung3Seiten (App\Tests\Functional\Sponsor\Qa15Nachpruefung3Seiten)
+ ✔ Bf 195 neuer eintrag mit laufzeit ohne altzeile
+ ✔ Bf 195 neuer eintrag ohne laufzeit ohne altzeile
+ ✔ Bf 195 alteintrag nennt beide formate in einer zeile
+ ✔ Bf 153 statuscodes wie im docblock
+
+Qa15Nachpruefung4 (App\Tests\Unit\Sponsor\Qa15Nachpruefung4)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "Tausend Euro ausgeschrieben (de)"
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "Kilo-Euro ausgeschrieben (lb)"
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "Kurzform in Klammern (fr)"
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "Eurocents ohne Bindestrich (en)"
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "Eurocent mit weichem Trennzeichen (pt)"
+ ✔ Bf 233 weitere kurzformen werden gemeldet with data set "TEUR in voller Breite (de)"
+ ✔ Bf 233 woerter mit tkm vor eur bleiben erlaubt
+
+Qa15Nachpruefung5 (App\Tests\Functional\Sponsor\Qa15Nachpruefung5)
+ ✔ Bf 234 sichtbarer text und name des website links unveraendert with data set "lb"
+ ✔ Bf 234 sichtbarer text und name des website links unveraendert with data set "de"
+ ✔ Bf 234 sichtbarer text und name des website links unveraendert with data set "fr"
+ ✔ Bf 234 sichtbarer text und name des website links unveraendert with data set "en"
+ ✔ Bf 234 sichtbarer text und name des website links unveraendert with data set "pt"
+ ✔ Bf 235 knopf mit sponsornamen rundet nicht mit rounded full with data set "lb"
+ ✔ Bf 235 knopf mit sponsornamen rundet nicht mit rounded full with data set "de"
+ ✔ Bf 235 knopf mit sponsornamen rundet nicht mit rounded full with data set "fr"
+ ✔ Bf 235 knopf mit sponsornamen rundet nicht mit rounded full with data set "en"
+ ✔ Bf 235 knopf mit sponsornamen rundet nicht mit rounded full with data set "pt"
+ ✔ Name steht dort nur im alt einer festen kachel with data set "Footer"
+ ✔ Name steht dort nur im alt einer festen kachel with data set "Unternehmensseite"
+
+Qa15Nachpruefung6 (App\Tests\Functional\Sponsor\Qa15Nachpruefung6)
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "lb mit Website"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "lb nur Profile"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "de mit Website"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "de nur Profile"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "fr mit Website"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "fr nur Profile"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "en mit Website"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "en nur Profile"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "pt mit Website"
+ ✔ Bf 235 jeder knopf der linkzeile traegt die feste rundung with data set "pt nur Profile"
+
+Qa15Nachpruefung Seiten (App\Tests\Functional\Sponsor\Qa15NachpruefungSeiten)
+ ✔ Ak 49 beschreibung von 500 zeichen steht vollstaendig with data set "lb"
+ ✔ Ak 49 beschreibung von 500 zeichen steht vollstaendig with data set "de"
+ ✔ Ak 49 beschreibung von 500 zeichen steht vollstaendig with data set "fr"
+ ✔ Ak 49 beschreibung von 500 zeichen steht vollstaendig with data set "en"
+ ✔ Ak 49 beschreibung von 500 zeichen steht vollstaendig with data set "pt"
+ ✔ Ak 52 name und adresse mit sonderzeichen
+ ✔ Ak 54 ehemalig behaelt beschreibung verliert alle links with data set "lb"
+ ✔ Ak 54 ehemalig behaelt beschreibung verliert alle links with data set "de"
+ ✔ Ak 54 ehemalig behaelt beschreibung verliert alle links with data set "fr"
+ ✔ Ak 54 ehemalig behaelt beschreibung verliert alle links with data set "en"
+ ✔ Ak 54 ehemalig behaelt beschreibung verliert alle links with data set "pt"
+ ✔ Ec 14 ohne website und ohne profil keine linkzeile
+ ✔ Ak 55 drei plattformen nur als linkziel
+
+Qa15Sponsor (App\Tests\Unit\Sponsor\Qa15Sponsor)
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "AK-24 Sommerzeit: 31.03. 23:59:59 Luxemburg = 21:59:59 UTC, noch aktiv"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "AK-24 Sommerzeit: 01.04. 00:00 Luxemburg = 22:00 UTC, ehemalig"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "AK-24 Winterzeit: 31.01. 23:59:59 Luxemburg = 22:59:59 UTC, noch aktiv"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "AK-24 Winterzeit: 01.02. 00:00 Luxemburg = 23:00 UTC, ehemalig"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "EC-02 Herbst: 30.10. 23:59:59 Luxemburg = 21:59:59 UTC, noch nicht begonnen"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "EC-02 Herbst: 31.10. 00:00 Luxemburg = 22:00 UTC, begonnen"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "EC-02 Herbst: 31.10. 02:30 Luxemburg (doppelte Stunde) = 01:30 UTC, aktiv"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "EC-02 Herbst: 31.10. 23:59:59 Luxemburg (MEZ) = 22:59:59 UTC, noch aktiv"
+ ✔ Ak 24 ec 02 tageswechsel mit serveruhr in utc with data set "EC-02 Herbst: 01.11. 00:00 Luxemburg (MEZ) = 23:00 UTC, ehemalig"
+ ✔ Bf 188 entfernter slug gewinnt ueber einen stehengebliebenen eintrag
+ ✔ Bf 189 liegengebliebene logodatei faellt im prueflauf auf
+
+Qa15Sponsor Seiten (App\Tests\Functional\Sponsor\Qa15SponsorSeiten)
+ ✔ Ak 18 zitat bleibt in jeder sprachfassung franzoesisch with data set "lb"
+ ✔ Ak 18 zitat bleibt in jeder sprachfassung franzoesisch with data set "de"
+ ✔ Ak 18 zitat bleibt in jeder sprachfassung franzoesisch with data set "fr"
+ ✔ Ak 18 zitat bleibt in jeder sprachfassung franzoesisch with data set "en"
+ ✔ Ak 18 zitat bleibt in jeder sprachfassung franzoesisch with data set "pt"
+ ✔ Ak 14 uebersicht und logoreihe nennen keine laufzeit beim sponsor with data set "lb"
+ ✔ Ak 14 uebersicht und logoreihe nennen keine laufzeit beim sponsor with data set "de"
+ ✔ Ak 14 uebersicht und logoreihe nennen keine laufzeit beim sponsor with data set "fr"
+ ✔ Ak 14 uebersicht und logoreihe nennen keine laufzeit beim sponsor with data set "en"
+ ✔ Ak 14 uebersicht und logoreihe nennen keine laufzeit beim sponsor with data set "pt"
+ ✔ Bf 188 entfernter sponsor erscheint nirgends auch wenn der eintrag noch steht
+
+Seo Registry (App\Tests\Unit\Seo\SeoRegistry)
+ ✔ Die festen seiten decken sich mit der tabelle der spec
+ ✔ Sechzehn ausschluesse ohne doppelung
+ ✔ Die drei listen sind disjunkt
+ ✔ Keine verwaltungs profil oder schnittstellen route wird angeboten
+ ✔ Restaurantseiten tragen nur ihre nummer
+ ✔ Einordnung einzelner routen
+
+Sitemap Controller (App\Tests\Functional\Seo\SitemapController)
+ ✔ Die sitemap antwortet als gueltiges xml
+ ✔ Jede adresse der sitemap antwortet mit 200
+ ✔ Abruf ueber www und http aendert die adressen nicht
+ ✔ Keine sitemap unter einem sprachpraefix
+ ✔ Speicherdauer und max age halten sechzig minuten ein
+
+Sitemap Generator (App\Tests\Integration\Seo\SitemapGenerator)
+ ✔ Einundzwanzig plus restaurants je sprache
+ ✔ Die sitemap besteht die schema pruefung
+ ✔ Die datei beginnt mit der xml deklaration
+ ✔ Jeder eintrag nennt alle sprachen und die vorgabe
+ ✔ Keine adresse traegt ein fragezeichen
+ ✔ Kein datum keine prioritaet keine haeufigkeit
+ ✔ Keine ausgeschlossene adresse kein token kein at
+ ✔ Ohne restaurants genau die festen seiten
+ ✔ Eine scheiternde abfrage wirft und speichert nichts
+ ✔ Gespeicherte fassung uebersteht einen datenbankausfall
+ ✔ Die fassung wird gespeichert und wiederverwendet
+
+Sitemap Sponsor (App\Tests\Integration\Seo\SitemapSponsor)
+ ✔ Ak 41 uebersicht in allen sprachen
+ ✔ Ak 41 aktive und ehemalige in allen sprachen
+ ✔ Ak 41 kuenftige und entfernte fehlen
+ ✔ Ak 23 ab dem beginn steht der sponsor drin
+
+Sponsor Accessibility (App\Tests\Functional\Sponsor\SponsorAccessibility)
+ ✔ Ak 04 ueberschriften ohne luecke with data set "aktiver Sponsor"
+ ✔ Ak 04 ueberschriften ohne luecke with data set "ehemaliger Sponsor"
+ ✔ Ak 04 ueberschriften ohne luecke with data set "Übersicht gefüllt"
+ ✔ Ak 04 ueberschriften ohne luecke with data set "Unternehmensseite mit Logoreihe"
+ ✔ Ak 04 ueberschriften ohne luecke with data set "Startseite mit Logos im Footer"
+ ✔ Ak 04 jedes logo hat alt with data set "aktiver Sponsor"
+ ✔ Ak 04 jedes logo hat alt with data set "ehemaliger Sponsor"
+ ✔ Ak 04 jedes logo hat alt with data set "Übersicht gefüllt"
+ ✔ Ak 04 jedes logo hat alt with data set "Unternehmensseite mit Logoreihe"
+ ✔ Ak 04 jedes logo hat alt with data set "Startseite mit Logos im Footer"
+ ✔ Ak 04 kein verschachtelter und kein namenloser link with data set "aktiver Sponsor"
+ ✔ Ak 04 kein verschachtelter und kein namenloser link with data set "ehemaliger Sponsor"
+ ✔ Ak 04 kein verschachtelter und kein namenloser link with data set "Übersicht gefüllt"
+ ✔ Ak 04 kein verschachtelter und kein namenloser link with data set "Unternehmensseite mit Logoreihe"
+ ✔ Ak 04 kein verschachtelter und kein namenloser link with data set "Startseite mit Logos im Footer"
+ ✔ Ec 06 logo adresse traegt pruefsumme
+ ✔ Ec 04 breites logo in derselben flaeche
+ ✔ Zwoelf logos brechen um
+
+Sponsor Controller (App\Tests\Functional\Controller\SponsorController)
+ ✔ Uebersicht antwortet in allen sprachen with data set "lb"
+ ✔ Uebersicht antwortet in allen sprachen with data set "de"
+ ✔ Uebersicht antwortet in allen sprachen with data set "fr"
+ ✔ Uebersicht antwortet in allen sprachen with data set "en"
+ ✔ Uebersicht antwortet in allen sprachen with data set "pt"
+ ✔ Aktiver sponsor hat eine seite
+ ✔ Ehemaliger sponsor hat eine seite
+ ✔ Ak 22 unbekannte adresse ist 404
+ ✔ Ak 22 adresse ausserhalb des musters ist 404
+ ✔ Ak 23 noch nicht begonnener sponsor ist 404
+ ✔ Ak 23 ab dem beginn ist die seite da
+ ✔ Ak 43 entfernte adresse leitet dauerhaft auf die uebersicht
+
+Sponsor Directory (App\Tests\Unit\Sponsor\SponsorDirectory)
+ ✔ Heute ist der kalendertag in luxemburg
+ ✔ Ak 24 ende zaehlt mit und wechselt um mitternacht with data set "AK-24 am Endtag 23:59 noch aktiv"
+ ✔ Ak 24 ende zaehlt mit und wechselt um mitternacht with data set "AK-24 am Folgetag 00:00 ehemalig"
+ ✔ Ak 24 ende zaehlt mit und wechselt um mitternacht with data set "AK-24 am Folgetag 00:30 ehemalig"
+ ✔ Ec 02 tageswechsel in der nacht der zeitumstellung
+ ✔ Ak 23 kuenftiger sponsor ist unsichtbar bis zum beginn
+ ✔ Ec 01 ein tag sponsoring
+ ✔ Ak 02 reihenfolge nach beginn und gleichstand nach name
+ ✔ Ak 25 pause zaehlt mit dem laufenden zeitraum
+ ✔ Pause ohne laufenden zeitraum ist ehemalig
+ ✔ Ak 15 ehemalige nach letztem ende juengstes zuerst
+ ✔ Ak 06 ec 07 footer zeigt die zwoelf aeltesten
+ ✔ Ak 05 has any bei nur ehemaligen
+ ✔ Sichtbar sind aktive und ehemalige
+ ✔ Ak 12 laufender zeitraum fuer sponsor seit
+ ✔ Ak 16 nur begonnene zeitraeume werden genannt
+ ✔ Ak 43 ec 08 entfernter slug
+
+Sponsor Extension (App\Tests\Unit\Twig\SponsorExtension)
+ ✔ Ak 06 footer hoechstens zwoelf
+ ✔ Ak 32 zahl der aktiven
+ ✔ Ak 05 gibt es sponsoren
+ ✔ Ehemalige und aktiv zustand
+
+Sponsor Index (App\Tests\Functional\Sponsor\SponsorIndex)
+ ✔ Ak 11 paket regeln und verwendung in allen sprachen with data set "lb"
+ ✔ Ak 11 paket regeln und verwendung in allen sprachen with data set "de"
+ ✔ Ak 11 paket regeln und verwendung in allen sprachen with data set "fr"
+ ✔ Ak 11 paket regeln und verwendung in allen sprachen with data set "en"
+ ✔ Ak 11 paket regeln und verwendung in allen sprachen with data set "pt"
+ ✔ Ak 12 alle aktiven mit seit angabe und link
+ ✔ Ak 13 leer sagt derzeit keine sponsoren
+ ✔ Ak 15 ehemalige im eigenen abschnitt
+ ✔ Nur ehemalige lassen derzeit keine stehen
+
+Sponsor Integrity (App\Tests\Functional\Sponsor\SponsorIntegrity)
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Startseite"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Liste nach Bewertung"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Liste nach Name"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Liste neueste"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Liste gefiltert"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Liste Seite 2"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Detailseite"
+ ✔ Ak 08 sponsoren aendern nichts an restaurants with data set "Datensatz"
+ ✔ Ak 09 detailseite ohne sponsor im inhalt
+ ✔ Ak 14 kein betrag und keine laufzeit beim sponsor with data set "lb"
+ ✔ Ak 14 kein betrag und keine laufzeit beim sponsor with data set "de"
+ ✔ Ak 14 kein betrag und keine laufzeit beim sponsor with data set "fr"
+ ✔ Ak 14 kein betrag und keine laufzeit beim sponsor with data set "en"
+ ✔ Ak 14 kein betrag und keine laufzeit beim sponsor with data set "pt"
+ ✔ Ak 34 alte formate auf keiner oeffentlichen seite
+ ✔ Ak 42 nichts von fremden servern with data set "Footer"
+ ✔ Ak 42 nichts von fremden servern with data set "Übersicht"
+ ✔ Ak 42 nichts von fremden servern with data set "Sponsorenseite"
+ ✔ Ak 42 nichts von fremden servern with data set "Unternehmensseite"
+ ✔ Ak 46 kein messausloeser am website link
+ ✔ Ak 55 plattformen nur als linkziel
+ ✔ Ak 47 sponsorenpfad passiert die messung
+ ✔ Ak 45 kein bezug zur warteliste
+
+Sponsor Kachel Invariante (App\Tests\Functional\Sponsor\SponsorKachelInvariante)
+ ✔ Jede feste kachel hat einen nachgiebigen nachbarn with data set "Footer"
+ ✔ Jede feste kachel hat einen nachgiebigen nachbarn with data set "Übersicht"
+ ✔ Jede feste kachel hat einen nachgiebigen nachbarn with data set "Sponsorenseite"
+ ✔ Jede feste kachel hat einen nachgiebigen nachbarn with data set "Seite eines ehemaligen"
+ ✔ Jede feste kachel hat einen nachgiebigen nachbarn with data set "Unternehmensseite"
+
+Sponsor Mentions (App\Tests\Functional\Sponsor\SponsorMentions)
+ ✔ Ak 30 open verlinkt die sponsoren auch waehrend der sperre with data set "lb"
+ ✔ Ak 30 open verlinkt die sponsoren auch waehrend der sperre with data set "de"
+ ✔ Ak 30 open verlinkt die sponsoren auch waehrend der sperre with data set "fr"
+ ✔ Ak 30 open verlinkt die sponsoren auch waehrend der sperre with data set "en"
+ ✔ Ak 30 open verlinkt die sponsoren auch waehrend der sperre with data set "pt"
+ ✔ Ak 32 zahl der aktiven mit link
+ ✔ Ak 32 ohne sponsor derzeit keine
+ ✔ Ak 32 in allen sprachen with data set "lb"
+ ✔ Ak 32 in allen sprachen with data set "de"
+ ✔ Ak 32 in allen sprachen with data set "fr"
+ ✔ Ak 32 in allen sprachen with data set "en"
+ ✔ Ak 32 in allen sprachen with data set "pt"
+
+Sponsor Namen Umbruch (App\Tests\Functional\Sponsor\SponsorNamenUmbruch)
+ ✔ Jede stelle mit namen darf umbrechen with data set "Sponsorenseite lb"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Sponsorenseite de"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Sponsorenseite fr"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Sponsorenseite en"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Sponsorenseite pt"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Seite eines ehemaligen"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Übersicht"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Footer"
+ ✔ Jede stelle mit namen darf umbrechen with data set "Unternehmensseite"
+
+Sponsor Registry (App\Tests\Unit\Sponsor\SponsorRegistry)
+ ✔ Ak 27 jeder eintrag der produktionsquelle ist gueltig
+ ✔ Ak 14 ak 44 sponsor traegt nur die vereinbarten felder
+
+Sponsor Rules (App\Tests\Unit\Sponsor\SponsorRules)
+ ✔ Gueltiger eintrag hat keinen verstoss
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 leerer Name"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Name über 80 Zeichen"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Slug mit Großbuchstaben"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "EC-05 Slug mit Umlaut"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "EC-05 Slug mit doppeltem Bindestrich"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 kein Zeitraum"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Beginn kein Datum"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Ende vor Beginn"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 überlappende Zeiträume"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 offener Zeitraum nicht zuletzt"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Zeiträume nicht geordnet"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-19 Zitat über 300 Zeichen"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Zitat ohne Sprache"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Sprache ohne Zitat"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Sprachcode ungültig"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Website ohne https"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Website keine Adresse"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-27 Logodatei fehlt"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-28 SVG als PNG getarnt"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-28 echte SVG"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-10 Logo über 25 KB"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung ohne Portugiesisch"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung in fremder Sprache"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung leer"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung über 500 Zeichen"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung mit Eurobetrag"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-51 Beschreibung mit EUR"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-53 Profil ohne https"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-53 Profil auf fremdem Server"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-53 Profil der falschen Plattform"
+ ✔ Verstoss wird mit sponsor und angabe gemeldet with data set "AK-53 unbekannte Plattform"
+ ✔ Ak 27 zwei sponsoren mit derselben adresse
+ ✔ Ak 43 entfernter slug darf nicht zugleich eingetragen sein
+ ✔ Ak 10 zwoelf logos zusammen hoechstens 150 kb
+ ✔ Bf 189 logodatei ohne eintrag wird gemeldet
+ ✔ Bf 189 fehlendes verzeichnis ist kein verstoss
+ ✔ Bf 196 ungueltiges utf 8 wird gemeldet
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Zeichen vor der Zahl"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Zeichen ohne Leerzeichen"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Abkürzung vor der Zahl"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Abkürzung klein mit Punkt"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort lb"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort fr, Großschreibung"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort pt, ohne Leerzeichen"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit Bindestrich"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit weichem Trennzeichen"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Abkürzung mit Links-rechts-Marke"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit Richtungssteuerung"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit unsichtbarem Mal-Zeichen"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit Grapheme-Joiner"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Wort mit Variantenwähler"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Abkürzung in voller Breite"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Abkürzung in mathematischer Fettschrift"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Tausend Euro ohne Leerzeichen"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Kilo-Euro klein"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Millionen Euro"
+ ✔ Bf 196 jede schreibung eines eurobetrags wird gemeldet with data set "Eurocent mit Bindestrich, Mehrzahl"
+ ✔ Bf 196 woerter mit eur und laufzeitwoerter bleiben erlaubt
+
+Sponsor Show (App\Tests\Functional\Sponsor\SponsorShow)
+ ✔ Ak 16 inhalt eines aktiven sponsors
+ ✔ Ak 17 website link ist als bezahlt gekennzeichnet
+ ✔ Ak 18 ak 19 zitat in der originalsprache gezeichnet mit firmenname
+ ✔ Ak 20 ohne zitat und ohne website fehlen die teile
+ ✔ Ak 21 ehemaliger ohne website link
+ ✔ Ak 16 alle zeitraeume nach pause
+ ✔ Ak 49 beschreibung in der seitensprache with data set "lb"
+ ✔ Ak 49 beschreibung in der seitensprache with data set "de"
+ ✔ Ak 49 beschreibung in der seitensprache with data set "fr"
+ ✔ Ak 49 beschreibung in der seitensprache with data set "en"
+ ✔ Ak 49 beschreibung in der seitensprache with data set "pt"
+ ✔ Ak 50 ohne beschreibung kein abschnitt
+ ✔ Ak 52 profillinks mit namen und kennzeichnung
+ ✔ Ak 54 ehemalig behaelt beschreibung ohne profile
+ ✔ Ec 13 beschreibung wird als text gezeigt
+ ✔ Ec 14 profile ohne website
+ ✔ Ak 16 monat in der seitensprache
+ ✔ Bf 191 anfuehrungszeichen nach seitensprache with data set "lb"
+ ✔ Bf 191 anfuehrungszeichen nach seitensprache with data set "de"
+ ✔ Bf 191 anfuehrungszeichen nach seitensprache with data set "fr"
+ ✔ Bf 191 anfuehrungszeichen nach seitensprache with data set "en"
+ ✔ Bf 191 anfuehrungszeichen nach seitensprache with data set "pt"
+
+Umami Forwarder (App\Tests\Unit\Usage\UmamiForwarder)
+ ✔ Sendet genau die erlaubten kopfzeilen und den rumpf
+ ✔ Keine kopfzeile aus der anfrage und keine ungueltigen werte
+ ✔ Unterbrecher greift nach fehlschlag und loest sich
+ ✔ Belegter platz sendet nicht und wartet nur kurz
+ ✔ Platz wird nach fehlschlag frei
+ ✔ Nach gescheitertem vorgaenger wird nicht gesendet
+ ✔ Defekte sperre wird wie ein ausfall behandelt
+ ✔ Fehler beim freigeben bricht nichts ab
+ ✔ Serverfehler setzt den unterbrecher
+ ✔ Protokoll verraet weder ziel noch besucher
+ ✔ Ohne ziel wird nichts gesendet
+ ✔ Ipv 6 adresse geht mit
+ ✔ Ungueltige antwort wird nicht durchgereicht
+ ✔ Client dienst ist curl ohne autokonfiguration
+ ✔ Begruendung steht unmittelbar ueber dem dienst
+
+Waitlist Legacy (App\Tests\Functional\Sponsor\WaitlistLegacy)
+ ✔ Ak 39 alte formate bleiben lesbar mit vermerk
+ ✔ Ak 38 verwaltung zeigt die laufzeit
+ ✔ Ak 38 interne meldung nennt die laufzeit auf deutsch
+ ✔ Ak 39 interne meldung kennzeichnet alte formate
+ ✔ Bf 195 altzeile nur mit altwerten und mit einfacher klammer
+
+OK (504 tests, 3987 assertions)

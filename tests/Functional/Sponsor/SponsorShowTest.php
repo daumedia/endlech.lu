@@ -8,6 +8,7 @@ use App\Sponsor\Sponsor;
 use App\Sponsor\SponsorPeriod;
 use App\Tests\AbstractWebTestCase;
 use App\Tests\Support\Sponsor\TestSponsors;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**
@@ -159,17 +160,27 @@ final class SponsorShowTest extends AbstractWebTestCase
         self::assertCount(0, $main->filter('a[href*="facebook.com"]'));
     }
 
-    /** Überarbeitung · EC-13: Auszeichnung wird Text, ein Zeilenumbruch bleibt ein Umbruch. */
+    /**
+     * Überarbeitung · EC-13: Auszeichnung wird Text, ein Zeilenumbruch bleibt ein Absatz — je Zeile ein eigenes `<p>`,
+     * kein `<br>` im selben Absatz (BF-198, Entscheidung 2026-11-14). Leerzeilen erzeugen keinen leeren Absatz, `\r\n`
+     * trennt wie `\n`.
+     */
     public function testEc13BeschreibungWirdAlsTextGezeigt(): void
     {
-        $text = "Erste Zeile <b>fett</b> & „zitiert“\nZweite Zeile";
+        // Leerzeilen — auch aus geschütztem Leerzeichen, Geviertleerzeichen oder Tabulator — ergeben keinen leeren Absatz.
+        $text = "Erste Zeile <b>fett</b> & „zitiert“\nZweite Zeile\r\n\n\u{00A0}\u{2003}\n\t\nDritte Zeile";
         $sponsor = new Sponsor('sonder', 'Sonder SA', 'acme.png', [new SponsorPeriod('2026-01-01')], description: array_fill_keys(['lb', 'de', 'fr', 'en', 'pt'], $text));
         $main = $this->seite('sonder', [$sponsor]);
 
         self::assertCount(0, $main->filter('b'), 'Auszeichnung aus der Beschreibung wurde ausgeführt.');
         self::assertStringContainsString('<b>fett</b>', $main->text());
         self::assertStringContainsString('&lt;b&gt;fett&lt;/b&gt;', $main->html());
-        self::assertMatchesRegularExpression('#Erste Zeile.*<br\s*/?>\s*Zweite Zeile#s', $main->html());
+
+        $absaetze = $main->filter('p')->each(static fn (Crawler $p): string => $p->text());
+        $erster = array_search('Erste Zeile <b>fett</b> & „zitiert“', $absaetze, true);
+        self::assertNotFalse($erster, 'Die erste Zeile steht nicht als eigener Absatz da.');
+        self::assertSame(['Erste Zeile <b>fett</b> & „zitiert“', 'Zweite Zeile', 'Dritte Zeile'], \array_slice($absaetze, $erster, 3));
+        self::assertDoesNotMatchRegularExpression('#Erste Zeile(?:(?!Dritte Zeile).)*<br#s', $main->html(), 'Zeilenumbruch als <br> statt als Absatz.');
     }
 
     /** Überarbeitung · EC-14: Profile ohne Website stehen da; ohne beides fehlt die Linkzeile. */
@@ -185,5 +196,58 @@ final class SponsorShowTest extends AbstractWebTestCase
     public function testAk16MonatInDerSeitensprache(): void
     {
         self::assertStringContainsString('Sponsor depuis mars 2026', $this->seite('acme', TestSponsors::all(), 'fr')->text());
+    }
+
+    /** @return iterable<string, array{string, string, string}> */
+    public static function anfuehrungszeichen(): iterable
+    {
+        yield 'lb' => ['lb', '„', '“'];
+        yield 'de' => ['de', '„', '“'];
+        yield 'fr' => ['fr', "«\u{00A0}", "\u{00A0}»"];
+        yield 'en' => ['en', '“', '”'];
+        yield 'pt' => ['pt', '«', '»'];
+    }
+
+    /**
+     * BF-191 · Die Anführungszeichen um das Zitat folgen der Seitensprache (Entscheidung 2026-11-14) — vorher stand
+     * jedes Zitat auf allen Fassungen in deutschen Zeichen, auch ein französisches auf `/fr/`. Das Zitat selbst bleibt
+     * unverändert und in seiner Sprache (AK-18).
+     */
+    #[DataProvider('anfuehrungszeichen')]
+    public function testBf191AnfuehrungszeichenNachSeitensprache(string $sprache, string $auf, string $zu): void
+    {
+        $absatz = $this->seite('acme', TestSponsors::all(), $sprache)->filter('blockquote p');
+
+        self::assertCount(1, $absatz);
+        // Rohtext, nicht `text()`: das normalisiert Leerraum und machte das geschützte Leerzeichen unsichtbar.
+        self::assertSame($auf.'Parce que l’accessibilité nous concerne tous.'.$zu, $absatz->getNode(0)?->textContent);
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function zitatOhneSichtbaresZeichen(): iterable
+    {
+        yield 'geschütztes Leerzeichen U+00A0' => ["\u{00A0}\u{00A0}"];
+        yield 'Nullbreite U+200B' => ["\u{200B}"];
+        yield 'Hangul-Füller U+3164' => ["\u{3164}"];
+        yield 'Grapheme-Joiner U+034F' => ["\u{034F}"];
+        yield 'leeres Braille-Muster U+2800' => ["\u{2800}"];
+    }
+
+    /**
+     * H-32 (mit BF-238 freigegeben) · Die Seite sperrt einen leeren Zitatkasten selbst. Bis zum siebten Fehlerauftrag
+     * war allein der Prüflauf das Tor: Wer ihn beim Eintragen übersprang, bekam für ein Zitat ohne sichtbares Zeichen
+     * einen Kasten mit Anführungszeichen und Firmenname, aber ohne Text (gegen AK-20). Die Vorlage fragt jetzt
+     * `Sponsor::hasQuote()` — dieselbe Regel wie `SponsorRules`.
+     */
+    #[DataProvider('zitatOhneSichtbaresZeichen')]
+    public function testH32ZitatOhneSichtbaresZeichenErgibtKeinenKasten(string $zitat): void
+    {
+        $sponsor = new Sponsor('stumm', 'Stumm S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], quote: $zitat, quoteLocale: 'fr');
+        $main = $this->seite('stumm', [$sponsor]);
+
+        self::assertCount(0, $main->filter('blockquote'));
+        self::assertCount(0, $main->filter('figure'));
+        self::assertStringNotContainsString('In eigenen Worten', $main->text(), 'Keine Überschrift über leerem Kasten.');
+        self::assertSame('Stumm S.A.', trim($main->filter('h1')->text()), 'Die Seite steht, nur ohne Zitat.');
     }
 }

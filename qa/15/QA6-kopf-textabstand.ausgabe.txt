@@ -1,0 +1,12 @@
+# QA 15, sechste Prüfung: Welches Element läuft mit Textabständen nach WCAG 1.4.12 über? (Skript QA6-probe-kopf.cjs.txt; 8181 Arbeitsstand, 8182 vorher)
+# Spalten: Port Sprache Breite Seite {Überlauf px, äußerstes Element}
+8181 lb 320 legal {"ueber":14,"best":{"right":334.359375,"tag":"div","text":"LB\nKont opmaachen","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 lb 320 sponsoren/acme {"ueber":14,"best":{"right":334.359375,"tag":"div","text":"LB\nKont opmaachen","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 en 320 legal {"ueber":4,"best":{"right":323.71875,"tag":"div","text":"EN\nCreate account","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 en 320 sponsoren/acme {"ueber":4,"best":{"right":323.71875,"tag":"div","text":"EN\nCreate account","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 lb 768 legal {"ueber":19,"best":{"right":787.046875,"tag":"div","text":"LB\nUmellen\nKont opmaachen","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 lb 768 sponsoren/acme {"ueber":19,"best":{"right":787.046875,"tag":"div","text":"LB\nUmellen\nKont opmaachen","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 fr 768 legal {"ueber":33,"best":{"right":800.640625,"tag":"div","text":"FR\nConnexion\nS'inscrire","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8181 fr 768 sponsoren/acme {"ueber":33,"best":{"right":800.640625,"tag":"div","text":"FR\nConnexion\nS'inscrire","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8182 fr 768 legal {"ueber":33,"best":{"right":800.640625,"tag":"div","text":"FR\nConnexion\nS'inscrire","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}
+8182 fr 768 sponsoren/acme {"ueber":33,"best":{"right":800.640625,"tag":"div","text":"FR\nConnexion\nS'inscrire","inHeader":true,"cls":"flex items-center gap-3 lg:gap-4"}}

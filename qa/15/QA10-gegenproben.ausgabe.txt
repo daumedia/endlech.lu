@@ -1,0 +1,26 @@
+Ausgangslage (Arbeitsstand): OK (228 tests, 583 assertions)
+Q · nur die Fassung „entfernt“: Tests: 228, Assertions: 583, Failures: 8.
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@Hangul-Füller U+3164 with data ('Ab fünfzigㅤEuro.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@Khmer-Vokal U+17B4 with data ('Ab fünfzig឴Euro.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@Steuerzeichen BEL U+0007 with data (Binary String: 0x41622066c3bc6...5726f2e)
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@Steuerzeichen U+0081 with data ('Ab fünfzig\u{0081}Euro.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@U+2800 vor und nach „EUR“ with data ('Unser Beitrag⠀EUR⠀fünfhundert.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@Variantenwähler-17 U+E0100 with data ('Ab fünfzig󠄀Euro.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@halbbreiter Hangul-Füller U+FFA0 with data ('Unser BeitragﾠEUR 500.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung9Test::testBf240ZeichenOhneGlypheVerklebtNichtZumWort@leeres Braille-Muster U+2800 with data ('Mitgliedschaft ab fünfzig⠀Eur...Monat.')
+R · nur die Fassung „als Lücke“: Tests: 228, Assertions: 563, Failures: 5.
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf238ZeichenOhneGlypheTrennenKeinenBetrag@Hangul-Füller with data ('Ab 50 Euㅤro.')
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf238ZeichenOhneGlypheTrennenKeinenBetrag@Khmer-Vokal with data ('Ab 50 Eu឴ro.')
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf238ZeichenOhneGlypheTrennenKeinenBetrag@Steuerzeichen BEL with data (Binary String: 0x416220353020450755522e)
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf238ZeichenOhneGlypheTrennenKeinenBetrag@Variantenwähler-17 with data ('Ab 50 Eu󠄀ro.')
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf238ZeichenOhneGlypheTrennenKeinenBetrag@leeres Braille-Muster with data ('Ab 50 Eu⠀ro.')
+S · Leerraum-Ausnahme gestrichen: OK (228 tests, 583 assertions)
+T · ZERO_WIDTH ohne \p{Cf}: Tests: 228, Assertions: 583, Failures: 2.
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf196WoerterMitEurUndLaufzeitwoerterBleibenErlaubt
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf240UnsichtbaresImWortErzeugtKeinenBetrag
+U · ohne NFKC: Tests: 228, Assertions: 572, Failures: 3.
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung4Test::testBf233WeitereKurzformenWerdenGemeldet@TEUR in voller Breite (de) with data ('de', 'Ein Beitrag von 5 ＴＥＵＲ.')
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf196JedeSchreibungEinesEurobetragsWirdGemeldet@Abkürzung in mathematischer Fettschrift with data ('Ab 50 𝐄𝐔𝐑.')
+    rot: App\Tests\Unit\Sponsor\SponsorRulesTest::testBf196JedeSchreibungEinesEurobetragsWirdGemeldet@Abkürzung in voller Breite with data ('Ab ５０ ＥＵＲ.')
+Rückbau: OK (228 tests, 583 assertions)
+Worktree-Datei = Arbeitsstand: True

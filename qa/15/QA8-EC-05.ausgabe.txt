@@ -1,0 +1,5 @@
+lb 200 'École Ëmil &amp; Fils S.à r.l.' '— École Ëmil &amp; Fils S.à r.l.' [('/lb/sponsoren/ecole', 'École Ëmil &amp; Fils S.à r.l.')] slugs ok
+de 200 'École Ëmil &amp; Fils S.à r.l.' '— École Ëmil &amp; Fils S.à r.l.' [('/de/sponsoren/ecole', 'École Ëmil &amp; Fils S.à r.l.')] slugs ok
+fr 200 'École Ëmil &amp; Fils S.à r.l.' '— École Ëmil &amp; Fils S.à r.l.' [('/fr/sponsoren/ecole', 'École Ëmil &amp; Fils S.à r.l.')] slugs ok
+en 200 'École Ëmil &amp; Fils S.à r.l.' '— École Ëmil &amp; Fils S.à r.l.' [('/en/sponsoren/ecole', 'École Ëmil &amp; Fils S.à r.l.')] slugs ok
+pt 200 'École Ëmil &amp; Fils S.à r.l.' '— École Ëmil &amp; Fils S.à r.l.' [('/pt/sponsoren/ecole', 'École Ëmil &amp; Fils S.à r.l.')] slugs ok

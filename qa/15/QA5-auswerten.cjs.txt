@@ -1,0 +1,67 @@
+// QA 15, fünfte Prüfung: Auswertung der Messungen aus messung.cjs
+const fs = require('fs');
+const datei = process.argv[2];
+const { basis, fremd, ergebnisse } = JSON.parse(fs.readFileSync(datei, 'utf8'));
+const z = (s) => console.log(s);
+z(`Datei ${datei} · Basis ${basis} · Messungen ${ergebnisse.length} · Seitenaufrufe ${new Set(ergebnisse.map((e) => e.l + e.p)).size}`);
+z(`Status ≠ 200: ${ergebnisse.filter((e) => e.status !== 200).map((e) => e.p + ' ' + e.status).filter((v, i, a) => a.indexOf(v) === i).join(', ') || 'keine'}`);
+z(`Fremde Aufrufe: ${fremd.length ? fremd.join(', ') : 'keine'}`);
+
+// 1 · Seitlicher Überlauf je Seite (Slug ohne Sprache) und Breite, max über Sprachen
+const ueber = ergebnisse.filter((e) => e.over > 0);
+z(`\n1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): ${ueber.length} von ${ergebnisse.length}`);
+const proSeite = {};
+for (const e of ueber) {
+    const k = e.p.replace(/^\/[a-z]{2}/, '/xx');
+    proSeite[k] ??= {};
+    proSeite[k][e.w] = Math.max(proSeite[k][e.w] ?? 0, e.over);
+}
+for (const [k, v] of Object.entries(proSeite)) {
+    z(`   ${k}: ` + Object.entries(v).map(([w, o]) => `${w}:+${o}`).join(' '));
+}
+const bsp = ueber.slice(0, 1).concat(ueber.filter((e) => e.w === 320).slice(0, 2));
+for (const e of bsp) z(`   Beispiel ${e.l} ${e.p} ${e.w}px: ${JSON.stringify(e.offenders[0])}`);
+
+// 2 · Linkzeile
+const k = ergebnisse.flatMap((e) => e.knoepfe.map((b) => ({ ...b, l: e.l, p: e.p, w: e.w })));
+z(`\n2 · Knöpfe der Linkzeile gemessen: ${k.length} (Website ${k.filter((b) => !b.aria).length}, Profile ${k.filter((b) => b.aria).length})`);
+z(`   über die Liste hinaus: ${k.filter((b) => b.ueberUl > 0).length} · über den Bildschirm: ${k.filter((b) => b.ueberViewport > 0).length}`);
+z(`   Text über den Rahmen (seitlich): ${k.filter((b) => b.textUeber > 0.5).length} · max ${Math.max(...k.map((b) => b.textUeber))}`);
+const ecke = k.filter((b) => b.eindringen > 0.5);
+z(`   Text schneidet die runde Ecke (> 0,5 px): ${ecke.length} · max ${Math.max(0, ...k.map((b) => b.eindringen))} px`);
+const eckeBsp = {};
+for (const b of ecke) {
+    const kk = b.p.replace(/^\/[a-z]{2}/, '/xx');
+    eckeBsp[kk] ??= [];
+    eckeBsp[kk].push(`${b.l}@${b.w}:${b.eindringen}px/${b.zeilen}Z/h${b.h}`);
+}
+for (const [kk, v] of Object.entries(eckeBsp)) z(`     ${kk}: ${v.length}× · ${v.slice(0, 6).join(' ')}`);
+const br = k.flatMap((b) => b.brueche.map((x) => ({ ...x, l: b.l, p: b.p, w: b.w })));
+z(`   Wortbrüche im Knopftext: ${br.length}, davon unnötig (Wort passte in die Zeile): ${br.filter((x) => x.unnoetig).length}`);
+for (const x of br.filter((x) => x.unnoetig).slice(0, 8)) z(`     unnötig: ${x.l} ${x.p} ${x.w}px „${x.wort}“ natur ${x.natur} verfügbar ${x.verfuegbar}`);
+const brNoetig = {};
+for (const x of br.filter((x) => !x.unnoetig)) {
+    const kk = x.p.replace(/^\/[a-z]{2}/, '/xx');
+    brNoetig[kk] ??= new Set();
+    brNoetig[kk].add(x.w);
+}
+for (const [kk, v] of Object.entries(brNoetig)) z(`     nötig (Wort breiter als die Zeile): ${kk} bei ${[...v].sort((a, b) => a - b).join(', ')}`);
+const pf = k.filter((b) => b.pfeilNeben !== null && b.pfeilNeben < 0);
+z(`   Pfeil überlappt den Text: ${pf.length}`);
+// Höhe des Website-Knopfs je Name bei 320 und 1280 (de)
+z('   Höhe Website-Knopf (de) 320 / 640 / 1280 px:');
+for (const p of [...new Set(k.filter((b) => !b.aria && b.l === 'de').map((b) => b.p))]) {
+    const h = (w) => k.find((b) => !b.aria && b.l === 'de' && b.p === p && b.w === w);
+    z(`     ${p}: ${[320, 640, 1280].map((w) => { const b = h(w); return b ? `${b.h} (${b.zeilen} Z.)` : '—'; }).join(' / ')}`);
+}
+
+// 3 · Kacheln
+const kach = {};
+for (const e of ergebnisse) for (const s of e.kacheln) kach[s] = (kach[s] ?? 0) + 1;
+z(`\n3 · Logokacheln: ${Object.entries(kach).map(([s, n]) => `${s} ×${n}`).join(', ')}`);
+
+// 4 · Linkzeile vorhanden je Seite (Sprache de, 1280)
+z('\n4 · Links der Linkzeile je Sponsorenseite (de, 1280):');
+for (const e of ergebnisse.filter((e) => e.l === 'de' && e.w === 1280 && /sponsoren\//.test(e.p))) {
+    z(`   ${e.p}: ${e.knoepfe.map((b) => b.aria || b.text).join(' | ') || '— keine —'}`);
+}

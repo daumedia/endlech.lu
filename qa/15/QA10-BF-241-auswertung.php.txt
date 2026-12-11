@@ -1,0 +1,38 @@
+<?php
+// QA10 · BF-241: Messung (breite.json) gegen das Urteil der Betragsregel in Stand 6, 7 und 8. NICHT im Repository.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+require '/tmp/qa15h/staende/SponsorRules6.php';
+require '/tmp/qa15h/staende/SponsorRules7.php';
+function s67(int $s, string $t): bool { $r = new \ReflectionClass(6 === $s ? \Stand6\SponsorRules::class : \Stand7\SponsorRules::class); return 1 === preg_match($r->getConstant('AMOUNT_PATTERN'), $r->getMethod('amountComparable')->invoke(null, $t)); }
+function s8(string $t): bool { return (new \ReflectionMethod(\App\Sponsor\SponsorRules::class, 'namesAmount'))->invoke(null, $t); }
+$m = json_decode(file_get_contents('/tmp/qa15h/breite.json'), true);
+$klasse = static fn (array $e): string => $e['tinte'] > 0 ? 'Tinte' : ($e['vorschub'] > 0.5 ? 'Lücke' : 'nichts');
+$u = static fn (int $cp): string => sprintf('U+%04X', $cp);
+$z = ['Tinte' => 0, 'Lücke' => 0, 'nichts' => 0];
+$typ1 = []; $typ2 = []; $fehl = []; $fehlEuropa = []; $einstufung = ['Lücke/entfernt' => [], 'nichts/Leerzeichen' => []];
+foreach ($m['ergebnisse'] as $e) {
+    $k = $klasse($e); $z[$k]++;
+    $x = mb_chr($e['cp']);
+    if ('Lücke' === $k && $e['nullbreite']) $einstufung['Lücke/entfernt'][] = $u($e['cp']);
+    if ('nichts' === $k && !$e['nullbreite']) $einstufung['nichts/Leerzeichen'][] = $u($e['cp']);
+    if ('Lücke' === $k) {
+        $t = "Ab fünfzig{$x}Euro im Monat.";
+        if (!s8($t)) $typ1[] = sprintf('%s (%.1f px; Stand 6 %s, 7 %s)', $u($e['cp']), $e['vorschub'], s67(6, $t) ? 'meldet' : 'besteht', s67(7, $t) ? 'meldet' : 'besteht');
+    }
+    if ('nichts' === $k) {
+        $t = "Ab fünfzig\u{2800}Eu{$x}ro im Monat.";
+        if (!s8($t)) $typ2[] = sprintf('%s (6 %s, 7 %s)', $u($e['cp']), s67(6, $t) ? 'meldet' : 'besteht', s67(7, $t) ? 'meldet' : 'besteht');
+        if (s8("Jeder Ak{$x}teur zählt.")) $fehl[] = sprintf('%s (6 %s)', $u($e['cp']), s67(6, "Jeder Ak{$x}teur zählt.") ? 'meldet' : 'besteht');
+        if (s8("Ganz Euro{$x}pa.")) $fehlEuropa[] = $u($e['cp']);
+    }
+}
+printf("Gemessen: %d Zeichen aus GLYPHLESS ohne Leerraum (Tag-Bereich in Stichproben), Leerzeichen %.2f px, Schrift der Seite (Inter)\n", count($m['ergebnisse']), $m['leer']);
+printf("Darstellung: %d mit Tinte, %d als Lücke ohne Tinte (Vorschub > 0,5 px), %d ohne Vorschub und ohne Tinte\n\n", $z['Tinte'], $z['Lücke'], $z['nichts']);
+echo "Einstufung der Regel gegen die Darstellung:\n";
+printf("  Lücke auf der Seite, aber von ZERO_WIDTH_PATTERN entfernt (%d): %s\n", count($einstufung['Lücke/entfernt']), implode(' ', $einstufung['Lücke/entfernt']));
+printf("  nichts auf der Seite, aber in der Fassung „als Lücke“ ein Leerzeichen (%d): %s\n\n", count($einstufung['nichts/Leerzeichen']), implode(' ', $einstufung['nichts/Leerzeichen']));
+printf("Typ 1 · „Ab fünfzig<X>Euro im Monat.“, X zeichnet eine Lücke ohne Tinte — die Seite zeigt „Ab fünfzig Euro im Monat.“, Stand 8 besteht (%d):\n  %s\n\n", count($typ1), implode("\n  ", $typ1));
+printf("Typ 2 · „Ab fünfzig<U+2800>Eu<X>ro im Monat.“, X zeichnet nichts — die Seite zeigt „Ab fünfzig Euro im Monat.“, Stand 8 besteht (%d):\n  %s\n\n", count($typ2), implode(' ', $typ2));
+printf("Fehlalarm · „Jeder Ak<X>teur zählt.“, X zeichnet nichts — die Seite zeigt „Akteur“, Stand 8 meldet (%d): %s\n", count($fehl), implode(' ', $fehl));
+printf("Fehlalarm · „Ganz Euro<X>pa.“, X zeichnet nichts — die Seite zeigt „Europa“, Stand 8 meldet (%d): %s\n", count($fehlEuropa), implode(' ', $fehlEuropa));

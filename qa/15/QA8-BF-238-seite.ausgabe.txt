@@ -1,0 +1,31 @@
+U+3164 Hangul-Füller (/de/sponsoren/hangul):
+  h1 „ㅤㅤㅤ“: Tinte 0 px (Name nur aus dem Zeichen)
+  Zitatkasten: 343×109 px, Inhalt „„ㅤ““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+3164
+U+2800 leeres Braille-Muster (/de/sponsoren/braille):
+  h1 „Braille S.A.“: Tinte 2005 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„⠀⠀““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+2800 U+2800
+U+034F Grapheme-Joiner (/de/sponsoren/cgj):
+  h1 „CGJ S.A.“: Tinte 1475 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„͏““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+034F
+U+FE0F Variantenwähler (/de/sponsoren/vs):
+  h1 „VS S.A.“: Tinte 1236 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„️““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+FE0F
+U+FFA0 halbbreiter Hangul-Füller (/de/sponsoren/halbbreit):
+  h1 „Halbbreit S.A.“: Tinte 2565 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„ﾠ““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+FFA0
+U+17B4 Khmer-Vokal (/de/sponsoren/khmer):
+  h1 „Khmer S.A.“: Tinte 1888 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„឴““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: da, 1 Absatz mit U+17B4
+U+00A0 (Klasse aus BF-237, Prüflauf rot) (/de/sponsoren/nbsp):
+  h1 „NBSP S.A.“: Tinte 1935 px (lesbarer Name, Kontrolle)
+  Zitatkasten: 343×109 px, Inhalt „„ ““, Tinte des Zitats 0 px (Kontrolle „Wir sind dabei.“: 884 px)
+  Abschnitt „Über …“: fehlt
+
+/de/sponsoren: Links auf /sponsoren/hangul: [{"ort":"Übersicht","text":"ㅤㅤㅤ\n                                    Sponsor seit Januar 2026","img":""},{"ort":"Footer","text":"","img":"ㅤㅤㅤ"}]
+  Linknamen im Barrierebaum mit U+3164: "ㅤㅤㅤ Sponsor seit Januar 2026" → U+3164 U+3164 U+3164 U+0020 U+0053 U+0070 U+006F U+006E U+0073 U+006F U+0072 U+0020 U+0073 U+0065 U+0069 U+0074 U+0020 U+004A U+0061 U+006E U+0075 U+0061 U+0072 U+0020 U+0032 U+0030 U+0032 U+0036 ; "ㅤㅤㅤ" → U+3164 U+3164 U+3164

@@ -1,0 +1,73 @@
+// QA 15 · Nachlauf: AK-04 (Fokusfarbe nach dem Übergang), AK-47 (Zählaufruf im Browser), Kopfband mit realistischen Namen.
+import { launch, scenario, check, writeResults, BASE } from './lib.mjs';
+import fs from 'node:fs';
+const SHOTS = '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/';
+const browser = await launch();
+scenario('voll');
+// ---------- AK-04 ----------
+for (const w of [320, 375, 1280]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage();
+  await p.goto(BASE + '/de/', { waitUntil: 'load' });
+  const sec = p.locator('section[aria-labelledby="footer-sponsoren"]');
+  const names = [...(await sec.ariaSnapshot()).matchAll(/link "([^"]+)"/g)].map(m => m[1]);
+  // Fokus per Tastatur: vom letzten Element vor dem Bereich aus tabben
+  await p.evaluate(() => { const s = document.querySelector('section[aria-labelledby="footer-sponsoren"]'); const all = [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex]')].filter(e => !e.disabled && e.tabIndex >= 0 && e.offsetParent !== null); const i = all.indexOf(s.querySelector('a')); all[i - 1].focus(); });
+  const order = [];
+  for (let i = 0; i < 14; i++) {
+    await p.keyboard.press('Tab'); await p.waitForTimeout(250);
+    order.push(await p.evaluate(() => { const a = document.activeElement; const cs = getComputedStyle(a); const r = a.getBoundingClientRect();
+      return { href: a.getAttribute('href'), ow: cs.outlineWidth, os: cs.outlineStyle, oc: cs.outlineColor, w: Math.round(r.width), h: Math.round(r.height), fv: a.matches(':focus-visible') }; }));
+  }
+  const footerHrefs = await sec.locator('ul').first().locator('a').evaluateAll(as => as.map(a => a.getAttribute('href')));
+  const lf = order.slice(0, 12);
+  const ok = names[0] === 'Alpha S.à r.l.' && names.slice(0, 12).every(n => n.length > 0 && !/logo|\.png|\.webp/i.test(n))
+    && JSON.stringify(lf.map(o => o.href)) === JSON.stringify(footerHrefs)
+    && lf.every(f => f.ow === '2px' && f.os === 'solid' && f.fv && /oklch\(0\.789 0\.154 211\.53|rgb\(0, 211, 242\)|oklab\(0\.789/.test(f.oc) && (w >= 768 || (f.w >= 44 && f.h >= 44)))
+    && order[12].href === '/de/sponsoren' && order[13].href.startsWith('/de/organisationen/unternehmen');
+  check(`AK-04 ${w}px`, ok, `Namen: ${names.slice(0, 12).map(n => '„' + n + '“').join(', ')}; Tab-Folge = Footer-Reihenfolge der 12 Logos, dann ${order[12].href}, ${order[13].href}; Fokusrahmen ${lf[0].ow} ${lf[0].os} ${lf[0].oc} (cyan-400), :focus-visible ${lf.every(f => f.fv)}; Tippfläche ${lf[0].w}×${lf[0].h}`);
+  if (w === 375) { await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Shift+Tab'); await p.waitForTimeout(300); await sec.screenshot({ path: `${SHOTS}QA3-AK-04-AK-29-footer-fokus-375px.png` }); }
+  await ctx.close();
+}
+// ---------- AK-47: Zählaufruf, wie ihn der Browser abschickt ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  await ctx.route(u => u.toString().startsWith(BASE + '/de/sponsoren/alpha-sarl'), async (route) => { const r = await route.fetch(); let body = await r.text(); body = body.replace(/data-domains="[^"]*"/, 'data-domains="127.0.0.1"'); route.fulfill({ response: r, body }); });
+  const sends = []; ctx.on('request', r => { if (r.url().startsWith(BASE + '/api/send')) sends.push(r.postData()); });
+  const p = await ctx.newPage();
+  await p.goto(BASE + '/de/sponsoren/alpha-sarl?utm_source=newsletter&email=person%40example.lu#oben', { waitUntil: 'load' });
+  await p.waitForTimeout(3000);
+  const pv = sends.map(s => JSON.parse(s)).find(b => b.type === 'event' && !b.payload.name);
+  check('AK-47 Browser', !!pv && /\/de\/sponsoren\/alpha-sarl$/.test(pv.payload.url) && !JSON.stringify(pv).includes('person') && !JSON.stringify(pv).includes('utm'),
+    pv ? `Zählaufruf: url „${pv.payload.url}“, title „${pv.payload.title}“, Felder ${Object.keys(pv.payload).sort().join(', ')} — ohne Abfrage, Anker, Adresse (die Weiterleitung kürzt zusätzlich auf den Pfad, Prüflauf Qa15Nachpruefung3Test)` : `keine Zählung: ${sends.length} Aufrufe`);
+  await ctx.close();
+}
+// ---------- Kopfband: Überlauf je Wortlänge und Breite, mit und ohne shrink-0 ----------
+scenario('woerter');
+const rows = [];
+for (const slug of ['w15', 'w20', 'w22', 'w25', 'w27', 'w31', 'fr', 'assurances', 'beispiel', 'kapitaen']) {
+  for (const w of [320, 375, 640, 660, 680, 700, 720, 767, 768, 800, 900, 1024, 1280]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 900 } }); const p = await ctx.newPage();
+    const r = await p.goto(BASE + '/de/sponsoren/' + slug, { waitUntil: 'load' });
+    if (r.status() !== 200) { rows.push({ slug, w, status: r.status() }); await ctx.close(); continue; }
+    const m = await p.evaluate(() => {
+      const cw = document.documentElement.clientWidth; const tile = document.querySelector('section span.w-60');
+      const a = { sw: document.documentElement.scrollWidth, tile: Math.round(tile.getBoundingClientRect().width) };
+      tile.classList.remove('shrink-0'); const img = tile.querySelector('img');
+      const b = { sw: document.documentElement.scrollWidth, tile: Math.round(tile.getBoundingClientRect().width), img: Math.round(img.getBoundingClientRect().width) };
+      return { cw, a, b };
+    });
+    rows.push({ slug, w, ...m });
+    if (slug === 'w25' && w === 1024) { await p.reload(); await p.screenshot({ path: `${SHOTS}QA3-kopfband-versicherungsgesellschaft-1024px.png`, clip: { x: 0, y: 0, width: 1024, height: 700 } }); }
+    await ctx.close();
+  }
+}
+fs.writeFileSync('/tmp/qa15/kopfband2.json', JSON.stringify(rows, null, 1));
+for (const slug of [...new Set(rows.map(r => r.slug))]) {
+  const rs = rows.filter(r => r.slug === slug);
+  const jetzt = rs.filter(r => r.a && r.a.sw > r.cw).map(r => `${r.w}(+${r.a.sw - r.cw})`);
+  const vorher = rs.filter(r => r.b && r.b.sw > r.cw).map(r => r.w);
+  const kollaps = rs.filter(r => r.b && r.b.tile < 144).map(r => `${r.w}:${r.b.tile}/${r.b.img}`);
+  console.log(`${slug.padEnd(10)} jetzt Überlauf bei ${jetzt.join(' ') || '—'} | ohne shrink-0 Überlauf bei ${vorher.join(' ') || '—'} | ohne shrink-0 Kachel/Bild geschrumpft ${kollaps.join(' ') || '—'}`);
+}
+scenario('voll');
+await browser.close(); writeResults('/tmp/qa15/browser2.txt');

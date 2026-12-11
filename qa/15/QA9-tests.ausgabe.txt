@@ -1,0 +1,29 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+........SSSSSSSS                                                  16 / 16 (100%)
+
+Time: 00:00.007, Memory: 18.00 MB
+
+Qa15Nachpruefung9 (App\Tests\Unit\Sponsor\Qa15Nachpruefung9)
+ ✔ Kontrolle betragsregel wie vorher with data set "Leerzeichen vor „Euro“"
+ ✔ Kontrolle betragsregel wie vorher with data set "Leerzeichen vor „EUR“"
+ ✔ Kontrolle betragsregel wie vorher with data set "Zeilenumbruch vor „Euro“"
+ ✔ Kontrolle betragsregel wie vorher with data set "Tabulator vor „Euro“"
+ ✔ Kontrolle betragsregel wie vorher with data set "weiches Trennzeichen in „Eu­ro“"
+ ✔ Kontrolle betragsregel wie vorher with data set "Nullbreiten-Leerzeichen in „E​UR“"
+ ✔ Kontrolle betragsregel wie vorher with data set "„Europa“ ist kein Betrag"
+ ✔ Kontrolle betragsregel wie vorher with data set "„Eu­ropa“ mit weichem Trennzeichen ist kein Betrag"
+ ↩ Bf 240 vokaltrenner trennt den betrag nicht with data set "U+180E in „EUR“"
+ ↩ Bf 240 vokaltrenner trennt den betrag nicht with data set "U+180E in „Euro“"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "leeres Braille-Muster U+2800"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "U+2800 vor und nach „EUR“"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "Steuerzeichen BEL U+0007"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "Steuerzeichen U+0081"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "Khmer-Vokal U+17B4"
+ ↩ Bf 240 zeichen ohne glyphe verklebt nicht zum wort with data set "Variantenwähler-17 U+E0100"
+
+OK, but some tests were skipped!
+Tests: 16, Assertions: 10, Skipped: 8.

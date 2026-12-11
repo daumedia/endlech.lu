@@ -1,0 +1,37 @@
+Gemessen: 179 Zeichen aus GLYPHLESS ohne Leerraum (Tag-Bereich in Stichproben), Leerzeichen 4.50 px, Schrift der Seite (Inter)
+Darstellung: 16 mit Tinte, 81 als Lücke ohne Tinte (Vorschub > 0,5 px), 82 ohne Vorschub und ohne Tinte
+
+Einstufung der Regel gegen die Darstellung:
+  Lücke auf der Seite, aber von ZERO_WIDTH_PATTERN entfernt (23): U+0890 U+0891 U+08E2 U+FFF9 U+FFFA U+FFFB U+110CD U+13430 U+13431 U+13432 U+13433 U+13434 U+13435 U+13436 U+13437 U+13438 U+13439 U+1343A U+1343B U+1343C U+1343D U+1343E U+1343F
+  nichts auf der Seite, aber in der Fassung „als Lücke“ ein Leerzeichen (25): U+0002 U+0008 U+001D U+17B4 U+17B5 U+180B U+180C U+180D U+180F U+2065 U+FFF0 U+FFF1 U+FFF2 U+FFF3 U+FFF4 U+FFF5 U+FFF6 U+FFF7 U+FFF8 U+E0080 U+E0100 U+E0150 U+E01EF U+E01F0 U+E0FFF
+
+Typ 1 · „Ab fünfzig<X>Euro im Monat.“, X zeichnet eine Lücke ohne Tinte — die Seite zeigt „Ab fünfzig Euro im Monat.“, Stand 8 besteht (23):
+  U+0890 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+0891 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+08E2 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+FFF9 (9.6 px; Stand 6 besteht, 7 besteht)
+  U+FFFA (9.6 px; Stand 6 besteht, 7 besteht)
+  U+FFFB (9.6 px; Stand 6 besteht, 7 besteht)
+  U+110CD (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13430 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13431 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13432 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13433 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13434 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13435 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13436 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13437 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13438 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+13439 (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343A (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343B (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343C (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343D (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343E (10.5 px; Stand 6 besteht, 7 besteht)
+  U+1343F (10.5 px; Stand 6 besteht, 7 besteht)
+
+Typ 2 · „Ab fünfzig<U+2800>Eu<X>ro im Monat.“, X zeichnet nichts — die Seite zeigt „Ab fünfzig Euro im Monat.“, Stand 8 besteht (25):
+  U+0002 (6 besteht, 7 besteht) U+0008 (6 besteht, 7 besteht) U+001D (6 besteht, 7 besteht) U+17B4 (6 besteht, 7 besteht) U+17B5 (6 besteht, 7 besteht) U+180B (6 besteht, 7 besteht) U+180C (6 besteht, 7 besteht) U+180D (6 besteht, 7 besteht) U+180F (6 besteht, 7 besteht) U+2065 (6 besteht, 7 besteht) U+FFF0 (6 besteht, 7 besteht) U+FFF1 (6 besteht, 7 besteht) U+FFF2 (6 besteht, 7 besteht) U+FFF3 (6 besteht, 7 besteht) U+FFF4 (6 besteht, 7 besteht) U+FFF5 (6 besteht, 7 besteht) U+FFF6 (6 besteht, 7 besteht) U+FFF7 (6 besteht, 7 besteht) U+FFF8 (6 besteht, 7 besteht) U+E0080 (6 besteht, 7 besteht) U+E0100 (6 besteht, 7 besteht) U+E0150 (6 besteht, 7 besteht) U+E01EF (6 besteht, 7 besteht) U+E01F0 (6 besteht, 7 besteht) U+E0FFF (6 besteht, 7 besteht)
+
+Fehlalarm · „Jeder Ak<X>teur zählt.“, X zeichnet nichts — die Seite zeigt „Akteur“, Stand 8 meldet (25): U+0002 (6 meldet) U+0008 (6 meldet) U+001D (6 meldet) U+17B4 (6 meldet) U+17B5 (6 meldet) U+180B (6 meldet) U+180C (6 meldet) U+180D (6 meldet) U+180F (6 meldet) U+2065 (6 meldet) U+FFF0 (6 meldet) U+FFF1 (6 meldet) U+FFF2 (6 meldet) U+FFF3 (6 meldet) U+FFF4 (6 meldet) U+FFF5 (6 meldet) U+FFF6 (6 meldet) U+FFF7 (6 meldet) U+FFF8 (6 meldet) U+E0080 (6 meldet) U+E0100 (6 meldet) U+E0150 (6 meldet) U+E01EF (6 meldet) U+E01F0 (6 meldet) U+E0FFF (6 meldet)
+Fehlalarm · „Ganz Euro<X>pa.“, X zeichnet nichts — die Seite zeigt „Europa“, Stand 8 meldet (25): U+0002 U+0008 U+001D U+17B4 U+17B5 U+180B U+180C U+180D U+180F U+2065 U+FFF0 U+FFF1 U+FFF2 U+FFF3 U+FFF4 U+FFF5 U+FFF6 U+FFF7 U+FFF8 U+E0080 U+E0100 U+E0150 U+E01EF U+E01F0 U+E0FFF

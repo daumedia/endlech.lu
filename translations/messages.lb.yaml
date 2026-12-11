@@ -1685,6 +1685,8 @@ sponsor:
         label_active: "Sponsor %periods%"
         label_former: "Fréiere Sponsor · %periods%"
         quote_title: "A sengen eegene Wierder"
+        quote_open: "„"
+        quote_close: "“"
         website: "Websäit vun %name%"
         about_title: "Iwwer %name%"
         profile_label: "%platform% vun %name%"

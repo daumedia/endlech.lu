@@ -1,0 +1,45 @@
+<?php
+
+// QA 15, sechste Prüfung (2026-12-11, Nachprüfung BF-235): Testkernel mit eigenem Cache/Log außerhalb des Repositorys.
+// QA15D_VARIANTE: arbeit (Arbeitsstand) | vorher (beide Knöpfe rounded-full, Stand nach dem dritten Bau)
+//                | profilfull (nur Profilknöpfe rounded-full) | eckig (ohne Radius-Klasse).
+// Eine Variante legt nur einen Vorlagenpfad VOR das Projekt — im Repository wird nichts geändert.
+
+use Symfony\Component\Config\Loader\LoaderInterface;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
+
+final class QaKernel extends App\Kernel
+{
+    private static function variante(): string
+    {
+        $v = (string) getenv('QA15D_VARIANTE');
+
+        return (1 === preg_match('/^[a-z0-9]+$/', $v) && is_dir('/tmp/qa15d/tpl-'.$v)) ? $v : 'arbeit';
+    }
+
+    public function getProjectDir(): string
+    {
+        return '/Users/michaelferreira/DEV/SaaS/endlech';
+    }
+
+    public function getCacheDir(): string
+    {
+        return '/tmp/qa15d/cache/'.self::variante().'/'.$this->environment;
+    }
+
+    public function getLogDir(): string
+    {
+        return '/tmp/qa15d/log/'.self::variante();
+    }
+
+    public function registerContainerConfiguration(LoaderInterface $loader): void
+    {
+        parent::registerContainerConfiguration($loader);
+        $variante = self::variante();
+        if ('arbeit' !== $variante) {
+            $loader->load(static function (ContainerBuilder $c) use ($variante): void {
+                $c->loadFromExtension('twig', ['paths' => ['/tmp/qa15d/tpl-'.$variante => null]]);
+            });
+        }
+    }
+}

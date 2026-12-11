@@ -1,0 +1,7 @@
+Array
+(
+    [0] => Sponsor `probe`: Zitat 301 Zeichen, erlaubt 300 (AK-19).
+)
+Array
+(
+)
