@@ -1,0 +1,1070 @@
+{
+  "schema": "endlech-recherche/1",
+  "area": "Luxembourg Times 2026-12-03 – Wheelchair-friendly restaurants in Luxembourg",
+  "generatedAt": "2026-12-05",
+  "restaurants": [
+    {
+      "name": "Piri Piri",
+      "city": "33 Avenue John F. Kennedy, 1855 Luxembourg-Kirchberg",
+      "emoji": "🍤",
+      "cuisines": [
+        "Portugiesisch",
+        "Grill",
+        "Meeresfrüchte"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": true,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": true,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": null,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 26 09 47 08",
+        "email": "info@piripiri.lu",
+        "website": "https://www.manso.lu/piripiri",
+        "instagramUrl": "https://www.instagram.com/piripiri_luxembourg/",
+        "facebookUrl": "https://www.facebook.com/piripirilux",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.62661320",
+        "longitude": "6.16138360",
+        "nearbyStopsNote": null
+      },
+      "notes": "Eingang stufenlos, breite Tür. Aufzug verbindet Tiefgarage (mit Behindertenplätzen), Restaurant und barrierefreies WC im 1. OG. Tische mit kleinem Handrollstuhl unterfahrbar; das Personal hielt den Platz hinter den Rollstühlen frei. Quelle: Erfahrungsbericht inclu.lu (Rollstuhlnutzerin, Besuch Winter 2025/26) und Luxembourg Times 2026-12-03. Offen: Türbreite, Haltegriffe im WC, Tischabstand, Licht, Wickeltisch, Lesbarkeit der Karte.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/piri-piri-kirchberg-excelente (2026-01-22): „Entrance: Easy access, no steps“; Luxembourg Times, 2026-12-03 (Sarita Rao): „the main entrance has no steps, with a wide door“",
+        "accessibility.accessibleToilet": "inclu.lu: „WC: Accessible toilet available“, „easy to reach via the elevator“; Luxembourg Times, 2026-12-03 (Sarita Rao): „first-floor accessible toilets“",
+        "accessibility.disabledParking": "inclu.lu: „Parking: Private underground parking, including handicap spots“; Aufzug verbindet Garage und Restaurant (inclu.lu: „the lift gets you to the accessible toilet and the parking“)",
+        "accessibility.assistanceDogs": "Website-FAQ manso.lu/piripiri: „Can I bring my dog? Yes, dogs are welcome at Piri Piri.“ — gilt für Hunde allgemein, Assistenzhunde damit eingeschlossen",
+        "dietary.vegetarian": "Website-FAQ: „Do you have vegetarian and vegan options? Yes. … Carpaccio de beterraba, Abóbora assada com queijo fresco, Croquetes de cogumelos“",
+        "dietary.vegan": "Website-FAQ: „Vegan guests can enjoy the Salada de cenoura à algarvia and our olives.“ — nur zwei Positionen",
+        "payment.card": "Website: „We accept Visa, Mastercard and American Express, as well as Edenred, Pluxee (Sodexo) and UP lunch vouchers.“"
+      },
+      "_context": {
+        "streetAddress": "33 Avenue John F. Kennedy, L-1855 Luxembourg (Kirchberg)",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=12532601388375535171",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.62661320,6.16138360",
+        "googleRating": 4.4,
+        "googleRatingCount": 4333,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            1,
+            "11:30",
+            "23:00"
+          ],
+          [
+            2,
+            "11:30",
+            "23:00"
+          ],
+          [
+            3,
+            "11:30",
+            "23:00"
+          ],
+          [
+            4,
+            "11:30",
+            "23:00"
+          ],
+          [
+            5,
+            "11:30",
+            "01:00"
+          ],
+          [
+            6,
+            "11:30",
+            "01:00"
+          ],
+          [
+            7,
+            "12:00",
+            "23:00"
+          ]
+        ],
+        "closedDays": "keiner (Website: „Lunch & dinner, every day“; Zeiten aus Google, Stand 2026-12-02)",
+        "orderingOptions": [
+          [
+            "wolt",
+            "https://wolt.com/en/lux/luxembourg/restaurant/piri-piri-portuguese-restaurant-bar"
+          ],
+          [
+            "uber_eats",
+            "https://www.ubereats.com/be-en/store/piri-piri-portuguese-restaurant-%26-bar-luxembourg-kirchberg/Ysx0qwbJUgq6qWYIxl-6iQ"
+          ],
+          [
+            "website",
+            "https://piri-piri-portuguese-restaurant-bar.app.restimo.com"
+          ],
+          [
+            "phone",
+            "+352 26 09 47 08"
+          ]
+        ],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos, breite Tür",
+          "ok:Aufzug zu WC (1. OG) und Tiefgarage",
+          "ok:Tische unterfahrbar (kleiner Handrollstuhl)",
+          "warn:Barrierefreies WC liegt im 1. OG"
+        ],
+        "hints": [
+          "Google-Attribute (ungeprüft): rollstuhlgerechter Eingang, Parkplatz, WC, Sitzplätze",
+          "Website nennt nur Straßenparken an der Avenue JFK; die Tiefgarage (wessen? Kosten?) vor Ort klären",
+          "Website verlinkt einen zweiten Google-Eintrag (cid=3437987199397640679) — möglicherweise Dublette",
+          "Nachbar von The Game (45 Av. JFK, bereits erfasst) — gemeinsam erheben"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Türbreite Eingang und WC messen",
+        "WC: Haltegriffe, Wendefläche",
+        "Aufzug: Innenmaß, Türbreite",
+        "Tiefgarage: Betreiber, Kosten, Zahl der Behindertenplätze",
+        "Tischabstand messen",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Bargeld, Payconiq"
+      ]
+    },
+    {
+      "name": "Madame Jeanette",
+      "city": "9 Rue de Strasbourg, 2561 Luxembourg-Gare",
+      "emoji": "🌮",
+      "cuisines": [
+        "Lateinamerikanisch",
+        "Mexikanisch",
+        "Ceviche"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": null,
+        "accessibleToilet": null,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": null
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": null,
+        "halal": null
+      },
+      "payment": {
+        "cash": true,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 29 96 60 10",
+        "email": "hola@madamejeanette.lu",
+        "website": "https://www.madamejeanette.lu/",
+        "instagramUrl": "https://www.instagram.com/madamejeanetteluxembourg",
+        "facebookUrl": "https://www.facebook.com/madamejeanetteluxembourg/",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.60125760",
+        "longitude": "6.13181280",
+        "nearbyStopsNote": null
+      },
+      "notes": "Die Website sagt nur allgemein „Accessible for people with reduced mobility (PRM)“ — kein einzelnes Merkmal belegt. Zwei Räume: Restaurant (36 Plätze) und „Salon“ (42 Plätze), Lage des Salons unklar. Alles vor Ort erheben.",
+      "_sources": {
+        "payment.cash": "cityshopping.lu/en/shops/hotels-restaurants-and-cafes/madame-jeanette-gare: „Accepted payment methods: Cash, Maestro, Mastercard, Satispay, Meal vouchers, Visa, V pay“",
+        "payment.card": "cityshopping.lu (wie oben): „Maestro, Mastercard … Visa, V pay“"
+      },
+      "_context": {
+        "streetAddress": "9, rue de Strasbourg, L-2561 Luxembourg (Gare, im Hôtel Perrin)",
+        "placeId": null,
+        "mapsUrl": null,
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.60125760,6.13181280",
+        "googleRating": 4.6,
+        "googleRatingCount": 409,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            2,
+            "12:00",
+            "15:00"
+          ],
+          [
+            2,
+            "17:00",
+            "01:00"
+          ],
+          [
+            3,
+            "12:00",
+            "15:00"
+          ],
+          [
+            3,
+            "17:00",
+            "01:00"
+          ],
+          [
+            4,
+            "12:00",
+            "15:00"
+          ],
+          [
+            4,
+            "17:00",
+            "01:00"
+          ],
+          [
+            5,
+            "12:00",
+            "15:00"
+          ],
+          [
+            5,
+            "17:00",
+            "01:00"
+          ],
+          [
+            6,
+            "17:00",
+            "01:00"
+          ]
+        ],
+        "closedDays": "Sonntag und Montag (Quellen widersprechen sich bei Di–Do; Küche 12–14 und 19–22 Uhr)",
+        "orderingOptions": [
+          [
+            "wolt",
+            "https://wolt.com/en/lux/luxembourg/restaurant/madame-jeanette"
+          ],
+          [
+            "wedely",
+            "https://www.wedely.com/restaurant/113267-madame-jeanette"
+          ],
+          [
+            "phone",
+            "+352 29 96 60 10"
+          ]
+        ],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [],
+        "hints": [
+          "Website: „Accessible for people with reduced mobility (PRM)“ — allgemeine Aussage, kein Merkmal",
+          "cityshopping.lu: „Access for persons with reduced mobility“, „Toilets“ (nicht: barrierefreie Toiletten)",
+          "Google-Attribute (ungeprüft): rollstuhlgerechter Eingang, Parkplatz, WC, Sitzplätze; Hunde drinnen erlaubt",
+          "Vegetarisch: mehrere Gerichte ohne Fleisch/Fisch in der Beschreibung (Burrito/Empanadas de Verduras), aber nicht deklariert"
+        ],
+        "existingId": null,
+        "hold": true
+      },
+      "_todo": [
+        "⚠ NICHT einreichen vor der Erhebung — ohne Merkmale ergibt die Freigabe eine Punktzahl, die wie ein Befund aussieht",
+        "Eingang: Stufe/Schwelle, Rampe, Türbreite",
+        "Gibt es ein barrierefreies WC? Ebene, Haltegriffe",
+        "Salon: Ebene, Zugang, Aufzug",
+        "Parken in der Nähe",
+        "Tische unterfahrbar, Tischabstand",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Vegetarische/vegane Gerichte",
+        "Payconiq"
+      ]
+    },
+    {
+      "name": "Brasserie Elmen",
+      "city": "4 Groussgaass, 8297 Olm Kehlen",
+      "emoji": "🍺",
+      "cuisines": [
+        "Brasserie",
+        "Luxemburgisch"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": null,
+        "card": null,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 26 47 79",
+        "email": "info@brasserie-elmen.lu",
+        "website": "https://www.brasserie-elmen.lu/fr",
+        "instagramUrl": "https://www.instagram.com/brasserie.elmen/",
+        "facebookUrl": "https://www.facebook.com/brasserie.elmen/",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.64934400",
+        "longitude": "5.98635590",
+        "nearbyStopsNote": null
+      },
+      "notes": "Erdgeschoss der Maison pour Tous in der Cité Elmen, eröffnet 30.09.2025 (Concept & Partners). Laut Luxembourg Times stufenloser Eingang, Tische mit Abstand, rollstuhlgerechtes WC, Behindertenplätze im Parkhaus gegenüber. Einzige Quelle ist der Zeitungsartikel — kein Erfahrungsbericht aus erster Hand.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "Luxembourg Times, 2026-12-03 (Sarita Rao): „This fairly new place has a step-free entrance“",
+        "accessibility.accessibleToilet": "Luxembourg Times, 2026-12-03 (Sarita Rao): „a wheel-chair friendly toilet“",
+        "accessibility.disabledParking": "Luxembourg Times, 2026-12-03 (Sarita Rao): „Parking is opposite in a multi-story car park - free for a few hours, with plenty of disabled spots.“",
+        "dietary.vegetarian": "Speisekarte static.conceptpartners.lu/menus/BE_Menu_Full_FR.pdf: „Burger végétarien“; Wolt: „Elmen Bowl (vegetarian)“"
+      },
+      "_context": {
+        "streetAddress": "4, Groussgaass, L-8297 Olm (Gemeinde Kehlen, Kanton Capellen)",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=16480124811450969649",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.64934400,5.98635590",
+        "googleRating": 4.5,
+        "googleRatingCount": 190,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            3,
+            "11:30",
+            "14:30"
+          ],
+          [
+            3,
+            "17:00",
+            "23:00"
+          ],
+          [
+            4,
+            "11:30",
+            "14:30"
+          ],
+          [
+            4,
+            "17:00",
+            "23:00"
+          ],
+          [
+            5,
+            "11:30",
+            "00:00"
+          ],
+          [
+            6,
+            "11:30",
+            "14:30"
+          ],
+          [
+            6,
+            "17:00",
+            "00:00"
+          ],
+          [
+            7,
+            "11:30",
+            "14:30"
+          ],
+          [
+            7,
+            "17:00",
+            "23:00"
+          ]
+        ],
+        "closedDays": "Montag und Dienstag (Küche Mi–So 12–14 und 18–22 Uhr)",
+        "orderingOptions": [
+          [
+            "wolt",
+            "https://wolt.com/de/lux/luxembourg/restaurant/brasserie-elmen-lux"
+          ]
+        ],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos (Zeitungsangabe)",
+          "ok:Tische mit Abstand (Zeitungsangabe)"
+        ],
+        "hints": [
+          "Google-Attribute (ungeprüft): rollstuhlgerechter Eingang, Sitzplätze, WC, Parkplatz; Hunde willkommen; vegan",
+          "Parkhaus gegenüber heißt vermutlich „Jupiter“ (2 Std. frei, ACL-Veranstaltungshinweis) — nicht belegt",
+          "Vegan nur im Eröffnungsartikel (Chronicle, 01.10.2025) erwähnt, aktuelle Karte kennzeichnet nichts",
+          "80 Terrassenplätze"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Eingang: Schwelle, Türbreite",
+        "WC: Ebene, Haltegriffe, Türbreite",
+        "Tische unterfahrbar, Tischabstand messen",
+        "Parkhaus: Entfernung Behindertenplätze → Eingang, Aufzug im Parkhaus?",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Bargeld, Karte, Payconiq",
+        "Vegane Gerichte?"
+      ]
+    },
+    {
+      "name": "Beim Méchel",
+      "city": "1 Rue Jean Majerus, 7555 Mersch",
+      "emoji": "🍗",
+      "cuisines": [
+        "Brasserie",
+        "Luxemburgisch",
+        "Rôtisserie"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": null,
+        "card": null,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 27 40 75 55",
+        "email": "info@beimmechel.lu",
+        "website": "https://www.beimmechel.lu/",
+        "instagramUrl": "https://www.instagram.com/beimmechel/",
+        "facebookUrl": "https://www.facebook.com/beimmechel",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.74767250",
+        "longitude": "6.10437920",
+        "nearbyStopsNote": null
+      },
+      "notes": "Eingang stufenlos, öffentlicher Parkplatz vor dem Haus mit zwei Behindertenplätzen. Barrierefreies WC im 1. OG, Aufzug für einen oder mehrere Rollstühle. Tische unterfahrbar (kleiner Handrollstuhl). Quelle: inclu.lu, vier Besuche 2023/2024 — älteste Angaben dieser Liste. Sonntags ab 11:30 nur Brunch-Buffet.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/bistro-beim-mechel-in-mersch (2024-07-23, Besuche 2023+2024): „Entrance: Easy access, no steps“; Luxembourg Times, 2026-12-03 (Sarita Rao): „Step-free access“",
+        "accessibility.accessibleToilet": "inclu.lu: „Accessible toilet available, spacious enough for wheelchair users“, WC „on another floor“ mit Aufzug; Website: „Our 1st floor is easily accessible with an elevator for people with limited mobility.“",
+        "accessibility.disabledParking": "inclu.lu: „Public parking in front of the restaurant with 2 handicap spots“; Luxembourg Times, 2026-12-03 (Sarita Rao): „parking with two disabled spots“",
+        "dietary.vegetarian": "Website: „Whether vegetarian, fish or meat, there's always something new to try with our lunch specials“; Karte: „Vegetarian Burger“, „Vegetarian curry with coconut“"
+      },
+      "_context": {
+        "streetAddress": "1 Rue Jean Majerus, L-7555 Mersch",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=11352528069543476675",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.74767250,6.10437920",
+        "googleRating": 4.5,
+        "googleRatingCount": 914,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            1,
+            "08:00",
+            "23:00"
+          ],
+          [
+            3,
+            "08:00",
+            "00:00"
+          ],
+          [
+            4,
+            "08:00",
+            "00:00"
+          ],
+          [
+            5,
+            "08:00",
+            "00:00"
+          ],
+          [
+            6,
+            "11:00",
+            "00:00"
+          ],
+          [
+            7,
+            "11:30",
+            "23:00"
+          ]
+        ],
+        "closedDays": "Dienstag (Küche 12–14 und 18–22 Uhr; sonntags nur Brunch-Buffet ab 11:30)",
+        "orderingOptions": [],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos",
+          "ok:Aufzug zum WC im 1. OG",
+          "ok:Tische unterfahrbar (kleiner Handrollstuhl)",
+          "warn:Barrierefreies WC liegt im 1. OG"
+        ],
+        "hints": [
+          "Welcher Eingang stufenlos ist, sagt inclu.lu nicht: „a large room at the back with a terrace (which is actually the main entrance)“",
+          "Google-Attribut has_parking_lot_paid — Parkplatz evtl. kostenpflichtig",
+          "Visit Luxembourg zeigt fälschlich an allen Tagen „geschlossen“",
+          "Aufzug evtl. eingeschränkt, wenn der Saal im 1. OG vermietet ist — nachfragen"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Welcher Eingang ist stufenlos (vorne / Terrasse hinten)?",
+        "Türbreite Eingang und WC messen",
+        "Aufzug: Innenmaß, auch bei Saalvermietung nutzbar?",
+        "WC: Haltegriffe",
+        "Tischabstand messen",
+        "Entfernung Behindertenplätze → Eingang, Parkgebühr",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Bargeld, Karte, Payconiq"
+      ]
+    },
+    {
+      "name": "Kaell",
+      "city": "18a Rue de Welscheid, 9090 Warken Ettelbruck",
+      "emoji": "🥔",
+      "cuisines": [
+        "Brasserie",
+        "Luxemburgisch"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": true,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 27 40 18 18",
+        "email": "info@kaell.lu",
+        "website": "https://www.kaell.lu/",
+        "instagramUrl": "https://www.instagram.com/brasserie.kaell/",
+        "facebookUrl": "https://www.facebook.com/brasserie.kaell",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.85465270",
+        "longitude": "6.09265450",
+        "nearbyStopsNote": null
+      },
+      "notes": "Eingang stufenlos, ein Behindertenparkplatz gegenüber dem Eingang. Geräumiges barrierefreies WC mit Schiebetür (großer Griff auf Anregung der Bloggerin nachgerüstet). Tische drinnen besser unterfahrbar als auf der Terrasse. Quelle: inclu.lu, zwei Besuche 2024.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/bistro-brasserie-kaell-warken (2024-11-08, zwei Besuche 2024): „Entrance: Easy access, no steps“; visitluxembourg.com: „Wheelchair access“",
+        "accessibility.accessibleToilet": "inclu.lu: „Accessible toilet available, spacious enough for wheelchair users“; Luxembourg Times, 2026-12-03 (Sarita Rao): „includes a wheelchair-friendly toilet“",
+        "accessibility.disabledParking": "inclu.lu: „parking in front of the restaurant with 1 handicap spot opposite the entrance“",
+        "dietary.vegetarian": "Speisekarte static.conceptpartners.lu/menus/kaell_april_digital_menu_EN.pdf: „Vegetarian Burger … portobello mushroom“",
+        "payment.cash": "visitluxembourg.com/de/gastronomie/kaell-bistro-brasserie: „Barzahlung“",
+        "payment.card": "visitluxembourg.com (wie oben): „Kreditkarte“"
+      },
+      "_context": {
+        "streetAddress": "18a rue de Welscheid, L-9090 Warken (Ettelbruck)",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=15702003464091385128",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.85465270,6.09265450",
+        "googleRating": 4.5,
+        "googleRatingCount": 285,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            2,
+            "11:00",
+            "00:00"
+          ],
+          [
+            3,
+            "11:00",
+            "00:00"
+          ],
+          [
+            4,
+            "11:00",
+            "00:00"
+          ],
+          [
+            5,
+            "11:00",
+            "01:00"
+          ],
+          [
+            6,
+            "11:00",
+            "01:00"
+          ],
+          [
+            7,
+            "11:00",
+            "15:00"
+          ]
+        ],
+        "closedDays": "Montag (Küche Di–Sa 12–14 und 18–22 Uhr, So 11–14 Uhr)",
+        "orderingOptions": [
+          [
+            "wolt",
+            "https://wolt.com/en/lux/mersch/restaurant/brasserie-kaell-lux"
+          ]
+        ],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos",
+          "ok:Behindertenparkplatz gegenüber dem Eingang",
+          "ok:WC geräumig, Schiebetür mit großem Griff",
+          "warn:Tische auf der Terrasse schlechter unterfahrbar als drinnen"
+        ],
+        "hints": [
+          "Google-Attribute (ungeprüft): rollstuhlgerechter Parkplatz, Eingang, Sitzplätze, WC; Hunde drinnen erlaubt",
+          "„Warken“ allein erkennt CantonResolver nicht — „Ettelbruck“ muss im Ortsfeld stehen (steht drin)"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Türbreite Eingang und WC messen",
+        "WC: Haltegriffe, Griff an der Schiebetür noch da?",
+        "Tischabstand messen",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Payconiq"
+      ]
+    },
+    {
+      "name": "Wasabi",
+      "city": "104 Rue de Remich, 5330 Moutfort Contern",
+      "emoji": "🍣",
+      "cuisines": [
+        "Asiatisch",
+        "Sushi",
+        "Dim Sum"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": null,
+        "assistanceDogs": true,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": false
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": null,
+        "halal": null
+      },
+      "payment": {
+        "cash": null,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 35 72 81",
+        "email": null,
+        "website": "https://wasabi.lu/",
+        "instagramUrl": null,
+        "facebookUrl": "https://www.facebook.com/wasabilux",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.58512330",
+        "longitude": "6.26164490",
+        "nearbyStopsNote": null
+      },
+      "notes": "Eingang über eine Rampe, ohne Stufen. WC stufenlos erreichbar, aber OHNE Haltegriffe — erfüllt die Kriterien deshalb nicht. Privatparkplatz ohne ausgewiesene Behindertenplätze, aber viel Platz. Eingangs dunkel, im „Deck“-Bereich deutlich heller. Quelle: inclu.lu (Gruppenbesuch Winter 2025/26).",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/wasabi-moutfort (2026-03-25): „Entrance: Easy access, no steps“, „We used the ramp to get in“",
+        "accessibility.assistanceDogs": "wasabi.lu: „Animaux acceptés“ — gilt für Tiere allgemein, Assistenzhunde damit eingeschlossen",
+        "accessibility.disabledParking": "Luxembourg Times, 2026-12-03 (Sarita Rao): „There's private parking, but no spots specifically reserved for disabled drivers.“; inclu.lu vorsichtiger: „I did not see handicap spots but there was plenty of space“",
+        "payment.card": "wasabi.lu: „Moyen de paiement: Visa, MasterCard, Tickets restaurant, Chèques resto, Maestro“"
+      },
+      "_context": {
+        "streetAddress": "104, rue de Remich, L-5330 Moutfort (Gemeinde Contern)",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=4664237580158877291",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.58512330,6.26164490",
+        "googleRating": 4.6,
+        "googleRatingCount": 375,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            2,
+            "12:00",
+            "14:30"
+          ],
+          [
+            2,
+            "18:30",
+            "22:00"
+          ],
+          [
+            3,
+            "12:00",
+            "14:30"
+          ],
+          [
+            3,
+            "18:30",
+            "22:00"
+          ],
+          [
+            4,
+            "12:00",
+            "14:30"
+          ],
+          [
+            4,
+            "18:30",
+            "22:00"
+          ],
+          [
+            5,
+            "12:00",
+            "14:30"
+          ],
+          [
+            5,
+            "18:30",
+            "22:00"
+          ],
+          [
+            6,
+            "12:00",
+            "14:30"
+          ],
+          [
+            6,
+            "18:30",
+            "22:00"
+          ]
+        ],
+        "closedDays": "Sonntag und Montag",
+        "orderingOptions": [
+          [
+            "website",
+            "https://fastorder.be/wasabi"
+          ],
+          [
+            "phone",
+            "+352 35 72 81"
+          ]
+        ],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang über Rampe, ohne Stufen",
+          "warn:WC stufenlos, aber ohne Haltegriffe",
+          "warn:Eingangsbereich dunkel, Deck-Bereich hell",
+          "ok:Tische unterfahrbar (kleiner Handrollstuhl)"
+        ],
+        "hints": [
+          "WC absichtlich auf „weiß nicht“: stufenlos erreichbar, aber ohne Haltegriffe — Kriterium verlangt sie. Admin entscheidet",
+          "Licht absichtlich auf „weiß nicht“: „pretty dark when you first walk in, but it gets much brighter once you reach the ‘deck’ area“",
+          "Vegetarisch absichtlich offen: „Menu Végétarien“ existiert, trägt aber Allergenkennungen 4 (Fisch) und 14 (Weichtiere)",
+          "Google-Attribut has_wheelchair_accessible_parking widerspricht inclu.lu und LT",
+          "Instagram @wasabi.moutfort wird von der Website nicht verlinkt — Zugehörigkeit unbestätigt",
+          "OSM führt die Adresse als „Route de Remich“, PLZ 5337"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Rampe: Steigung, Länge",
+        "Türbreite Eingang und WC messen",
+        "WC: Haltegriffe inzwischen nachgerüstet?",
+        "Parkplatz: ausgewiesener Behindertenplatz?",
+        "Beleuchtung im Eingangsbereich",
+        "Tischabstand messen",
+        "Wickeltisch",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Vegetarisches Menü ohne Fisch/Austernsauce?",
+        "Bargeld, Payconiq"
+      ]
+    },
+    {
+      "name": "Brasserie Maus Kätti",
+      "city": "29 Avenue des Bains, 5610 Mondorf-les-Bains",
+      "emoji": "🥂",
+      "cuisines": [
+        "Brasserie",
+        "Französisch"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": true,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 23 666 5300",
+        "email": "reservation@mondorf.lu",
+        "website": "https://www.mondorf.lu/en/restaurants/brasserie-maus-katti",
+        "instagramUrl": "https://www.instagram.com/mondorf_domaine_thermal/",
+        "facebookUrl": "https://fr-fr.facebook.com/mondorf.lu/",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.50171430",
+        "longitude": "6.28183770",
+        "nearbyStopsNote": null
+      },
+      "notes": "Im Domaine Thermal. Eingang stufenlos, großer Parkplatz (5 Std. frei) mit Behindertenplätzen nah am Restaurant, geräumiges barrierefreies WC, Tische unterfahrbar. Quelle: inclu.lu (Besuch Ende April 2025). Seit 20.03.2026 Bauarbeiten am Parc Hôtel, Zufahrt und Parkplatz geändert. Betriebsferien 24.12.2026–01.01.2027.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/brasserie-maus-katti-mondorf-summer-comes-early (2025-05-02, Besuch Ende April 2025): „Entrance: Easy access, no steps“; mondorf.lu: „Access for Persons with Reduced Mobility“",
+        "accessibility.accessibleToilet": "inclu.lu: „Accessible toilet available, spacious enough for wheelchair users“; visitluxembourg.com: „Wheelchair-accessible toilet“",
+        "accessibility.disabledParking": "inclu.lu: „parking close to he restaurant with handicap spots“, „free parking for up to five hours, with designated spots for those with reduced mobility“",
+        "dietary.vegetarian": "Speisekarte mondorf.lu: „Vegetarian option available“ (bei den Burgern)",
+        "payment.cash": "visitluxembourg.com/gastronomy/bistro-maus-katti: „Cash“",
+        "payment.card": "visitluxembourg.com (wie oben): „Credit Card“"
+      },
+      "_context": {
+        "streetAddress": "29, Avenue des Bains, L-5610 Mondorf-les-Bains (Domaine Thermal)",
+        "placeId": null,
+        "mapsUrl": null,
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.50171430,6.28183770",
+        "googleRating": 3.8,
+        "googleRatingCount": 515,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            1,
+            "12:00",
+            "22:00"
+          ],
+          [
+            2,
+            "12:00",
+            "22:00"
+          ],
+          [
+            3,
+            "12:00",
+            "22:00"
+          ],
+          [
+            4,
+            "12:00",
+            "22:00"
+          ],
+          [
+            5,
+            "12:00",
+            "22:00"
+          ],
+          [
+            6,
+            "12:00",
+            "22:00"
+          ],
+          [
+            7,
+            "12:00",
+            "22:00"
+          ]
+        ],
+        "closedDays": "keiner (durchgehend 12–22 Uhr); Betriebsferien 24.12.2026–01.01.2027",
+        "orderingOptions": [],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos",
+          "ok:WC geräumig",
+          "ok:Tische unterfahrbar (kleiner Handrollstuhl)",
+          "warn:Parkplatz verlangt eine Parkscheibe (Vignette) hinter der Windschutzscheibe"
+        ],
+        "hints": [
+          "Hunde: „Les chiens de petite taille sont acceptés“ — Assistenzhunde (oft groß) damit NICHT belegt",
+          "WC mit Haltegriffen ist nur für ein WC „next to“ der Brasserie belegt (inclu.lu/thermal-park-mondorf-les-bains)",
+          "Telefon widersprüchlich: 23 666-5300 (mondorf.lu/en, Google) oder 23 666-530 (mondorf.lu/fr/horaires, inclu.lu)",
+          "Seit 20.03.2026 geänderte Zufahrt/Parkplätze wegen Bauarbeiten — Weg vom Behindertenplatz neu prüfen",
+          "Vegan nur bei Visit Luxembourg erwähnt, offizielle Karte kennzeichnet nichts"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "Weg Behindertenparkplatz → Eingang seit den Bauarbeiten (Entfernung, Steigung)",
+        "Türbreite Eingang und WC messen",
+        "WC der Brasserie: Haltegriffe?",
+        "Tischabstand messen",
+        "Assistenzhunde (nur kleine Hunde erlaubt!)",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Payconiq",
+        "Gültige Telefonnummer"
+      ]
+    },
+    {
+      "name": "Bistro Quai",
+      "city": "73 Route du Vin, 6794 Grevenmacher",
+      "emoji": "🍷",
+      "cuisines": [
+        "Brasserie",
+        "Französisch",
+        "Luxemburgisch"
+      ],
+      "accessibility": {
+        "wheelchairAccessible": true,
+        "accessibleToilet": true,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": true
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": true,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 24 55 87 75",
+        "email": "info@quai.lu",
+        "website": "https://quai.lu/",
+        "instagramUrl": "https://www.instagram.com/bistroquai.lu",
+        "facebookUrl": "https://www.facebook.com/bistroquai.lu",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.67976160",
+        "longitude": "6.44707110",
+        "nearbyStopsNote": null
+      },
+      "notes": "⚠ Am 27.11.2026 nach Renovierung wiedereröffnet — alle Barrierefreiheitsangaben stammen von VORHER (inclu.lu, Besuch April 2025). Damals: stufenlos, wenn man am Parkplatz beim Kulturzentrum parkt (Behindertenplätze, gleiche Ebene); vom Parkplatz am Fluss führen Treppen. Barrierefreies WC, darunter zusätzlich öffentliche barrierefreie Toiletten. Tische unterfahrbar.",
+      "_sources": {
+        "accessibility.wheelchairAccessible": "inclu.lu/bistro-quai-at-grevenmacher (2025-04-14, Besuch April 2025, VOR Renovierung): „Entrance: Easy access, no steps“; Luxembourg Times, 2026-12-03 (Sarita Rao) (nach Wiedereröffnung, eigener Besuch nicht erkennbar): „There are no steps to enter the restaurant“",
+        "accessibility.accessibleToilet": "inclu.lu (vor Renovierung): „Accessible toilet available“; Luxembourg Times, 2026-12-03 (Sarita Rao): „with an accessible toilet on the premises“",
+        "accessibility.disabledParking": "inclu.lu: „Public parking with a handicap spot very closeby“, Parkplatz beim Kulturzentrum",
+        "dietary.vegetarian": "visitluxembourg.com/gastronomy/restaurant-bistro-quai: „Vegetarian options“",
+        "payment.cash": "visitluxembourg.com (wie oben): „Cash“",
+        "payment.card": "visitluxembourg.com (wie oben): „Credit Card“"
+      },
+      "_context": {
+        "streetAddress": "73, Route du Vin, L-6794 Grevenmacher",
+        "placeId": null,
+        "mapsUrl": null,
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.67976160,6.44707110",
+        "googleRating": 4.3,
+        "googleRatingCount": 1271,
+        "priceLevel": null,
+        "openingHours": [
+          [
+            3,
+            "11:00",
+            "00:00"
+          ],
+          [
+            4,
+            "11:00",
+            "00:00"
+          ],
+          [
+            5,
+            "11:00",
+            "00:00"
+          ],
+          [
+            6,
+            "11:00",
+            "00:00"
+          ],
+          [
+            7,
+            "11:00",
+            "00:00"
+          ]
+        ],
+        "closedDays": "Montag und Dienstag (Küche Mi–So 12–14 und 18–22 Uhr, Snacks 14–18 Uhr)",
+        "orderingOptions": [],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [
+          "ok:Eingang stufenlos über den Parkplatz am Kulturzentrum (Stand April 2025)",
+          "warn:Vom Parkplatz am Fluss führen Treppen",
+          "ok:Zusätzlich öffentliche barrierefreie Toiletten unter dem Bistro"
+        ],
+        "hints": [
+          "Renovierung laut quai.lu: „nouvel éclat, nouvelles touches décoratives“ — ob Eingang/WC baulich verändert wurden, sagt keine Quelle",
+          "inclu.lu und Visit Luxembourg nennen „3, Route du Vin“, die eigene Website „73“; OSM-Punkt liegt bei Nr. 3",
+          "Google-Bewertung und -Attribute stammen von vor der Renovierung",
+          "Vegan nur auf der Chalet-Karte (veganes Fondue, bis 14.03.2027)",
+          "Quai Chalet nebenan (29.11.2026–14.03.2027) ist ein eigener Raum, Zugänglichkeit unbekannt"
+        ],
+        "existingId": null,
+        "hold": false
+      },
+      "_todo": [
+        "⚠ Zuerst: Eingang und WC NACH der Renovierung noch stufenlos/barrierefrei?",
+        "Weg vom Parkplatz Kulturzentrum noch stufenlos?",
+        "Türbreite Eingang und WC messen",
+        "WC: Haltegriffe",
+        "Tischabstand messen",
+        "Beleuchtung",
+        "Wickeltisch",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Payconiq",
+        "Quai Chalet: zugänglich?"
+      ]
+    }
+  ]
+}
