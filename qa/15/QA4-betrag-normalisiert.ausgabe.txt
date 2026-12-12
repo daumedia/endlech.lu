@@ -1,0 +1,13 @@
+"50 TEuro"             alt (normalisiert): nein  jetzt: gemeldet
+"20 kEuro"             alt (normalisiert): nein  jetzt: gemeldet
+"50TEUR"               alt (normalisiert): nein  jetzt: gemeldet
+"(5 TEUR)"             alt (normalisiert): nein  jetzt: gemeldet
+"5 T-EUR"              alt (normalisiert): ja    jetzt: gemeldet
+"Euro-Cent"            alt (normalisiert): ja    jetzt: gemeldet
+"Eurocents"            alt (normalisiert): nein  jetzt: gemeldet
+"99 Euro­cent"        alt (normalisiert): nein  jetzt: gemeldet
+"ＴＥＵＲ 5"       alt (normalisiert): nein  jetzt: gemeldet
+"5 Mio. EUR"           alt (normalisiert): ja    jetzt: gemeldet
+"Europreis 500"        alt (normalisiert): nein  jetzt: erlaubt
+"Eurobetrag 500"       alt (normalisiert): nein  jetzt: erlaubt
+"Eurobeträge"         alt (normalisiert): nein  jetzt: erlaubt

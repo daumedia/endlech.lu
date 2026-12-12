@@ -1,0 +1,65 @@
+== arbeit
+OK (9 tests, 36 assertions)
+== vorher
+1) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite lb with data ('/lb/sponsoren/lang', 5)
++    0 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    1 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    2 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+2) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite de with data ('/de/sponsoren/lang', 5)
++    0 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    1 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    2 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+3) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite fr with data ('/fr/sponsoren/lang', 5)
++    0 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    1 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    2 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+4) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite en with data ('/en/sponsoren/lang', 5)
++    0 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    1 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    2 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: <li> ist Flex-Element ohne min-w-0.',
+5) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite pt with data ('/pt/sponsoren/lang', 5)
++    0 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    1 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    2 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: <li> ist Flex-Element ohne min-w-0.',
+FAILURES!
+Tests: 9, Assertions: 36, Failures: 5.
+== main
+1) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite lb with data ('/lb/sponsoren/lang', 5)
++    0 => '/lb/sponsoren/lang · „Wirtschaftsprüfungsgesellschaft Hoffmann…“: <div> ist Flex-Element ohne min-w-0.',
++    1 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    2 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    3 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+2) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite de with data ('/de/sponsoren/lang', 5)
++    0 => '/de/sponsoren/lang · „Wirtschaftsprüfungsgesellschaft Hoffmann…“: <div> ist Flex-Element ohne min-w-0.',
++    1 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    2 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    3 => '/de/sponsoren/lang · „Website von Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+3) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite fr with data ('/fr/sponsoren/lang', 5)
++    0 => '/fr/sponsoren/lang · „Wirtschaftsprüfungsgesellschaft Hoffmann…“: <div> ist Flex-Element ohne min-w-0.',
++    1 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    2 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    3 => '/fr/sponsoren/lang · „Site web de Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+4) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite en with data ('/en/sponsoren/lang', 5)
++    0 => '/en/sponsoren/lang · „Wirtschaftsprüfungsgesellschaft Hoffmann…“: <div> ist Flex-Element ohne min-w-0.',
++    1 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    2 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    3 => '/en/sponsoren/lang · „Website of Wirtschaftsprüfungsgesellscha…“: <li> ist Flex-Element ohne min-w-0.',
+5) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Sponsorenseite pt with data ('/pt/sponsoren/lang', 5)
++    0 => '/pt/sponsoren/lang · „Wirtschaftsprüfungsgesellschaft Hoffmann…“: <div> ist Flex-Element ohne min-w-0.',
++    1 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
++    2 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
++    3 => '/pt/sponsoren/lang · „Website de Wirtschaftsprüfungsgesellscha…“: <li> ist Flex-Element ohne min-w-0.',
+6) App\Tests\Functional\Sponsor\SponsorNamenUmbruchTest::testJedeStelleMitNamenDarfUmbrechen@Seite eines ehemaligen with data ('/de/sponsoren/lang-ehemals', 3)
++    0 => '/de/sponsoren/lang-ehemals · „Grundstücksverwaltungsgesellschaft Ehema…“: <div> ist Flex-Element ohne min-w-0.',
+FAILURES!
+Tests: 9, Assertions: 36, Failures: 6.
+== g1: Tests: 9, Assertions: 36, Failures: 5. +    0 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <span> ist Flex-Element ohne min-w-0.',
+
+== g2: Tests: 9, Assertions: 36, Failures: 5. +    0 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <a> steht wie ein Wort in der Zeile, ohne max-w-full.',
+
+== g3: Tests: 9, Assertions: 36, Failures: 5. +    0 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: <li> ist Flex-Element ohne min-w-0.',
+
+== g4: Tests: 9, Assertions: 36, Failures: 5. +    0 => '/lb/sponsoren/lang · „Websäit vun Wirtschaftsprüfungsgesellsch…“: Text direkt in <a> (Flex-Zeile) — anonymes Flex-Element, braucht ein eigenes Element mit min-w-0.',
+
+== g5: OK (9 tests, 36 assertions) 
+== g6: OK (9 tests, 36 assertions) 

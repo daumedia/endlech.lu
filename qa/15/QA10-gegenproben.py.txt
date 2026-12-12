@@ -1,0 +1,34 @@
+# QA10 · Gegenproben am achten Bau, nur im Worktree /tmp/qa15h/wt: je eine Variante von namesAmount(), dann die
+# Sponsor-Unit-Tests (Funktionstests brauchen gebaute Assets, die im Worktree fehlen). NICHT im Repository.
+import subprocess, re, shutil
+WT = '/tmp/qa15h/wt'
+P = WT + '/src/Sponsor/SponsorRules.php'
+orig = open(P, encoding='utf-8').read()
+def lauf():
+    r = subprocess.run(['php', '-d', 'memory_limit=-1', 'vendor/bin/phpunit', 'tests/Unit/Sponsor'],
+                       cwd=WT, capture_output=True, text=True)
+    out = re.sub(r'\x1b\[[0-9;]*m', '', r.stdout)
+    zeile = [z for z in out.splitlines() if z.startswith('Tests:') or z.startswith('OK (')]
+    namen = sorted(set(re.findall(r'^\d+\) ([^\n]+?)(?: with data set [^\n]*)?$', out, re.M)))
+    return (zeile[-1] if zeile else out[-300:]), namen
+varianten = {
+    'Ausgangslage (Arbeitsstand)': None,
+    'Q · nur die Fassung „entfernt“': ("foreach ([$entfernt, $alsLuecke] as $fassung)", "foreach ([$entfernt] as $fassung)"),
+    'R · nur die Fassung „als Lücke“': ("foreach ([$entfernt, $alsLuecke] as $fassung)", "foreach ([$alsLuecke] as $fassung)"),
+    'S · Leerraum-Ausnahme gestrichen': ("'/(?![\\t\\n\\x{0B}\\f\\r\\x{85}])['.Sponsor::GLYPHLESS.']/u'", "'/['.Sponsor::GLYPHLESS.']/u'"),
+    'T · ZERO_WIDTH ohne \\p{Cf}': ("'/[\\p{Cf}\\x{034F}\\x{FE00}-\\x{FE0F}]/u'", "'/[\\x{034F}\\x{FE00}-\\x{FE0F}]/u'"),
+    'U · ohne NFKC': ("$vergleichbar = (string) (\\Normalizer::normalize($fassung, \\Normalizer::FORM_KC) ?: $fassung);", "$vergleichbar = $fassung;"),
+}
+for name, ers in varianten.items():
+    if ers:
+        assert ers[0] in orig, name
+        open(P, 'w', encoding='utf-8').write(orig.replace(ers[0], ers[1], 1))
+    zeile, namen = lauf()
+    print(f'{name}: {zeile}')
+    for n in namen[:12]:
+        print('    rot:', n)
+    if len(namen) > 12: print(f'    … {len(namen)} rote Tests insgesamt')
+    open(P, 'w', encoding='utf-8').write(orig)
+zeile, _ = lauf()
+print('Rückbau:', zeile)
+print('Worktree-Datei = Arbeitsstand:', open(P, encoding='utf-8').read() == open('/Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRules.php', encoding='utf-8').read())

@@ -1,0 +1,3 @@
+<?php
+require "/Users/michaelferreira/DEV/SaaS/endlech/tests/bootstrap.php";
+require "/tmp/qa15c/QaKernel.php";

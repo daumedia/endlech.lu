@@ -1,0 +1,8 @@
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+Time: 01:28.914, Memory: 157.00 MB
+
+OK, but some tests were skipped!
+Tests: 2439, Assertions: 17416, Skipped: 32.

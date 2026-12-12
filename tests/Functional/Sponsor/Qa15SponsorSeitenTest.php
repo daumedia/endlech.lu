@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
  *   fällt bei fehlendem `lang` am `<html>` auf `'de'` zurück.
  * - AK-14 nennt auch die Übersicht und `/organisationen/unternehmen`; der Bau prüft Footer, Sponsorenseiten und
  *   Faktenblatt. Hier die Sponsorenkarten der Übersicht und die Logoreihe über dem Formular.
- * - BF-188 als Reproduktion am HTTP-Weg (übersprungen, solange offen; scharf mit `QA15_REPRO=1`).
+ * - BF-188 als Reproduktion am HTTP-Weg (behoben 2026-12-11, läuft scharf).
  */
 final class Qa15SponsorSeitenTest extends AbstractWebTestCase
 {
@@ -76,10 +76,6 @@ final class Qa15SponsorSeitenTest extends AbstractWebTestCase
      */
     public function testBf188EntfernterSponsorErscheintNirgendsAuchWennDerEintragNochSteht(): void
     {
-        if ('1' !== getenv('QA15_REPRO')) {
-            self::markTestSkipped('BF-188 offen — Reproduktion, siehe features/15-sponsoren/qa-report.md. Scharf mit QA15_REPRO=1.');
-        }
-
         $client = static::createClient();
         TestSponsors::use($client, TestSponsors::all(), ['acme']);
         $client->disableReboot();

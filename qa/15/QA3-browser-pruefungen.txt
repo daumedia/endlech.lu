@@ -1,0 +1,39 @@
+QA Feature 15 · 2026-12-11 · Browserprüfungen (Chromium, JavaScript an)
+
+== Erster Lauf (browser.mjs) ==
+Hinweis: AK-04 und AK-47 dort aus der Wertung genommen und im zweiten Lauf richtig gemessen —
+ AK-04: Fokusfarbe unmittelbar nach .focus() gelesen; motion-safe:transition blendet outline-color in 150 ms von currentColor (gray-300) auf cyan-400.
+ AK-47: data-domains="endlech.lu" — auf 127.0.0.1 sendet der Zähler bestimmungsgemäß nichts.
+ BF-231 Wortbrüche: auf der Sponsorenseite brechen „Beispielunternehmen“ (313 px) und „Kommunikationsberatung“ (380 px) nur, weil sie breiter sind als die Spalte (288 px bei 320 px) — kein Befund.
+ Überlauf auf /xx/sponsoren/kapitaen und Kopfband: siehe BF-232 (QA3-BF-232-kopfband-messung.txt).
+OK   AK-02 Fläche 320px — 12 Kacheln je 144×56 px, object-fit contain; Bilder natürlich 448×56, 120×112, 288×112 … (8:1, fast quadratisch, dunkel) in derselben Fläche
+OK   AK-29 320px — jede Kachel Hintergrund rgb(255, 255, 255) im dunklen Footer
+FAIL AK-04 320px — angesagt: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“ …; Tab-Folge: 12 Logos in Footer-Reihenfolge, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklab(0.872 -0.00202138 -0.00979357); Tippfläche 144×56
+OK   AK-02 Fläche 375px — 12 Kacheln je 144×56 px, object-fit contain; Bilder natürlich 448×56, 120×112, 288×112 … (8:1, fast quadratisch, dunkel) in derselben Fläche
+OK   AK-29 375px — jede Kachel Hintergrund rgb(255, 255, 255) im dunklen Footer
+FAIL AK-04 375px — angesagt: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“ …; Tab-Folge: 12 Logos in Footer-Reihenfolge, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklab(0.872 -0.00202138 -0.00979357); Tippfläche 144×56
+OK   AK-02 Fläche 1280px — 12 Kacheln je 144×56 px, object-fit contain; Bilder natürlich 448×56, 120×112, 288×112 … (8:1, fast quadratisch, dunkel) in derselben Fläche
+OK   AK-29 1280px — jede Kachel Hintergrund rgb(255, 255, 255) im dunklen Footer
+FAIL AK-04 1280px — angesagt: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“ …; Tab-Folge: 12 Logos in Footer-Reihenfolge, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklab(0.872 -0.00202138 -0.00979357); Tippfläche 144×56
+OK   AK-10 /de/ — Seite 6950 px hoch; ohne Scrollen 0 Logodateien geladen; nach dem Scrollen 12, zusammen 86.3 KB, größte 8.2 KB
+OK   AK-10 /de/restaurants — Seite 5213 px hoch; ohne Scrollen 0 Logodateien geladen; nach dem Scrollen 12, zusammen 86.3 KB, größte 8.2 KB
+OK   AK-10 /de/restaurants?sort=name&page=2 — Seite 4707 px hoch; ohne Scrollen 0 Logodateien geladen; nach dem Scrollen 12, zusammen 86.3 KB, größte 8.2 KB
+OK   AK-28 — /assets/images/sponsors/s01-ba1V9oV.png: image/png, Skripte 0, fremde Aufrufe 0; /assets/images/sponsors/s03-hjoccBf.webp: image/webp, Skripte 0, fremde Aufrufe 0
+OK   AK-42 / AK-55 Laden — fünf Seiten (Start, Übersicht, aktive und ehemalige Sponsorenseite, Unternehmensseite) mit Scrollen: 0 Aufrufe an fremde Adressen; Referrer-Policy strict-origin-when-cross-origin
+FAIL AK-47 (Browserseite) — kein Zählaufruf beobachtet
+OK   AK-46 / AK-55 Klick — https://example.com: 0 Zählaufrufe beim Klick; https://www.instagram.com: 0 Zählaufrufe beim Klick; https://lu.linkedin.com: 0 Zählaufrufe beim Klick; https://www.facebook.com: 0 Zählaufrufe beim Klick
+OK   AK-42 Referrer — example.com erfährt Referer „http://127.0.0.1:8151/“; www.instagram.com erfährt Referer „http://127.0.0.1:8151/“; lu.linkedin.com erfährt Referer „http://127.0.0.1:8151/“; www.facebook.com erfährt Referer „http://127.0.0.1:8151/“
+OK   BF-192 320px — 13 Kacheln: 144×56
+OK   BF-192 375px — 13 Kacheln: 144×56
+OK   BF-192 660px — 13 Kacheln: 144×56
+OK   BF-192 1280px — 13 Kacheln: 144×56
+FAIL BF-231 Überlauf — 1280px /lb/sponsoren/kapitaen: 1334 > 1280; 1280px /de/sponsoren/kapitaen: 1334 > 1280; 1280px /fr/sponsoren/kapitaen: 1334 > 1280; 1280px /en/sponsoren/kapitaen: 1334 > 1280; 1280px /pt/sponsoren/kapitaen: 1334 > 1280
+FAIL BF-231 Wortbrüche — Brüche innerhalb eines Wortes: „Donaudampfschifffahrtsgesellschaftskapitän (/sponsoren)“ bei allen; „Donaudampfschifffahrtsgesellschaftskapitän (/sponsoren/kapitaen)“ bei 320/lb,320/de,320/fr,320/en,320/pt,375/lb,375/de,375/fr,375/en,375/pt; „Beispielunternehmen (/sponsoren/beispiel)“ bei 320/lb,320/de,320/fr,320/en,320/pt; „Kommunikationsberatung (/sponsoren/beispiel)“ bei 320/lb,320/de,320/fr,320/en,320/pt,375/lb,375/de,375/fr,375/en,375/pt
+FAIL Kopfband 600–1024 px — kapitaen 640px: scrollWidth 945 > 640 (Kachel 240, h1 endet 945); ohne shrink-0 729 (Kachel 24); kapitaen 660px: scrollWidth 945 > 660 (Kachel 240, h1 endet 945); ohne shrink-0 729 (Kachel 24); kapitaen 700px: scrollWidth 945 > 700 (Kachel 240, h1 endet 945); ohne shrink-0 729 (Kachel 24); kapitaen 740px: scrollWidth 945 > 740 (Kachel 240, h1 endet 945); ohne shrink-0 740 (Kachel 24); kapitaen 767px: scrollWidth 945 > 767 (Kachel 240, h1 endet 945); ohne shrink-0 767 (Kachel 46); kapitaen 768px: scrollWidth 1078 > 768 (Kachel 240, h1 endet 1078); ohne shrink-0 862 (Kachel 24); kapitaen 800px: scrollWidth 1094 > 800 (Kachel 240, h1 endet 1094); ohne shrink-0 878 (Kachel 24); kapitaen 1024px: scrollWidth 1206 > 1024 (Kachel 240, h1 endet 1206); ohne shrink-0 1024 (Kachel 24); beispiel 640px: scrollWidth 660 > 640 (Kachel 240, h1 endet 660); ohne shrink-0 640 (Kachel 143)
+FAIL Kopfband: Regression durch shrink-0 — kapitaen 740px, kapitaen 767px, kapitaen 1024px, beispiel 640px
+
+== Zweiter Lauf (browser2.mjs) ==
+OK   AK-04 320px — Namen: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“, „Breit SA“, „Quadrat SA“, „Dunkel SA“, „Assurances Luxembourgeoises S.A.“, „Pause & Wiederkehr SA“, „Beispielunternehmen Kommunikationsberatung Weber“, „Donaudampfschifffahrtsgesellschaftskapitän AG“, „Nur Profil SA“, „Sponsor Zwölf“; Tab-Folge = Footer-Reihenfolge der 12 Logos, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklch(0.789 0.154 211.53) (cyan-400), :focus-visible true; Tippfläche 144×56
+OK   AK-04 375px — Namen: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“, „Breit SA“, „Quadrat SA“, „Dunkel SA“, „Assurances Luxembourgeoises S.A.“, „Pause & Wiederkehr SA“, „Beispielunternehmen Kommunikationsberatung Weber“, „Donaudampfschifffahrtsgesellschaftskapitän AG“, „Nur Profil SA“, „Sponsor Zwölf“; Tab-Folge = Footer-Reihenfolge der 12 Logos, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklch(0.789 0.154 211.53) (cyan-400), :focus-visible true; Tippfläche 144×56
+OK   AK-04 1280px — Namen: „Alpha S.à r.l.“, „Ëmil & Fils S.à r.l.“, „Zeta SA“, „Breit SA“, „Quadrat SA“, „Dunkel SA“, „Assurances Luxembourgeoises S.A.“, „Pause & Wiederkehr SA“, „Beispielunternehmen Kommunikationsberatung Weber“, „Donaudampfschifffahrtsgesellschaftskapitän AG“, „Nur Profil SA“, „Sponsor Zwölf“; Tab-Folge = Footer-Reihenfolge der 12 Logos, dann /de/sponsoren, /de/organisationen/unternehmen#anfrage; Fokusrahmen 2px solid oklch(0.789 0.154 211.53) (cyan-400), :focus-visible true; Tippfläche 144×56
+OK   AK-47 Browser — Zählaufruf: url „http://127.0.0.1:8151/de/sponsoren/alpha-sarl“, title „Alpha S.à r.l. · Sponsoren · Endlech.lu“, Felder hostname, language, referrer, screen, title, url, website — ohne Abfrage, Anker, Adresse (die Weiterleitung kürzt zusätzlich auf den Pfad, Prüflauf Qa15Nachpruefung3Test)

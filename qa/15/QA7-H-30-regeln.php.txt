@@ -1,0 +1,35 @@
+<?php
+// QA 15, siebte Prüfung — Probe zum Fund des code-reviewer: Beschreibung nur aus Leerraum-Zeichen. NICHT im Repository.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Sponsor\SponsorRules;
+
+$locales = ['lb', 'de', 'fr', 'en', 'pt'];
+$logos = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+$faelle = [
+    'Leerzeichen' => ' ',
+    'NBSP (U+00A0)' => "\u{00A0}",
+    'schmales NBSP (U+202F)' => "\u{202F}",
+    'Nullbreite (U+200B)' => "\u{200B}",
+    'NBSP + Zeilenumbruch' => "\u{00A0}\n\u{00A0}",
+    'Ideografisches Leerzeichen (U+3000)' => "\u{3000}",
+];
+foreach ($faelle as $was => $text) {
+    $beschreibung = array_fill_keys($locales, 'Ein Text.');
+    $beschreibung['de'] = $text;
+    $s = new Sponsor('probe', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], null, null, null, $beschreibung);
+    $v = SponsorRules::violations([$s], [], $logos, $locales);
+    $v = array_values(array_filter($v, static fn ($z) => str_contains($z, 'Kurzbeschreibung')));
+    printf("%-38s Regel meldet: %-60s Absätze auf /de: %d, auf /fr: %d\n", $was, $v ? $v[0] : '— nichts —', count($s->descriptionParagraphs('de')), count($s->descriptionParagraphs('fr')));
+}
+
+echo "\nName und Zitat:\n";
+foreach (['NBSP (U+00A0)' => "\u{00A0}", 'Nullbreite (U+200B)' => "\u{200B}"] as $was => $text) {
+    $mitName = new Sponsor('probe-name', $text, 'acme.png', [new SponsorPeriod('2026-01-01')]);
+    $mitZitat = new Sponsor('probe-zitat', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], null, $text, 'fr');
+    $v1 = array_values(array_filter(SponsorRules::violations([$mitName], [], $logos, $locales), static fn ($z) => str_contains($z, 'Name')));
+    $v2 = array_values(array_filter(SponsorRules::violations([$mitZitat], [], $logos, $locales), static fn ($z) => str_contains($z, 'Zitat')));
+    printf("%-22s Name nur daraus → %s | Zitat nur daraus → %s\n", $was, $v1 ? $v1[0] : '— nichts —', $v2 ? $v2[0] : '— nichts —');
+}

@@ -1,0 +1,61 @@
+<?php
+// QA 15, vierte Prüfung: Serverprüfungen der Sponsorenseite ohne JavaScript, fünf Sprachen, Szenario „faelle“.
+$B = 'http://127.0.0.1:8161';
+function hole(string $url, string $sc = 'faelle'): array {
+    $ch = curl_init($url); curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_HEADER => true, CURLOPT_HTTPHEADER => ["X-QA-Scenario: $sc"]]);
+    $r = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); $hs = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
+    $head = substr($r, 0, $hs); $body = substr($r, $hs);
+    preg_match('/^location:\s*(\S+)/mi', $head, $m);
+    return [$code, $body, $m[1] ?? null];
+}
+function xp(string $html): DOMXPath { $d = new DOMDocument(); @$d->loadHTML('<?xml encoding="utf-8"?>'.$html); return new DOMXPath($d); }
+$ok = 0; $fail = [];
+function pruefe(bool $c, string $was) { global $ok, $fail; $c ? $ok++ : $fail[] = $was; }
+$q = ['lb' => ['„', '“'], 'de' => ['„', '“'], 'fr' => ["«\u{00A0}", "\u{00A0}»"], 'en' => ['“', '”'], 'pt' => ['«', '»']];
+$lz = ['lb' => '/monatlech|jäerlech/iu', 'de' => '/monatlich|jährlich/iu', 'fr' => '/mensuel|annuel/iu', 'en' => '/monthly|yearly|annual/iu', 'pt' => '/mensal|anual/iu'];
+foreach (['lb', 'de', 'fr', 'en', 'pt'] as $l) {
+    [$c, $h] = hole("$B/$l/sponsoren/voll"); $x = xp($h);
+    pruefe(200 === $c, "$l voll 200");
+    pruefe('Voll & Söhne S.à r.l.' === trim($x->evaluate('string(//main//h1)')), "$l h1");
+    $band = trim(preg_replace('/\s+/', ' ', $x->evaluate('string(//main/section[1]//p)')));
+    pruefe(str_contains($band, '2024') && str_contains($band, '2026'), "$l Zeiträume: $band");
+    $ps = $x->query('//main//h2[contains(., "Voll")]/following-sibling::div[1]/p');
+    pruefe(3 === $ps->length, "$l Absätze ".$ps->length);
+    pruefe(str_starts_with(trim($ps->item(0)?->textContent ?? ''), strtoupper($l).':'), "$l Beschreibung in Seitensprache");
+    pruefe(str_contains($ps->item(0)?->textContent ?? '', '<script>alert(1)</script>'), "$l <script> als Text");
+    pruefe(0 === $x->query('//main//script')->length && 0 === $x->query('//main//b')->length && 0 === $x->query('//main//br')->length, "$l kein script/b/br im main");
+    $bq = $x->query('//main//blockquote')->item(0);
+    pruefe($bq && 'fr' === $bq->getAttribute('lang'), "$l blockquote lang=fr");
+    $zt = $bq ? trim($bq->textContent) : '';
+    pruefe(str_starts_with($zt, $q[$l][0]) && str_ends_with($zt, $q[$l][1]), "$l Anführungszeichen ".json_encode(mb_substr($zt, 0, 2)).json_encode(mb_substr($zt, -2)));
+    pruefe('— Voll & Söhne S.à r.l.' === trim($x->evaluate('string(//main//figcaption)')), "$l Zeichnung");
+    $aussen = $x->query('//main//a[contains(@rel, "sponsored")]');
+    $hrefs = []; foreach ($aussen as $a) { $hrefs[] = $a->getAttribute('href'); pruefe('sponsored noopener' === $a->getAttribute('rel') && !$a->hasAttribute('target'), "$l rel/target ".$a->getAttribute('href')); }
+    pruefe($hrefs === ['https://voll.example/pfad?x=1', 'https://www.instagram.com/voll/', 'https://www.facebook.com/voll', 'https://lu.linkedin.com/company/voll'], "$l Linkziele/Reihenfolge ".json_encode($hrefs));
+    $labels = []; foreach ($aussen as $i => $a) if ($i > 0) $labels[] = trim($a->textContent).'|'.$a->getAttribute('aria-label');
+    pruefe(3 === count(array_filter($labels, fn ($s) => str_contains($s, 'Voll & Söhne'))), "$l aria-label mit Name ".json_encode($labels));
+    pruefe(1 === $x->query("//main//a[@href='/$l/organisationen/unternehmen#anfrage']")->length && 1 <= $x->query("//main//a[@href='/$l/sponsoren']")->length && 1 === $x->query("//main//a[@href='/$l/open#finance-heading']")->length, "$l Links werden/alle/open");
+    pruefe(str_contains($x->evaluate('string(//main//div[contains(@class,"border-purple-700")]//*[self::h2 or self::h3])'), 'Voll & Söhne'), "$l Nicht-bekommt mit Name");
+    pruefe("https://endlech.lu/$l/sponsoren/voll" === $x->evaluate('string(//link[@rel="canonical"]/@href)') && 6 === $x->query('//link[@rel="alternate"][@hreflang]')->length, "$l canonical/hreflang");
+    $main = $x->evaluate('string(//main)');
+    pruefe(!preg_match('/€|\bEUR\b|\beuros?\b/iu', $main) && !preg_match($lz[$l], $main), "$l AK-14 kein Betrag/Laufzeitart auf der Sponsorenseite");
+    pruefe('' === $x->evaluate('string(//main/section[1]//img/@alt)') && 1 === $x->query('//main/section[1]//img[@loading="lazy"]')->length, "$l Logo Schmuck, lazy");
+
+    [$c, $h] = hole("$B/$l/sponsoren/nackt"); $x = xp($h);
+    pruefe(200 === $c && 0 === $x->query('//main//blockquote')->length && 0 === $x->query('//main//a[contains(@rel,"sponsored")]')->length && 0 === $x->query('//main//h2[contains(., "Nackt SA") and not(ancestor::div[contains(@class,"border-purple-700")])]')->length, "$l nackt: kein Zitat/Link/Über");
+    pruefe(0 === $x->query('//main//ul[contains(@class,"flex-wrap") and contains(@class,"gap-3")]')->length, "$l nackt: keine leere Linkzeile");
+    [$c, $h] = hole("$B/$l/sponsoren/nur-profil"); $x = xp($h);
+    $a = $x->query('//main//a[contains(@rel,"sponsored")]');
+    pruefe(200 === $c && 1 === $a->length && 'LinkedIn' === trim($a->item(0)->textContent), "$l EC-14 nur Profil");
+    [$c, $h] = hole("$B/$l/sponsoren/ehemals-profil"); $x = xp($h);
+    pruefe(200 === $c && 0 === $x->query('//main//a[contains(@rel,"sponsored")]')->length && str_contains($x->evaluate('string(//main)'), strtoupper($l).': Beschreibung bleibt.'), "$l AK-54 ehemalig: Beschreibung ja, Links nein");
+    [$c, $h] = hole("$B/$l/sponsoren/leerzeichen"); $x = xp($h);
+    $ueber = $x->query('//main//h2[contains(., "Leerzeichen GmbH") and not(ancestor::div[contains(@class,"border-purple-700")])]')->length;
+    pruefe(200 === $c && (in_array($l, ['lb', 'de'], true) ? 0 : 1) === $ueber, "$l Beschreibung nur aus Leerraum → kein Abschnitt (Über: $ueber)");
+    foreach (['morgen' => 404, 'unbekannt' => 404, 'VOLL' => 404, 'voll_' => 404, '..%2F..%2Fetc%2Fpasswd' => 404, '%3Cscript%3E' => 404, 'voll-' => 404] as $slug => $erw) {
+        [$c] = hole("$B/$l/sponsoren/$slug"); pruefe($erw === $c, "$l /sponsoren/$slug → $c");
+    }
+    [$c, $h, $loc] = hole("$B/$l/sponsoren/entfernt"); pruefe(301 === $c && "/$l/sponsoren" === parse_url((string) $loc, PHP_URL_PATH), "$l entfernt → $c $loc");
+}
+printf("Serverprüfungen: %d bestanden, %d fehlgeschlagen\n", $ok, count($fail));
+foreach ($fail as $f) echo "  ✗ $f\n";

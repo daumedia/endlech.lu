@@ -1,0 +1,23 @@
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const ABSTAND = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  for (const [port, pfad] of [[8171, '/lb/sponsoren/wp'], [8171, '/en/sponsoren/wp'], [8171, '/lb/legal'], [8171, '/lb/sponsoren'], [8173, '/lb/sponsoren/acme']]) {
+    const c = await b.newContext({ viewport: { width: 320, height: 900 } });
+    await c.addCookies([{ name: 'cookie_consent', value: 'declined', domain: '127.0.0.1', path: '/' }, { name: 'qa_satz', value: 'qa5', domain: '127.0.0.1', path: '/' }]);
+    const p = await c.newPage();
+    await p.goto(`http://127.0.0.1:${port}${pfad}`, { waitUntil: 'load' });
+    if (pfad.endsWith('/wp')) console.log((await p.locator('main ul').first().ariaSnapshot()).split('\n').slice(0, 4).join(' | '));
+    await p.addStyleTag({ content: ABSTAND });
+    const r = await p.evaluate(() => {
+      const cw = document.documentElement.clientWidth; const out = [];
+      for (const el of document.body.querySelectorAll('*')) { const rr = el.getBoundingClientRect(); if (rr.width > 1 && rr.right > cw + 0.5 && el.children.length === 0) out.push(`${el.closest('header') ? 'kopf' : el.closest('footer') ? 'footer' : el.closest('nav') ? 'nav' : 'main'} ${el.tagName.toLowerCase()} „${el.textContent.trim().slice(0, 30)}“ r=${Math.round(rr.right)}`); }
+      return { over: document.documentElement.scrollWidth - cw, out: out.slice(0, 5) };
+    });
+    console.log(port, pfad, JSON.stringify(r));
+    await c.close();
+  }
+  await b.close();
+})();

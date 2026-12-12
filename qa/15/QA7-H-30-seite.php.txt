@@ -1,0 +1,15 @@
+<?php
+// QA 15, siebte Prüfung — H-30 an der Seite: Beschreibung (de) und Zitat nur aus U+00A0. NICHT im Repository.
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use Symfony\Component\DomCrawler\Crawler;
+foreach (['de', 'fr'] as $s) {
+    $ctx = stream_context_create(['http' => ['header' => "Cookie: qa_satz=unsichtbar; cookie_consent=declined\r\nAccept-Language: \r\n", 'ignore_errors' => true]]);
+    $html = file_get_contents("http://127.0.0.1:8191/$s/sponsoren/unsichtbar", false, $ctx);
+    $c = new Crawler($html);
+    $h2 = $c->filter('main h2')->each(fn ($n) => trim($n->text()));
+    $zitat = $c->filter('main blockquote p');
+    printf("%s: HTTP %s | Überschriften im Hauptbereich: %s | Zitat-Absatz: %s (Länge ohne Anführungszeichen und Leerraum: %d)\n",
+        $s, explode(' ', http_get_last_response_headers()[0])[1], implode(' / ', $h2),
+        $zitat->count() ? json_encode($zitat->text(null, false), JSON_UNESCAPED_UNICODE) : '—',
+        $zitat->count() ? mb_strlen(preg_replace('/[\s\p{Z}\p{Cf}„“”«»]/u', '', $zitat->text(null, false))) : -1);
+}

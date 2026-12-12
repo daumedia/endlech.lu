@@ -1,0 +1,16 @@
+"https:\/\/evil.example\\@www.instagram.com\/"     host='www.instagram.com'                 filter=nein owns=ja => gemeldet
+"https:\/\/evil.example\\.instagram.com\/"         host='evil.example\\.instagram.com'      filter=nein owns=ja => gemeldet
+"https:\/\/www.instagram.com@evil.example\/"       host='evil.example'                      filter=ja owns=nein => gemeldet
+"https:\/\/www.instagram.com.evil.example\/"       host='www.instagram.com.evil.example'    filter=ja owns=nein => gemeldet
+"https:\/\/evilinstagram.com\/"                    host='evilinstagram.com'                 filter=ja owns=nein => gemeldet
+"https:\/\/WWW.INSTAGRAM.COM\/acme"                host='WWW.INSTAGRAM.COM'                 filter=ja owns=ja => DURCH
+"https:\/\/www.instagram.com.\/acme"               host='www.instagram.com.'                filter=ja owns=nein => gemeldet
+"https:\/\/www.instagram.com:8443\/acme"           host='www.instagram.com'                 filter=ja owns=ja => DURCH
+"https:\/\/instagram.com%2eevil.example\/"         host='instagram.com%2eevil.example'      filter=nein owns=nein => gemeldet
+"https:\/\/xn--instagram-xyz.com\/"                host='xn--instagram-xyz.com'             filter=ja owns=nein => gemeldet
+"https:\/\/www.instagram.com\/acme#@evil.example"  host='www.instagram.com'                 filter=ja owns=ja => DURCH
+"https:\/\/www.instagram.com\\@evil.example\/"     host='evil.example'                      filter=nein owns=nein => gemeldet
+"https:\/\/www.instagram.com\/acme\n"              host='www.instagram.com'                 filter=nein owns=ja => gemeldet
+"https:\/\/user:pass@www.instagram.com\/acme"      host='www.instagram.com'                 filter=ja owns=ja => DURCH
+"https:\/www.instagram.com\/acme"                  host=NULL                                filter=nein owns=nein => gemeldet
+"https:\/\/www.instagram.com\/..\/..\/evil"        host='www.instagram.com'                 filter=ja owns=ja => DURCH

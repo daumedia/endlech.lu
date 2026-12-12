@@ -1,0 +1,18 @@
+QA Feature 15 · 2026-12-11 · Gegenproben ohne Browser
+
+== BF-195: interne Meldung, Vorlage von main gegen Arbeitsstand (tools/bf195.php, Twig des Testkernels) ==
+main · neu, monatlich:            Sponsoring Ja, monatlich Sponsoring (Frühere Angabe (vor dem Paket)) —
+main · alt, zwei Formate:         Sponsoring — Sponsoring (Frühere Angabe (vor dem Paket)) Inclusion-Boxen finanzieren, Workshops finanzieren
+Arbeitsstand · neu, monatlich:    Sponsoring Ja, monatlich
+Arbeitsstand · alt, zwei Formate: Sponsoring — Sponsoring – Frühere Angabe (vor dem Paket) Inclusion-Boxen finanzieren, Workshops finanzieren
+
+== BF-225: /open/dataset.json zweimal über eine Sekundengrenze ==
+nach der Gleichsetzung des Prüflaufs gleich
+
+== Regeln: Leerraum-Fassungen, Doppelgänger, Zitat (php -r gegen SponsorRules) ==
+NBSP                     Verstöße 0, Absätze de 0
+Breite-null              Verstöße 0, Absätze de 0
+Geviert                  Verstöße 0, Absätze de 0
+kyrillisches Е          Verstöße 0, Absätze de 1
+Euro-Währungszeichen ₠ Verstöße 0, Absätze de 1
+Zitat mit Betrag: Verstöße 0

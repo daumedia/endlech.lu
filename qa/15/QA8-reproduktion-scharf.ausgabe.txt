@@ -1,0 +1,82 @@
+1) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Grapheme-Joiner U+034F with data ('͏')
+Failed asserting that two arrays are identical.
+2) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Variantenwähler-16 U+FE0F with data ('️')
+Failed asserting that two arrays are identical.
+3) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Variantenwähler-17 U+E0100 with data ('󠄀')
+Failed asserting that two arrays are identical.
+4) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Hangul-Füller U+3164 with data ('ㅤ')
+Failed asserting that two arrays are identical.
+5) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@halbbreiter Hangul-Füller U+FFA0 with data ('ﾠ')
+Failed asserting that two arrays are identical.
+6) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Hangul-Choseong-Füller U+115F with data ('ᅟ')
+Failed asserting that two arrays are identical.
+7) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Khmer-Vokal U+17B4 with data ('឴')
+Failed asserting that two arrays are identical.
+8) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@mongolischer Variantenwähler U+180B with data ('᠋')
+Failed asserting that two arrays are identical.
+9) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@leeres Braille-Muster U+2800 with data ('⠀⠀')
+Failed asserting that two arrays are identical.
+10) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Steuerzeichen BEL U+0007 with data (Binary String: 0x0707)
+Failed asserting that two arrays are identical.
+11) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238NameOhneSichtbaresZeichenFehlt@Steuerzeichen NUL U+0000 with data (Binary String: 0x00)
+Failed asserting that two arrays are identical.
+12) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Grapheme-Joiner U+034F with data ('͏')
+Failed asserting that two arrays are identical.
+13) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Variantenwähler-16 U+FE0F with data ('️')
+Failed asserting that two arrays are identical.
+14) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Variantenwähler-17 U+E0100 with data ('󠄀')
+Failed asserting that two arrays are identical.
+15) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Hangul-Füller U+3164 with data ('ㅤ')
+Failed asserting that two arrays are identical.
+16) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@halbbreiter Hangul-Füller U+FFA0 with data ('ﾠ')
+Failed asserting that two arrays are identical.
+17) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Hangul-Choseong-Füller U+115F with data ('ᅟ')
+Failed asserting that two arrays are identical.
+18) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Khmer-Vokal U+17B4 with data ('឴')
+Failed asserting that two arrays are identical.
+19) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@mongolischer Variantenwähler U+180B with data ('᠋')
+Failed asserting that two arrays are identical.
+20) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@leeres Braille-Muster U+2800 with data ('⠀⠀')
+Failed asserting that two arrays are identical.
+21) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Steuerzeichen BEL U+0007 with data (Binary String: 0x0707)
+Failed asserting that two arrays are identical.
+22) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238ZitatOhneSichtbaresZeichenIstLeer@Steuerzeichen NUL U+0000 with data (Binary String: 0x00)
+Failed asserting that two arrays are identical.
+23) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Grapheme-Joiner U+034F with data ('͏')
+Failed asserting that two arrays are identical.
+24) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Variantenwähler-16 U+FE0F with data ('️')
+Failed asserting that two arrays are identical.
+25) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Variantenwähler-17 U+E0100 with data ('󠄀')
+Failed asserting that two arrays are identical.
+26) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Hangul-Füller U+3164 with data ('ㅤ')
+Failed asserting that two arrays are identical.
+27) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@halbbreiter Hangul-Füller U+FFA0 with data ('ﾠ')
+Failed asserting that two arrays are identical.
+28) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Hangul-Choseong-Füller U+115F with data ('ᅟ')
+Failed asserting that two arrays are identical.
+29) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Khmer-Vokal U+17B4 with data ('឴')
+Failed asserting that two arrays are identical.
+30) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@mongolischer Variantenwähler U+180B with data ('᠋')
+Failed asserting that two arrays are identical.
+31) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@leeres Braille-Muster U+2800 with data ('⠀⠀')
+Failed asserting that two arrays are identical.
+32) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Steuerzeichen BEL U+0007 with data (Binary String: 0x0707)
+Failed asserting that two arrays are identical.
+33) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf238BeschreibungOhneSichtbaresZeichenIstLeer@Steuerzeichen NUL U+0000 with data (Binary String: 0x00)
+Failed asserting that two arrays are identical.
+34) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf239UngueltigesUtf8InNameUndZitatWirdGemeldet@Name with data ('name')
+Failed asserting that actual size 0 matches expected size 1.
+35) App\Tests\Unit\Sponsor\Qa15Nachpruefung8Test::testBf239UngueltigesUtf8InNameUndZitatWirdGemeldet@Zitat with data ('quote')
+Failed asserting that actual size 0 matches expected size 1.
+36) App\Tests\Functional\Sponsor\Qa15Nachpruefung8SeitenTest::testBf238ZitatNullStehtAufDerSeite@lb with data ('lb')
+Failed asserting that 0 is identical to 1.
+37) App\Tests\Functional\Sponsor\Qa15Nachpruefung8SeitenTest::testBf238ZitatNullStehtAufDerSeite@de with data ('de')
+Failed asserting that 0 is identical to 1.
+38) App\Tests\Functional\Sponsor\Qa15Nachpruefung8SeitenTest::testBf238ZitatNullStehtAufDerSeite@fr with data ('fr')
+Failed asserting that 0 is identical to 1.
+39) App\Tests\Functional\Sponsor\Qa15Nachpruefung8SeitenTest::testBf238ZitatNullStehtAufDerSeite@en with data ('en')
+Failed asserting that 0 is identical to 1.
+40) App\Tests\Functional\Sponsor\Qa15Nachpruefung8SeitenTest::testBf238ZitatNullStehtAufDerSeite@pt with data ('pt')
+Failed asserting that 0 is identical to 1.
+FAILURES!
+Tests: 52, Assertions: 104, Failures: 40.

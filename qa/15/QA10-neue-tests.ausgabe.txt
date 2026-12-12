@@ -1,0 +1,11 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+....SSSSSSSSSSSSSSS                                               19 / 19 (100%)
+
+Time: 00:00.007, Memory: 18.00 MB
+
+OK, but some tests were skipped!
+Tests: 19, Assertions: 14, Skipped: 15.

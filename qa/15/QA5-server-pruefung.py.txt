@@ -1,0 +1,143 @@
+# QA 15, fünfte Prüfung (BF-234): Serverprüfungen ohne JavaScript, fünf Sprachen, Arbeitsstand (Port 8171).
+# Aufruf: python3 -I server_pruefung.py
+import html
+import re
+import urllib.error
+import urllib.request
+from html.parser import HTMLParser
+
+BASIS = 'http://127.0.0.1:8171'
+COOKIE = 'cookie_consent=declined; qa_satz=qa5'
+WEBSITE = {'lb': 'Websäit vun %s', 'de': 'Website von %s', 'fr': 'Site web de %s', 'en': 'Website of %s', 'pt': 'Website de %s'}
+PROFIL = {'lb': '%s vun %s', 'de': '%s von %s', 'fr': '%s de %s', 'en': '{n} on {p}', 'pt': '%s de %s'}
+EHEMALIG = {'lb': 'Fréiere Sponsor', 'de': 'Ehemaliger Sponsor', 'fr': 'Ancien sponsor', 'en': 'Former sponsor', 'pt': 'Antigo patrocinador'}
+PLATTFORMEN = [('instagram', 'Instagram'), ('facebook', 'Facebook'), ('linkedin', 'LinkedIn')]
+NAMEN = {
+    'wp': 'Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.',
+    'grund': 'Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux',
+    'zeichen': 'Café « L’Ëmil » & <Söhne> "Test"',
+    'nur-profil': 'Versicherungsgesellschaftsverbundzentrale Luxemburg',
+    'nackt': 'Unternehmensberatungsgesellschaft Klein',
+    'ehem-lang': 'Grundstücksverwaltungsgesellschaft Ehemals AG',
+}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+opener = urllib.request.build_opener(NoRedirect)
+
+
+def holen(pfad):
+    req = urllib.request.Request(BASIS + pfad, headers={'Cookie': COOKIE})
+    try:
+        r = opener.open(req)
+        return r.status, r.headers, r.read().decode('utf-8')
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read().decode('utf-8', 'replace')
+
+
+class Links(HTMLParser):
+    """Sammelt die Links mit rel=sponsored im <main> samt sichtbarem Text (ohne aria-hidden)."""
+
+    def __init__(self):
+        super().__init__()
+        self.links, self.aktuell, self.versteckt, self.im_main = [], None, 0, False
+        self.tags, self.res = [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'main':
+            self.im_main = True
+        if tag in ('img', 'script', 'link', 'iframe', 'source', 'video', 'audio'):
+            for k in ('src', 'href', 'srcset'):
+                if a.get(k):
+                    self.res.append((tag, a.get('rel', ''), a[k]))
+        if self.im_main and tag == 'a' and 'sponsored' in (a.get('rel') or '').split():
+            self.aktuell = {'href': a.get('href'), 'rel': a.get('rel'), 'target': a.get('target'), 'aria': a.get('aria-label'), 'text': '', 'kinder': []}
+            self.links.append(self.aktuell)
+        elif self.aktuell is not None:
+            self.aktuell['kinder'].append((tag, a.get('class'), a.get('aria-hidden')))
+            if a.get('aria-hidden') == 'true':
+                self.versteckt += 1
+        if tag in ('script', 'b', 'br', 'söhne'):
+            self.tags.append(tag)
+
+    def handle_endtag(self, tag):
+        if tag == 'main':
+            self.im_main = False
+        if self.aktuell is not None and tag == 'span' and self.versteckt:
+            self.versteckt -= 1
+        if tag == 'a':
+            self.aktuell = None
+
+    def handle_data(self, d):
+        if self.aktuell is not None and not self.versteckt:
+            self.aktuell['text'] += d
+
+
+ok, fehl = 0, []
+
+
+def pruefe(bedingung, text):
+    global ok
+    if bedingung:
+        ok += 1
+    else:
+        fehl.append(text)
+
+
+for l in ['lb', 'de', 'fr', 'en', 'pt']:
+    # aktiv, voll: Website + drei Profile, exakte Ziele, rel, kein target, Namen, Reihenfolge
+    for slug in ['wp', 'grund', 'zeichen']:
+        name = NAMEN[slug]
+        st, _, body = holen(f'/{l}/sponsoren/{slug}')
+        pruefe(st == 200, f'{l} {slug}: Status {st}')
+        p = Links(); p.feed(body)
+        pruefe(len(p.links) == 4, f'{l} {slug}: {len(p.links)} Links statt 4')
+        if len(p.links) == 4:
+            w = p.links[0]
+            pruefe(w['href'] == f'https://{slug}.example', f'{l} {slug}: Website-Ziel {w["href"]}')
+            pruefe(set((w['rel'] or '').split()) >= {'sponsored', 'noopener'}, f'{l} {slug}: rel {w["rel"]}')
+            pruefe(w['target'] is None, f'{l} {slug}: target {w["target"]}')
+            pruefe(' '.join(w['text'].split()) == WEBSITE[l] % name, f'{l} {slug}: Knopftext „{" ".join(w["text"].split())}“')
+            pruefe(('span', 'min-w-0', None) in w['kinder'] and ('span', None, 'true') in w['kinder'], f'{l} {slug}: Aufbau {w["kinder"]}')
+            for (schluessel, plattform), link in zip(PLATTFORMEN, p.links[1:]):
+                erwartet = (f'{name} on {plattform}' if l == 'en' else PROFIL[l] % (plattform, name))
+                pruefe(link['aria'] == erwartet, f'{l} {slug} {plattform}: aria „{link["aria"]}“')
+                pruefe(' '.join(link['text'].split()) == plattform, f'{l} {slug} {plattform}: Text „{link["text"]}“')
+                pruefe(link['target'] is None and set((link['rel'] or '').split()) >= {'sponsored', 'noopener'}, f'{l} {slug} {plattform}: rel/target')
+                pruefe(link['href'].startswith('https://') and slug in link['href'], f'{l} {slug} {plattform}: Ziel {link["href"]}')
+        if slug == 'zeichen':
+            pruefe('&lt;Söhne&gt;' in body and '<Söhne>' not in body and 'söhne' not in p.tags, f'{l} zeichen: Name nicht maskiert')
+        # keine fremde Ressource (ausgenommen canonical/alternate, die nichts laden)
+        fremd = [r for r in p.res if re.match(r'https?://', r[2]) and not r[2].startswith(BASIS) and r[1] not in ('canonical', 'alternate')]
+        pruefe(not fremd, f'{l} {slug}: fremde Ressourcen {fremd[:3]}')
+        pruefe('rel="canonical" href="https://endlech.lu/' + l + '/sponsoren/' + slug + '"' in body, f'{l} {slug}: canonical')
+        pruefe(len(re.findall(r'rel="alternate" hreflang=', body)) >= 5, f'{l} {slug}: Sprachverweise')
+    # nur Profile (EC-14)
+    st, _, body = holen(f'/{l}/sponsoren/nur-profil')
+    p = Links(); p.feed(body)
+    pruefe(st == 200 and [x['text'].strip() for x in p.links] == ['Instagram', 'Facebook', 'LinkedIn'], f'{l} nur-profil: {[x["text"] for x in p.links]}')
+    # nackt (AK-20): keine Linkzeile, keine leere Liste
+    st, _, body = holen(f'/{l}/sponsoren/nackt')
+    p = Links(); p.feed(body)
+    pruefe(st == 200 and not p.links and '<ul class="flex flex-wrap gap-3">' not in body, f'{l} nackt: Linkzeile vorhanden')
+    # ehemalig (AK-21, AK-54): kein Link, Etikett, Beschreibung bleibt
+    st, _, body = holen(f'/{l}/sponsoren/ehem-lang')
+    p = Links(); p.feed(body)
+    pruefe(st == 200 and not p.links, f'{l} ehem-lang: {len(p.links)} Links')
+    pruefe(EHEMALIG[l] in body, f'{l} ehem-lang: Etikett fehlt')
+    pruefe('Barrierefreiheitsberatung' in body, f'{l} ehem-lang: Beschreibung fehlt')
+    # Zugriff (AK-22, AK-23, AK-43)
+    for pfad, erwartet in [(f'/{l}/sponsoren/morgen', 404), (f'/{l}/sponsoren/unbekannt', 404), (f'/{l}/sponsoren/WP', 404), (f'/{l}/sponsoren/wp-', 404), (f'/{l}/sponsoren/%3Cscript%3E', 404)]:
+        st, _, body = holen(pfad)
+        pruefe(st == erwartet and 'Wirtschaftsprüfungsgesellschaft' not in body, f'{pfad}: {st}')
+    st, h, _ = holen(f'/{l}/sponsoren/entfernt-sarl')
+    pruefe(st == 301 and h.get('Location', '').endswith(f'/{l}/sponsoren'), f'{l} entfernt: {st} {h.get("Location")}')
+
+print(f'Serverprüfungen: {ok} bestanden, {len(fehl)} abweichend')
+for f in fehl:
+    print('  ABWEICHUNG', f)

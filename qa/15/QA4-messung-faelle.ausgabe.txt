@@ -1,0 +1,14 @@
+Szenario faelle · Messungen 600 · Status 200 · fremde Aufrufe 0
+
+Überlauf in main/footer: 0
+
+Überlauf nur Kopfzeile (Sprache@Breite → px): {}
+
+Kacheln abweichend: 0
+Kacheln gemessen je Ort: {"index":300,"footer":2400,"show":375,"org":300}
+
+Überdeckung Kachel/Text: 0
+
+Unnötige Wortbrüche (Wort passte auf eine Zeile): 0
+
+Nötige Wortbrüche (Wort breiter als verfügbare Zeile), Rolle:Wort → Breiten:

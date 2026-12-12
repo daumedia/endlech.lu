@@ -1,0 +1,67 @@
+<?php
+// QA10 · Einzelproben zur Betragsregel: Stand 6 / 7 / 8 (8 = src/ des Arbeitsstands). NICHT im Repository.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+require '/tmp/qa15h/staende/SponsorRules6.php';
+require '/tmp/qa15h/staende/SponsorRules7.php';
+
+function s67(int $stand, string $t): bool
+{
+    $r = new \ReflectionClass(6 === $stand ? \Stand6\SponsorRules::class : \Stand7\SponsorRules::class);
+    return 1 === preg_match($r->getConstant('AMOUNT_PATTERN'), $r->getMethod('amountComparable')->invoke(null, $t));
+}
+function s8(string $t): bool
+{
+    return (new \ReflectionMethod(\App\Sponsor\SponsorRules::class, 'namesAmount'))->invoke(null, $t);
+}
+// Stand 8 ohne die Leerraum-Ausnahme (Gegenprobe zum Docblock von INVISIBLE_PATTERN)
+function s8ohneAusnahme(string $t): bool
+{
+    $r = new \ReflectionClass(\App\Sponsor\SponsorRules::class);
+    $inv = '/['.\App\Sponsor\Sponsor::GLYPHLESS.']/u';
+    $zw = $r->getConstant('ZERO_WIDTH_PATTERN');
+    foreach ([(string) preg_replace($inv, '', $t), (string) preg_replace($inv, ' ', (string) preg_replace($zw, '', $t))] as $f) {
+        if (1 === preg_match($r->getConstant('AMOUNT_PATTERN'), (string) (\Normalizer::normalize($f, \Normalizer::FORM_KC) ?: $f))) return true;
+    }
+    return false;
+}
+function zeige(string $t): string
+{
+    return preg_replace_callback('/[^\x20-\x7E\x{00C0}-\x{017F}]/u', fn ($m) => sprintf('<U+%04X>', mb_ord($m[0])), $t);
+}
+$fall = static function (string $gruppe, string $t): void {
+    printf("%-34s 6:%s 7:%s 8:%s  %s\n", $gruppe, s67(6, $t) ? 'meldet' : 'besteht', s67(7, $t) ? 'meldet' : 'besteht', s8($t) ? 'meldet' : 'besteht', zeige($t));
+};
+echo "== Kontrollen\n";
+$fall('Kontrolle Leerzeichen', 'Ab fünfzig Euro im Monat.');
+$fall('BF-240 a (U+180E in EUR)', "Kostet 500 E\u{180E}UR im Jahr.");
+$fall('BF-240 b (U+2800 vor Euro)', "Ab fünfzig\u{2800}Euro im Monat.");
+$fall('Europa', 'Ganz Europa.');
+echo "\n== Gemischt: Lücke vor dem Wort, Zeichen ohne Breite (kein Cf) im Wort\n";
+foreach (["\u{2800}" => 'U+2800', "\u{3164}" => 'U+3164', "\u{FFA0}" => 'U+FFA0', "\x07" => 'BEL', "\u{0081}" => 'U+0081'] as $g => $gn) {
+    foreach (["\u{E0100}" => 'U+E0100', "\u{E01EF}" => 'U+E01EF', "\u{180B}" => 'U+180B', "\u{180F}" => 'U+180F', "\u{17B4}" => 'U+17B4', "\u{115F}" => 'U+115F', "\x08" => 'BS'] as $z => $zn) {
+        $fall("$gn vor, $zn in Euro", "Ab fünfzig{$g}Eu{$z}ro im Monat.");
+    }
+}
+echo "\n== Dieselben Zeichen ohne Breite mit gewöhnlichem Leerzeichen davor\n";
+foreach (["\u{E0100}", "\u{180B}", "\u{17B4}"] as $z) {
+    $fall('Leerzeichen vor, Zeichen in Euro', "Ab fünfzig Eu{$z}ro im Monat.");
+}
+echo "\n== Formatzeichen (Cf) mit Vorschub zwischen Wort und Euro\n";
+foreach ([0x0600, 0x0890, 0x08E2, 0xFFF9, 0xFFFB, 0x110BD, 0x13430, 0x1BCA0] as $cp) {
+    $fall(sprintf('U+%04X vor Euro', $cp), 'Ab fünfzig'.mb_chr($cp).'Euro im Monat.');
+}
+echo "\n== Code-Review, Fund 1 (Fehlalarm): Zeichen ohne Breite (kein Cf) im Wort\n";
+foreach (["\u{E0100}", "\u{180B}", "\u{17B4}", "\u{00AD}", "\u{200E}"] as $z) {
+    $fall('Ak·teur', "Jeder Ak{$z}teur zählt.");
+    $fall('Sek·teur', "Im Sek{$z}teur.");
+}
+echo "\n== Code-Review, Fund 2: Buchstaben-Apostroph (Lm) vor/nach EUR\n";
+foreach ([0x02BC, 0x02BB, 0x00AA, 0x30FC] as $cp) {
+    $fall(sprintf('500 + U+%04X + EUR', $cp), 'Paket 500'.mb_chr($cp).'EUR.');
+}
+$fall("500 + ' + EUR (ASCII)", "Paket 500'EUR.");
+echo "\n== Code-Review, Fund 3: trägt die Leerraum-Ausnahme? (Stand 8 mit/ohne Ausnahme)\n";
+foreach (["le\nEUR", "le\tEUR", "le\rEUR", "le\x0BEUR", "le\x0CEUR", "le\u{0085}EUR", "Eu\nro", "50\nEUR"] as $t) {
+    printf("%-14s mit Ausnahme: %s  ohne: %s\n", zeige($t), s8($t) ? 'meldet' : 'besteht', s8ohneAusnahme($t) ? 'meldet' : 'besteht');
+}

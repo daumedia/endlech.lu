@@ -1,0 +1,8 @@
+Ausgangslage, tests/Unit/Sponsor: Tests: 247, Assertions: 597, Skipped: 15.
+S · Leerraum-Ausnahme gestrichen, tests/Unit/Sponsor: Tests: 247, Assertions: 597, Failures: 4, Skipped: 15.
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testKontrolleLeerraumImWortErgibtKeinenBetrag@Tabulator in „Eu·ro“ with data ('Eu	ro ist hier kein Wort, son... zwei.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testKontrolleLeerraumImWortErgibtKeinenBetrag@Windows-Zeilenumbruch in „Eu·ro“ with data ('Barrierefrei seit Jahren. Eu\...trest.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testKontrolleLeerraumImWortErgibtKeinenBetrag@Zeilenumbruch in „Eu·ro“ with data ('Wir bauen Rampen in Eu\nropa ...nicht.')
+    rot: App\Tests\Unit\Sponsor\Qa15Nachpruefung10Test::testKontrolleLeerraumImWortErgibtKeinenBetrag@Zeilenumbruch in „E·UR“ with data ('Das E\nUR steht auf zwei Zeilen.')
+Rückbau: Tests: 247, Assertions: 597, Skipped: 15.
+Worktree-Datei = Arbeitsstand: True

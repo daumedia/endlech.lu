@@ -1,0 +1,75 @@
+OK   AK-16    /lb/sponsoren/null: HTTP 200, 1 blockquote, Überschrift „A sengen eegene Wierder“ da, Text "„0“"
+OK   AK-16    /lb/sponsoren/text: HTTP 200, 1 blockquote, Überschrift „A sengen eegene Wierder“ da, Text "„Wir sind dabei.“"
+OK   AK-20    /lb/sponsoren/nbsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/zwsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/hangul: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/cgj: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/braille: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/mvs: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/bel: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   AK-20    /lb/sponsoren/vs17: HTTP 200, 0 blockquote, 0 figure, Überschrift „A sengen eegene Wierder“ fehlt
+OK   EC-13    /lb/sponsoren/text: Absätze ["Wir bauen Rampen."]
+OK   AK-16    /de/sponsoren/null: HTTP 200, 1 blockquote, Überschrift „In eigenen Worten“ da, Text "„0“"
+OK   AK-16    /de/sponsoren/text: HTTP 200, 1 blockquote, Überschrift „In eigenen Worten“ da, Text "„Wir sind dabei.“"
+OK   AK-20    /de/sponsoren/nbsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/zwsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/hangul: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/cgj: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/braille: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/mvs: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/bel: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   AK-20    /de/sponsoren/vs17: HTTP 200, 0 blockquote, 0 figure, Überschrift „In eigenen Worten“ fehlt
+OK   EC-13    /de/sponsoren/text: Absätze ["Erster Absatz.","Zweiter Absatz."]
+OK   AK-16    /fr/sponsoren/null: HTTP 200, 1 blockquote, Überschrift „Dans ses propres mots“ da, Text "« 0 »"
+OK   AK-16    /fr/sponsoren/text: HTTP 200, 1 blockquote, Überschrift „Dans ses propres mots“ da, Text "« Wir sind dabei. »"
+OK   AK-20    /fr/sponsoren/nbsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/zwsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/hangul: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/cgj: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/braille: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/mvs: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/bel: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   AK-20    /fr/sponsoren/vs17: HTTP 200, 0 blockquote, 0 figure, Überschrift „Dans ses propres mots“ fehlt
+OK   EC-13    /fr/sponsoren/text: Absätze ["Wir bauen Rampen."]
+OK   AK-16    /en/sponsoren/null: HTTP 200, 1 blockquote, Überschrift „In their own words“ da, Text "“0”"
+OK   AK-16    /en/sponsoren/text: HTTP 200, 1 blockquote, Überschrift „In their own words“ da, Text "“Wir sind dabei.”"
+OK   AK-20    /en/sponsoren/nbsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/zwsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/hangul: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/cgj: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/braille: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/mvs: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/bel: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   AK-20    /en/sponsoren/vs17: HTTP 200, 0 blockquote, 0 figure, Überschrift „In their own words“ fehlt
+OK   EC-13    /en/sponsoren/text: Absätze ["Wir bauen Rampen."]
+OK   AK-16    /pt/sponsoren/null: HTTP 200, 1 blockquote, Überschrift „Nas suas próprias palavras“ da, Text "«0»"
+OK   AK-16    /pt/sponsoren/text: HTTP 200, 1 blockquote, Überschrift „Nas suas próprias palavras“ da, Text "«Wir sind dabei.»"
+OK   AK-20    /pt/sponsoren/nbsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/zwsp: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/hangul: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/cgj: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/braille: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/mvs: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/bel: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   AK-20    /pt/sponsoren/vs17: HTTP 200, 0 blockquote, 0 figure, Überschrift „Nas suas próprias palavras“ fehlt
+OK   EC-13    /pt/sponsoren/text: Absätze ["Wir bauen Rampen."]
+INFO     /de/sponsoren/leername: HTTP 200, h1 "ㅤㅤㅤ" (Seite sperrt einen leeren Namen nicht selbst — Abschlussbericht, Annahme 5)
+INFO     /de/sponsoren/latin: HTTP 200, h1 "�cole Latin S.A."
+OK   AK-27    Zitat "0": keine Meldung []
+OK   AK-27    Zitat "Wir sind dabei.": keine Meldung []
+OK   AK-27    Zitat "\u00a0": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u200b": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u3164\u3164": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u034f": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u2800": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u180e": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\u0007": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Zitat "\udb40\udd00": ["Sponsor `probe`: Zitat ist leer — dann ganz weglassen (AK-20)."]
+OK   AK-27    Name "\u3164\u3164\u3164": ["Sponsor `probe`: Name fehlt."]
+OK   AK-27    Name "?cole Latin S.A.": ["Sponsor `probe`: Name ist kein gültiges UTF-8."]
+OK   AK-27    Name "?": ["Sponsor `probe`: Name ist kein gültiges UTF-8."]
+OK   AK-27    Name "\u0007\u0007": ["Sponsor `probe`: Name fehlt."]
+OK   AK-27    Name "\u0000": ["Sponsor `probe`: Name fehlt."]
+OK   AK-27    Zitat Latin-1: ["Sponsor `probe`: Zitat ist kein gültiges UTF-8."]
+
+Ergebnis: 71 bestanden, 0 fehlgeschlagen

@@ -1,0 +1,136 @@
+# QA 15, sechste Prüfung (2026-12-11): Serverprüfungen ohne JavaScript gegen den Arbeitsstand (Port 8181).
+# Liest nur HTML; zählt bestandene und gescheiterte Prüfungen je Sprache.
+import html, re, sys, urllib.request, urllib.error
+from html.parser import HTMLParser
+
+PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8181
+T = {
+    'lb': ('Websäit vun %s', '%s vun %s', 'Fréiere Sponsor', 'Iwwer %s'),
+    'de': ('Website von %s', '%s von %s', 'Ehemaliger Sponsor', 'Über %s'),
+    'fr': ('Site web de %s', '%s de %s', 'Ancien sponsor', 'À propos de %s'),
+    'en': ('Website of %s', None, 'Former sponsor', 'About %s'),
+    'pt': ('Website de %s', '%s de %s', 'Antigo patrocinador', 'Sobre %s'),
+}
+PLATTFORM = [('instagram', 'Instagram'), ('facebook', 'Facebook'), ('linkedin', 'LinkedIn')]
+NAMEN = {
+    'acme': 'Acme S.à r.l.',
+    'grund': 'Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux',
+    'zeichen': 'Café « L’Ëmil » & <Söhne> "Test"',
+    'wwww': 'W' * 80,
+    'nur-profil': 'Versicherungsgesellschaftsverbundzentrale Luxemburg',
+}
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+opener = urllib.request.build_opener(NoRedirect)
+
+def hole(pfad):
+    req = urllib.request.Request(f'http://127.0.0.1:{PORT}{pfad}', headers={'Cookie': 'cookie_consent=declined'})
+    try:
+        with opener.open(req) as r:
+            return r.status, dict(r.headers), r.read().decode('utf-8')
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read().decode('utf-8', 'replace')
+
+class Links(HTMLParser):
+    """sammelt <a> in <main> samt Attributen, sichtbarem Text (ohne aria-hidden) und Klassen"""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.main = 0; self.links = []; self.cur = None; self.hidden = 0; self.p_in_desc = 0
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'main': self.main += 1
+        if not self.main: return
+        if tag == 'a':
+            self.cur = {'attrs': a, 'text': '', 'all': ''}
+        elif self.cur is not None and a.get('aria-hidden') == 'true':
+            self.hidden += 1
+    def handle_endtag(self, tag):
+        if tag == 'main': self.main -= 1
+        if tag == 'a' and self.cur is not None:
+            self.links.append(self.cur); self.cur = None
+        elif self.cur is not None and tag == 'span' and self.hidden:
+            self.hidden -= 1
+    def handle_data(self, d):
+        if self.cur is not None:
+            self.cur['all'] += d
+            if not self.hidden: self.cur['text'] += d
+
+ok = fehl = 0
+log = []
+def pruefe(bed, was):
+    global ok, fehl
+    if bed: ok += 1
+    else:
+        fehl += 1; log.append('FEHL ' + was)
+
+def main_html(s):
+    m = re.search(r'<main\b.*?</main>', s, re.S)
+    return m.group(0) if m else ''
+
+ws = lambda s: re.sub(r'\s+', ' ', s).strip()
+for sp, (web, prof, ehem, ueber) in T.items():
+    # aktiver Sponsor mit Website und drei Profilen
+    for slug in ['acme', 'grund', 'zeichen', 'wwww']:
+        name = NAMEN[slug]
+        st, h, s = hole(f'/{sp}/sponsoren/{slug}')
+        pruefe(st == 200, f'{sp}/{slug} Status {st}')
+        p = Links(); p.feed(s)
+        sp_links = [l for l in p.links if 'sponsored' in (l['attrs'].get('rel') or '')]
+        pruefe(len(sp_links) == 4, f'{sp}/{slug} {len(sp_links)} bezahlte Links statt 4')
+        if len(sp_links) != 4: continue
+        w = sp_links[0]
+        pruefe(w['attrs'].get('href') == f'https://{slug}.example', f'{sp}/{slug} Website-Ziel {w["attrs"].get("href")}')
+        rel = (w['attrs'].get('rel') or '').split()
+        pruefe('sponsored' in rel and 'noopener' in rel, f'{sp}/{slug} rel {rel}')
+        pruefe('target' not in w['attrs'], f'{sp}/{slug} target gesetzt')
+        pruefe('aria-label' not in w['attrs'], f'{sp}/{slug} aria-label am Website-Link')
+        pruefe(ws(w['text']) == web % name, f'{sp}/{slug} sichtbarer Text „{ws(w["text"])}“')
+        pruefe(ws(w['all']).endswith('↗'), f'{sp}/{slug} Pfeil fehlt')
+        klassen = (w['attrs'].get('class') or '').split()
+        pruefe('rounded-3xl' in klassen and 'rounded-full' not in klassen, f'{sp}/{slug} Website-Knopf Klassen')
+        for (pl, label), l in zip(PLATTFORM, sp_links[1:]):
+            erwartet_label = (f'{name} on {label}' if sp == 'en' else prof % (label, name))
+            pruefe(l['attrs'].get('aria-label') == erwartet_label, f'{sp}/{slug} aria-label {l["attrs"].get("aria-label")}')
+            pruefe(ws(l['text']) == label, f'{sp}/{slug} Profiltext {ws(l["text"])}')
+            pruefe(pl in (l['attrs'].get('href') or ''), f'{sp}/{slug} Profilziel {l["attrs"].get("href")}')
+            r2 = (l['attrs'].get('rel') or '').split()
+            pruefe('sponsored' in r2 and 'noopener' in r2, f'{sp}/{slug} Profil-rel {r2}')
+            k2 = (l['attrs'].get('class') or '').split()
+            pruefe('rounded-3xl' in k2 and 'rounded-full' not in k2, f'{sp}/{slug} Profilknopf Klassen')
+        m = main_html(s)
+        pruefe('<br' not in m, f'{sp}/{slug} <br> in main (EC-13)')
+        pruefe(f'Zweite Zeile ({sp}).</p>' in m, f'{sp}/{slug} zweite Zeile nicht als eigener Absatz (EC-13)')
+        pruefe('<script' not in m, f'{sp}/{slug} <script> in main')
+        pruefe(f'<link rel="canonical" href="https://endlech.lu/{sp}/sponsoren/{slug}"' in s, f'{sp}/{slug} canonical (AK-40)')
+        pruefe(len(re.findall(r'<link rel="alternate" hreflang=', s)) >= 5, f'{sp}/{slug} Sprachverweise (AK-40)')
+        if slug == 'zeichen':
+            pruefe('<Söhne>' not in s and '&lt;Söhne&gt;' in s, f'{sp}/zeichen nicht maskiert (EC-05)')
+    # nur Profile (EC-14)
+    st, h, s = hole(f'/{sp}/sponsoren/nur-profil')
+    p = Links(); p.feed(s)
+    sl = [l for l in p.links if 'sponsored' in (l['attrs'].get('rel') or '')]
+    pruefe(st == 200 and [ws(l['text']) for l in sl] == ['Instagram', 'Facebook', 'LinkedIn'], f'{sp}/nur-profil Links {[ws(l["text"]) for l in sl]}')
+    # nackt (AK-20, AK-50, EC-14)
+    st, h, s = hole(f'/{sp}/sponsoren/nackt')
+    m = main_html(s)
+    pruefe(st == 200 and 'rel="sponsored' not in m and '<blockquote' not in m and 'flex flex-wrap gap-3' not in m, f'{sp}/nackt Linkzeile/Zitat vorhanden')
+    pruefe((ueber % 'Unternehmensberatungsgesellschaft Klein') not in m, f'{sp}/nackt Über-Abschnitt vorhanden (AK-50)')
+    # ehemalig (AK-21, AK-54)
+    for slug in ['ehem-lang', 'ehem-80']:
+        st, h, s = hole(f'/{sp}/sponsoren/{slug}')
+        m = main_html(s)
+        pruefe(st == 200 and 'rel="sponsored' not in m and 'ehem-lang.example' not in m and 'instagram.com' not in m, f'{sp}/{slug} Link bei Ehemaligem')
+        pruefe(html.escape(ehem, quote=False) in m or ehem in m, f'{sp}/{slug} Etikett „{ehem}“ fehlt')
+    st, h, s = hole(f'/{sp}/sponsoren/ehem-lang')
+    pruefe(f'Zweite Zeile ({sp}).' in main_html(s), f'{sp}/ehem-lang Beschreibung fehlt (AK-54)')
+    # unsichtbar und unbekannt (AK-22, AK-23), entfernt (AK-43)
+    for slug in ['morgen', 'unbekannt', 'ACME', 'acme-', '%3Cscript%3E']:
+        st, h, s = hole(f'/{sp}/sponsoren/{slug}')
+        pruefe(st == 404 and 'Morgen GmbH' not in s and 'Acme S.à r.l.' not in main_html(s), f'{sp}/{slug} Status {st}')
+    st, h, s = hole(f'/{sp}/sponsoren/entfernt-sarl')
+    pruefe(st == 301 and h.get('Location', '').endswith(f'/{sp}/sponsoren'), f'{sp}/entfernt-sarl {st} {h.get("Location")}')
+
+print(f'Serverprüfungen bestanden: {ok}, gescheitert: {fehl}')
+print('\n'.join(log[:40]))

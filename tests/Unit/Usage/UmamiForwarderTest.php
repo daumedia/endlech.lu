@@ -360,4 +360,26 @@ final class UmamiForwarderTest extends TestCase
         self::assertSame(CurlHttpClient::class, $dienste['app.usage.umami_client']['class']);
         self::assertFalse($dienste['app.usage.umami_client']['autoconfigure']);
     }
+
+    /**
+     * BF-194 · Die Begründung für `autoconfigure: false` steht unmittelbar über dem Dienst. Der Sponsorenblock
+     * (Feature 15) war dazwischen gerutscht: Der Kommentar lief ohne Leerzeile in „# Sponsoren …“ über, der Dienst
+     * stand ohne Kopf — wer ihn anfasst, sähe nicht, dass die Einstellung die Adresse des Überwachungs-VPS schützt.
+     */
+    public function testBegruendungStehtUnmittelbarUeberDemDienst(): void
+    {
+        $zeilen = file(__DIR__.'/../../../config/services.yaml', \FILE_IGNORE_NEW_LINES) ?: [];
+        $dienst = array_search('    app.usage.umami_client:', $zeilen, true);
+        self::assertIsInt($dienst, 'Dienst nicht gefunden.');
+
+        $kopf = [];
+        for ($i = $dienst - 1; $i >= 0 && str_starts_with(ltrim($zeilen[$i]), '#'); --$i) {
+            array_unshift($kopf, $zeilen[$i]);
+        }
+        $kopf = implode("\n", $kopf);
+
+        self::assertStringContainsString('`autoconfigure: false` ist der Punkt', $kopf);
+        self::assertStringStartsWith('    # Eigener HTTP-Client für die Weiterleitung an Umami', $kopf, 'Der Kopf beginnt nicht mit der Überschrift des Dienstes.');
+        self::assertStringNotContainsString('Sponsor', $kopf);
+    }
 }

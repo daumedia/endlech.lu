@@ -31,7 +31,9 @@
 {%- set _verlinkt = link is defined ? link : true -%}
 {%- set _fokus = (hellerGrund is defined and hellerGrund) ? 'focus:outline-cyan-700' : 'focus:outline-cyan-400' -%}
 {%- set _lg = (size|default('sm')) == 'lg' -%}
-{%- set _flaeche = _lg ? 'h-24 w-60 p-3' : 'h-14 w-36 p-2' -%}
+{#- `shrink-0`: In der Karte der Übersicht ist die Kachel ein Flex-Kind neben Name und „Sponsor seit …“
+    und schrumpfte je nach Textlänge auf 102–123 px (BF-192). Die Fläche ist fest, an beiden Zweigen. -#}
+{%- set _flaeche = (_lg ? 'h-24 w-60 p-3' : 'h-14 w-36 p-2') ~ ' shrink-0' -%}
 {%- set _bild -%}
     <img src="{{ asset(sponsor.logoPath) }}"
          alt="{{ (decorative is defined and decorative) ? '' : sponsor.name }}"

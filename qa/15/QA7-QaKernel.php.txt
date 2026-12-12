@@ -1,0 +1,24 @@
+<?php
+
+// QA 15, siebte Prüfung (2026-12-11, Nachprüfung BF-236) — NICHT im Repository.
+// Testkernel mit eigenem Cache und Protokoll unter /tmp/qa15e, damit der laufende PHPUnit-Lauf
+// und die fremden Server (8114, 8115) nichts teilen. Keine Vorlagen-Variante: Der fünfte Bau
+// hat keinen Code geändert, geprüft wird allein der Arbeitsstand.
+
+final class QaKernel extends App\Kernel
+{
+    public function getProjectDir(): string
+    {
+        return '/Users/michaelferreira/DEV/SaaS/endlech';
+    }
+
+    public function getCacheDir(): string
+    {
+        return '/tmp/qa15e/cache/'.$this->environment;
+    }
+
+    public function getLogDir(): string
+    {
+        return '/tmp/qa15e/log';
+    }
+}

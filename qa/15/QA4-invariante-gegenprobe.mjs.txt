@@ -1,0 +1,34 @@
+// QA 15 (2026-12-11, vierte Prüfung): Hält SponsorKachelInvarianteTest die Reparatur von BF-232 fest?
+// Je eine Klasse am Textblock des Kopfbands im DOM entfernt — die Invariante (shrink-0 / min-w-0 / flex-wrap) bliebe
+// dabei grün, weil sie diese Klassen nicht prüft. Gemessen: Überstand des Kopfbands über den rechten Rand und ob ein
+// gewöhnliches Wort im h1 mitten im Wort bricht.
+import { createRequire } from 'module'; import path from 'path';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const b = await chromium.launch({ executablePath: EXE });
+const ctx = await b.newContext({ extraHTTPHeaders: { 'X-QA-Scenario': 'namen' } });
+const p = await ctx.newPage();
+const zeilen = [];
+for (const slug of ['steuerberatung-muller', 'kfz']) {
+  for (const ohne of ['(nichts)', 'wrap-break-word', 'sm:w-min', 'min-w-0']) {
+    const werte = [];
+    for (const w of [640, 768, 1024, 1280]) {
+      await p.setViewportSize({ width: w, height: 900 });
+      await p.goto(`http://127.0.0.1:8161/de/sponsoren/${slug}`);
+      werte.push(await p.evaluate(([ohne, w]) => {
+        const band = document.querySelector('main > section:first-of-type > div');
+        const text = band.children[1];
+        if (ohne !== '(nichts)') text.classList.remove(ohne);
+        let mx = 0; band.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.right > mx) mx = r.right; });
+        const ueber = Math.round(mx - document.documentElement.clientWidth);
+        const h1 = band.querySelector('h1'); const zeilen = Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight));
+        const neben = text.getBoundingClientRect().top < band.children[0].getBoundingClientRect().bottom - 1;
+        return `${w}:${ueber > 0 ? '+' + ueber : '0'}/${zeilen}Z/${neben ? 'neben' : 'unter'}`;
+      }, [ohne, w]));
+    }
+    zeilen.push(`${slug.padEnd(22)} ohne ${ohne.padEnd(16)} ${werte.join('  ')}`);
+  }
+}
+console.log('Überstand Kopfband (px) / Zeilen im h1 / Text neben oder unter der Kachel\n' + zeilen.join('\n'));
+await b.close();

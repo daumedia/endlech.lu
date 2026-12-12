@@ -1,0 +1,15 @@
+<?php
+// QA10: Zeichen aus Sponsor::GLYPHLESS ohne den ausgeschriebenen Leerraum (Tag-Bereich E0000–E0FFF nur in Stichproben),
+// mit Angabe, ob ZERO_WIDTH_PATTERN sie in der Fassung „als Lücke“ entfernt (sonst: Leerzeichen). NICHT im Repository.
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+$r = new ReflectionClass(App\Sponsor\SponsorRules::class);
+$inv = $r->getConstant('INVISIBLE_PATTERN');
+$zw = $r->getConstant('ZERO_WIDTH_PATTERN');
+$liste = [];
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    if ($cp >= 0xE0000 && $cp <= 0xE0FFF && !in_array($cp, [0xE0001, 0xE0020, 0xE007F, 0xE0080, 0xE0100, 0xE0150, 0xE01EF, 0xE01F0, 0xE0FFF], true)) continue;
+    $x = mb_chr($cp, 'UTF-8');
+    if (preg_match($inv, $x)) $liste[] = ['cp' => $cp, 'nullbreite' => 1 === preg_match($zw, $x)];
+}
+echo json_encode($liste);

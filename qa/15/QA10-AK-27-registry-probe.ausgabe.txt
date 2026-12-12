@@ -1,0 +1,63 @@
+== A: Kontrolle — „Mitgliedschaft ab fünfzig Euro im Monat.“ mit Leerzeichen
+            new Sponsor(slug: "probe-a", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig Euro im Monat.")),
+Sponsor `probe-a`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-a`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-a`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-a`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-a`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).
++    0 => 'Sponsor `probe-a`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).',
++    1 => 'Sponsor `probe-a`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
++    2 => 'Sponsor `probe-a`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).',
++    3 => 'Sponsor `probe-a`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).',
++    4 => 'Sponsor `probe-a`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== B: BF-240 (b) — U+2800 statt Leerzeichen vor „Euro“ (behoben?)
+            new Sponsor(slug: "probe-b", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{2800}Euro im Monat.")),
+Sponsor `probe-b`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-b`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-b`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-b`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-b`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).
++    0 => 'Sponsor `probe-b`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).',
++    1 => 'Sponsor `probe-b`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
++    2 => 'Sponsor `probe-b`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).',
++    3 => 'Sponsor `probe-b`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).',
++    4 => 'Sponsor `probe-b`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== C: BF-240 (a) — U+180E in „EUR“ (behoben?)
+            new Sponsor(slug: "probe-c", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Unser Paket kostet 500 E\u{180E}UR im Jahr.")),
+Sponsor `probe-c`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).
+Sponsor `probe-c`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).
++    0 => 'Sponsor `probe-c`: Kurzbeschreibung in `lb` nennt einen Eurobetrag (AK-51, AK-14).',
++    1 => 'Sponsor `probe-c`: Kurzbeschreibung in `de` nennt einen Eurobetrag (AK-51, AK-14).',
++    2 => 'Sponsor `probe-c`: Kurzbeschreibung in `fr` nennt einen Eurobetrag (AK-51, AK-14).',
++    3 => 'Sponsor `probe-c`: Kurzbeschreibung in `en` nennt einen Eurobetrag (AK-51, AK-14).',
++    4 => 'Sponsor `probe-c`: Kurzbeschreibung in `pt` nennt einen Eurobetrag (AK-51, AK-14).',
+FAILURES!
+Tests: 2, Assertions: 2, Failures: 1.
+
+== D: BF-241 Typ 1 — U+FFF9 statt Leerzeichen vor „Euro“ (Seite: „ab fünfzig Euro“)
+            new Sponsor(slug: "probe-d", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{FFF9}Euro im Monat.")),
+OK (2 tests, 2 assertions)
+
+== E: BF-241 Typ 1 — U+13430 statt Leerzeichen vor „Euro“
+            new Sponsor(slug: "probe-e", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{13430}Euro im Monat."))
+OK (2 tests, 2 assertions)
+
+== F: BF-241 Typ 2 — U+2800 vor „Euro“, U+180B in „Eu·ro“
+            new Sponsor(slug: "probe-f", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{2800}Eu\u{180B}ro im Mo
+OK (2 tests, 2 assertions)
+
+== G: BF-241 Typ 2 — U+2800 vor „Euro“, U+E0100 in „Eu·ro“
+            new Sponsor(slug: "probe-g", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "Mitgliedschaft ab fünfzig\u{2800}Eu\u{E0100}ro im M
+OK (2 tests, 2 assertions)
+
+== zurück
+Registry im Worktree und im Repository identisch mit dem Original

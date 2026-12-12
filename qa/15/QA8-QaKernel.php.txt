@@ -1,0 +1,22 @@
+<?php
+
+// QA 15, achte Prüfung (2026-12-11, Nachprüfung des sechsten Fehlerauftrags, BF-237/H-31) — NICHT im Repository.
+// Testkernel mit eigenem Cache und Protokoll unter /tmp/qa15f, damit der parallel laufende PHPUnit-Lauf nichts teilt.
+
+final class QaKernel extends App\Kernel
+{
+    public function getProjectDir(): string
+    {
+        return '/Users/michaelferreira/DEV/SaaS/endlech';
+    }
+
+    public function getCacheDir(): string
+    {
+        return '/tmp/qa15f/cache/'.$this->environment;
+    }
+
+    public function getLogDir(): string
+    {
+        return '/tmp/qa15f/log';
+    }
+}

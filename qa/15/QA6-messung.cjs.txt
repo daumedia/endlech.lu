@@ -1,0 +1,189 @@
+// QA 15, sechste Prüfung (2026-12-11, Nachprüfung BF-235) — NICHT im Repository.
+// Misst je Seite × Sprache × Breite:
+//  - Seitenüberlauf (scrollWidth − clientWidth)
+//  - jeden Knopf der Linkzeile der Sponsorenseite: genutzter Eckradius (nach CSS-Eckenregel), Höhe, Zeilenzahl,
+//    Text gegen die innere Rundung (Glyphenzeile = Range-Rechteck; Zeilenbox = auf line-height erweitert),
+//    Text über den Rahmen, Knopf über Liste/Bildschirm
+//  - ALLGEMEIN jedes Element mit Radius und sichtbarer Fläche/Rahmen: Text gegen seine innere Rundung (Fehlerklasse BF-235)
+//  - Maße jeder Logokachel
+//  - Aufrufe an fremde Hosts
+// Aufruf: node messung.cjs <port> <ausgabe.json> <seitenliste> [textabstand]
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+
+const CHROME = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const [, , port, ausgabe, liste, textabstand] = process.argv;
+const BREITEN = [320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280];
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+const SPONSOR_AKTIV = ['acme', 'steuer', 'wp', 'grund', 'rollstuhl', 'zeichen', 'w40', 'w60', 'w80', 'wwww', 'wkurz', 'akzent', 'asso', 'nur-profil', 'nackt'];
+const SPONSOR_EHEM = ['ehem-lang', 'ehem-80'];
+const ALLE = [
+    ...SPONSOR_AKTIV.map((s) => 'sponsoren/' + s),
+    ...SPONSOR_EHEM.map((s) => 'sponsoren/' + s),
+    'sponsoren', 'organisationen/unternehmen', '', 'presse', 'open', 'legal',
+];
+const seiten = liste === 'knopf' ? SPONSOR_AKTIV.filter((s) => s !== 'nackt').map((s) => 'sponsoren/' + s) : ALLE;
+const breiten = textabstand ? [320, 375, 768, 1280] : BREITEN;
+
+const TEXTABSTAND_CSS = '*{line-height:1.5!important;letter-spacing:0.12em!important;word-spacing:0.16em!important}p{margin-bottom:2em!important}';
+
+function messen() {
+    const px = (v) => parseFloat(v) || 0;
+    function radien(el, r, cs) {
+        // genutzte Radien nach CSS Backgrounds 3, „Corner Overlap“
+        const rr = (prop) => {
+            const teile = cs[prop].split(' ').map(px);
+            return [teile[0], teile.length > 1 ? teile[1] : teile[0]];
+        };
+        let tl = rr('borderTopLeftRadius'), tr = rr('borderTopRightRadius'), br = rr('borderBottomRightRadius'), bl = rr('borderBottomLeftRadius');
+        const w = r.width, h = r.height;
+        const f = Math.min(
+            tl[0] + tr[0] > 0 ? w / (tl[0] + tr[0]) : Infinity,
+            bl[0] + br[0] > 0 ? w / (bl[0] + br[0]) : Infinity,
+            tl[1] + bl[1] > 0 ? h / (tl[1] + bl[1]) : Infinity,
+            tr[1] + br[1] > 0 ? h / (tr[1] + br[1]) : Infinity,
+        );
+        if (f < 1) { [tl, tr, br, bl] = [tl, tr, br, bl].map((c) => [c[0] * f, c[1] * f]); }
+        return { tl, tr, br, bl };
+    }
+    function textRechtecke(el) {
+        const out = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        let n;
+        while ((n = walker.nextNode())) {
+            if (!n.textContent.trim()) continue;
+            const p = n.parentElement;
+            if (!p || p.closest('.sr-only, [hidden], script, style, template')) continue;
+            const pcs = getComputedStyle(p);
+            if (pcs.visibility === 'hidden' || pcs.display === 'none') continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            const lh = pcs.lineHeight === 'normal' ? px(pcs.fontSize) * 1.2 : px(pcs.lineHeight);
+            for (const q of range.getClientRects()) {
+                if (q.width < 0.5 || q.height < 0.5) continue;
+                const mitte = (q.top + q.bottom) / 2;
+                out.push({ g: { l: q.left, t: q.top, r: q.right, b: q.bottom }, z: { l: q.left, t: Math.min(q.top, mitte - lh / 2), r: q.right, b: Math.max(q.bottom, mitte + lh / 2) } });
+            }
+        }
+        return out;
+    }
+    function kollision(r, cs, rad, rechteck) {
+        // Tiefe, mit der ein Rechteck aus der inneren Rundung ragt (0 = innen)
+        const bt = px(cs.borderTopWidth), bR = px(cs.borderRightWidth), bb = px(cs.borderBottomWidth), bL = px(cs.borderLeftWidth);
+        const ecken = [
+            { rad: rad.tl, cx: r.left + rad.tl[0], cy: r.top + rad.tl[1], a: rad.tl[0] - bL, b: rad.tl[1] - bt, x: rechteck.l, y: rechteck.t, sx: -1, sy: -1 },
+            { rad: rad.tr, cx: r.right - rad.tr[0], cy: r.top + rad.tr[1], a: rad.tr[0] - bR, b: rad.tr[1] - bt, x: rechteck.r, y: rechteck.t, sx: 1, sy: -1 },
+            { rad: rad.br, cx: r.right - rad.br[0], cy: r.bottom - rad.br[1], a: rad.br[0] - bR, b: rad.br[1] - bb, x: rechteck.r, y: rechteck.b, sx: 1, sy: 1 },
+            { rad: rad.bl, cx: r.left + rad.bl[0], cy: r.bottom - rad.bl[1], a: rad.bl[0] - bL, b: rad.bl[1] - bb, x: rechteck.l, y: rechteck.b, sx: -1, sy: 1 },
+        ];
+        let tief = 0;
+        for (const e of ecken) {
+            if (e.rad[0] <= 0 || e.rad[1] <= 0) continue;
+            const dx = (e.x - e.cx) * e.sx, dy = (e.y - e.cy) * e.sy;
+            if (dx <= 0 || dy <= 0) continue; // nicht im Eckbereich
+            const a = Math.max(e.a, 0.01), b = Math.max(e.b, 0.01);
+            const q = Math.sqrt((dx / a) ** 2 + (dy / b) ** 2);
+            if (q > 1) tief = Math.max(tief, (q - 1) * Math.min(a, b));
+        }
+        return tief;
+    }
+    function beschreibe(el) {
+        const k = (el.getAttribute('class') || '').split(/\s+/).filter((c) => /rounded|border|bg-|inline|flex/.test(c)).slice(0, 6).join('.');
+        return el.tagName.toLowerCase() + (k ? '.' + k : '') + ' „' + el.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) + '“';
+    }
+
+    const doc = document.documentElement;
+    const erg = { ueberlauf: doc.scrollWidth - doc.clientWidth, knoepfe: [], formen: [], kacheln: [] };
+
+    // Linkzeile der Sponsorenseite
+    const liste = document.querySelector('main ul.flex-wrap');
+    const links = liste ? [...liste.querySelectorAll('a[rel~="sponsored"]')] : [];
+    const lr = liste ? liste.getBoundingClientRect() : null;
+    for (const a of links) {
+        const r = a.getBoundingClientRect();
+        const cs = getComputedStyle(a);
+        const rad = radien(a, r, cs);
+        const texte = textRechtecke(a);
+        const zeilen = new Set(textRechtecke(a.querySelector('span.min-w-0') || a).map((t) => Math.round(t.g.t))).size; // ohne den Pfeil (aria-hidden)
+        let kg = 0, kz = 0, ueberRahmen = 0;
+        for (const t of texte) {
+            kg = Math.max(kg, kollision(r, cs, rad, t.g));
+            kz = Math.max(kz, kollision(r, cs, rad, t.z));
+            ueberRahmen = Math.max(ueberRahmen, (r.left + px(cs.borderLeftWidth)) - t.g.l, t.g.r - (r.right - px(cs.borderRightWidth)));
+        }
+        erg.knoepfe.push({
+            art: a.getAttribute('aria-label') ? 'profil' : 'website',
+            text: a.textContent.trim().replace(/\s+/g, ' ').slice(0, 60),
+            klasse: (cs.borderTopLeftRadius),
+            radius: Math.round(rad.tl[0] * 10) / 10,
+            hoehe: Math.round(r.height * 10) / 10,
+            breite: Math.round(r.width * 10) / 10,
+            zeilen,
+            kollGlyphe: Math.round(kg * 10) / 10,
+            kollZeile: Math.round(kz * 10) / 10,
+            ueberRahmen: Math.round(Math.max(0, ueberRahmen) * 10) / 10,
+            ueberListe: lr ? Math.round(Math.max(0, r.right - lr.right, lr.left - r.left) * 10) / 10 : 0,
+            ueberBild: Math.round(Math.max(0, r.right - doc.clientWidth) * 10) / 10,
+        });
+    }
+
+    // Allgemein: jedes Element mit Radius und sichtbarer Form
+    for (const el of document.body.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') continue;
+        const hatRadius = ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius'].some((p) => px(cs[p]) > 0);
+        if (!hatRadius) continue;
+        const hatRahmen = ['Top', 'Right', 'Bottom', 'Left'].some((s) => px(cs['border' + s + 'Width']) > 0 && !/rgba\(.*, 0\)$/.test(cs['border' + s + 'Color']));
+        const hatFlaeche = !/rgba\(0, 0, 0, 0\)|transparent/.test(cs.backgroundColor) || cs.backgroundImage !== 'none';
+        if (!hatRahmen && !hatFlaeche) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        const rad = radien(el, r, cs);
+        let kg = 0;
+        for (const t of textRechtecke(el)) {
+            // nur Text, der ganz in der Form liegt — Text außerhalb (Honigtopf bei −9999 px, Tabelle in einem
+            // Scrollbereich) ist kein Eckenschnitt; Überlauf misst `ueberlauf`
+            if (t.g.l < r.left - 1 || t.g.r > r.right + 1 || t.g.t < r.top - 1 || t.g.b > r.bottom + 1) continue;
+            kg = Math.max(kg, kollision(r, cs, rad, t.g));
+        }
+        if (kg > 0.05) erg.formen.push({ el: beschreibe(el), koll: Math.round(kg * 10) / 10, hoehe: Math.round(r.height), radius: Math.round(rad.tl[0]) });
+    }
+
+    // Logokacheln
+    for (const img of document.querySelectorAll('img[src*="sponsors"]')) {
+        const k = img.parentElement.getBoundingClientRect();
+        erg.kacheln.push(Math.round(k.width) + 'x' + Math.round(k.height));
+    }
+    return erg;
+}
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: CHROME });
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: `http://127.0.0.1:${port}` }]);
+    const page = await ctx.newPage();
+    const fremd = [];
+    page.on('request', (req) => {
+        const u = new URL(req.url());
+        if (u.hostname !== '127.0.0.1' && !u.protocol.startsWith('data')) fremd.push(req.url());
+    });
+    const ergebnisse = [];
+    for (const sprache of SPRACHEN) {
+        for (const s of seiten) {
+            const url = `http://127.0.0.1:${port}/${sprache}/${s}`;
+            await page.setViewportSize({ width: 1280, height: 900 });
+            const antwort = await page.goto(url, { waitUntil: 'load' });
+            if (textabstand) await page.addStyleTag({ content: TEXTABSTAND_CSS });
+            for (const w of breiten) {
+                await page.setViewportSize({ width: w, height: 900 });
+                await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+                const m = await page.evaluate(messen);
+                ergebnisse.push({ sprache, seite: s || '(start)', breite: w, status: antwort.status(), ...m });
+            }
+        }
+    }
+    await browser.close();
+    fs.writeFileSync(ausgabe, JSON.stringify({ fremd, ergebnisse }, null, 1));
+    console.log('Messungen', ergebnisse.length, 'fremde Aufrufe', fremd.length);
+})();

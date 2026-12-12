@@ -1,0 +1,37 @@
+// QA 15 (2026-12-11, vierte Prüfung): BF-234 — Vorschlag im DOM nachgestellt, ohne Dateiänderung.
+// li und a der Linkzeile `min-w-0 max-w-full`, der Text des Knopfs in einem eigenen `span.min-w-0`
+// (bricht dann über das geerbte `overflow-wrap: break-word` des body). Gemessen: Seitenüberlauf und Höhe des Knopfs.
+import { createRequire } from 'module'; import path from 'path';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const b = await chromium.launch({ executablePath: EXE });
+const ctx = await b.newContext({ extraHTTPHeaders: { 'X-QA-Scenario': 'namen' } });
+const p = await ctx.newPage();
+const zeilen = [];
+for (const slug of ['steuerberatung-muller', 'wpg-hoffmann', 'grundstueck', 'rindfleisch', 'kfz', 'acme']) {
+  for (const stand of ['arbeitsstand', 'vorschlag']) {
+    const werte = [];
+    for (const w of [320, 375, 414, 640, 700, 768, 1280]) {
+      await p.setViewportSize({ width: w, height: 900 });
+      await p.goto(`http://127.0.0.1:8161/de/sponsoren/${slug}`);
+      werte.push(await p.evaluate((stand) => {
+        const ul = [...document.querySelectorAll('main ul')].find(u => u.querySelector('a[rel~="sponsored"]'));
+        if (!ul) return 'keine Linkzeile';
+        if (stand === 'vorschlag') {
+          for (const li of ul.children) {
+            li.classList.add('min-w-0', 'max-w-full');
+            const a = li.querySelector('a'); a.classList.add('min-w-0', 'max-w-full');
+            for (const n of [...a.childNodes]) if (n.nodeType === 3 && n.data.trim()) { const s = document.createElement('span'); s.className = 'min-w-0'; n.replaceWith(s); s.append(n); }
+          }
+        }
+        const ueber = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+        const a = ul.querySelector('a'); const h = Math.round(a.getBoundingClientRect().height);
+        return `${innerWidth}:${ueber > 0 ? '+' + ueber : '0'}/h${h}`;
+      }, stand));
+    }
+    zeilen.push(`${slug.padEnd(22)} ${stand.padEnd(12)} ${werte.join('  ')}`);
+  }
+}
+console.log('Seitenüberlauf (px) / Höhe des Website-Knopfs (px), Sprache de\n' + zeilen.join('\n'));
+await b.close();

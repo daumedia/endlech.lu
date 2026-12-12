@@ -1,0 +1,95 @@
+// QA 15, sechste Prüfung — Bilder der Linkzeile und Bildvergleich einzeiliger Knöpfe (arbeit 8181 gegen vorher 8182).
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const ZIEL = '/tmp/qa15d/bilder';
+fs.mkdirSync(ZIEL, { recursive: true });
+const hash = (b) => crypto.createHash('sha256').update(b).digest('hex').slice(0, 16);
+
+(async () => {
+    const browser = await chromium.launch({ executablePath: CHROME });
+    const ausgabe = [];
+    async function seite(port, w) {
+        const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2 });
+        await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: `http://127.0.0.1:${port}` }]);
+        return [ctx, await ctx.newPage()];
+    }
+    // 1 · mehrzeilige Knöpfe, arbeit und vorher
+    for (const [sp, slug, w] of [['fr', 'grund', 320], ['de', 'wwww', 320], ['de', 'wkurz', 320], ['pt', 'asso', 320], ['en', 'w80', 640]]) {
+        for (const [port, v] of [[8181, 'arbeit'], [8182, 'vorher']]) {
+            const [ctx, p] = await seite(port, w);
+            await p.goto(`http://127.0.0.1:${port}/${sp}/sponsoren/${slug}`);
+            const ul = p.locator('main ul.flex-wrap');
+            const datei = `${ZIEL}/QA6-linkzeile-${slug}-${sp}-${w}px-${v}.png`;
+            await ul.screenshot({ path: datei });
+            ausgabe.push(`${path.basename(datei)} ${hash(fs.readFileSync(datei))}`);
+            await ctx.close();
+        }
+    }
+    // 2 · Fokus und Hover am mehrzeiligen Knopf (arbeit)
+    {
+        const [ctx, p] = await seite(8181, 320);
+        await p.goto('http://127.0.0.1:8181/fr/sponsoren/grund');
+        const a = p.locator('main ul.flex-wrap a').first();
+        await a.focus();
+        await p.keyboard.press('Shift+Tab');
+        await p.keyboard.press('Tab');
+        const fokus = await p.evaluate(() => { const e = document.activeElement; const cs = getComputedStyle(e); return { text: e.textContent.trim().slice(0, 40), outline: cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor + ' offset ' + cs.outlineOffset, radius: cs.borderTopLeftRadius }; });
+        await p.locator('main ul.flex-wrap').screenshot({ path: `${ZIEL}/QA6-linkzeile-grund-fr-320px-fokus.png` });
+        ausgabe.push('Fokus: ' + JSON.stringify(fokus));
+        await p.mouse.move(0, 0);
+        await a.hover();
+        await p.waitForTimeout(400);
+        const hover = await a.evaluate((e) => { const cs = getComputedStyle(e); return { bg: cs.backgroundColor, color: cs.color, radius: cs.borderTopLeftRadius }; });
+        await p.locator('main ul.flex-wrap').screenshot({ path: `${ZIEL}/QA6-linkzeile-grund-fr-320px-hover.png` });
+        ausgabe.push('Hover: ' + JSON.stringify(hover));
+        await ctx.close();
+    }
+    // 3 · einzeilige Knöpfe: Bildvergleich arbeit gegen vorher (Linkzeile Acme, fünf Sprachen, 320 und 1280)
+    let gleich = 0, ungleich = 0;
+    for (const sp of ['lb', 'de', 'fr', 'en', 'pt']) {
+        for (const w of [320, 1280]) {
+            const h = {};
+            for (const [port, v] of [[8181, 'arbeit'], [8182, 'vorher']]) {
+                const [ctx, p] = await seite(port, w);
+                await p.goto(`http://127.0.0.1:${port}/${sp}/sponsoren/acme`);
+                const buf = await p.locator('main ul.flex-wrap').screenshot();
+                h[v] = hash(buf);
+                if (sp === 'de') fs.writeFileSync(`${ZIEL}/QA6-linkzeile-acme-de-${w}px-${v}.png`, buf);
+                await ctx.close();
+            }
+            const ok = h.arbeit === h.vorher;
+            ok ? gleich++ : ungleich++;
+            ausgabe.push(`acme ${sp} ${w}px: arbeit ${h.arbeit} · vorher ${h.vorher} · ${ok ? 'byte-gleich' : 'VERSCHIEDEN'}`);
+        }
+    }
+    ausgabe.push(`Einzeilig byte-gleich: ${gleich} von ${gleich + ungleich}`);
+    await browser.close();
+    fs.writeFileSync('/tmp/qa15d/bilder.ausgabe.txt', ausgabe.join('\n') + '\n');
+    console.log(ausgabe.join('\n'));
+})();
+
+// ---- bilder2.cjs (Fokus/Hover mit Rand, nach 400 ms) ----
+// QA 15, sechste Prüfung — Fokus- und Hover-Bild mit Rand (der Fokusrahmen liegt außerhalb der Liste).
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  for (const art of ['fokus', 'hover']) {
+    const ctx = await b.newContext({ viewport: { width: 320, height: 900 }, deviceScaleFactor: 2 });
+    await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: 'http://127.0.0.1:8181' }]);
+    const p = await ctx.newPage();
+    await p.goto('http://127.0.0.1:8181/fr/sponsoren/grund');
+    const a = p.locator('main ul.flex-wrap a').first();
+    await a.scrollIntoViewIfNeeded();
+    if (art === 'fokus') { await a.focus(); await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Tab'); await p.waitForTimeout(400); console.log(await a.evaluate((e) => { const cs = getComputedStyle(e); return document.activeElement === e ? cs.outlineStyle + ' ' + cs.outlineWidth + ' ' + cs.outlineColor + ' offset ' + cs.outlineOffset + ' radius ' + cs.borderTopLeftRadius : 'kein Fokus'; })); }
+    else { await a.hover(); await p.waitForTimeout(400); }
+    const r = await p.locator('main ul.flex-wrap').boundingBox();
+    await p.screenshot({ path: `/tmp/qa15d/bilder/QA6-linkzeile-grund-fr-320px-${art}.png`, clip: { x: 0, y: r.y - 10, width: 320, height: r.height + 20 } });
+    await ctx.close();
+  }
+  await b.close();
+})();

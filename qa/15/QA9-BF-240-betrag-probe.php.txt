@@ -1,0 +1,39 @@
+<?php
+// QA 15, neunte Prüfung — Betragsregel (AK-51) vor und nach dem siebten Bau. Aufruf: php betrag-probe.php <verzeichnis mit App/Sponsor-Klassen> <etikett>
+// stand6 = Stand der sechsten Nachprüfung (Kopie /tmp/qa15f/*.orig aus QA8), stand7 = Arbeitsstand jetzt.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA9-betrag-probe.php.txt.
+declare(strict_types=1);
+$dir = $argv[1];
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+// nach Composer registriert und vorangestellt, damit die Sponsor-Klassen aus dem übergebenen Verzeichnis kommen
+spl_autoload_register(static function (string $k) use ($dir): void {
+    if (str_starts_with($k, 'App\\Sponsor\\')) { require $dir.'/Sponsor/'.substr($k, 12).'.php'; }
+}, true, true);
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Sponsor\SponsorRules;
+$geladen = (new ReflectionClass(SponsorRules::class))->getFileName();
+echo "{$argv[2]}: SponsorRules aus {$geladen}\n";
+$logos = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+$sprachen = ['lb', 'de', 'fr', 'en', 'pt'];
+$faelle = [
+    'U+2800 statt Leerzeichen vor „Euro“' => "Mitgliedschaft ab fünfzig\u{2800}Euro im Monat.",
+    'U+2800 vor und nach „EUR“'          => "Unser Beitrag\u{2800}EUR\u{2800}fünfhundert.",
+    'U+17B4 vor „Euro“'                   => "Ab fünfzig\u{17B4}Euro.",
+    'U+180B vor „Euro“'                   => "Ab fünfzig\u{180B}Euro.",
+    'U+E0100 vor „Euro“'                  => "Ab fünfzig\u{E0100}Euro.",
+    'NUL vor „Euro“'                      => "Ab fünfzig\x00Euro.",
+    'U+180E in „EUR“'                     => "Unser Paket kostet 500 E\u{180E}UR im Jahr.",
+    'U+180E in „Euro“'                    => "Ab fünfzig Eu\u{180E}ro.",
+    'U+3164 vor „Euro“ (Lo, schon vorher)' => "Ab fünfzig\u{3164}Euro.",
+    'Kontrolle „fünfzig Euro“'            => 'Mitgliedschaft ab fünfzig Euro im Monat.',
+    'Kontrolle „500 EUR“'                 => 'Unser Paket kostet 500 EUR im Jahr.',
+    'Kontrolle „Europa“ (erlaubt)'        => 'Barrierefrei durch Europa.',
+];
+foreach ($faelle as $was => $text) {
+    $s = new Sponsor('probe', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2027-01-01')], description: array_fill_keys($sprachen, $text));
+    $v = SponsorRules::violations([$s], [], $logos, $sprachen);
+    $n = count(array_filter($v, static fn (string $m): bool => str_contains($m, 'Eurobetrag')));
+    printf("  %-40s %-52s gemeldet in %d von 5 Sprachen%s\n", $was, json_encode($text, JSON_UNESCAPED_UNICODE), $n,
+        count($v) !== $n ? ' + '.implode(' | ', array_diff($v, array_filter($v, static fn ($m) => str_contains($m, 'Eurobetrag')))) : '');
+}

@@ -1,0 +1,2 @@
+de: HTTP 200 | Überschriften im Hauptbereich: In eigenen Worten / Wofür das Geld verwendet wird / Was Unsichtbar S.A. dafür nicht bekommt | Zitat-Absatz: "„ “" (Länge ohne Anführungszeichen und Leerraum: 0)
+fr: HTTP 200 | Überschriften im Hauptbereich: À propos de Unsichtbar S.A. / Dans ses propres mots / À quoi sert l'argent / Ce que Unsichtbar S.A. ne reçoit pas en échange | Zitat-Absatz: "«   »" (Länge ohne Anführungszeichen und Leerraum: 0)

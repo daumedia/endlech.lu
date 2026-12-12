@@ -1,0 +1,34 @@
+<?php
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod as P;
+$d = static fn (string $de) => [
+    'lb' => "Mir sinn $de an ënnerstëtzen Endlech.lu.\nZweeten Ofsaz.",
+    'de' => "Wir sind $de und unterstützen Endlech.lu.\nZweiter Absatz.",
+    'fr' => "Nous sommes $de et soutenons Endlech.lu.\nDeuxième paragraphe.",
+    'en' => "We are $de and support Endlech.lu.\nSecond paragraph.",
+    'pt' => "Somos $de e apoiamos o Endlech.lu.\nSegundo parágrafo.",
+];
+$full = static fn (string $slug, string $name, string $logo, string $start) => new Sponsor(
+    slug: $slug, name: $name, logo: $logo, periods: [new P($start)],
+    website: "https://$slug.example", quote: 'Parce que l’accessibilité nous concerne tous.', quoteLocale: 'fr',
+    description: $d($name),
+    profiles: ['instagram' => "https://www.instagram.com/$slug/", 'facebook' => "https://www.facebook.com/$slug", 'linkedin' => "https://lu.linkedin.com/company/$slug"],
+);
+return ['entries' => [
+    $full('acme', 'Acme', 'q01.png', '2025-01-01'),
+    $full('baeckerei-hoffmann', 'Bäckerei Hoffmann S.à r.l.', 'q02.png', '2025-02-01'),
+    $full('emil-fils', 'Ëmil & Fils S.à r.l.', 'q03.webp', '2025-03-01'),
+    $full('steuerberatung-muller', 'Steuerberatungsgesellschaft Muller', 'q04.png', '2025-04-01'),
+    $full('wpg-hoffmann', 'Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.', 'q05.png', '2025-05-01'),
+    $full('versicherung-letzebuerg', 'Versicherungsgesellschaft Lëtzebuerg', 'q06.png', '2025-06-01'),
+    $full('kommunikation-weber', 'Kommunikationsberatung Weber', 'q07.webp', '2025-07-01'),
+    $full('rindfleisch', 'Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesellschaft mbH', 'q08.png', '2025-08-01'),
+    $full('kfz', 'Kraftfahrzeughaftpflichtversicherungsgesellschaftsvertragsabschlussbevollmächtig', 'q09.png', '2025-09-01'),
+    $full('assurances', 'Assurances Luxembourgeoises S.A.', 'q10.png', '2025-10-01'),
+    $full('grundstueck', 'Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Hoffmann S.à r.l.', 'q11.webp', '2025-11-01'),
+    $full('zahnarzt', 'Zahnarztpraxis', 'q12.png', '2025-12-01'),
+    $full('kooperativ', 'Lëtzebuerger Bäckereien a Konditoreien Kooperativ', 'q13.png', '2026-01-01'),
+    new Sponsor('ehemalige-beratung', 'Ehemalige Unternehmensberatungsgesellschaft Schmitt', 'q14.png', [new P('2024-01-01', '2026-12-31')], website: 'https://ehem.example', quote: 'Wir waren gern dabei.', quoteLocale: 'de', description: $d('Ehemalige Unternehmensberatungsgesellschaft Schmitt')),
+    new Sponsor('frueh', 'Früh SA', 'q15.webp', [new P('2023-01-01', '2023-12-31')]),
+    new Sponsor('morgen', 'Morgen GmbH', 'q16.png', [new P('2027-06-16')]),
+], 'removed' => []];

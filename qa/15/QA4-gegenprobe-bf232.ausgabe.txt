@@ -1,0 +1,13 @@
+Überstand des Kopfbands über den rechten Rand in px, (K…) = Kachelbreite
+steuerberatung-muller    arbeitsstand  640:0(K240) 660:0(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+steuerberatung-muller    vor-bau-2     640:+68(K240) 660:+48(K240) 700:+8(K240) 768:+25(K240) 800:+9(K240) 900:0(K240) 1024:0(K240)
+steuerberatung-muller    main          640:0(K156) 660:0(K176) 700:0(K204) 768:0(K199) 800:0(K199) 900:0(K199) 1024:0(K199)
+wpg-hoffmann             arbeitsstand  640:0(K240) 660:0(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+wpg-hoffmann             vor-bau-2     640:+127(K240) 660:+107(K240) 700:+67(K240) 768:+96(K240) 800:+80(K240) 900:+30(K240) 1024:0(K240)
+wpg-hoffmann             main          640:0(K97) 660:0(K117) 700:0(K146) 768:0(K128) 800:0(K128) 900:0(K128) 1024:0(K128)
+versicherung-letzebuerg  arbeitsstand  640:0(K240) 660:0(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+versicherung-letzebuerg  vor-bau-2     640:+35(K240) 660:+15(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+versicherung-letzebuerg  main          640:0(K178) 660:0(K184) 700:0(K195) 768:0(K189) 800:0(K189) 900:0(K189) 1024:0(K189)
+kommunikation-weber      arbeitsstand  640:0(K240) 660:0(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+kommunikation-weber      vor-bau-2     640:+20(K240) 660:0(K240) 700:0(K240) 768:0(K240) 800:0(K240) 900:0(K240) 1024:0(K240)
+kommunikation-weber      main          640:0(K197) 660:0(K203) 700:0(K215) 768:0(K211) 800:0(K211) 900:0(K211) 1024:0(K211)

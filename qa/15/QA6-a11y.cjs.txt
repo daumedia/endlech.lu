@@ -1,0 +1,40 @@
+// QA 15, sechste Prüfung — axe-core (WCAG 2.x A/AA) auf dem Hauptbereich und Tab-Reihenfolge der Linkzeile.
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const AXE = fs.readFileSync(path.join(process.env.NODE_GLOBAL, 'axe-core/axe.min.js'), 'utf8');
+const CHROME = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const port = process.argv[2] || 8181;
+(async () => {
+  const b = await chromium.launch({ executablePath: CHROME });
+  const out = []; let verstoesse = 0, laeufe = 0;
+  for (const w of [320, 1280]) {
+    const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+    await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: `http://127.0.0.1:${port}` }]);
+    const p = await ctx.newPage();
+    for (const sp of ['lb', 'de', 'fr', 'en', 'pt']) {
+      for (const slug of ['acme', 'grund', 'wwww', 'nur-profil', 'ehem-lang']) {
+        await p.goto(`http://127.0.0.1:${port}/${sp}/sponsoren/${slug}`);
+        await p.addScriptTag({ content: AXE });
+        const r = await p.evaluate(async () => {
+          const e = await axe.run({ include: ['main'] }, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } });
+          return e.violations.map((v) => v.id + ' (' + v.nodes.length + ')');
+        });
+        laeufe++; verstoesse += r.length;
+        if (r.length) out.push(`${sp}/${slug}@${w}: ${r.join(', ')}`);
+        if (slug === 'grund' && w === 320) {
+          // Tab-Reihenfolge in der Linkzeile
+          await p.locator('main a[href$="/open#finance-heading"]').focus();
+          const folge = [];
+          for (let i = 0; i < 6; i++) { await p.keyboard.press('Tab'); folge.push(await p.evaluate(() => (document.activeElement.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 24))); }
+          out.push(`Tab-Folge ${sp}/grund@320 ab „Wofür das Geld“-Link: ${folge.join(' → ')}`);
+        }
+      }
+    }
+    await ctx.close();
+  }
+  await b.close();
+  out.unshift(`axe-Läufe: ${laeufe}, Verstöße gesamt: ${verstoesse}`);
+  fs.writeFileSync('/tmp/qa15d/a11y.ausgabe.txt', out.join('\n') + '\n');
+  console.log(out.join('\n'));
+})();

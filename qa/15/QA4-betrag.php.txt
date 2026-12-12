@@ -1,0 +1,16 @@
+<?php
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\{Sponsor, SponsorPeriod, SponsorRules};
+$alt = '/€|(?<!\p{L})eur(?:os?)?(?!\p{L})/iu';
+$neu = (new ReflectionClassConstant(SponsorRules::class, 'AMOUNT_PATTERN'))->getValue();
+$melde = function (string $t): bool {
+    $d = ['lb' => 'ok', 'de' => $t, 'fr' => 'ok', 'en' => 'ok', 'pt' => 'ok'];
+    $s = new Sponsor('x', 'X', 'q01.png', [new SponsorPeriod('2026-01-01')], description: $d);
+    return [] !== array_filter(SponsorRules::violations([$s], [], '/tmp/qa15b/logos', ['lb','de','fr','en','pt']), fn ($v) => str_contains($v, 'Eurobetrag'));
+};
+echo "Muster neu: $neu\n\nFall | altes Muster | Prüflauf jetzt\n";
+$faelle = ['Wir haben 50 TEUR in Rampen investiert.','Ein Beitrag von 20 kEUR.','Umsatz 2 MEUR.','Je Gast 99 Eurocent.',
+ '50 TEuro','20 kEuro','50TEUR','(5 TEUR)','5 T-EUR','Euro-Cent','Eurocents','99 Euro'."\u{00AD}".'cent','ＴＥＵＲ 5','5 Mio. EUR','5 Tsd. €','EUR50',
+ '5 MioEUR','5 TsdEUR','99 cêntimos','99 centimes','99 Cent','Eurobeitrag von 500','Teuro',
+ 'auteur','secteur','moteur','lecteur','meurtre','Keurig','Steuer','teuer','Meurer','Europa','heure','leur','Eure','Euroschlüssel','Neuer Kurs'];
+foreach ($faelle as $f) printf("%-40s | %-5s | %s\n", json_encode($f, JSON_UNESCAPED_UNICODE), preg_match($alt, $f) ? 'ja' : 'nein', $melde($f) ? 'gemeldet' : 'erlaubt');

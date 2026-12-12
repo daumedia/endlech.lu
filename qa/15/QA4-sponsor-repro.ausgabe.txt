@@ -1,0 +1,6 @@
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+Time: 00:06.278, Memory: 92.50 MB
+
+OK (298 tests, 1474 assertions)

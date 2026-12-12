@@ -1,0 +1,21 @@
+# QA10 · Gegenprobe S erneut, jetzt mit der neuen Datei Qa15Nachpruefung10Test (nur im Worktree /tmp/qa15h/wt).
+import subprocess, re
+WT = '/tmp/qa15h/wt'
+P = WT + '/src/Sponsor/SponsorRules.php'
+orig = open(P, encoding='utf-8').read()
+def lauf(pfad):
+    r = subprocess.run(['php', '-d', 'memory_limit=-1', 'vendor/bin/phpunit', pfad], cwd=WT, capture_output=True, text=True)
+    out = re.sub(r'\x1b\[[0-9;]*m', '', r.stdout)
+    zeile = [z for z in out.splitlines() if z.startswith('Tests:') or z.startswith('OK')]
+    namen = sorted(set(re.findall(r'^\d+\) ([^\n]+)$', out, re.M)))
+    return (zeile[-1] if zeile else out[-300:]), namen
+print('Ausgangslage, tests/Unit/Sponsor:', lauf('tests/Unit/Sponsor')[0])
+alt, neu = "'/(?![\\t\\n\\x{0B}\\f\\r\\x{85}])['.Sponsor::GLYPHLESS.']/u'", "'/['.Sponsor::GLYPHLESS.']/u'"
+assert alt in orig
+open(P, 'w', encoding='utf-8').write(orig.replace(alt, neu, 1))
+zeile, namen = lauf('tests/Unit/Sponsor')
+print('S · Leerraum-Ausnahme gestrichen, tests/Unit/Sponsor:', zeile)
+for n in namen: print('    rot:', n)
+open(P, 'w', encoding='utf-8').write(orig)
+print('Rückbau:', lauf('tests/Unit/Sponsor')[0])
+print('Worktree-Datei = Arbeitsstand:', open(P, encoding='utf-8').read() == open('/Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRules.php', encoding='utf-8').read())

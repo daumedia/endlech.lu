@@ -1,0 +1,14 @@
+<?php
+// Gegenprobe zu Qa15Nachpruefung4Test: Wären die sechs Fälle mit dem Muster VOR dem zweiten Bau gemeldet worden?
+// Normalisierung wie in SponsorRules (unsichtbare Zeichen entfernen, NFKC), dann altes gegen neues Muster.
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+use App\Sponsor\SponsorRules;
+$alt = '/€|(?<!\p{L})eur(?:os?)?(?!\p{L})/iu';
+$neu = (new ReflectionClassConstant(SponsorRules::class, 'AMOUNT_PATTERN'))->getValue();
+$unsichtbar = (new ReflectionClassConstant(SponsorRules::class, 'INVISIBLE_PATTERN'))->getValue();
+$norm = fn (string $t): string => Normalizer::normalize(preg_replace($unsichtbar, '', $t), Normalizer::FORM_KC);
+foreach (['Wir geben 50 TEuro für Rampen.', 'Mir ginn 20 kEuro all Joer.', 'Un soutien annuel (5 TEUR) pour les rampes.',
+    'Only 99 Eurocents per guest.', "Apenas 99 Euro\u{00AD}cent por visita.", 'Ein Beitrag von 5 ＴＥＵＲ.'] as $t) {
+    $n = $norm($t);
+    printf("%-46s alt:%-5s neu:%s\n", json_encode($t, JSON_UNESCAPED_UNICODE), preg_match($alt, $n) ? 'ja' : 'nein', preg_match($neu, $n) ? 'ja' : 'nein');
+}

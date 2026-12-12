@@ -1,0 +1,160 @@
+QA Feature 15 · 2026-12-11 · BF-232: Sponsorenseite läuft seitlich über, wenn der Name ein langes Wort trägt
+Gemessen: document.documentElement.scrollWidth gegen clientWidth auf /de/sponsoren/<slug>; „wie main“ = dieselbe Seite mit entfernter Klasse shrink-0 an der großen Kachel (der einzige Unterschied von _logo.html.twig zu main).
+Spalten: Breite | jetzt: scrollWidth, Kachel | wie main: scrollWidth, Kachel, Bild
+
+w15 · „Bauunternehmung Schmit“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 640, Kachel 240 | wie main 640, Kachel 226, Bild 202
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 233, Bild 209
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 240, Bild 216
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 240, Bild 216
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 240, Bild 216
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 240, Bild 216
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 240, Bild 216
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 240, Bild 216
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 240, Bild 216
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 240, Bild 216
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 240, Bild 216
+
+w20 · „Immobilienverwaltung Weber“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 640, Kachel 240 | wie main 640, Kachel 211, Bild 187
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 218, Bild 194
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 224, Bild 200
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 231, Bild 207
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 238, Bild 214
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 240, Bild 216
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 227, Bild 203
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 227, Bild 203
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 227, Bild 203
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 227, Bild 203
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 227, Bild 203
+
+w22 · „Kommunikationsberatung Weber“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 660 ÜBERLAUF +20, Kachel 240 | wie main 640, Kachel 197, Bild 173
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 203, Bild 179
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 209, Bild 185
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 215, Bild 191
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 222, Bild 198
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 236, Bild 212
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 211, Bild 187
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 211, Bild 187
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 211, Bild 187
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 211, Bild 187
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 211, Bild 187
+
+w25 · „Versicherungsgesellschaft Lëtzebuerg“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 675 ÜBERLAUF +35, Kachel 240 | wie main 640, Kachel 178, Bild 154
+   660 px | jetzt 675 ÜBERLAUF +15, Kachel 240 | wie main 660, Kachel 184, Bild 160
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 189, Bild 165
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 195, Bild 171
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 200, Bild 176
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 213, Bild 189
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 189, Bild 165
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 189, Bild 165
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 189, Bild 165
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 189, Bild 165
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 189, Bild 165
+
+w27 · „Steuerberatungsgesellschaft Muller“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 708 ÜBERLAUF +68, Kachel 240 | wie main 640, Kachel 156, Bild 132
+   660 px | jetzt 708 ÜBERLAUF +48, Kachel 240 | wie main 660, Kachel 176, Bild 152
+   680 px | jetzt 708 ÜBERLAUF +28, Kachel 240 | wie main 680, Kachel 196, Bild 172
+   700 px | jetzt 708 ÜBERLAUF +8, Kachel 240 | wie main 700, Kachel 204, Bild 180
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 210, Bild 186
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 224, Bild 200
+   768 px | jetzt 793 ÜBERLAUF +25, Kachel 240 | wie main 768, Kachel 199, Bild 175
+   800 px | jetzt 809 ÜBERLAUF +9, Kachel 240 | wie main 800, Kachel 199, Bild 175
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 199, Bild 175
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 199, Bild 175
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 199, Bild 175
+
+w31 · „Wirtschaftsprüfungsgesellschaft Hoffmann“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 767 ÜBERLAUF +127, Kachel 240 | wie main 640, Kachel 97, Bild 73
+   660 px | jetzt 767 ÜBERLAUF +107, Kachel 240 | wie main 660, Kachel 117, Bild 93
+   680 px | jetzt 767 ÜBERLAUF +87, Kachel 240 | wie main 680, Kachel 137, Bild 113
+   700 px | jetzt 767 ÜBERLAUF +67, Kachel 240 | wie main 700, Kachel 157, Bild 133
+   720 px | jetzt 767 ÜBERLAUF +47, Kachel 240 | wie main 720, Kachel 177, Bild 153
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 198, Bild 174
+   768 px | jetzt 864 ÜBERLAUF +96, Kachel 240 | wie main 768, Kachel 128, Bild 104
+   800 px | jetzt 880 ÜBERLAUF +80, Kachel 240 | wie main 800, Kachel 128, Bild 104
+   900 px | jetzt 930 ÜBERLAUF +30, Kachel 240 | wie main 900, Kachel 128, Bild 104
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 128, Bild 104
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 128, Bild 104
+
+fr · „Établissements Hoffmann & Associés S.à r.l.“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 640, Kachel 240 | wie main 640, Kachel 164, Bild 140
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 169, Bild 145
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 174, Bild 150
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 179, Bild 155
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 184, Bild 160
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 196, Bild 172
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 174, Bild 150
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 174, Bild 150
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 174, Bild 150
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 174, Bild 150
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 174, Bild 150
+
+assurances · „Assurances Luxembourgeoises S.A.“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 640, Kachel 240 | wie main 640, Kachel 186, Bild 162
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 192, Bild 168
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 198, Bild 174
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 203, Bild 179
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 209, Bild 185
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 223, Bild 199
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 198, Bild 174
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 198, Bild 174
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 198, Bild 174
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 198, Bild 174
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 198, Bild 174
+
+beispiel · „Beispielunternehmen Kommunikationsberatung Weber“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 660 ÜBERLAUF +20, Kachel 240 | wie main 640, Kachel 143, Bild 119
+   660 px | jetzt 660, Kachel 240 | wie main 660, Kachel 147, Bild 123
+   680 px | jetzt 680, Kachel 240 | wie main 680, Kachel 151, Bild 127
+   700 px | jetzt 700, Kachel 240 | wie main 700, Kachel 155, Bild 131
+   720 px | jetzt 720, Kachel 240 | wie main 720, Kachel 160, Bild 136
+   767 px | jetzt 767, Kachel 240 | wie main 767, Kachel 169, Bild 145
+   768 px | jetzt 768, Kachel 240 | wie main 768, Kachel 150, Bild 126
+   800 px | jetzt 800, Kachel 240 | wie main 800, Kachel 150, Bild 126
+   900 px | jetzt 900, Kachel 240 | wie main 900, Kachel 150, Bild 126
+  1024 px | jetzt 1024, Kachel 240 | wie main 1024, Kachel 150, Bild 126
+  1280 px | jetzt 1280, Kachel 240 | wie main 1280, Kachel 150, Bild 126
+
+kapitaen · „Donaudampfschifffahrtsgesellschaftskapitän AG“
+   320 px | jetzt 320, Kachel 240 | wie main 320, Kachel 240, Bild 216
+   375 px | jetzt 375, Kachel 240 | wie main 375, Kachel 240, Bild 216
+   640 px | jetzt 945 ÜBERLAUF +305, Kachel 240 | wie main 729 ÜBERLAUF +89, Kachel 24, Bild 0
+   660 px | jetzt 945 ÜBERLAUF +285, Kachel 240 | wie main 729 ÜBERLAUF +69, Kachel 24, Bild 0
+   680 px | jetzt 945 ÜBERLAUF +265, Kachel 240 | wie main 729 ÜBERLAUF +49, Kachel 24, Bild 0
+   700 px | jetzt 945 ÜBERLAUF +245, Kachel 240 | wie main 729 ÜBERLAUF +29, Kachel 24, Bild 0
+   720 px | jetzt 945 ÜBERLAUF +225, Kachel 240 | wie main 729 ÜBERLAUF +9, Kachel 24, Bild 0
+   767 px | jetzt 945 ÜBERLAUF +178, Kachel 240 | wie main 767, Kachel 46, Bild 22
+   768 px | jetzt 1078 ÜBERLAUF +310, Kachel 240 | wie main 862 ÜBERLAUF +94, Kachel 24, Bild 0
+   800 px | jetzt 1094 ÜBERLAUF +294, Kachel 240 | wie main 878 ÜBERLAUF +78, Kachel 24, Bild 0
+   900 px | jetzt 1144 ÜBERLAUF +244, Kachel 240 | wie main 928 ÜBERLAUF +28, Kachel 24, Bild 0
+  1024 px | jetzt 1206 ÜBERLAUF +182, Kachel 240 | wie main 1024, Kachel 24, Bild 0
+  1280 px | jetzt 1334 ÜBERLAUF +54, Kachel 240 | wie main 1280, Kachel 24, Bild 0
+
+== Vorschlag im DOM nachgestellt (keine Dateiänderung), alle Breiten 320–1280, neun Namen ==
+A = Textblock min-w-0 + wrap-break-word · B = zusätzlich flex-wrap/w-min grow wie BF-231 (überall) · C = B nur ab 640 px (sm), A immer
+Variante A: w22@320: bricht Kommunikationsberatung; w22@375: bricht Kommunikationsberatung; w22@640: bricht Kommunikationsberatung; w22@660: bricht Kommunikationsberatung; w25@320: bricht Versicherungsgesellschaft; w25@375: bricht Versicherungsgesellschaft; w25@640: bricht Versicherungsgesellschaft; w25@660: bricht Versicherungsgesellschaft; w25@768: bricht Versicherungsgesellschaft; w25@800: bricht Versicherungsgesellschaft; w25@900: bricht Versicherungsgesellschaft; w25@1024: bricht Versicherungsgesellschaft; w25@1280: bricht Versicherungsgesellschaft; w27@320: bricht Steuerberatungsgesellschaft; w27@375: bricht Steuerberatungsgesellschaft; w27@640: bricht Steuerberatungsgesellschaft; w27@660: bricht Steuerberatungsgesellschaft; w27@700: bricht Steuerberatungsgesellschaft; w27@768: bricht Steuerberatungsgesellschaft; w27@800: bricht Steuerberatungsgesellschaft; w27@900: bricht Steuerberatungsgesellschaft; w27@1024: bricht Steuerberatungsgesellschaft; w27@1280: bricht Steuerberatungsgesellschaft; w31@320: bricht Wirtschaftsprüfungsgesellschaft; w31@375: bricht Wirtschaftsprüfungsgesellschaft; w31@640: bricht Wirtschaftsprüfungsgesellschaft; w31@660: bricht Wirtschaftsprüfungsgesellschaft; w31@700: bricht Wirtschaftsprüfungsgesellschaft; w31@767: bricht Wirtschaftsprüfungsgesellschaft; w31@768: bricht Wirtschaftsprüfungsgesellschaft; w31@800: bricht Wirtschaftsprüfungsgesellschaft; w31@900: bricht Wirtschaftsprüfungsgesellschaft; w31@1024: bricht Wirtschaftsprüfungsgesellschaft; w31@1280: bricht Wirtschaftsprüfungsgesellschaft; beispiel@320: bricht Beispielunternehmen/Kommunikationsberatung; beispiel@375: bricht Kommunikationsberatung; beispiel@640: bricht Kommunikationsberatung; beispiel@660: bricht Kommunikationsberatung; kapitaen@320: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@375: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@640: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@660: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@700: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@767: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@768: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@800: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@900: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1024: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1280: bricht Donaudampfschifffahrtsgesellschaftskapitän
+Variante B: w22@320: Überlauf ; w22@375: Überlauf ; w25@320: Überlauf ; w25@375: Überlauf ; w27@320: Überlauf ; w27@375: Überlauf ; w31@320: Überlauf ; w31@375: Überlauf ; beispiel@320: Überlauf ; beispiel@375: Überlauf ; kapitaen@320: Überlauf ; kapitaen@375: Überlauf ; kapitaen@640: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@660: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@768: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@800: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@900: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1024: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1280: bricht Donaudampfschifffahrtsgesellschaftskapitän
+Variante C: w22@320: bricht Kommunikationsberatung; w22@375: bricht Kommunikationsberatung; w25@320: bricht Versicherungsgesellschaft; w25@375: bricht Versicherungsgesellschaft; w27@320: bricht Steuerberatungsgesellschaft; w27@375: bricht Steuerberatungsgesellschaft; w31@320: bricht Wirtschaftsprüfungsgesellschaft; w31@375: bricht Wirtschaftsprüfungsgesellschaft; beispiel@320: bricht Beispielunternehmen/Kommunikationsberatung; beispiel@375: bricht Kommunikationsberatung; kapitaen@320: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@375: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@640: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@660: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@768: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@800: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@900: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1024: bricht Donaudampfschifffahrtsgesellschaftskapitän; kapitaen@1280: bricht Donaudampfschifffahrtsgesellschaftskapitän
+Lesart: „bricht“ bei 320/375 px ist nötig (Wort breiter als die Spalte: Kommunikationsberatung 380 px, Spalte 288/343 px); bei C bricht ab 640 px nur das 43-Zeichen-Wort.

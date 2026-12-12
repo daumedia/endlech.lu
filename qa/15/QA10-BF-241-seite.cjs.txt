@@ -1,0 +1,51 @@
+// QA 15, zehnte Prüfung — Darstellung der Proben aus dem Satz „qa10“ im Browser (Chromium 1255, 375 px, /de/).
+// Je Probe: Vorschub jedes unsichtbaren Zeichens (Range-Breite), Abstand zwischen dem Wort davor und „E“, Bild des Absatzes.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA10-BF-241-darstellung.cjs.txt.
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8221';
+const SLUGS = ['kontrolle', 'braillepur', 'braillevs', 'braillefvs', 'braillekhmer', 'braille115f', 'braillebs', 'hangulvs', 'belvs',
+  'braillebraille', 'vsallein', 'cffff9', 'cf13430', 'cf0890', 'cf1bca0', 'vt', 'nel', 'ff', 'mvs', 'lm02bc', 'akteurvs'];
+(async () => {
+  const browser = await chromium.launch({ executablePath: CHROME });
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'qa10', url: BASIS }]);
+  const page = await ctx.newPage();
+  const zeilen = ['Probe            sichtbarer Text (innerText)              unsichtbare Zeichen: Vorschub      Abstand Wort→„E“'];
+  for (const slug of SLUGS) {
+    const r = await page.goto(`${BASIS}/de/sponsoren/${slug}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    const p = page.locator('main p', { hasText: /Monat|Jahr|zählt/ }).first();
+    const m = await p.evaluate((el) => {
+      const tn = el.firstChild;
+      const text = tn.textContent;
+      const breite = (a, b) => { const rg = document.createRange(); rg.setStart(tn, a); rg.setEnd(tn, b); const rs = [...rg.getClientRects()]; return rs.reduce((s, x) => s + x.width, 0); };
+      const zeichen = [];
+      for (let i = 0; i < text.length; i++) {
+        const cp = text.codePointAt(i);
+        const len = cp > 0xFFFF ? 2 : 1;
+        if (!(cp >= 0x20 && cp <= 0x7E) && ![0xE4, 0xF6, 0xFC, 0xC4, 0xD6, 0xDC, 0xDF].includes(cp)) {
+          zeichen.push(`U+${cp.toString(16).toUpperCase().padStart(4, '0')} ${breite(i, i + len).toFixed(2)} px`);
+        }
+        if (len === 2) i++;
+      }
+      // Abstand: Ende des Worts vor dem Betrag bis Beginn des „E“ von Euro/EUR
+      let e = text.search(/E(u|U|\u{180E}|[\s\S]?u|[\s\S]?U)/u);
+      if (e < 0) return { text: el.innerText, zeichen, abstand: 'n/a' };
+      let vor = e - 1;
+      while (vor > 0 && !/[\p{L}\p{N}]/u.test(text[vor])) vor--;
+      const rg1 = document.createRange(); rg1.setStart(tn, vor); rg1.setEnd(tn, vor + 1);
+      const rg2 = document.createRange(); rg2.setStart(tn, e); rg2.setEnd(tn, e + 1);
+      const abstand = rg2.getBoundingClientRect().left - rg1.getBoundingClientRect().right;
+      return { text: el.innerText, zeichen, abstand: abstand.toFixed(2) };
+    });
+    zeilen.push(`${slug.padEnd(16)} ${r.status()} ${JSON.stringify(m.text).padEnd(42)} ${m.zeichen.join(', ') || '—'}   ${m.abstand} px`);
+    await p.screenshot({ path: `/tmp/qa15h/bilder/QA10-BF-241-${slug}-de-375px.png` });
+  }
+  await browser.close();
+  fs.writeFileSync('/tmp/qa15h/render.ausgabe.txt', zeilen.join('\n') + '\n');
+  console.log(zeilen.join('\n'));
+})();

@@ -1,0 +1,22 @@
+// Kopfzeile auf der Produktion bei 320–414 px (nur lesen; Zählskript und Zählweg blockiert, damit kein Aufruf gezählt wird).
+import { createRequire } from 'module'; import path from 'path';
+const require = createRequire(import.meta.url);
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = `${process.env.HOME}/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing`;
+const b = await chromium.launch({ executablePath: EXE });
+const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+await ctx.route(/zaehler\.js|\/api\/send/, r => r.abort());
+const p = await ctx.newPage();
+for (const l of ['lb', 'de', 'en']) {
+  await p.setViewportSize({ width: 1280, height: 800 });
+  await p.goto(`https://endlech.lu/${l}/legal`, { waitUntil: 'load' });
+  const ver = await p.evaluate(() => (document.querySelector('footer')?.textContent.match(/v?20\d\d\.\d\d\.\d\d(\.\d+)?/) || [''])[0]);
+  const row = [];
+  for (const w of [320, 360, 375, 414]) {
+    await p.setViewportSize({ width: w, height: 800 });
+    await p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+    row.push(await p.evaluate((w) => { const h = document.querySelector('header'); let mx = 0; h.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > 1 && r.right > mx) mx = r.right; }); return `${w}:sw${document.documentElement.scrollWidth}/hdr+${Math.max(0, Math.round(mx - document.documentElement.clientWidth))}`; }, w));
+  }
+  console.log(l, ver, row.join(' '));
+}
+await b.close();

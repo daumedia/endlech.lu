@@ -14,6 +14,11 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * Faktenblatt, Unternehmensseite und Sitemap fragen alle hier. Gerechnet wird
  * bei jeder Anfrage aus den Zeiträumen und dem heutigen Tag; deshalb greifen
  * Beginn und Ende ohne Ausrollen (AK-23, AK-24).
+ *
+ * ⚠ **Die Entfernung gewinnt** (EC-08, BF-188). Jede Abfrage liest `listed()`, nie
+ * `entries()` der Quelle direkt: Ein Slug unter `removedSlugs()` ist weder aktiv noch
+ * ehemalig, auch wenn sein Eintrag noch nicht gelöscht ist. Vorher galt das nur für die
+ * eigene Seite — Footer, Übersicht, Sitemap und Faktenblatt nannten ihn weiter.
  */
 final readonly class SponsorDirectory
 {
@@ -45,7 +50,7 @@ final readonly class SponsorDirectory
     {
         $today = $this->today();
         $active = array_values(array_filter(
-            $this->source->entries(),
+            $this->listed(),
             static fn (Sponsor $s): bool => null !== self::periodCovering($s, $today),
         ));
 
@@ -71,7 +76,7 @@ final readonly class SponsorDirectory
     {
         $today = $this->today();
         $former = array_values(array_filter(
-            $this->source->entries(),
+            $this->listed(),
             static fn (Sponsor $s): bool => null === self::periodCovering($s, $today) && null !== self::lastEnd($s, $today),
         ));
 
@@ -153,6 +158,21 @@ final readonly class SponsorDirectory
         return array_values(array_filter(
             $sponsor->periods,
             static fn (SponsorPeriod $p): bool => $p->start <= $today,
+        ));
+    }
+
+    /**
+     * Alle Einträge ohne die entfernten (EC-08, BF-188).
+     *
+     * @return list<Sponsor>
+     */
+    private function listed(): array
+    {
+        $removed = $this->source->removedSlugs();
+
+        return array_values(array_filter(
+            $this->source->entries(),
+            static fn (Sponsor $s): bool => !\in_array($s->slug, $removed, true),
         ));
     }
 

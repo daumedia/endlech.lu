@@ -148,8 +148,13 @@ final class OrganisationControllerTest extends AbstractWebTestCase
      * BF-151 · Übersicht und beide Zielgruppenseiten schicken in jeder Sprache an die POST-Route.
      *
      * Geprüft wird das gerenderte `action`, nicht das Absenden: Der Absende-Weg von den Zielgruppenseiten steht in
-     * `Qa11ZielgruppenFormularTest`. Dieser Lauf deckt die übrigen Sprachen ab — ein Ziel ohne Sprachpräfix träfe
-     * `/organisationen` ohne `/{_locale}` und endete in einer Weiterleitung, die den POST verliert.
+     * `Qa11ZielgruppenFormularTest`. Dieser Lauf deckt die übrigen Sprachen ab — jede Sprachfassung muss an ihre
+     * eigene Sprachroute schicken. Eine sprachfreie Route gibt es nicht: `POST /organisationen` antwortet mit 404,
+     * ein Ziel auf die eigene Adresse der Zielgruppenseite mit 405 (BF-151; beides gemessen 2026-12-11). Das Präfix
+     * bestimmt außerdem die Sprache des Eintrags (`setLocale($request->getLocale())`), nach der sich die Mails richten.
+     *
+     * *Berichtigt 2026-12-11 (BF-153):* Hier stand, ein Ziel ohne Präfix ende „in einer Weiterleitung, die den POST
+     * verliert“ — eine solche Weiterleitung gibt es nicht.
      */
     public function testBf151JedeSeiteSchicktAnDieAbsenderoute(): void
     {

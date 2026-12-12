@@ -1,0 +1,370 @@
+<?php
+
+// QA 15, achte Prüfung (2026-12-11, Wiederholung der Batterie aus QA7) — Serverprüfungen ohne JavaScript gegen den eigenen Server 127.0.0.1:8201.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA7-server-pruefung.php.txt.
+// Liest die Übersetzungen aus den Katalogen des Projekts, damit die Prüfung je Sprache den Wortlaut kennt.
+
+declare(strict_types=1);
+
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+
+use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\Yaml\Yaml;
+
+const BASIS = 'http://127.0.0.1:8201';
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+
+$ok = 0;
+$fehler = 0;
+$zeilen = [];
+
+function pruefe(string $ak, bool $bedingung, string $was): void
+{
+    global $ok, $fehler, $zeilen;
+    $bedingung ? $ok++ : $fehler++;
+    $zeilen[] = sprintf('%s %-8s %s', $bedingung ? 'OK  ' : 'FEHL', $ak, $was);
+}
+
+/** @return array{0:int,1:array<string,string>,2:string} */
+function holen(string $pfad, string $satz = 'qa7', string $uhr = ''): array
+{
+    $kopf = "Cookie: qa_satz={$satz}; cookie_consent=declined".('' !== $uhr ? '; qa_uhr='.rawurlencode($uhr) : '')."\r\nAccept-Language: \r\n";
+    $ctx = stream_context_create(['http' => ['method' => 'GET', 'header' => $kopf, 'ignore_errors' => true, 'follow_location' => 0, 'timeout' => 30]]);
+    $rumpf = (string) @file_get_contents(BASIS.$pfad, false, $ctx);
+    $status = 0;
+    $kopfzeilen = [];
+    foreach ($http_response_header ?? [] as $z) {
+        if (preg_match('#^HTTP/\S+ (\d{3})#', $z, $m)) {
+            $status = (int) $m[1];
+            $kopfzeilen = [];
+        } elseif (str_contains($z, ':')) {
+            [$k, $v] = explode(':', $z, 2);
+            $kopfzeilen[strtolower(trim($k))] = trim($v);
+        }
+    }
+
+    return [$status, $kopfzeilen, $rumpf];
+}
+
+function seite(string $pfad, string $satz = 'qa7', string $uhr = ''): Crawler
+{
+    [, , $rumpf] = holen($pfad, $satz, $uhr);
+
+    return new Crawler($rumpf, BASIS.$pfad);
+}
+
+function flach(array $a, string $p = ''): array
+{
+    $o = [];
+    foreach ($a as $k => $v) {
+        $kk = '' === $p ? (string) $k : "$p.$k";
+        if (\is_array($v)) {
+            $o += flach($v, $kk);
+        } else {
+            $o[$kk] = (string) $v;
+        }
+    }
+
+    return $o;
+}
+
+$t = [];
+foreach (SPRACHEN as $s) {
+    $t[$s] = flach(Yaml::parseFile("/Users/michaelferreira/DEV/SaaS/endlech/translations/messages.$s.yaml"))
+        + array_combine(
+            array_map(static fn ($k) => 'press.'.$k, array_keys(flach(Yaml::parseFile("/Users/michaelferreira/DEV/SaaS/endlech/translations/press.$s.yaml")))),
+            array_values(flach(Yaml::parseFile("/Users/michaelferreira/DEV/SaaS/endlech/translations/press.$s.yaml"))),
+        );
+}
+$text = static fn (Crawler $c, string $sel = 'body'): string => preg_replace('/\s+/u', ' ', $c->filter($sel)->count() ? $c->filter($sel)->text('', true) : '');
+$footer = static fn (Crawler $c): Crawler => $c->filter('footer section[aria-labelledby="footer-sponsoren"]');
+$main = static fn (Crawler $c): Crawler => $c->filter('main');
+$aktivFooter = ['alpha', 'ecole', 'zeta', 'nurprofil', 'nackt', 's07', 's08', 's09', 's10', 'pause', 's11', 's12'];
+$aktivAlle = [...$aktivFooter, 'dreizehn'];
+
+foreach (SPRACHEN as $s) {
+    $L = $t[$s];
+    // ---------- AK-01, AK-03, AK-04, AK-05, AK-06, AK-02 (Reihenfolge) — Footer auf fünf Seiten ----------
+    foreach (['/' => 'Startseite', '/restaurants' => 'Liste', '/restaurants/21754' => 'Detail', '/open' => '/open', '/legal' => 'Impressum'] as $p => $name) {
+        [$st, , $html] = holen("/$s$p");
+        $c = new Crawler($html, BASIS."/$s$p");
+        $f = $footer($c);
+        pruefe('AK-01', 200 === $st && 1 === $f->count() && trim($f->filter('h2')->text()) === $L['sponsor.footer.title'], "$s $name: Status $st, Footerbereich mit Überschrift „{$L['sponsor.footer.title']}“");
+        $links = $f->filter('ul')->first()->filter('a');
+        $slugs = array_map(static fn ($h) => basename(parse_url($h, PHP_URL_PATH)), $links->each(static fn (Crawler $a) => $a->attr('href')));
+        pruefe('AK-06', $slugs === $aktivFooter, "$s $name: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (".implode(',', $slugs).')');
+        if ('/' === $p) {
+            $hrefOk = true;
+            $altOk = true;
+            $zielOk = true;
+            $lazyOk = true;
+            foreach ($links as $a) {
+                $a = new Crawler($a);
+                $hrefOk = $hrefOk && str_starts_with((string) $a->attr('href'), "/$s/sponsoren/");
+                $zielOk = $zielOk && null === $a->attr('target');
+                $img = $a->filter('img');
+                $altOk = $altOk && 1 === $img->count() && '' !== trim((string) $img->attr('alt')) && !preg_match('/logo|\.png|\.webp/i', (string) $img->attr('alt'));
+                $lazyOk = $lazyOk && 'lazy' === $img->attr('loading') && null !== $img->attr('width') && null !== $img->attr('height');
+            }
+            pruefe('AK-03', $hrefOk && $zielOk, "$s Startseite: jedes Logo verlinkt auf /$s/sponsoren/<slug>, kein target");
+            pruefe('AK-04', $altOk, "$s Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)");
+            pruefe('AK-10', $lazyOk, "$s Startseite: jedes Logo loading=lazy mit width/height");
+            $alt = $links->filter('img')->each(static fn (Crawler $i) => $i->attr('alt'));
+            pruefe('AK-02', $alt[1] === 'École Ëmil & Fils S.à r.l.' && $alt[2] === 'Ecole Zeta', "$s Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)");
+            pruefe('AK-25', array_search('pause', $slugs, true) === 9, "$s Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025");
+            $zweite = $f->filter('ul')->eq(1)->filter('a');
+            $txt = $zweite->each(static fn (Crawler $a) => trim($a->text()));
+            $hrefs = $zweite->each(static fn (Crawler $a) => $a->attr('href'));
+            pruefe('AK-05', $txt === [$L['sponsor.all'], $L['sponsor.become']] && $hrefs[0] === "/$s/sponsoren" && str_starts_with($hrefs[1], "/$s/organisationen/unternehmen"), "$s Startseite: „{$L['sponsor.all']}“ → /$s/sponsoren, „{$L['sponsor.become']}“ → Unternehmensseite");
+        }
+    }
+
+    // ---------- AK-07: nie ein Sponsor ----------
+    $c = seite("/$s/", 'leer');
+    $f = $footer($c);
+    pruefe('AK-07', 0 === $f->filter('img')->count() && $f->filter('a')->count() === 1 && trim($f->filter('a')->text()) === $L['sponsor.become'], "$s leer: Footer nur „{$L['sponsor.become']}“, kein Bild");
+    // ---------- AK-05: nur ehemalige ----------
+    $c = seite("/$s/", 'nurehemalig');
+    $f = $footer($c);
+    pruefe('AK-05', 0 === $f->filter('img')->count() && $f->filter('a')->each(static fn ($a) => trim($a->text())) === [$L['sponsor.all'], $L['sponsor.become']], "$s nur ehemalige: beide Links, keine Logos");
+
+    // ---------- AK-09: Detailseite ohne Sponsor im Inhalt ----------
+    $c = seite("/$s/restaurants/21754");
+    $inhalt = $text($c, 'main');
+    $treffer = array_filter(['Alpha Assurances', 'Ëmil', 'Ecole Zeta', 'Nur Profil', 'Nackt GmbH', 'Pause & Retour', 'Dreizehn', 'Ehemals'], static fn ($n) => str_contains($inhalt, $n));
+    pruefe('AK-09', [] === $treffer && 0 === $main($c)->filter('img[src*="sponsors"]')->count(), "$s Detailseite: kein Sponsorname und kein Sponsorlogo in <main>");
+
+    // ---------- AK-11, AK-12, AK-13, AK-15: Übersicht ----------
+    [$st, $kz, $html] = holen("/$s/sponsoren");
+    $c = new Crawler($html, BASIS."/$s/sponsoren");
+    $m = $text($c, 'main');
+    $braucht = ['sponsor.index.intro', 'sponsor.index.gets_1', 'sponsor.index.gets_2', 'sponsor.not_included.point_1', 'sponsor.not_included.point_2', 'sponsor.not_included.point_3', 'sponsor.not_included.point_4', 'organisation.company.exclusion_1', 'sponsor.usage.text', 'sponsor.become'];
+    $fehlt = array_filter($braucht, static fn ($k) => !str_contains($m, preg_replace('/\s+/u', ' ', $L[$k])));
+    pruefe('AK-11', 200 === $st && [] === $fehlt, "$s Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: ".implode(',', $fehlt).')');
+    $openLink = $c->filter('main a')->reduce(static fn (Crawler $a) => str_starts_with((string) $a->attr('href'), "/$s/open#"));
+    pruefe('AK-11', 1 === $openLink->count() && str_ends_with((string) $openLink->attr('href'), '#finance-heading'), "$s Übersicht: Link auf den Block Finanzen in /open (".$openLink->attr('href').')');
+    $karten = $c->filter('#aktive-sponsoren li a');
+    $kSlugs = $karten->each(static fn (Crawler $a) => basename((string) $a->attr('href')));
+    pruefe('AK-12', $kSlugs === $aktivAlle, "$s Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“");
+    $seit = $karten->eq(0)->filter('span span')->eq(1)->text();
+    pruefe('AK-12', str_contains($seit, '2026') && 0 === $karten->eq(0)->filter('img[alt]')->reduce(static fn ($i) => '' !== $i->attr('alt'))->count(), "$s Übersicht: „{$seit}“, Logo mit leerem alt (Schmuck)");
+    $eh = $c->filter('#ehemalige-sponsoren li a');
+    pruefe('AK-15', $eh->each(static fn (Crawler $a) => basename((string) $a->attr('href'))) === ['ehem-jung', 'ehem-alt'] && trim($c->filter('#ehemalige-titel')->text()) === $L['sponsor.index.former_title'], "$s Übersicht: „{$L['sponsor.index.former_title']}“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)");
+    pruefe('AK-15', [] === array_intersect($kSlugs, ['ehem-jung', 'ehem-alt', 'morgen', 'entfernt-sarl']), "$s Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter");
+    pruefe('EC-08', !str_contains($m, 'Entfernt S.à r.l.') && !str_contains($text($c), 'Entfernt S.à r.l.'), "$s Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“");
+    $c = seite("/$s/sponsoren", 'leer');
+    $m = $text($c, 'main');
+    pruefe('AK-13', str_contains($m, $L['sponsor.index.none']) && 0 === $c->filter('#aktive-sponsoren ul')->count() && str_contains($m, preg_replace('/\s+/u', ' ', $L['sponsor.not_included.point_1'])), "$s leer: „{$L['sponsor.index.none']}“, keine leere Liste, Inhalte aus AK-11 darunter");
+
+    // ---------- AK-40: canonical und Sprachverweise ----------
+    foreach (['/sponsoren', '/sponsoren/alpha', '/sponsoren/ehem-alt'] as $p) {
+        $c = seite("/$s$p");
+        $can = $c->filter('link[rel="canonical"]')->attr('href');
+        $alt = $c->filter('link[rel="alternate"][hreflang]')->each(static fn ($l) => $l->attr('hreflang'));
+        pruefe('AK-40', "https://endlech.lu/$s$p" === $can && [] === array_diff(SPRACHEN, $alt), "$s$p: canonical $can, hreflang ".implode(',', $alt));
+    }
+
+    // ---------- AK-16 bis AK-20, AK-49, AK-52: Seite eines aktiven Sponsors ----------
+    [$st, $kz, $html] = holen("/$s/sponsoren/alpha");
+    $c = new Crawler($html, BASIS."/$s/sponsoren/alpha");
+    $m = $text($c, 'main');
+    pruefe('AK-16', 200 === $st && 'Alpha Assurances S.A.' === trim($c->filter('main h1')->text()) && 1 === $c->filter('main img[src*="sponsors"]')->count(), "$s alpha: Status $st, Name als h1, Logo");
+    $label = str_replace('%periods%', str_replace('%start%', '', $L['sponsor.period.open']), $L['sponsor.show.label_active']);
+    pruefe('AK-16', str_contains($m, trim(explode('%', $L['sponsor.show.label_active'])[0])) && str_contains($m, '2026'), "$s alpha: Zeitraum „".trim($c->filter('main h1 + p')->text()).'“');
+    $named = str_replace('%name%', 'Alpha Assurances S.A.', $L['sponsor.not_included.title_named']);
+    pruefe('AK-16', str_contains($m, $named) && str_contains($m, preg_replace('/\s+/u', ' ', $L['sponsor.not_included.point_4'])) && str_contains($m, preg_replace('/\s+/u', ' ', $L['sponsor.usage.text'])), "$s alpha: „{$named}“ mit vier Punkten, Verwendung");
+    $hrefs = $c->filter('main a')->each(static fn ($a) => $a->attr('href'));
+    pruefe('AK-16', \in_array("/$s/sponsoren", $hrefs, true) && [] !== array_filter($hrefs, static fn ($h) => str_starts_with((string) $h, "/$s/organisationen/unternehmen")) && [] !== array_filter($hrefs, static fn ($h) => str_starts_with((string) $h, "/$s/open")), "$s alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open");
+    $web = $c->filter('main a[rel~="sponsored"]')->reduce(static fn ($a) => null === $a->attr('aria-label'));
+    $rel = preg_split('/\s+/', (string) $web->attr('rel'));
+    pruefe('AK-17', 1 === $web->count() && 'https://alpha.example/?ref=abc&x=1' === $web->attr('href') && \in_array('sponsored', $rel, true) && \in_array('noopener', $rel, true) && null === $web->attr('target'), "$s alpha: Website-Ziel genau „".$web->attr('href')."“, rel „".$web->attr('rel').'“');
+    pruefe('AK-16', str_contains(preg_replace('/\s+/u', ' ', $web->text()), str_replace('%name%', 'Alpha Assurances S.A.', $L['sponsor.show.website'])), "$s alpha: Linktext „".trim($web->text()).'“');
+    $bq = $c->filter('main blockquote');
+    pruefe('AK-18', 1 === $bq->count() && 'fr' === $bq->attr('lang') && str_contains($bq->text(), 'L’accessibilité ne se discute pas') && $s === $c->filter('html')->attr('lang'), "$s alpha: Zitat lang=fr unverändert, Seite lang={$c->filter('html')->attr('lang')}");
+    $zitat = trim($bq->text());
+    $ohneZeichen = trim($zitat, " „“«»”\u{00A0}");
+    pruefe('AK-19', 'figure' === $bq->ancestors()->first()->nodeName() && '— Alpha Assurances S.A.' === trim($c->filter('main figcaption')->text()) && 300 === mb_strlen($ohneZeichen), "$s alpha: Zitat in figure/blockquote, gezeichnet „".trim($c->filter('main figcaption')->text()).'“, '.mb_strlen($ohneZeichen).' Zeichen');
+    $about = str_replace('%name%', 'Alpha Assurances S.A.', $L['sponsor.show.about_title']);
+    $h2 = $c->filter('main h2')->reduce(static fn ($h) => trim($h->text()) === $about);
+    $absaetze = $h2->count() ? $h2->nextAll()->filter('div')->first()->filter('p') : new Crawler();
+    $wort = ['lb' => 'Beschreiwung', 'de' => 'Beschreibung', 'fr' => 'Description', 'en' => 'Description', 'pt' => 'Descrição'][$s];
+    pruefe('AK-49', 1 === $h2->count() && 2 === $absaetze->count() && str_contains($absaetze->eq(0)->text(), "$wort QA7 ($s)"), "$s alpha: „{$about}“ mit der Beschreibung in $s, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)");
+    pruefe('EC-13', str_contains($html, '&lt;script&gt;alert(') && !preg_match('#<script>alert\(#', $html) && str_contains($html, '&lt;b&gt;fett&lt;/b&gt;') && 0 === $c->filter('main br')->count(), "$s alpha: <script> und <b> der Beschreibung maskiert, kein <br>");
+    $prof = $c->filter('main a[aria-label]')->reduce(static fn ($a) => str_contains((string) $a->attr('rel'), 'sponsored'));
+    $erwartet = [];
+    foreach (['Instagram' => 'https://www.instagram.com/alpha/', 'Facebook' => 'https://www.facebook.com/alpha', 'LinkedIn' => 'https://lu.linkedin.com/company/alpha'] as $plattform => $url) {
+        $erwartet[] = [$plattform, str_replace(['%platform%', '%name%'], [$plattform, 'Alpha Assurances S.A.'], $L['sponsor.show.profile_label']), $url, 'sponsored noopener'];
+    }
+    $ist = $prof->each(static fn ($a) => [trim($a->text()), $a->attr('aria-label'), $a->attr('href'), $a->attr('rel')]);
+    pruefe('AK-52', $ist === $erwartet, "$s alpha: drei Profillinks mit Plattformname, aria-label „{$erwartet[0][1]}“…, Ziel wie vereinbart, rel sponsored noopener");
+    pruefe('AK-42', 0 === preg_match('#(src|href)="https?://(?!endlech\.lu)[^"]+"[^>]*>#', preg_replace('#<a [^>]*>#', '', $html)), "$s alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen");
+    pruefe('AK-55', 0 === preg_match('#(src|srcset|data-src)="[^"]*(instagram|facebook|linkedin|fbcdn|licdn)#i', $html), "$s alpha: nichts von Instagram/Facebook/LinkedIn eingebunden");
+    pruefe('AK-46', 0 === preg_match('/data-(controller|action)="[^"]*usage/', (string) $web->outerHtml()) && 0 === $prof->reduce(static fn ($a) => str_contains($a->outerHtml(), 'usage'))->count(), "$s alpha: kein Messauslöser am Website- oder Profillink");
+    pruefe('AK-14', 0 === preg_match('/€|\bEUR\b|\d+\s*euros?\b/iu', $m) && !preg_match('/\b(monatlich|jährlich|mensuel|annuel|monthly|annual|yearly|mensal|anual|monatlech|järlech|alljährlech)\b/iu', $m), "$s alpha: kein Betrag, keine Laufzeitart");
+
+    // ---------- AK-20, EC-14, AK-50 ----------
+    $c = seite("/$s/sponsoren/nackt");
+    pruefe('AK-20', 0 === $c->filter('main blockquote, main figure')->count() && 0 === $c->filter('main a[rel~="sponsored"]')->count(), "$s nackt: kein Zitatkasten, kein Website-/Profillink");
+    pruefe('AK-50', 0 === $c->filter('main h2')->reduce(static fn ($h) => str_contains($h->text(), str_replace('%name%', '', $L['sponsor.show.about_title'])))->count(), "$s nackt: kein Abschnitt „Über …“");
+    $c = seite("/$s/sponsoren/nurprofil");
+    $alle = $c->filter('main a[rel~="sponsored"]');
+    pruefe('EC-14', 3 === $alle->count() && 3 === $alle->reduce(static fn ($a) => null !== $a->attr('aria-label'))->count(), "$s nurprofil: drei Profillinks ohne Website");
+    pruefe('AK-20', 0 === $c->filter('main blockquote')->count(), "$s nurprofil: ohne Zitat kein Zitatkasten");
+
+    // ---------- AK-21, AK-54: ehemalig ----------
+    [$st, , $html] = holen("/$s/sponsoren/ehem-alt");
+    $c = new Crawler($html, BASIS."/$s/sponsoren/ehem-alt");
+    $kopf = trim(preg_replace('/\s+/u', ' ', $c->filter('main h1 + p')->text()));
+    $vor = trim(explode('%', $L['sponsor.show.label_former'])[0]);
+    pruefe('AK-21', 200 === $st && str_starts_with($kopf, $vor) && str_contains($kopf, '2024') && str_contains($kopf, '2025') && 0 === $c->filter('main a[rel~="sponsored"]')->count() && !str_contains($html, 'ehem-alt.example'), "$s ehem-alt: Status $st, „{$kopf}“, kein Website-Link, Adresse nirgends im HTML");
+    pruefe('AK-54', str_contains($text($c, 'main'), "$wort QA7 ($s)") && !preg_match('#instagram\.com|facebook\.com|linkedin\.com#', $html), "$s ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML");
+    pruefe('AK-21', 0 === $footer(seite("/$s/"))->filter('a[href$="/ehem-alt"], a[href$="/ehem-jung"]')->count(), "$s Footer: kein ehemaliger");
+
+    // ---------- AK-25: Pause, alle Zeiträume ----------
+    $c = seite("/$s/sponsoren/pause");
+    $kopf = trim(preg_replace('/\s+/u', ' ', $c->filter('main h1 + p')->text()));
+    pruefe('AK-25', str_contains($kopf, '2025') && str_contains($kopf, '2026') && strpos($kopf, '2025') < strpos($kopf, '2026') && str_contains($kopf, trim($L['sponsor.period.joiner'])), "$s pause: „{$kopf}“ — beide Zeiträume in zeitlicher Folge");
+
+    // ---------- AK-22, AK-23, AK-43 ----------
+    foreach (['unbekannt', 'morgen', 'alpha-x', 'ALPHA', 'alpha--b', 'alph%C3%A4', '..%2Falpha', str_repeat('a', 4000)] as $slug) {
+        [$st, , $html] = holen("/$s/sponsoren/$slug");
+        pruefe(str_starts_with($slug, 'morgen') ? 'AK-23' : 'AK-22', 404 === $st && !str_contains($html, 'Alpha Assurances') && !str_contains($html, 'Morgen GmbH') && !str_contains($html, 'Stack trace'), "$s /sponsoren/".(mb_strlen($slug) > 40 ? '<4000×a>' : $slug).": Status $st, keine Sponsorseite, kein Stacktrace");
+    }
+    [$st, $kz] = holen("/$s/sponsoren/entfernt-sarl");
+    pruefe('AK-43', 301 === $st && str_ends_with((string) ($kz['location'] ?? ''), "/$s/sponsoren"), "$s entfernt-sarl: $st → ".($kz['location'] ?? '—'));
+    foreach (["/$s/", "/$s/sponsoren", "/$s/presse", "/$s/organisationen/unternehmen"] as $p) {
+        [, , $html] = holen($p);
+        pruefe('AK-43', !str_contains($html, 'Entfernt S.à r.l.') && !str_contains($html, 'entfernt-sarl') && !str_contains($html, 'Morgen GmbH') && !str_contains($html, '/sponsoren/morgen'), "$s $p: weder entfernter noch künftiger Sponsor genannt");
+    }
+
+    // ---------- AK-30: /open ----------
+    $c = seite("/$s/open");
+    $l = $c->filter('a')->reduce(static fn ($a) => $a->attr('href') === "/$s/sponsoren" && trim($a->text()) === $L['open.finance.sponsors_link']);
+    pruefe('AK-30', 1 === $l->count(), "$s /open: „{$L['open.finance.sponsors_link']}“ → /$s/sponsoren");
+    pruefe('AK-30', !preg_match('/(Alpha Assurances|Ëmil|Ecole Zeta|Pause & Retour|Dreizehn)/u', $text($c, 'main')), "$s /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet");
+
+    // ---------- AK-31, AK-33 bis AK-37: Unternehmensseite ----------
+    [$st, , $html] = holen("/$s/organisationen/unternehmen");
+    $c = new Crawler($html, BASIS."/$s/organisationen/unternehmen");
+    $m = $text($c, 'main');
+    $reihe = $c->filter('main a[href*="/sponsoren/"]')->reduce(static fn ($a) => 1 === $a->filter('img')->count());
+    pruefe('AK-31', $reihe->each(static fn ($a) => basename((string) $a->attr('href'))) === $aktivFooter, "$s Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)");
+    pruefe('AK-31', 0 === seite("/$s/organisationen/unternehmen", 'nurehemalig')->filter('main img[src*="sponsors"]')->count(), "$s Unternehmensseite ohne aktiven: keine Logoreihe");
+    $paket = array_filter(['organisation.company.package_text', 'organisation.company.package_gets_1', 'organisation.company.package_gets_2'], static fn ($k) => !str_contains($m, preg_replace('/\s+/u', ' ', $L[$k])));
+    pruefe('AK-33', [] === $paket && 1 === $c->filter('main a')->reduce(static fn ($a) => $a->attr('href') === "/$s/sponsoren")->count(), "$s Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: ".implode(',', $paket).')');
+    pruefe('AK-35', str_contains($m, $L['organisation.company.no_money_title']) && str_contains($m, preg_replace('/\s+/u', ' ', $L['organisation.company.no_money_text'])), "$s Unternehmensseite: „{$L['organisation.company.no_money_title']}“ unverändert");
+    pruefe('AK-36', str_contains($m, preg_replace('/\s+/u', ' ', $L['organisation.company.exclusion_1'])), "$s Unternehmensseite: Ausschlussregel");
+    $radios = $c->filter('input[type="radio"][name*="sponsorship"]');
+    $werte = $radios->each(static fn ($r) => $r->attr('value'));
+    sort($werte);
+    pruefe('AK-37', ['monthly', 'yearly'] === $werte && 0 === $radios->reduce(static fn ($r) => null !== $r->attr('checked') || null !== $r->attr('required'))->count(), "$s Unternehmensseite: genau zwei Radios (".implode(',', $werte).'), keins vorgewählt oder Pflicht');
+    pruefe('AK-37', 'POST' === strtoupper((string) $c->filter('form')->reduce(static fn ($f) => str_contains((string) $f->attr('action'), 'organisationen'))->attr('method')), "$s Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)");
+    pruefe('AK-34', !preg_match('/Inclusion-Box(en)? finanzieren|Mitarbeitende als Testpersonen|Gemeinde mitfinanzieren|Übersetzungen und Workshops|als Unterstützer/u', $m), "$s Unternehmensseite: keines der alten Formate");
+    if ('de' === $s) {
+        pruefe('AK-34', str_contains($m, 'als Sponsor genannt') || str_contains($m, 'Sponsor genannt'), 'de Unternehmensseite: „wird als Sponsor genannt“');
+    }
+    $o = $text(seite("/$s/organisationen"), 'main');
+    pruefe('AK-34', !preg_match('/mit Ihrem Team|avec votre équipe|with your team|com a sua equipa|mat Ärer Equipe/iu', $o), "$s /organisationen: keine Unterstützung „mit Ihrem Team“");
+
+    // ---------- AK-32: Faktenblatt ----------
+    foreach (['qa7' => 13, 'leer' => 0] as $satz => $zahl) {
+        $c = seite("/$s/presse", $satz);
+        $dt = $c->filter('dt')->reduce(static fn ($d) => trim($d->text()) === $L['press.facts.sponsors']);
+        $dd = $dt->count() ? $dt->nextAll()->first() : new Crawler();
+        $dText = $dd->count() ? trim(preg_replace('/\s+/u', ' ', $dd->text())) : '';
+        $erw = 0 === $zahl ? explode('|', $L['press.facts.sponsors_count'])[0] : (string) $zahl;
+        $erw = trim(preg_replace('/^\{0\}\s*/', '', $erw));
+        pruefe('AK-32', '' !== $dText && str_contains($dText, $erw) && 1 === $dd->filter('a')->reduce(static fn ($a) => $a->attr('href') === "/$s/sponsoren")->count(), "$s Faktenblatt ($satz): „{$dText}“, Link /$s/sponsoren");
+    }
+
+    // ---------- AK-14 und AK-44: Footer, Übersicht, Sponsorenseiten, Unternehmensseite, Faktenblatt ----------
+    foreach (["/$s/", "/$s/sponsoren", "/$s/sponsoren/alpha", "/$s/sponsoren/ecole", "/$s/sponsoren/ehem-alt", "/$s/organisationen/unternehmen", "/$s/presse"] as $p) {
+        $c = seite($p);
+        $bereiche = [];
+        $bereiche[] = $text($c, 'footer');
+        if (str_ends_with($p, '/sponsoren')) {
+            // Übersicht: nur die Nennungen — der allgemeine Satz „monatlich oder jährlich“ gilt für alle (AK-11)
+            $bereiche[] = $text($c, '#aktive-sponsoren').' '.$text($c, '#ehemalige-sponsoren');
+        } elseif (str_contains($p, '/sponsoren/')) {
+            $bereiche[] = $text($c, 'main');
+        }
+        if (str_contains($p, 'unternehmen')) {
+            $reihe = $c->filter('main a[href*="/sponsoren/"]');
+            $bereiche[] = implode(' ', $reihe->each(static fn ($a) => $a->outerHtml()));
+        }
+        if (str_contains($p, 'presse')) {
+            $bereiche[] = $c->filter('dl')->count() ? $c->filter('dl')->text() : '';
+        }
+        $alles = implode(' ', $bereiche);
+        $laufzeit = (bool) preg_match('/\b(monatlich|jährlich|mensuel(le)?|annuel(le)?|monthly|annual(ly)?|yearly|mensal|anual|all Mount|all Joer)\b/iu', $alles);
+        pruefe('AK-14', !preg_match('/€|\bEUR\b|\d[\d.,\s]*euros?\b/iu', $alles) && !$laufzeit, "$s $p: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart");
+    }
+}
+
+// ---------- AK-41: Sitemap ----------
+[$st, $kz, $xml] = holen('/sitemap.xml');
+$locs = [];
+preg_match_all('#<loc>([^<]+)</loc>#', $xml, $mm);
+$locs = $mm[1];
+$sponsorLocs = array_values(array_filter($locs, static fn ($l) => str_contains($l, '/sponsoren')));
+$erwartet = [];
+foreach (SPRACHEN as $s) {
+    $erwartet[] = "https://endlech.lu/$s/sponsoren";
+    foreach ([...$aktivAlle, 'ehem-jung', 'ehem-alt'] as $slug) {
+        $erwartet[] = "https://endlech.lu/$s/sponsoren/$slug";
+    }
+}
+sort($erwartet);
+$ist = $sponsorLocs;
+sort($ist);
+pruefe('AK-41', 200 === $st && $ist === $erwartet, 'Sitemap: '.\count($ist).' Sponsoradressen = Übersicht + 13 aktive + 2 ehemalige × 5 Sprachen, ohne „morgen“ und „entfernt-sarl“');
+
+// ---------- AK-08: Restaurantliste, Detailseite, Startseite, Datensatz identisch ohne Footer ----------
+$ohneFooter = static function (string $html): string {
+    $html = preg_replace('#<footer.*?</footer>#s', '', $html);
+    $html = preg_replace('#name="[^"]*(csrf|_token)[^"]*" value="[^"]*"#', '', $html);
+    $html = preg_replace('#nonce="[^"]*"#', '', $html);
+
+    return preg_replace('#"[^"]*_token[^"]*"#', '', $html);
+};
+foreach (['/de/', '/de/restaurants', '/de/restaurants?sort=name', '/de/restaurants?sort=newest', '/de/restaurants?wheelchair=1&sort=rating', '/de/restaurants?page=2', '/de/restaurants/21754', '/de/restaurants/21763', '/open/dataset.csv', '/open/dataset.json', '/open.json'] as $p) {
+    [, , $mit] = holen($p, 'qa7');
+    [, , $ohne] = holen($p, 'leer');
+    pruefe('AK-08', '' !== $mit && $ohneFooter($mit) === $ohneFooter($ohne), "$p: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (".\strlen($mit).' Bytes)');
+}
+
+// ---------- AK-24, EC-02, EC-12: Tageswechsel über die Uhr ----------
+foreach ([
+    ['2027-03-31 23:59:00', true, 'Lux 31.03. 23:59 (Sommerzeit)'],
+    ['2027-03-31 21:59:00 UTC', true, 'UTC 31.03. 21:59 = Lux 23:59'],
+    ['2027-03-31 22:00:00 UTC', false, 'UTC 31.03. 22:00 = Lux 01.04. 00:00'],
+    ['2027-04-01 00:30:00', false, 'Lux 01.04. 00:30'],
+] as [$uhr, $aktiv, $was]) {
+    $c = seite('/de/', 'ende', $uhr);
+    $imFooter = 1 === $footer($c)->filter('a[href="/de/sponsoren/maerz"]')->count();
+    $u = seite('/de/sponsoren', 'ende', $uhr);
+    $unterBisher = 1 === $u->filter('#ehemalige-sponsoren a[href="/de/sponsoren/maerz"]')->count();
+    pruefe('AK-24', $imFooter === $aktiv && $unterBisher === !$aktiv, "$was: im Footer ".($imFooter ? 'ja' : 'nein').', unter „Bisher unterstützt von“ '.($unterBisher ? 'ja' : 'nein'));
+}
+// AK-23: Beginn morgen → ab Tagesbeginn sichtbar, ohne Neustart
+foreach ([['2027-06-15 23:59:00', 404], ['2027-06-16 00:00:00', 200], ['2027-06-15 22:00:00 UTC', 200]] as [$uhr, $erw]) {
+    [$st] = holen('/de/sponsoren/morgen', 'qa7', $uhr);
+    $u = seite('/de/sponsoren', 'qa7', $uhr)->filter('#aktive-sponsoren a[href="/de/sponsoren/morgen"]')->count();
+    [, , $sm] = holen('/sitemap.xml', 'qa7', $uhr);
+    $inSitemap = str_contains($sm, '/de/sponsoren/morgen<');
+    pruefe('AK-23', $st === $erw && ((200 === $erw) === (1 === $u)), "Uhr $uhr: /de/sponsoren/morgen → $st (erwartet $erw), in der Übersicht ".(1 === $u ? 'ja' : 'nein').', in der Sitemap '.($inSitemap ? 'ja' : 'nein').' (Sitemap gespeichert, siehe AK-41)');
+}
+
+// ---------- AK-28: Logodateien ----------
+$c = seite('/de/');
+foreach (array_unique($footer($c)->filter('img')->each(static fn ($i) => $i->attr('src'))) as $src) {
+    [$st, $kz, $bild] = holen($src);
+    $typ = (string) ($kz['content-type'] ?? '');
+    pruefe('AK-28', 200 === $st && \in_array($typ, ['image/png', 'image/webp'], true) && !str_contains($bild, '<script') && !str_contains($bild, '<svg') && \strlen($bild) <= 25 * 1024, "$src: $st $typ, ".\strlen($bild).' Bytes, kein Skript/SVG');
+}
+
+// ---------- AK-42: Referrer-Policy ----------
+[, $kz] = holen('/de/sponsoren/alpha');
+pruefe('AK-42', \in_array(strtolower((string) ($kz['referrer-policy'] ?? '')), ['strict-origin-when-cross-origin', 'strict-origin', 'origin', 'no-referrer', 'same-origin', 'origin-when-cross-origin'], true), 'Referrer-Policy der Sponsorenseite: '.($kz['referrer-policy'] ?? '— (Browser-Vorgabe strict-origin-when-cross-origin)'));
+
+echo implode("\n", $zeilen), "\n\n", "Ergebnis: {$ok} bestanden, {$fehler} fehlgeschlagen\n";

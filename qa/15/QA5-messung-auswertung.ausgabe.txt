@@ -1,0 +1,369 @@
+===== arbeit
+Datei m-arbeit.json · Basis http://127.0.0.1:8171 · Messungen 1725 · Seitenaufrufe 115
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 0 von 1725
+
+2 · Knöpfe der Linkzeile gemessen: 4125 (Website 975, Profile 3150)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 45 · max 16.4 px
+     /xx/sponsoren/grund: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/w80: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/wwww: 35× · lb@320:16.4px/8Z/h212 lb@360:11.5px/7Z/h188 lb@375:6.6px/6Z/h164 lb@390:6.6px/6Z/h164 lb@414:6.6px/6Z/h164 lb@480:1.7px/5Z/h140
+   Wortbrüche im Knopftext: 230, davon unnötig (Wort passte in die Zeile): 0
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/steuer bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wp bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/grund bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/rollstuhl bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w40 bei 320, 360, 375, 390, 414
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w60 bei 320, 360, 375, 390, 414, 480, 540
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w80 bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wwww bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 140 (5 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 140 (5 Z.) / 92 (3 Z.) / 92 (3 Z.)
+     /de/sponsoren/wwww: 212 (8 Z.) / 116 (4 Z.) / 116 (4 Z.)
+     /de/sponsoren/asso: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/lux: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+
+3 · Logokacheln: 240x96@main ×1275, 144x56@footer ×20700, 144x56@main ×2025
+
+===== vorher
+Datei m-vorher.json · Basis http://127.0.0.1:8172 · Messungen 1275 · Seitenaufrufe 85
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 200 von 1275
+   /xx/sponsoren/wp: 320:+23
+   /xx/sponsoren/grund: 320:+21
+   /xx/sponsoren/rollstuhl: 320:+12
+   /xx/sponsoren/w40: 320:+108 360:+68 375:+53 390:+38 414:+14
+   /xx/sponsoren/w60: 320:+244 360:+204 375:+189 390:+174 414:+150 480:+84 540:+24
+   /xx/sponsoren/w80: 320:+446 360:+406 375:+391 390:+376 414:+352 480:+286 540:+226 600:+166 640:+126 700:+66
+   /xx/sponsoren/wwww: 320:+1102 360:+1062 375:+1047 390:+1032 414:+1008 480:+942 540:+882 600:+822 640:+782 700:+722 768:+654 800:+638 900:+588 1024:+526 1280:+398
+   Beispiel lb /lb/sponsoren/wp 320px: {"wo":"main","el":"li. „Websäit vun Wirtschaftsprüfungsgesellsch“","right":343,"left":16}
+   Beispiel lb /lb/sponsoren/wp 320px: {"wo":"main","el":"li. „Websäit vun Wirtschaftsprüfungsgesellsch“","right":343,"left":16}
+   Beispiel lb /lb/sponsoren/grund 320px: {"wo":"main","el":"li. „Websäit vun Grundstücksverwaltungs- und “","right":341,"left":16}
+
+2 · Knöpfe der Linkzeile gemessen: 4125 (Website 975, Profile 3150)
+   über die Liste hinaus: 230 · über den Bildschirm: 200
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 0 · max 0 px
+   Wortbrüche im Knopftext: 0, davon unnötig (Wort passte in die Zeile): 0
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 92 (3 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 68 (2 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/wwww: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/asso: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/lux: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+
+3 · Logokacheln: 240x96@main ×1275, 144x56@footer ×15300
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+===== main
+Datei m-main.json · Basis http://127.0.0.1:8173 · Messungen 1275 · Seitenaufrufe 85
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 520 von 1275
+   /xx/sponsoren/steuer: 640:+68 700:+8 768:+25 800:+9
+   /xx/sponsoren/wp: 320:+23 640:+127 700:+67 768:+96 800:+80 900:+30
+   /xx/sponsoren/grund: 320:+21 640:+122 700:+62 768:+90 800:+74 900:+24
+   /xx/sponsoren/rollstuhl: 320:+12 640:+104 700:+44 768:+69 800:+53 900:+3
+   /xx/sponsoren/w40: 320:+108 360:+68 375:+53 390:+38 414:+14 640:+287 700:+227 768:+288 800:+272 900:+222 1024:+160 1280:+32
+   /xx/sponsoren/w60: 320:+244 360:+204 375:+189 390:+174 414:+150 480:+84 540:+24 640:+547 700:+487 768:+600 800:+584 900:+534 1024:+472 1280:+344
+   /xx/sponsoren/w80: 320:+446 360:+406 375:+391 390:+376 414:+352 480:+286 540:+226 600:+166 640:+931 700:+871 768:+1061 800:+1045 900:+995 1024:+933 1280:+805
+   /xx/sponsoren/wwww: 320:+1102 360:+1062 375:+1047 390:+1032 414:+1008 480:+942 540:+882 600:+822 640:+2182 700:+2122 768:+2563 800:+2547 900:+2497 1024:+2435 1280:+2307
+   /xx/sponsoren/nur-profil: 640:+294 700:+234 768:+297 800:+281 900:+231 1024:+169 1280:+41
+   /xx/sponsoren/nackt: 640:+188 700:+128 768:+169 800:+153 900:+103 1024:+41
+   /xx/sponsoren/ehem-lang: 640:+193 700:+133 768:+175 800:+159 900:+109 1024:+47
+   /xx/sponsoren/ehem-80: 640:+931 700:+871 768:+1061 800:+1045 900:+995 1024:+933 1280:+805
+   Beispiel lb /lb/sponsoren/steuer 640px: {"wo":"main","el":"div. „Steuerberatungsgesellschaft Muller Spons“","right":708,"left":280}
+   Beispiel lb /lb/sponsoren/wp 320px: {"wo":"main","el":"li. „Websäit vun Wirtschaftsprüfungsgesellsch“","right":343,"left":16}
+   Beispiel lb /lb/sponsoren/grund 320px: {"wo":"main","el":"li. „Websäit vun Grundstücksverwaltungs- und “","right":341,"left":16}
+
+2 · Knöpfe der Linkzeile gemessen: 4125 (Website 975, Profile 3150)
+   über die Liste hinaus: 230 · über den Bildschirm: 200
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 0 · max 0 px
+   Wortbrüche im Knopftext: 0, davon unnötig (Wort passte in die Zeile): 0
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 92 (3 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 68 (2 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/wwww: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/asso: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+===== g1
+Datei m-g1.json · Basis http://127.0.0.1:8174 · Messungen 1125 · Seitenaufrufe 75
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 175 von 1125
+   /xx/sponsoren/w40: 320:+82 360:+42 375:+27 390:+12
+   /xx/sponsoren/w60: 320:+218 360:+178 375:+163 390:+148 414:+124 480:+58
+   /xx/sponsoren/w80: 320:+420 360:+380 375:+365 390:+350 414:+326 480:+260 540:+200 600:+140 640:+100 700:+40
+   /xx/sponsoren/wwww: 320:+1076 360:+1036 375:+1021 390:+1006 414:+982 480:+916 540:+856 600:+796 640:+756 700:+696 768:+628 800:+612 900:+562 1024:+500 1280:+372
+   Beispiel lb /lb/sponsoren/w40 320px: {"wo":"main","el":"span. „↗“","right":402,"left":389}
+   Beispiel lb /lb/sponsoren/w40 320px: {"wo":"main","el":"span. „↗“","right":402,"left":389}
+   Beispiel lb /lb/sponsoren/w60 320px: {"wo":"main","el":"span. „↗“","right":538,"left":525}
+
+2 · Knöpfe der Linkzeile gemessen: 3525 (Website 825, Profile 2700)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 0 · max 0 px
+   Wortbrüche im Knopftext: 0, davon unnötig (Wort passte in die Zeile): 0
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/steuer: 92 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/wp: 92 (0 Z.) / 68 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/grund: 116 (0 Z.) / 68 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/rollstuhl: 92 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/ecole: 68 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/zeichen: 68 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/w40: 92 (0 Z.) / 48 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/w60: 68 (0 Z.) / 68 (0 Z.) / 48 (0 Z.)
+     /de/sponsoren/w80: 68 (0 Z.) / 68 (0 Z.) / 68 (0 Z.)
+     /de/sponsoren/wwww: 68 (0 Z.) / 68 (0 Z.) / 68 (0 Z.)
+
+3 · Logokacheln: 240x96@main ×1125, 144x56@footer ×13500
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+   /de/sponsoren/steuer: Website von Steuerberatungsgesellschaft Muller ↗ | Instagram von Steuerberatungsgesellschaft Muller | Facebook von Steuerberatungsgesellschaft Muller | LinkedIn von Steuerberatungsgesellschaft Muller
+   /de/sponsoren/wp: Website von Wirtschaftsprüfungsgesellschaft Hoffma | Instagram von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l. | Facebook von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l. | LinkedIn von Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.
+   /de/sponsoren/grund: Website von Grundstücksverwaltungs- und Projektent | Instagram von Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux | Facebook von Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux | LinkedIn von Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux
+   /de/sponsoren/rollstuhl: Website von Lëtzebuerger Rollstuhlbasketballveräin | Instagram von Lëtzebuerger Rollstuhlbasketballveräinegung a.s.b.l. | Facebook von Lëtzebuerger Rollstuhlbasketballveräinegung a.s.b.l. | LinkedIn von Lëtzebuerger Rollstuhlbasketballveräinegung a.s.b.l.
+===== g2
+Datei m-g2.json · Basis http://127.0.0.1:8175 · Messungen 1125 · Seitenaufrufe 75
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 200 von 1125
+   /xx/sponsoren/wp: 320:+23
+   /xx/sponsoren/grund: 320:+21
+   /xx/sponsoren/rollstuhl: 320:+12
+   /xx/sponsoren/w40: 320:+108 360:+68 375:+53 390:+38 414:+14
+   /xx/sponsoren/w60: 320:+244 360:+204 375:+189 390:+174 414:+150 480:+84 540:+24
+   /xx/sponsoren/w80: 320:+446 360:+406 375:+391 390:+376 414:+352 480:+286 540:+226 600:+166 640:+126 700:+66
+   /xx/sponsoren/wwww: 320:+1102 360:+1062 375:+1047 390:+1032 414:+1008 480:+942 540:+882 600:+822 640:+782 700:+722 768:+654 800:+638 900:+588 1024:+526 1280:+398
+   Beispiel lb /lb/sponsoren/wp 320px: {"wo":"main","el":"a.inline-flex.min-w-0.items-center.gap-2 „Websäit vun Wirtschaftsprüfungsgesellsch“","right":343,"left":16}
+   Beispiel lb /lb/sponsoren/wp 320px: {"wo":"main","el":"a.inline-flex.min-w-0.items-center.gap-2 „Websäit vun Wirtschaftsprüfungsgesellsch“","right":343,"left":16}
+   Beispiel lb /lb/sponsoren/grund 320px: {"wo":"main","el":"a.inline-flex.min-w-0.items-center.gap-2 „Websäit vun Grundstücksverwaltungs- und “","right":341,"left":16}
+
+2 · Knöpfe der Linkzeile gemessen: 3525 (Website 825, Profile 2700)
+   über die Liste hinaus: 230 · über den Bildschirm: 200
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 0 · max 0 px
+   Wortbrüche im Knopftext: 0, davon unnötig (Wort passte in die Zeile): 0
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 92 (3 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 68 (2 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/wwww: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+
+3 · Logokacheln: 240x96@main ×1125, 144x56@footer ×13500
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+   /de/sponsoren/steuer: Website von Steuerberatungsgesellschaft Muller ↗ | Instagram von Steuerberatungsgesellschaft Muller | Facebook von Steuerberatungsgesellschaft Muller | LinkedIn von Steuerberatungsgesellschaft Muller
+===== g3
+Datei m-g3.json · Basis http://127.0.0.1:8176 · Messungen 1125 · Seitenaufrufe 75
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 0 von 1125
+
+2 · Knöpfe der Linkzeile gemessen: 3525 (Website 825, Profile 2700)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 45 · max 16.4 px
+     /xx/sponsoren/grund: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/w80: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/wwww: 35× · lb@320:16.4px/8Z/h212 lb@360:11.5px/7Z/h188 lb@375:6.6px/6Z/h164 lb@390:6.6px/6Z/h164 lb@414:6.6px/6Z/h164 lb@480:1.7px/5Z/h140
+   Wortbrüche im Knopftext: 230, davon unnötig (Wort passte in die Zeile): 0
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/steuer bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wp bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/grund bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/rollstuhl bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w40 bei 320, 360, 375, 390, 414
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w60 bei 320, 360, 375, 390, 414, 480, 540
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w80 bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wwww bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 140 (5 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 140 (5 Z.) / 92 (3 Z.) / 92 (3 Z.)
+     /de/sponsoren/wwww: 212 (8 Z.) / 116 (4 Z.) / 116 (4 Z.)
+
+3 · Logokacheln: 240x96@main ×1125, 144x56@footer ×13500
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+===== g4
+Datei m-g4.json · Basis http://127.0.0.1:8177 · Messungen 1125 · Seitenaufrufe 75
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 175 von 1125
+   /xx/sponsoren/w40: 320:+82 360:+42 375:+27 390:+12
+   /xx/sponsoren/w60: 320:+218 360:+178 375:+163 390:+148 414:+124 480:+58
+   /xx/sponsoren/w80: 320:+420 360:+380 375:+365 390:+350 414:+326 480:+260 540:+200 600:+140 640:+100 700:+40
+   /xx/sponsoren/wwww: 320:+1076 360:+1036 375:+1021 390:+1006 414:+982 480:+916 540:+856 600:+796 640:+756 700:+696 768:+628 800:+612 900:+562 1024:+500 1280:+372
+   Beispiel lb /lb/sponsoren/w40 320px: {"wo":"main","el":"span. „↗“","right":402,"left":389}
+   Beispiel lb /lb/sponsoren/w40 320px: {"wo":"main","el":"span. „↗“","right":402,"left":389}
+   Beispiel lb /lb/sponsoren/w60 320px: {"wo":"main","el":"span. „↗“","right":538,"left":525}
+
+2 · Knöpfe der Linkzeile gemessen: 3525 (Website 825, Profile 2700)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 175 · max 1074
+   Text schneidet die runde Ecke (> 0,5 px): 180 · max 1074.2 px
+     /xx/sponsoren/w40: 20× · lb@320:79.6px/3Z/h92 lb@360:39.7px/3Z/h92 lb@375:24.7px/3Z/h92 lb@390:9.8px/3Z/h92 de@320:79.6px/3Z/h92 de@360:39.7px/3Z/h92
+     /xx/sponsoren/w60: 35× · lb@320:216px/2Z/h68 lb@360:176.2px/2Z/h68 lb@375:161.2px/2Z/h68 lb@390:146.3px/2Z/h68 lb@414:122.4px/2Z/h68 lb@480:57.2px/2Z/h68
+     /xx/sponsoren/w80: 50× · lb@320:417.9px/2Z/h68 lb@360:377.9px/2Z/h68 lb@375:362.9px/2Z/h68 lb@390:347.9px/2Z/h68 lb@414:324px/2Z/h68 lb@480:258.1px/2Z/h68
+     /xx/sponsoren/wwww: 75× · lb@320:1074.2px/2Z/h68 lb@360:1034.2px/2Z/h68 lb@375:1019.2px/2Z/h68 lb@390:1004.2px/2Z/h68 lb@414:980.2px/2Z/h68 lb@480:914.2px/2Z/h68
+   Wortbrüche im Knopftext: 0, davon unnötig (Wort passte in die Zeile): 0
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 92 (3 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 68 (2 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/wwww: 68 (2 Z.) / 68 (2 Z.) / 68 (2 Z.)
+
+3 · Logokacheln: 240x96@main ×1125, 144x56@footer ×13500
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+===== g5
+Datei m-g5.json · Basis http://127.0.0.1:8178 · Messungen 1125 · Seitenaufrufe 75
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 0 von 1125
+
+2 · Knöpfe der Linkzeile gemessen: 3525 (Website 825, Profile 2700)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 45 · max 16.4 px
+     /xx/sponsoren/grund: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/w80: 5× · lb@320:1.7px/5Z/h140 de@320:1.7px/5Z/h140 fr@320:1.7px/5Z/h140 en@320:1.7px/5Z/h140 pt@320:1.7px/5Z/h140
+     /xx/sponsoren/wwww: 35× · lb@320:16.4px/8Z/h212 lb@360:11.5px/7Z/h188 lb@375:6.6px/6Z/h164 lb@390:6.6px/6Z/h164 lb@414:6.6px/6Z/h164 lb@480:1.7px/5Z/h140
+   Wortbrüche im Knopftext: 230, davon unnötig (Wort passte in die Zeile): 0
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/steuer bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wp bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/grund bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/rollstuhl bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w40 bei 320, 360, 375, 390, 414
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w60 bei 320, 360, 375, 390, 414, 480, 540
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w80 bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wwww bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 140 (5 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 140 (5 Z.) / 92 (3 Z.) / 92 (3 Z.)
+     /de/sponsoren/wwww: 212 (8 Z.) / 116 (4 Z.) / 116 (4 Z.)
+
+3 · Logokacheln: 240x96@main ×1125, 144x56@footer ×13500
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+===== g6
+Datei m-g6.json · Basis http://127.0.0.1:8179 · Messungen 1275 · Seitenaufrufe 85
+Status ≠ 200: keine
+Fremde Aufrufe: keine
+
+1 · Seitlicher Überlauf (scrollWidth − clientWidth > 0): 0 von 1275
+
+2 · Knöpfe der Linkzeile gemessen: 4125 (Website 975, Profile 3150)
+   über die Liste hinaus: 0 · über den Bildschirm: 0
+   Text über den Rahmen (seitlich): 0 · max 0
+   Text schneidet die runde Ecke (> 0,5 px): 0 · max 0 px
+   Wortbrüche im Knopftext: 230, davon unnötig (Wort passte in die Zeile): 0
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/steuer bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wp bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/grund bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/rollstuhl bei 320
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w40 bei 320, 360, 375, 390, 414
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w60 bei 320, 360, 375, 390, 414, 480, 540
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/w80 bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+     nötig (Wort breiter als die Zeile): /xx/sponsoren/wwww bei 320, 360, 375, 390, 414, 480, 540, 600, 640, 700, 768, 800, 900, 1024, 1280
+   Pfeil überlappt den Text: 0
+   Höhe Website-Knopf (de) 320 / 640 / 1280 px:
+     /de/sponsoren/acme: 48 (1 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/steuer: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/wp: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/grund: 140 (5 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/rollstuhl: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/ecole: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/zeichen: 68 (2 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w40: 92 (3 Z.) / 48 (1 Z.) / 48 (1 Z.)
+     /de/sponsoren/w60: 116 (4 Z.) / 68 (2 Z.) / 48 (1 Z.)
+     /de/sponsoren/w80: 140 (5 Z.) / 92 (3 Z.) / 92 (3 Z.)
+     /de/sponsoren/wwww: 212 (8 Z.) / 116 (4 Z.) / 116 (4 Z.)
+     /de/sponsoren/asso: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+     /de/sponsoren/lux: 116 (4 Z.) / 68 (2 Z.) / 68 (2 Z.)
+
+3 · Logokacheln: 240x96@main ×1275, 144x56@footer ×15300
+
+4 · Links der Linkzeile je Sponsorenseite (de, 1280):
+   /de/sponsoren/acme: Website von Acme S.à r.l. ↗ | Instagram von Acme S.à r.l. | Facebook von Acme S.à r.l. | LinkedIn von Acme S.à r.l.
+   /de/sponsoren/steuer: Website von Steuerberatungsgesellschaft Muller ↗ | Instagram von Steuerberatungsgesellschaft Muller | Facebook von Steuerberatungsgesellschaft Muller | LinkedIn von Steuerberatungsgesellschaft Muller

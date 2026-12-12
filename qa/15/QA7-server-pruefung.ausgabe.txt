@@ -1,0 +1,456 @@
+OK   AK-01    lb Startseite: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    lb Startseite: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-03    lb Startseite: jedes Logo verlinkt auf /lb/sponsoren/<slug>, kein target
+OK   AK-04    lb Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)
+OK   AK-10    lb Startseite: jedes Logo loading=lazy mit width/height
+OK   AK-02    lb Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)
+OK   AK-25    lb Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025
+OK   AK-05    lb Startseite: „All Sponsoren“ → /lb/sponsoren, „Sponsor ginn →“ → Unternehmensseite
+OK   AK-01    lb Liste: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    lb Liste: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    lb Detail: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    lb Detail: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    lb /open: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    lb /open: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    lb Impressum: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    lb Impressum: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-07    lb leer: Footer nur „Sponsor ginn →“, kein Bild
+OK   AK-05    lb nur ehemalige: beide Links, keine Logos
+OK   AK-09    lb Detailseite: kein Sponsorname und kein Sponsorlogo in <main>
+OK   AK-11    lb Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: )
+OK   AK-11    lb Übersicht: Link auf den Block Finanzen in /open (/lb/open#finance-heading)
+OK   AK-12    lb Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“
+OK   AK-12    lb Übersicht: „Sponsor zënter Januar 2026“, Logo mit leerem alt (Schmuck)
+OK   AK-15    lb Übersicht: „Bis elo ënnerstëtzt vun“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)
+OK   AK-15    lb Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter
+OK   EC-08    lb Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“
+OK   AK-13    lb leer: „Endlech.lu huet de Moment keng Sponsoren.“, keine leere Liste, Inhalte aus AK-11 darunter
+OK   AK-40    lb/sponsoren: canonical https://endlech.lu/lb/sponsoren, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    lb/sponsoren/alpha: canonical https://endlech.lu/lb/sponsoren/alpha, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    lb/sponsoren/ehem-alt: canonical https://endlech.lu/lb/sponsoren/ehem-alt, hreflang lb,de,fr,en,pt,x-default
+OK   AK-16    lb alpha: Status 200, Name als h1, Logo
+OK   AK-16    lb alpha: Zeitraum „Sponsor zënter Januar 2026“
+OK   AK-16    lb alpha: „Wat Alpha Assurances S.A. dofir net kritt“ mit vier Punkten, Verwendung
+OK   AK-16    lb alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open
+OK   AK-17    lb alpha: Website-Ziel genau „https://alpha.example/?ref=abc&x=1“, rel „sponsored noopener“
+OK   AK-16    lb alpha: Linktext „Websäit vun Alpha Assurances S.A. ↗“
+OK   AK-18    lb alpha: Zitat lang=fr unverändert, Seite lang=lb
+OK   AK-19    lb alpha: Zitat in figure/blockquote, gezeichnet „— Alpha Assurances S.A.“, 300 Zeichen
+OK   AK-49    lb alpha: „Iwwer Alpha Assurances S.A.“ mit der Beschreibung in lb, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)
+OK   EC-13    lb alpha: <script> und <b> der Beschreibung maskiert, kein <br>
+OK   AK-52    lb alpha: drei Profillinks mit Plattformname, aria-label „Instagram vun Alpha Assurances S.A.“…, Ziel wie vereinbart, rel sponsored noopener
+OK   AK-42    lb alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen
+OK   AK-55    lb alpha: nichts von Instagram/Facebook/LinkedIn eingebunden
+OK   AK-46    lb alpha: kein Messauslöser am Website- oder Profillink
+OK   AK-14    lb alpha: kein Betrag, keine Laufzeitart
+OK   AK-20    lb nackt: kein Zitatkasten, kein Website-/Profillink
+OK   AK-50    lb nackt: kein Abschnitt „Über …“
+OK   EC-14    lb nurprofil: drei Profillinks ohne Website
+OK   AK-20    lb nurprofil: ohne Zitat kein Zitatkasten
+OK   AK-21    lb ehem-alt: Status 200, „Fréiere Sponsor · Januar 2024 – Dezember 2025“, kein Website-Link, Adresse nirgends im HTML
+OK   AK-54    lb ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML
+OK   AK-21    lb Footer: kein ehemaliger
+OK   AK-25    lb pause: „Sponsor Januar 2025 – Juni 2025 an zënter September 2026“ — beide Zeiträume in zeitlicher Folge
+OK   AK-22    lb /sponsoren/unbekannt: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-23    lb /sponsoren/morgen: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/alpha-x: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/ALPHA: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/alpha--b: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/alph%C3%A4: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/..%2Falpha: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    lb /sponsoren/<4000×a>: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-43    lb entfernt-sarl: 301 → /lb/sponsoren
+OK   AK-43    lb /lb/: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    lb /lb/sponsoren: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    lb /lb/presse: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    lb /lb/organisationen/unternehmen: weder entfernter noch künftiger Sponsor genannt
+OK   AK-30    lb /open: „Wien eis finanzéiert →“ → /lb/sponsoren
+OK   AK-30    lb /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet
+OK   AK-31    lb Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)
+OK   AK-31    lb Unternehmensseite ohne aktiven: keine Logoreihe
+OK   AK-33    lb Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: )
+OK   AK-35    lb Unternehmensseite: „Och ouni Geld“ unverändert
+OK   AK-36    lb Unternehmensseite: Ausschlussregel
+OK   AK-37    lb Unternehmensseite: genau zwei Radios (monthly,yearly), keins vorgewählt oder Pflicht
+OK   AK-37    lb Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)
+OK   AK-34    lb Unternehmensseite: keines der alten Formate
+OK   AK-34    lb /organisationen: keine Unterstützung „mit Ihrem Team“
+OK   AK-32    lb Faktenblatt (qa7): „13 aktiv Sponsoren · All Sponsoren“, Link /lb/sponsoren
+OK   AK-32    lb Faktenblatt (leer): „De Moment keng · All Sponsoren“, Link /lb/sponsoren
+OK   AK-14    lb /lb/: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/sponsoren: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/sponsoren/alpha: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/sponsoren/ecole: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/sponsoren/ehem-alt: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/organisationen/unternehmen: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    lb /lb/presse: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-01    de Startseite: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    de Startseite: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-03    de Startseite: jedes Logo verlinkt auf /de/sponsoren/<slug>, kein target
+OK   AK-04    de Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)
+OK   AK-10    de Startseite: jedes Logo loading=lazy mit width/height
+OK   AK-02    de Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)
+OK   AK-25    de Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025
+OK   AK-05    de Startseite: „Alle Sponsoren“ → /de/sponsoren, „Sponsor werden →“ → Unternehmensseite
+OK   AK-01    de Liste: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    de Liste: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    de Detail: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    de Detail: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    de /open: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    de /open: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    de Impressum: Status 200, Footerbereich mit Überschrift „Sponsoren“
+OK   AK-06    de Impressum: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-07    de leer: Footer nur „Sponsor werden →“, kein Bild
+OK   AK-05    de nur ehemalige: beide Links, keine Logos
+OK   AK-09    de Detailseite: kein Sponsorname und kein Sponsorlogo in <main>
+OK   AK-11    de Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: )
+OK   AK-11    de Übersicht: Link auf den Block Finanzen in /open (/de/open#finance-heading)
+OK   AK-12    de Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“
+OK   AK-12    de Übersicht: „Sponsor seit Januar 2026“, Logo mit leerem alt (Schmuck)
+OK   AK-15    de Übersicht: „Bisher unterstützt von“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)
+OK   AK-15    de Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter
+OK   EC-08    de Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“
+OK   AK-13    de leer: „Endlech.lu hat derzeit keine Sponsoren.“, keine leere Liste, Inhalte aus AK-11 darunter
+OK   AK-40    de/sponsoren: canonical https://endlech.lu/de/sponsoren, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    de/sponsoren/alpha: canonical https://endlech.lu/de/sponsoren/alpha, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    de/sponsoren/ehem-alt: canonical https://endlech.lu/de/sponsoren/ehem-alt, hreflang lb,de,fr,en,pt,x-default
+OK   AK-16    de alpha: Status 200, Name als h1, Logo
+OK   AK-16    de alpha: Zeitraum „Sponsor seit Januar 2026“
+OK   AK-16    de alpha: „Was Alpha Assurances S.A. dafür nicht bekommt“ mit vier Punkten, Verwendung
+OK   AK-16    de alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open
+OK   AK-17    de alpha: Website-Ziel genau „https://alpha.example/?ref=abc&x=1“, rel „sponsored noopener“
+OK   AK-16    de alpha: Linktext „Website von Alpha Assurances S.A. ↗“
+OK   AK-18    de alpha: Zitat lang=fr unverändert, Seite lang=de
+OK   AK-19    de alpha: Zitat in figure/blockquote, gezeichnet „— Alpha Assurances S.A.“, 300 Zeichen
+OK   AK-49    de alpha: „Über Alpha Assurances S.A.“ mit der Beschreibung in de, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)
+OK   EC-13    de alpha: <script> und <b> der Beschreibung maskiert, kein <br>
+OK   AK-52    de alpha: drei Profillinks mit Plattformname, aria-label „Instagram von Alpha Assurances S.A.“…, Ziel wie vereinbart, rel sponsored noopener
+OK   AK-42    de alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen
+OK   AK-55    de alpha: nichts von Instagram/Facebook/LinkedIn eingebunden
+OK   AK-46    de alpha: kein Messauslöser am Website- oder Profillink
+OK   AK-14    de alpha: kein Betrag, keine Laufzeitart
+OK   AK-20    de nackt: kein Zitatkasten, kein Website-/Profillink
+OK   AK-50    de nackt: kein Abschnitt „Über …“
+OK   EC-14    de nurprofil: drei Profillinks ohne Website
+OK   AK-20    de nurprofil: ohne Zitat kein Zitatkasten
+OK   AK-21    de ehem-alt: Status 200, „Ehemaliger Sponsor · Januar 2024 – Dezember 2025“, kein Website-Link, Adresse nirgends im HTML
+OK   AK-54    de ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML
+OK   AK-21    de Footer: kein ehemaliger
+OK   AK-25    de pause: „Sponsor Januar 2025 – Juni 2025 und seit September 2026“ — beide Zeiträume in zeitlicher Folge
+OK   AK-22    de /sponsoren/unbekannt: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-23    de /sponsoren/morgen: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/alpha-x: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/ALPHA: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/alpha--b: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/alph%C3%A4: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/..%2Falpha: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    de /sponsoren/<4000×a>: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-43    de entfernt-sarl: 301 → /de/sponsoren
+OK   AK-43    de /de/: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    de /de/sponsoren: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    de /de/presse: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    de /de/organisationen/unternehmen: weder entfernter noch künftiger Sponsor genannt
+OK   AK-30    de /open: „Wer uns finanziert →“ → /de/sponsoren
+OK   AK-30    de /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet
+OK   AK-31    de Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)
+OK   AK-31    de Unternehmensseite ohne aktiven: keine Logoreihe
+OK   AK-33    de Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: )
+OK   AK-35    de Unternehmensseite: „Auch ohne Geld“ unverändert
+OK   AK-36    de Unternehmensseite: Ausschlussregel
+OK   AK-37    de Unternehmensseite: genau zwei Radios (monthly,yearly), keins vorgewählt oder Pflicht
+OK   AK-37    de Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)
+OK   AK-34    de Unternehmensseite: keines der alten Formate
+OK   AK-34    de Unternehmensseite: „wird als Sponsor genannt“
+OK   AK-34    de /organisationen: keine Unterstützung „mit Ihrem Team“
+OK   AK-32    de Faktenblatt (qa7): „13 aktive Sponsoren · Alle Sponsoren“, Link /de/sponsoren
+OK   AK-32    de Faktenblatt (leer): „Derzeit keine · Alle Sponsoren“, Link /de/sponsoren
+OK   AK-14    de /de/: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/sponsoren: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/sponsoren/alpha: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/sponsoren/ecole: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/sponsoren/ehem-alt: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/organisationen/unternehmen: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    de /de/presse: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-01    fr Startseite: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    fr Startseite: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-03    fr Startseite: jedes Logo verlinkt auf /fr/sponsoren/<slug>, kein target
+OK   AK-04    fr Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)
+OK   AK-10    fr Startseite: jedes Logo loading=lazy mit width/height
+OK   AK-02    fr Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)
+OK   AK-25    fr Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025
+OK   AK-05    fr Startseite: „Tous les sponsors“ → /fr/sponsoren, „Devenir sponsor →“ → Unternehmensseite
+OK   AK-01    fr Liste: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    fr Liste: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    fr Detail: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    fr Detail: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    fr /open: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    fr /open: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    fr Impressum: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    fr Impressum: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-07    fr leer: Footer nur „Devenir sponsor →“, kein Bild
+OK   AK-05    fr nur ehemalige: beide Links, keine Logos
+OK   AK-09    fr Detailseite: kein Sponsorname und kein Sponsorlogo in <main>
+OK   AK-11    fr Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: )
+OK   AK-11    fr Übersicht: Link auf den Block Finanzen in /open (/fr/open#finance-heading)
+OK   AK-12    fr Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“
+OK   AK-12    fr Übersicht: „Sponsor depuis janvier 2026“, Logo mit leerem alt (Schmuck)
+OK   AK-15    fr Übersicht: „Ont soutenu Endlech.lu“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)
+OK   AK-15    fr Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter
+OK   EC-08    fr Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“
+OK   AK-13    fr leer: „Endlech.lu n'a actuellement aucun sponsor.“, keine leere Liste, Inhalte aus AK-11 darunter
+OK   AK-40    fr/sponsoren: canonical https://endlech.lu/fr/sponsoren, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    fr/sponsoren/alpha: canonical https://endlech.lu/fr/sponsoren/alpha, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    fr/sponsoren/ehem-alt: canonical https://endlech.lu/fr/sponsoren/ehem-alt, hreflang lb,de,fr,en,pt,x-default
+OK   AK-16    fr alpha: Status 200, Name als h1, Logo
+OK   AK-16    fr alpha: Zeitraum „Sponsor depuis janvier 2026“
+OK   AK-16    fr alpha: „Ce que Alpha Assurances S.A. ne reçoit pas en échange“ mit vier Punkten, Verwendung
+OK   AK-16    fr alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open
+OK   AK-17    fr alpha: Website-Ziel genau „https://alpha.example/?ref=abc&x=1“, rel „sponsored noopener“
+OK   AK-16    fr alpha: Linktext „Site web de Alpha Assurances S.A. ↗“
+OK   AK-18    fr alpha: Zitat lang=fr unverändert, Seite lang=fr
+OK   AK-19    fr alpha: Zitat in figure/blockquote, gezeichnet „— Alpha Assurances S.A.“, 300 Zeichen
+OK   AK-49    fr alpha: „À propos de Alpha Assurances S.A.“ mit der Beschreibung in fr, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)
+OK   EC-13    fr alpha: <script> und <b> der Beschreibung maskiert, kein <br>
+OK   AK-52    fr alpha: drei Profillinks mit Plattformname, aria-label „Instagram de Alpha Assurances S.A.“…, Ziel wie vereinbart, rel sponsored noopener
+OK   AK-42    fr alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen
+OK   AK-55    fr alpha: nichts von Instagram/Facebook/LinkedIn eingebunden
+OK   AK-46    fr alpha: kein Messauslöser am Website- oder Profillink
+OK   AK-14    fr alpha: kein Betrag, keine Laufzeitart
+OK   AK-20    fr nackt: kein Zitatkasten, kein Website-/Profillink
+OK   AK-50    fr nackt: kein Abschnitt „Über …“
+OK   EC-14    fr nurprofil: drei Profillinks ohne Website
+OK   AK-20    fr nurprofil: ohne Zitat kein Zitatkasten
+OK   AK-21    fr ehem-alt: Status 200, „Ancien sponsor · janvier 2024 – décembre 2025“, kein Website-Link, Adresse nirgends im HTML
+OK   AK-54    fr ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML
+OK   AK-21    fr Footer: kein ehemaliger
+OK   AK-25    fr pause: „Sponsor janvier 2025 – juin 2025 et depuis septembre 2026“ — beide Zeiträume in zeitlicher Folge
+OK   AK-22    fr /sponsoren/unbekannt: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-23    fr /sponsoren/morgen: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/alpha-x: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/ALPHA: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/alpha--b: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/alph%C3%A4: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/..%2Falpha: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    fr /sponsoren/<4000×a>: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-43    fr entfernt-sarl: 301 → /fr/sponsoren
+OK   AK-43    fr /fr/: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    fr /fr/sponsoren: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    fr /fr/presse: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    fr /fr/organisationen/unternehmen: weder entfernter noch künftiger Sponsor genannt
+OK   AK-30    fr /open: „Qui nous finance →“ → /fr/sponsoren
+OK   AK-30    fr /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet
+OK   AK-31    fr Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)
+OK   AK-31    fr Unternehmensseite ohne aktiven: keine Logoreihe
+OK   AK-33    fr Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: )
+OK   AK-35    fr Unternehmensseite: „Aussi sans argent“ unverändert
+OK   AK-36    fr Unternehmensseite: Ausschlussregel
+OK   AK-37    fr Unternehmensseite: genau zwei Radios (monthly,yearly), keins vorgewählt oder Pflicht
+OK   AK-37    fr Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)
+OK   AK-34    fr Unternehmensseite: keines der alten Formate
+OK   AK-34    fr /organisationen: keine Unterstützung „mit Ihrem Team“
+OK   AK-32    fr Faktenblatt (qa7): „13 sponsors actifs · Tous les sponsors“, Link /fr/sponsoren
+OK   AK-32    fr Faktenblatt (leer): „Aucun actuellement · Tous les sponsors“, Link /fr/sponsoren
+OK   AK-14    fr /fr/: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/sponsoren: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/sponsoren/alpha: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/sponsoren/ecole: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/sponsoren/ehem-alt: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/organisationen/unternehmen: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    fr /fr/presse: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-01    en Startseite: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    en Startseite: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-03    en Startseite: jedes Logo verlinkt auf /en/sponsoren/<slug>, kein target
+OK   AK-04    en Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)
+OK   AK-10    en Startseite: jedes Logo loading=lazy mit width/height
+OK   AK-02    en Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)
+OK   AK-25    en Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025
+OK   AK-05    en Startseite: „All sponsors“ → /en/sponsoren, „Become a sponsor →“ → Unternehmensseite
+OK   AK-01    en Liste: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    en Liste: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    en Detail: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    en Detail: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    en /open: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    en /open: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    en Impressum: Status 200, Footerbereich mit Überschrift „Sponsors“
+OK   AK-06    en Impressum: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-07    en leer: Footer nur „Become a sponsor →“, kein Bild
+OK   AK-05    en nur ehemalige: beide Links, keine Logos
+OK   AK-09    en Detailseite: kein Sponsorname und kein Sponsorlogo in <main>
+OK   AK-11    en Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: )
+OK   AK-11    en Übersicht: Link auf den Block Finanzen in /open (/en/open#finance-heading)
+OK   AK-12    en Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“
+OK   AK-12    en Übersicht: „Sponsor since January 2026“, Logo mit leerem alt (Schmuck)
+OK   AK-15    en Übersicht: „Previously supported by“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)
+OK   AK-15    en Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter
+OK   EC-08    en Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“
+OK   AK-13    en leer: „Endlech.lu currently has no sponsors.“, keine leere Liste, Inhalte aus AK-11 darunter
+OK   AK-40    en/sponsoren: canonical https://endlech.lu/en/sponsoren, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    en/sponsoren/alpha: canonical https://endlech.lu/en/sponsoren/alpha, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    en/sponsoren/ehem-alt: canonical https://endlech.lu/en/sponsoren/ehem-alt, hreflang lb,de,fr,en,pt,x-default
+OK   AK-16    en alpha: Status 200, Name als h1, Logo
+OK   AK-16    en alpha: Zeitraum „Sponsor since January 2026“
+OK   AK-16    en alpha: „What Alpha Assurances S.A. does not get in return“ mit vier Punkten, Verwendung
+OK   AK-16    en alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open
+OK   AK-17    en alpha: Website-Ziel genau „https://alpha.example/?ref=abc&x=1“, rel „sponsored noopener“
+OK   AK-16    en alpha: Linktext „Website of Alpha Assurances S.A. ↗“
+OK   AK-18    en alpha: Zitat lang=fr unverändert, Seite lang=en
+OK   AK-19    en alpha: Zitat in figure/blockquote, gezeichnet „— Alpha Assurances S.A.“, 300 Zeichen
+OK   AK-49    en alpha: „About Alpha Assurances S.A.“ mit der Beschreibung in en, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)
+OK   EC-13    en alpha: <script> und <b> der Beschreibung maskiert, kein <br>
+OK   AK-52    en alpha: drei Profillinks mit Plattformname, aria-label „Alpha Assurances S.A. on Instagram“…, Ziel wie vereinbart, rel sponsored noopener
+OK   AK-42    en alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen
+OK   AK-55    en alpha: nichts von Instagram/Facebook/LinkedIn eingebunden
+OK   AK-46    en alpha: kein Messauslöser am Website- oder Profillink
+OK   AK-14    en alpha: kein Betrag, keine Laufzeitart
+OK   AK-20    en nackt: kein Zitatkasten, kein Website-/Profillink
+OK   AK-50    en nackt: kein Abschnitt „Über …“
+OK   EC-14    en nurprofil: drei Profillinks ohne Website
+OK   AK-20    en nurprofil: ohne Zitat kein Zitatkasten
+OK   AK-21    en ehem-alt: Status 200, „Former sponsor · January 2024 – December 2025“, kein Website-Link, Adresse nirgends im HTML
+OK   AK-54    en ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML
+OK   AK-21    en Footer: kein ehemaliger
+OK   AK-25    en pause: „Sponsor January 2025 – June 2025 and since September 2026“ — beide Zeiträume in zeitlicher Folge
+OK   AK-22    en /sponsoren/unbekannt: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-23    en /sponsoren/morgen: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/alpha-x: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/ALPHA: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/alpha--b: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/alph%C3%A4: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/..%2Falpha: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    en /sponsoren/<4000×a>: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-43    en entfernt-sarl: 301 → /en/sponsoren
+OK   AK-43    en /en/: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    en /en/sponsoren: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    en /en/presse: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    en /en/organisationen/unternehmen: weder entfernter noch künftiger Sponsor genannt
+OK   AK-30    en /open: „Who funds us →“ → /en/sponsoren
+OK   AK-30    en /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet
+OK   AK-31    en Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)
+OK   AK-31    en Unternehmensseite ohne aktiven: keine Logoreihe
+OK   AK-33    en Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: )
+OK   AK-35    en Unternehmensseite: „Without money, too“ unverändert
+OK   AK-36    en Unternehmensseite: Ausschlussregel
+OK   AK-37    en Unternehmensseite: genau zwei Radios (monthly,yearly), keins vorgewählt oder Pflicht
+OK   AK-37    en Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)
+OK   AK-34    en Unternehmensseite: keines der alten Formate
+OK   AK-34    en /organisationen: keine Unterstützung „mit Ihrem Team“
+OK   AK-32    en Faktenblatt (qa7): „13 active sponsors · All sponsors“, Link /en/sponsoren
+OK   AK-32    en Faktenblatt (leer): „None at present · All sponsors“, Link /en/sponsoren
+OK   AK-14    en /en/: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/sponsoren: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/sponsoren/alpha: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/sponsoren/ecole: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/sponsoren/ehem-alt: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/organisationen/unternehmen: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    en /en/presse: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-01    pt Startseite: Status 200, Footerbereich mit Überschrift „Patrocinadores“
+OK   AK-06    pt Startseite: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-03    pt Startseite: jedes Logo verlinkt auf /pt/sponsoren/<slug>, kein target
+OK   AK-04    pt Startseite: alt jedes Logos ist der Name (kein „Logo“, kein Dateiname)
+OK   AK-10    pt Startseite: jedes Logo loading=lazy mit width/height
+OK   AK-02    pt Startseite: Gleichstand am 2026-02-01 alphabetisch („École Ëmil…“ vor „Ecole Zeta“, EC-03)
+OK   AK-25    pt Startseite: „Pause & Retour“ (laufender Beginn 2026-09-01) an Stelle 10, nicht nach dem ersten Beginn 2025
+OK   AK-05    pt Startseite: „Todos os patrocinadores“ → /pt/sponsoren, „Tornar-se patrocinador →“ → Unternehmensseite
+OK   AK-01    pt Liste: Status 200, Footerbereich mit Überschrift „Patrocinadores“
+OK   AK-06    pt Liste: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    pt Detail: Status 200, Footerbereich mit Überschrift „Patrocinadores“
+OK   AK-06    pt Detail: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    pt /open: Status 200, Footerbereich mit Überschrift „Patrocinadores“
+OK   AK-06    pt /open: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-01    pt Impressum: Status 200, Footerbereich mit Überschrift „Patrocinadores“
+OK   AK-06    pt Impressum: genau zwölf Logos in der Reihenfolge des Beginns, „dreizehn“ fehlt (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-07    pt leer: Footer nur „Tornar-se patrocinador →“, kein Bild
+OK   AK-05    pt nur ehemalige: beide Links, keine Logos
+OK   AK-09    pt Detailseite: kein Sponsorname und kein Sponsorlogo in <main>
+OK   AK-11    pt Übersicht: Paket, Gegenleistung, vier Ausschlüsse, Ausschlussregel, Verwendung, „Sponsor werden“ (fehlt: )
+OK   AK-11    pt Übersicht: Link auf den Block Finanzen in /open (/pt/open#finance-heading)
+OK   AK-12    pt Übersicht: alle 13 aktiven, Reihenfolge wie Footer, auch „dreizehn“
+OK   AK-12    pt Übersicht: „Patrocinador desde janeiro 2026“, Logo mit leerem alt (Schmuck)
+OK   AK-15    pt Übersicht: „Já apoiaram o Endlech.lu“ mit ehem-jung (Ende 2027-03) vor ehem-alt (Ende 2025-12)
+OK   AK-15    pt Übersicht: unter den aktiven kein ehemaliger, künftiger oder entfernter
+OK   EC-08    pt Übersicht: ein am selben Tag beendeter und entfernter Sponsor steht nirgends, auch nicht unter „Bisher“
+OK   AK-13    pt leer: „O Endlech.lu não tem atualmente patrocinadores.“, keine leere Liste, Inhalte aus AK-11 darunter
+OK   AK-40    pt/sponsoren: canonical https://endlech.lu/pt/sponsoren, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    pt/sponsoren/alpha: canonical https://endlech.lu/pt/sponsoren/alpha, hreflang lb,de,fr,en,pt,x-default
+OK   AK-40    pt/sponsoren/ehem-alt: canonical https://endlech.lu/pt/sponsoren/ehem-alt, hreflang lb,de,fr,en,pt,x-default
+OK   AK-16    pt alpha: Status 200, Name als h1, Logo
+OK   AK-16    pt alpha: Zeitraum „Patrocinador desde janeiro 2026“
+OK   AK-16    pt alpha: „O que Alpha Assurances S.A. não recebe em troca“ mit vier Punkten, Verwendung
+OK   AK-16    pt alpha: Links zurück zur Übersicht, „Sponsor werden“ und /open
+OK   AK-17    pt alpha: Website-Ziel genau „https://alpha.example/?ref=abc&x=1“, rel „sponsored noopener“
+OK   AK-16    pt alpha: Linktext „Website de Alpha Assurances S.A. ↗“
+OK   AK-18    pt alpha: Zitat lang=fr unverändert, Seite lang=pt
+OK   AK-19    pt alpha: Zitat in figure/blockquote, gezeichnet „— Alpha Assurances S.A.“, 300 Zeichen
+OK   AK-49    pt alpha: „Sobre Alpha Assurances S.A.“ mit der Beschreibung in pt, zwei Absätze (Leerzeile und NBSP-Zeile fallen weg)
+OK   EC-13    pt alpha: <script> und <b> der Beschreibung maskiert, kein <br>
+OK   AK-52    pt alpha: drei Profillinks mit Plattformname, aria-label „Instagram de Alpha Assurances S.A.“…, Ziel wie vereinbart, rel sponsored noopener
+OK   AK-42    pt alpha: keine Ressource (src/link) von fremdem Host — Links ausgenommen
+OK   AK-55    pt alpha: nichts von Instagram/Facebook/LinkedIn eingebunden
+OK   AK-46    pt alpha: kein Messauslöser am Website- oder Profillink
+OK   AK-14    pt alpha: kein Betrag, keine Laufzeitart
+OK   AK-20    pt nackt: kein Zitatkasten, kein Website-/Profillink
+OK   AK-50    pt nackt: kein Abschnitt „Über …“
+OK   EC-14    pt nurprofil: drei Profillinks ohne Website
+OK   AK-20    pt nurprofil: ohne Zitat kein Zitatkasten
+OK   AK-21    pt ehem-alt: Status 200, „Antigo patrocinador · janeiro 2024 – dezembro 2025“, kein Website-Link, Adresse nirgends im HTML
+OK   AK-54    pt ehem-alt: Beschreibung bleibt, keine Profiladresse im HTML
+OK   AK-21    pt Footer: kein ehemaliger
+OK   AK-25    pt pause: „Patrocinador janeiro 2025 – junho 2025 e desde setembro 2026“ — beide Zeiträume in zeitlicher Folge
+OK   AK-22    pt /sponsoren/unbekannt: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-23    pt /sponsoren/morgen: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/alpha-x: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/ALPHA: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/alpha--b: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/alph%C3%A4: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/..%2Falpha: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-22    pt /sponsoren/<4000×a>: Status 404, keine Sponsorseite, kein Stacktrace
+OK   AK-43    pt entfernt-sarl: 301 → /pt/sponsoren
+OK   AK-43    pt /pt/: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    pt /pt/sponsoren: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    pt /pt/presse: weder entfernter noch künftiger Sponsor genannt
+OK   AK-43    pt /pt/organisationen/unternehmen: weder entfernter noch künftiger Sponsor genannt
+OK   AK-30    pt /open: „Quem nos financia →“ → /pt/sponsoren
+OK   AK-30    pt /open: kein Sponsorname im Inhalt, also kein Betrag einem Sponsor zugeordnet
+OK   AK-31    pt Unternehmensseite: Logoreihe = Footer-Auswahl (12, gleiche Folge)
+OK   AK-31    pt Unternehmensseite ohne aktiven: keine Logoreihe
+OK   AK-33    pt Unternehmensseite: Paket, Gegenleistung, Link /sponsoren (fehlt: )
+OK   AK-35    pt Unternehmensseite: „Também sem dinheiro“ unverändert
+OK   AK-36    pt Unternehmensseite: Ausschlussregel
+OK   AK-37    pt Unternehmensseite: genau zwei Radios (monthly,yearly), keins vorgewählt oder Pflicht
+OK   AK-37    pt Unternehmensseite: gewöhnliches POST-Formular (ohne JavaScript absendbar)
+OK   AK-34    pt Unternehmensseite: keines der alten Formate
+OK   AK-34    pt /organisationen: keine Unterstützung „mit Ihrem Team“
+OK   AK-32    pt Faktenblatt (qa7): „13 patrocinadores ativos · Todos os patrocinadores“, Link /pt/sponsoren
+OK   AK-32    pt Faktenblatt (leer): „Nenhum de momento · Todos os patrocinadores“, Link /pt/sponsoren
+OK   AK-14    pt /pt/: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/sponsoren: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/sponsoren/alpha: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/sponsoren/ecole: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/sponsoren/ehem-alt: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/organisationen/unternehmen: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-14    pt /pt/presse: Footer/Sponsorbereich ohne Eurobetrag und ohne Laufzeitart
+OK   AK-41    Sitemap: 80 Sponsoradressen = Übersicht + 13 aktive + 2 ehemalige × 5 Sprachen, ohne „morgen“ und „entfernt-sarl“
+OK   AK-08    /de/: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (63639 Bytes)
+OK   AK-08    /de/restaurants: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (90366 Bytes)
+OK   AK-08    /de/restaurants?sort=name: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (89303 Bytes)
+OK   AK-08    /de/restaurants?sort=newest: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (87472 Bytes)
+OK   AK-08    /de/restaurants?wheelchair=1&sort=rating: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (92917 Bytes)
+OK   AK-08    /de/restaurants?page=2: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (80166 Bytes)
+OK   AK-08    /de/restaurants/21754: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (69726 Bytes)
+OK   AK-08    /de/restaurants/21763: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (68803 Bytes)
+OK   AK-08    /open/dataset.csv: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (2237 Bytes)
+OK   AK-08    /open/dataset.json: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (6301 Bytes)
+OK   AK-08    /open.json: mit 13+2 Sponsoren und ohne Sponsor bis auf den Footer gleich (4325 Bytes)
+OK   AK-24    Lux 31.03. 23:59 (Sommerzeit): im Footer ja, unter „Bisher unterstützt von“ nein
+OK   AK-24    UTC 31.03. 21:59 = Lux 23:59: im Footer ja, unter „Bisher unterstützt von“ nein
+OK   AK-24    UTC 31.03. 22:00 = Lux 01.04. 00:00: im Footer nein, unter „Bisher unterstützt von“ ja
+OK   AK-24    Lux 01.04. 00:30: im Footer nein, unter „Bisher unterstützt von“ ja
+OK   AK-23    Uhr 2027-06-15 23:59:00: /de/sponsoren/morgen → 404 (erwartet 404), in der Übersicht nein, in der Sitemap nein (Sitemap gespeichert, siehe AK-41)
+OK   AK-23    Uhr 2027-06-16 00:00:00: /de/sponsoren/morgen → 200 (erwartet 200), in der Übersicht ja, in der Sitemap ja (Sitemap gespeichert, siehe AK-41)
+OK   AK-23    Uhr 2027-06-15 22:00:00 UTC: /de/sponsoren/morgen → 200 (erwartet 200), in der Übersicht ja, in der Sitemap ja (Sitemap gespeichert, siehe AK-41)
+OK   AK-28    /assets/images/sponsors/acme-iVrqEEe.png: 200 image/png, 445 Bytes, kein Skript/SVG
+OK   AK-28    /assets/images/sponsors/quadrat-R1P7vwS.png: 200 image/png, 638 Bytes, kein Skript/SVG
+OK   AK-28    /assets/images/sponsors/breit-QyRZxsF.webp: 200 image/webp, 308 Bytes, kein Skript/SVG
+OK   AK-42    Referrer-Policy der Sponsorenseite: strict-origin-when-cross-origin
+
+Ergebnis: 454 bestanden, 0 fehlgeschlagen

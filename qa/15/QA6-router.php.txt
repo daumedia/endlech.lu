@@ -1,0 +1,89 @@
+<?php
+
+// QA 15, sechste Prüfung (2026-12-11, Nachprüfung BF-235) — NICHT im Repository.
+// Abgeleitet aus /tmp/endlech-vorlage-15/router.php (Kopie unter /tmp/qa15d/router-vorlage-kopie.php, Original unverändert).
+// Startet die Anwendung im Testprofil mit eigenem Kernel (Cache unter /tmp/qa15d) und setzt je Anfrage
+// ERFUNDENE Testsponsoren. Szenario über Cookie `qa_satz` oder `?satz=`: qa6 (Vorgabe) | leer | vorlage.
+// Aufruf: ENDLECH_ROOT=… QA15D_VARIANTE=arbeit|vorher|profilfull|eckig php -S 127.0.0.1:<port> -t <root>/public router.php
+
+declare(strict_types=1);
+
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Tests\Support\Sponsor\InMemorySponsorSource;
+use App\Tests\Support\Sponsor\TestSponsors;
+use Symfony\Component\Dotenv\Dotenv;
+use Symfony\Component\HttpFoundation\Request;
+
+$root = (string) getenv('ENDLECH_ROOT');
+$pfad = (string) parse_url($_SERVER['REQUEST_URI'], \PHP_URL_PATH);
+if ('/' !== $pfad && is_file($root.'/public'.$pfad)) {
+    return false;
+}
+
+require $root.'/vendor/autoload.php';
+require __DIR__.'/QaKernel.php';
+$_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = 'test';
+(new Dotenv())->bootEnv($root.'/.env');
+
+$kernel = new QaKernel('test', true);
+$kernel->boot();
+$container = $kernel->getContainer()->get('test.service_container');
+
+// ERFUNDENE Beispieldaten — keine echten Firmen.
+$wort = static fn (string $stamm, int $n): string => mb_substr(str_repeat($stamm, (int) ceil($n / mb_strlen($stamm)) + 1), 0, $n);
+$beschreibung = [];
+foreach (TestSponsors::beschreibung() as $sprache => $text) {
+    $beschreibung[$sprache] = $text.' '.$wort('Barrierefreiheitsberatung', 45)." ({$sprache}).\nZweite Zeile ({$sprache}).";
+}
+$profile = static fn (string $slug): array => [
+    'instagram' => 'https://www.instagram.com/'.$slug.'/',
+    'facebook' => 'https://www.facebook.com/'.$slug,
+    'linkedin' => 'https://lu.linkedin.com/company/'.$slug,
+];
+$voll = static fn (string $slug, string $name, string $logo, string $beginn = '2026-03-01') => new Sponsor(
+    $slug, $name, $logo, [new SponsorPeriod($beginn)], 'https://'.$slug.'.example',
+    'Parce que l’accessibilité nous concerne tous, '.$wort('inconditionnellement', 40).'.', 'fr',
+    $beschreibung, $profile($slug),
+);
+
+$satz = [
+    $voll('acme', 'Acme S.à r.l.', 'acme.png', '2026-01-01'),
+    $voll('steuer', 'Steuerberatungsgesellschaft Muller', 'breit.webp', '2026-02-01'),
+    $voll('wp', 'Wirtschaftsprüfungsgesellschaft Hoffmann & Partner S.à r.l.', 'quadrat.png', '2026-02-01'),
+    $voll('grund', 'Grundstücksverwaltungs- und Projektentwicklungsgesellschaft Lux', 'acme.png', '2026-03-01'),
+    $voll('rollstuhl', 'Lëtzebuerger Rollstuhlbasketballveräinegung a.s.b.l.', 'breit.webp', '2026-03-01'),
+    $voll('zeichen', 'Café « L’Ëmil » & <Söhne> "Test"', 'acme.png', '2026-04-01'),
+    $voll('w40', $wort('Versicherungsgesellschaft', 40).' S.A.', 'breit.webp', '2026-05-01'),
+    $voll('w60', $wort('Kraftfahrzeughaftpflichtversicherung', 60), 'quadrat.png', '2026-05-01'),
+    $voll('w80', $wort('Donaudampfschifffahrtsgesellschaftskapitaensmuetze', 80), 'acme.png', '2026-06-01'),
+    $voll('wwww', str_repeat('W', 80), 'breit.webp', '2026-06-01'),
+    // neu in dieser Prüfung: 80 Zeichen aus lauter „W “ (viele kurze Wörter), Großbuchstaben mit Akzenten und Unterlängen
+    $voll('wkurz', trim(str_repeat('WW ', 27)), 'quadrat.png', '2026-06-01'),
+    $voll('akzent', 'ÉÈÊËÀÂÄÎÏÔÖÛÜŸÇ Ångström Gépjárműgyártó Qypjgy Ltd', 'acme.png', '2026-06-01'),
+    $voll('asso', 'Association Luxembourgeoise des Amis de la Rue et des Personnes Handicapées', 'acme.png', '2026-06-01'),
+    // nur Profile, keine Website (EC-14)
+    new Sponsor('nur-profil', 'Versicherungsgesellschaftsverbundzentrale Luxemburg', 'quadrat.png', [new SponsorPeriod('2026-07-01')], null, null, null, null, $profile('nur-profil')),
+    // nackt: weder Website noch Profile noch Zitat noch Beschreibung (AK-20, EC-14)
+    new Sponsor('nackt', 'Unternehmensberatungsgesellschaft Klein', 'acme.png', [new SponsorPeriod('2026-07-01')]),
+    // ehemalige mit Website und Profilen — beides darf nicht erscheinen (AK-21, AK-54)
+    new Sponsor('ehem-lang', 'Grundstücksverwaltungsgesellschaft Ehemals AG', 'quadrat.png', [new SponsorPeriod('2025-01-01', '2026-12-31')], 'https://ehem-lang.example', 'Wir waren dabei.', 'de', $beschreibung, $profile('ehem-lang')),
+    new Sponsor('ehem-80', $wort('Donaudampfschifffahrtsgesellschaftskapitaensmuetze', 80), 'breit.webp', [new SponsorPeriod('2025-01-01', '2025-12-31')], 'https://ehem-80.example'),
+    TestSponsors::morgen(),
+    new Sponsor('entfernt-sarl', 'Entfernt S.à r.l.', 'quadrat.png', [new SponsorPeriod('2025-06-01')], 'https://entfernt.example'),
+];
+$auswahl = (string) ($_GET['satz'] ?? $_COOKIE['qa_satz'] ?? 'qa6');
+if ('leer' === $auswahl) {
+    $satz = [];
+}
+if ('vorlage' === $auswahl) {
+    $satz = [TestSponsors::acme(), TestSponsors::ecole(), TestSponsors::ehemals()];
+}
+$container->get(InMemorySponsorSource::class)->replace($satz, ['entfernt-sarl']);
+
+$request = Request::createFromGlobals();
+$response = $kernel->handle($request);
+$response->send();
+$kernel->terminate($request, $response);
+
+return true;

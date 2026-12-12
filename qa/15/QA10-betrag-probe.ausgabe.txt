@@ -1,0 +1,86 @@
+== Kontrollen
+Kontrolle Leerzeichen              6:meldet 7:meldet 8:meldet  Ab fünfzig Euro im Monat.
+BF-240 a (U+180E in EUR)           6:meldet 7:besteht 8:meldet  Kostet 500 E<U+180E>UR im Jahr.
+BF-240 b (U+2800 vor Euro)         6:meldet 7:besteht 8:meldet  Ab fünfzig<U+2800>Euro im Monat.
+Europa                             6:besteht 7:besteht 8:besteht  Ganz Europa.
+
+== Gemischt: Lücke vor dem Wort, Zeichen ohne Breite (kein Cf) im Wort
+U+2800 vor, U+E0100 in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+E0100>ro im Monat.
+U+2800 vor, U+E01EF in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+E01EF>ro im Monat.
+U+2800 vor, U+180B in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+180B>ro im Monat.
+U+2800 vor, U+180F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+180F>ro im Monat.
+U+2800 vor, U+17B4 in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+17B4>ro im Monat.
+U+2800 vor, U+115F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+115F>ro im Monat.
+U+2800 vor, BS in Euro             6:besteht 7:besteht 8:besteht  Ab fünfzig<U+2800>Eu<U+0008>ro im Monat.
+U+3164 vor, U+E0100 in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+E0100>ro im Monat.
+U+3164 vor, U+E01EF in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+E01EF>ro im Monat.
+U+3164 vor, U+180B in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+180B>ro im Monat.
+U+3164 vor, U+180F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+180F>ro im Monat.
+U+3164 vor, U+17B4 in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+17B4>ro im Monat.
+U+3164 vor, U+115F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+115F>ro im Monat.
+U+3164 vor, BS in Euro             6:besteht 7:besteht 8:besteht  Ab fünfzig<U+3164>Eu<U+0008>ro im Monat.
+U+FFA0 vor, U+E0100 in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+E0100>ro im Monat.
+U+FFA0 vor, U+E01EF in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+E01EF>ro im Monat.
+U+FFA0 vor, U+180B in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+180B>ro im Monat.
+U+FFA0 vor, U+180F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+180F>ro im Monat.
+U+FFA0 vor, U+17B4 in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+17B4>ro im Monat.
+U+FFA0 vor, U+115F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+115F>ro im Monat.
+U+FFA0 vor, BS in Euro             6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFA0>Eu<U+0008>ro im Monat.
+BEL vor, U+E0100 in Euro           6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+E0100>ro im Monat.
+BEL vor, U+E01EF in Euro           6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+E01EF>ro im Monat.
+BEL vor, U+180B in Euro            6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+180B>ro im Monat.
+BEL vor, U+180F in Euro            6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+180F>ro im Monat.
+BEL vor, U+17B4 in Euro            6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+17B4>ro im Monat.
+BEL vor, U+115F in Euro            6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+115F>ro im Monat.
+BEL vor, BS in Euro                6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0007>Eu<U+0008>ro im Monat.
+U+0081 vor, U+E0100 in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+E0100>ro im Monat.
+U+0081 vor, U+E01EF in Euro        6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+E01EF>ro im Monat.
+U+0081 vor, U+180B in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+180B>ro im Monat.
+U+0081 vor, U+180F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+180F>ro im Monat.
+U+0081 vor, U+17B4 in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+17B4>ro im Monat.
+U+0081 vor, U+115F in Euro         6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+115F>ro im Monat.
+U+0081 vor, BS in Euro             6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0081>Eu<U+0008>ro im Monat.
+
+== Dieselben Zeichen ohne Breite mit gewöhnlichem Leerzeichen davor
+Leerzeichen vor, Zeichen in Euro   6:besteht 7:meldet 8:meldet  Ab fünfzig Eu<U+E0100>ro im Monat.
+Leerzeichen vor, Zeichen in Euro   6:besteht 7:meldet 8:meldet  Ab fünfzig Eu<U+180B>ro im Monat.
+Leerzeichen vor, Zeichen in Euro   6:besteht 7:meldet 8:meldet  Ab fünfzig Eu<U+17B4>ro im Monat.
+
+== Formatzeichen (Cf) mit Vorschub zwischen Wort und Euro
+U+0600 vor Euro                    6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0600>Euro im Monat.
+U+0890 vor Euro                    6:besteht 7:besteht 8:besteht  Ab fünfzig<U+0890>Euro im Monat.
+U+08E2 vor Euro                    6:besteht 7:besteht 8:besteht  Ab fünfzig<U+08E2>Euro im Monat.
+U+FFF9 vor Euro                    6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFF9>Euro im Monat.
+U+FFFB vor Euro                    6:besteht 7:besteht 8:besteht  Ab fünfzig<U+FFFB>Euro im Monat.
+U+110BD vor Euro                   6:besteht 7:besteht 8:besteht  Ab fünfzig<U+110BD>Euro im Monat.
+U+13430 vor Euro                   6:besteht 7:besteht 8:besteht  Ab fünfzig<U+13430>Euro im Monat.
+U+1BCA0 vor Euro                   6:besteht 7:besteht 8:besteht  Ab fünfzig<U+1BCA0>Euro im Monat.
+
+== Code-Review, Fund 1 (Fehlalarm): Zeichen ohne Breite (kein Cf) im Wort
+Ak·teur                           6:meldet 7:besteht 8:meldet  Jeder Ak<U+E0100>teur zählt.
+Sek·teur                          6:meldet 7:besteht 8:meldet  Im Sek<U+E0100>teur.
+Ak·teur                           6:meldet 7:besteht 8:meldet  Jeder Ak<U+180B>teur zählt.
+Sek·teur                          6:meldet 7:besteht 8:meldet  Im Sek<U+180B>teur.
+Ak·teur                           6:meldet 7:besteht 8:meldet  Jeder Ak<U+17B4>teur zählt.
+Sek·teur                          6:meldet 7:besteht 8:meldet  Im Sek<U+17B4>teur.
+Ak·teur                           6:besteht 7:besteht 8:besteht  Jeder Ak<U+00AD>teur zählt.
+Sek·teur                          6:besteht 7:besteht 8:besteht  Im Sek<U+00AD>teur.
+Ak·teur                           6:besteht 7:besteht 8:besteht  Jeder Ak<U+200E>teur zählt.
+Sek·teur                          6:besteht 7:besteht 8:besteht  Im Sek<U+200E>teur.
+
+== Code-Review, Fund 2: Buchstaben-Apostroph (Lm) vor/nach EUR
+500 + U+02BC + EUR                 6:besteht 7:besteht 8:besteht  Paket 500<U+02BC>EUR.
+500 + U+02BB + EUR                 6:besteht 7:besteht 8:besteht  Paket 500<U+02BB>EUR.
+500 + U+00AA + EUR                 6:besteht 7:besteht 8:besteht  Paket 500<U+00AA>EUR.
+500 + U+30FC + EUR                 6:besteht 7:besteht 8:besteht  Paket 500<U+30FC>EUR.
+500 + ' + EUR (ASCII)              6:meldet 7:meldet 8:meldet  Paket 500'EUR.
+
+== Code-Review, Fund 3: trägt die Leerraum-Ausnahme? (Stand 8 mit/ohne Ausnahme)
+le<U+000A>EUR  mit Ausnahme: meldet  ohne: meldet
+le<U+0009>EUR  mit Ausnahme: meldet  ohne: meldet
+le<U+000D>EUR  mit Ausnahme: meldet  ohne: meldet
+le<U+000B>EUR  mit Ausnahme: meldet  ohne: meldet
+le<U+000C>EUR  mit Ausnahme: meldet  ohne: meldet
+le<U+0085>EUR  mit Ausnahme: meldet  ohne: meldet
+Eu<U+000A>ro   mit Ausnahme: besteht  ohne: meldet
+50<U+000A>EUR  mit Ausnahme: meldet  ohne: meldet

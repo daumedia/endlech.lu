@@ -1,0 +1,25 @@
+# QA 15, sechste Prüfung: Bilder der Linkzeile (deviceScaleFactor 2) und Bildvergleich einzeiliger Knöpfe arbeit/vorher (SHA-256, gekürzt)
+QA6-linkzeile-grund-fr-320px-arbeit.png ae1fe62202233b02
+QA6-linkzeile-grund-fr-320px-vorher.png 27ef92127cdd57c7
+QA6-linkzeile-wwww-de-320px-arbeit.png 94c8e2cf93fb5e0a
+QA6-linkzeile-wwww-de-320px-vorher.png 052a124345bce70d
+QA6-linkzeile-wkurz-de-320px-arbeit.png 11fac231f740bf14
+QA6-linkzeile-wkurz-de-320px-vorher.png ad3ca4c98038eded
+QA6-linkzeile-asso-pt-320px-arbeit.png 19dd5632acde06d5
+QA6-linkzeile-asso-pt-320px-vorher.png 5847a046247f3e20
+QA6-linkzeile-w80-en-640px-arbeit.png df0b8519e45e2f24
+QA6-linkzeile-w80-en-640px-vorher.png a7f74b2bdd73f821
+Fokus: {"text":"Site web de Grundstücksverwaltungs- und ","outline":"solid 2px oklab(0.264297 -0.0160297 -0.0404959) offset 2px","radius":"24px"}
+Hover: {"bg":"oklch(0.21 0.034 264.665)","color":"rgb(255, 255, 255)","radius":"24px"}
+acme lb 320px: arbeit 3ce844fff40d54ec · vorher 3ce844fff40d54ec · byte-gleich
+acme lb 1280px: arbeit eaf608af4d2dc3c1 · vorher eaf608af4d2dc3c1 · byte-gleich
+acme de 320px: arbeit 65b74ac97e54df2d · vorher 65b74ac97e54df2d · byte-gleich
+acme de 1280px: arbeit 4e9eba9f982e2a7a · vorher 4e9eba9f982e2a7a · byte-gleich
+acme fr 320px: arbeit d593bada31b07fb2 · vorher d593bada31b07fb2 · byte-gleich
+acme fr 1280px: arbeit fa961f2aa72a6b16 · vorher fa961f2aa72a6b16 · byte-gleich
+acme en 320px: arbeit 167b83c1942ff384 · vorher 167b83c1942ff384 · byte-gleich
+acme en 1280px: arbeit 9a11888406368c9b · vorher 9a11888406368c9b · byte-gleich
+acme pt 320px: arbeit 58122a0bd58d7e8b · vorher 58122a0bd58d7e8b · byte-gleich
+acme pt 1280px: arbeit 8a71c3fa31bb2e15 · vorher 8a71c3fa31bb2e15 · byte-gleich
+Einzeilig byte-gleich: 10 von 10
+Fokus nach 400 ms (Übergang der Umrissfarbe abgewartet): solid 2px oklch(0.52 0.105 223.128) offset 2px radius 24px

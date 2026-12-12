@@ -1,0 +1,18 @@
+<?php
+// QA 15, neunte Prüfung — Für welche Zeichen X meldete die Betragsregel „ab fünfzig<X>Euro.“ bzw. „500 E<X>UR.“ im Stand der
+// sechsten Nachprüfung und meldet es jetzt nicht mehr? Aufruf: php flip.php <verzeichnis> → JSON {glue: [...], split: [...]}.
+declare(strict_types=1);
+$dir = $argv[1];
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+spl_autoload_register(static function (string $k) use ($dir): void { if (str_starts_with($k, 'App\\Sponsor\\')) { require $dir.'/Sponsor/'.substr($k, 12).'.php'; } }, true, true);
+use App\Sponsor\Sponsor; use App\Sponsor\SponsorPeriod; use App\Sponsor\SponsorRules;
+$m = new ReflectionMethod(SponsorRules::class, 'descriptionViolations');
+$hit = static fn (string $t): bool => [] !== array_filter($m->invoke(null, array_fill_keys(['de'], $t), ['de']), static fn ($v) => str_contains($v, 'Eurobetrag'));
+$aus = ['glue' => [], 'split' => []];
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    $x = mb_chr($cp, 'UTF-8');
+    if ($hit("ab fünfzig{$x}Euro.")) $aus['glue'][] = $cp;
+    if ($hit("Paket 500 E{$x}UR.")) $aus['split'][] = $cp;
+}
+echo json_encode($aus);

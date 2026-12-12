@@ -317,7 +317,8 @@ Sponsorenseite
 - Profillink: sichtbarer Text = Plattformname, `aria-label` = „<Plattform> von <Name>“ (Katalogschlüssel mit
   Platzhaltern), `rel="sponsored noopener"`, kein `target`, **kein Symbol einer Plattform** (ein Logo von deren
   Server verstieße gegen AK-55; ein eingebettetes Markensymbol wäre zusätzlich eine Marke ohne Nutzungsrecht).
-- Beschreibung: Twig-Ausgabe mit Escaping, danach `nl2br` (EC-13). Kein `|raw`.
+- Beschreibung: je Zeile ein eigenes `<p>`, Leerzeilen fallen weg (auch aus geschütztem Leerzeichen —
+  `Sponsor::descriptionParagraphs()`), Twig-Ausgabe mit Escaping (EC-13). Kein `nl2br`, kein `|raw`. *Berichtigt 2026-12-11 (BF-198, Entscheidung 2026-11-14): hier stand „danach `nl2br`“ — im Widerspruch zu „Zeilenumbruch → Absatz“ oben.*
 
 ### Zugriff, Missbrauch, externe Dienste
 
@@ -339,10 +340,10 @@ die Plattform nach einem Klick erfasst, liegt außerhalb von Endlech.lu und steh
 |---|---|---|
 | AK-49 | Feld `description`, Abschnitt „Über <Name>“ in `show.html.twig`, Auswahl nach `app.request.locale` | |
 | AK-50 | Abschnitt nur bei gesetztem Feld | |
-| AK-51 | `SponsorRules`: fünf Sprachen genau, 1–500 Zeichen, kein `€`/`EUR` | Sprachen aus `translation.yaml` |
+| AK-51 | `SponsorRules`: fünf Sprachen genau, 1–500 Zeichen, kein Eurobetrag (`€`, `EUR`, `Euro`, `euros` in jeder Schreibung, mit und ohne Leerzeichen — BF-196, berichtigt 2026-12-11; vorher nur `€`/`EUR`) | Sprachen aus `translation.yaml` |
 | AK-52 | Feld `profiles`, `SponsorPlatform::label()`, Linkzeile mit `aria-label`, `rel` | |
 | AK-53 | `SponsorRules`: `https://` und `SponsorPlatform::hosts()` | |
 | AK-54 | Linkzeile nur im Zustand „aktiv“; Beschreibung unabhängig vom Zustand | |
 | AK-55 | Textlinks ohne Symbol, kein Messauslöser; Prüflauf aus T19 um Profillinks erweitert | |
-| EC-13 | Escaping + `nl2br` | |
+| EC-13 | Escaping, je Zeile ein `<p>` (BF-198) | |
 | EC-14 | Linkzeile erscheint, sobald Website **oder** ein Profil vorliegt | |

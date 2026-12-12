@@ -1,0 +1,41 @@
+#!/bin/bash
+# QA 15, zehnte Prüfung — SponsorRegistryTest gegen eine vorübergehend ersetzte Registry, nur im Worktree /tmp/qa15h/wt.
+# NICHT im Repository; als Nachweis kopiert nach qa/15/QA10-AK-27-registry-probe.sh.txt. Logo: Kopie eines Testlogos.
+set -u
+WT=/tmp/qa15h/wt
+REG=$WT/src/Sponsor/SponsorRegistry.php
+probe () {
+  local titel="$1" eintrag="$2"
+  echo "== $titel"
+  python3 - "$REG" "$eintrag" <<'PY'
+import sys
+p, e = sys.argv[1], sys.argv[2]
+s = open('/tmp/qa15h/SponsorRegistry.php.orig', encoding='utf-8').read()
+alt = """    public function entries(): array
+    {
+        return [
+        ];
+    }"""
+assert alt in s
+s = s.replace(alt, """    public function entries(): array
+    {
+        return [
+            %s,
+        ];
+    }""" % e, 1)
+open(p, 'w', encoding='utf-8').write(s)
+PY
+  grep -A4 "function entries" "$REG" | sed -n 4p | cut -c1-240
+  (cd $WT && php -d memory_limit=-1 vendor/bin/phpunit tests/Unit/Sponsor/SponsorRegistryTest.php 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | grep -E "Sponsor \`|^OK|^Tests:|FAILURES" )
+  echo
+}
+B='new Sponsor(slug: "%s", name: "Probe S.A.", logo: "qa-probe.png", periods: [new SponsorPeriod("2027-01-01")], description: array_fill_keys(["lb", "de", "fr", "en", "pt"], "%s"))'
+probe "A: Kontrolle — „Mitgliedschaft ab fünfzig Euro im Monat.“ mit Leerzeichen" "$(printf "$B" probe-a 'Mitgliedschaft ab fünfzig Euro im Monat.')"
+probe "B: BF-240 (b) — U+2800 statt Leerzeichen vor „Euro“ (behoben?)" "$(printf "$B" probe-b 'Mitgliedschaft ab fünfzig\u{2800}Euro im Monat.')"
+probe "C: BF-240 (a) — U+180E in „EUR“ (behoben?)" "$(printf "$B" probe-c 'Unser Paket kostet 500 E\u{180E}UR im Jahr.')"
+probe "D: BF-241 Typ 1 — U+FFF9 statt Leerzeichen vor „Euro“ (Seite: „ab fünfzig Euro“)" "$(printf "$B" probe-d 'Mitgliedschaft ab fünfzig\u{FFF9}Euro im Monat.')"
+probe "E: BF-241 Typ 1 — U+13430 statt Leerzeichen vor „Euro“" "$(printf "$B" probe-e 'Mitgliedschaft ab fünfzig\u{13430}Euro im Monat.')"
+probe "F: BF-241 Typ 2 — U+2800 vor „Euro“, U+180B in „Eu·ro“" "$(printf "$B" probe-f 'Mitgliedschaft ab fünfzig\u{2800}Eu\u{180B}ro im Monat.')"
+probe "G: BF-241 Typ 2 — U+2800 vor „Euro“, U+E0100 in „Eu·ro“" "$(printf "$B" probe-g 'Mitgliedschaft ab fünfzig\u{2800}Eu\u{E0100}ro im Monat.')"
+cp /tmp/qa15h/SponsorRegistry.php.orig "$REG"
+echo "== zurück"; cmp -s /tmp/qa15h/SponsorRegistry.php.orig /Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRegistry.php && cmp -s "$REG" /Users/michaelferreira/DEV/SaaS/endlech/src/Sponsor/SponsorRegistry.php && echo "Registry im Worktree und im Repository identisch mit dem Original"

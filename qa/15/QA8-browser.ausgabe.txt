@@ -1,0 +1,406 @@
+OK   AK-02    lb 320px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    lb 320px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    lb 320px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    lb 320px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    lb 320px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    de 320px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    de 320px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    de 320px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    de 320px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    de 320px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    fr 320px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    fr 320px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    fr 320px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    fr 320px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    fr 320px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    en 320px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    en 320px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    en 320px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    en 320px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    en 320px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    pt 320px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    pt 320px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    pt 320px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    pt 320px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    pt 320px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    lb 390px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    lb 390px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    lb 390px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    lb 390px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    lb 390px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    de 390px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    de 390px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    de 390px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    de 390px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    de 390px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    fr 390px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    fr 390px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    fr 390px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    fr 390px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    fr 390px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    en 390px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    en 390px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    en 390px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    en 390px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    en 390px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    pt 390px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    pt 390px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    pt 390px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-04    pt 390px: Tippfläche jeder Kachel ≥ 44 × 44 px
+OK   AK-01    pt 390px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    lb 768px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    lb 768px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    lb 768px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    lb 768px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    de 768px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    de 768px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    de 768px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    de 768px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    fr 768px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    fr 768px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    fr 768px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    fr 768px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    en 768px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    en 768px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    en 768px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    en 768px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    pt 768px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    pt 768px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    pt 768px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    pt 768px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    lb 1280px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    lb 1280px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    lb 1280px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    lb 1280px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    de 1280px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    de 1280px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    de 1280px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    de 1280px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    fr 1280px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    fr 1280px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    fr 1280px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    fr 1280px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    en 1280px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    en 1280px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    en 1280px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    en 1280px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-02    pt 1280px: 12 Kacheln, alle 144 × 56 px (144×56)
+OK   EC-04    pt 1280px: object-fit contain, Seitenverhältnis wie die Datei (2.57, 1.00, 8.00), kein Bild ragt aus der Kachel
+OK   AK-29    pt 1280px: jede Kachel auf weißer Fläche im dunklen Footer
+OK   AK-01    pt 1280px: Startseite ohne seitlichen Überlauf (0)
+OK   AK-04    lb 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-04    lb 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)
+OK   AK-04    lb: Linkname im Barrierebaum ist der Sponsorname (Alpha Assurances S.A. | École Ëmil & Fils S.à r.l. | Ecole Zeta …)
+OK   AK-04    de 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-04    de 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)
+OK   AK-04    de: Linkname im Barrierebaum ist der Sponsorname (Alpha Assurances S.A. | École Ëmil & Fils S.à r.l. | Ecole Zeta …)
+OK   AK-04    fr 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-04    fr 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)
+OK   AK-04    fr: Linkname im Barrierebaum ist der Sponsorname (Alpha Assurances S.A. | École Ëmil & Fils S.à r.l. | Ecole Zeta …)
+OK   AK-04    en 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-04    en 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)
+OK   AK-04    en: Linkname im Barrierebaum ist der Sponsorname (Alpha Assurances S.A. | École Ëmil & Fils S.à r.l. | Ecole Zeta …)
+OK   AK-04    pt 375px: alle 12 Logos per Tab erreichbar, in Footer-Reihenfolge (alpha,ecole,zeta,nurprofil,nackt,s07,s08,s09,s10,pause,s11,s12)
+OK   AK-04    pt 375px: jedes Logo mit sichtbarem Fokusrahmen (outline ≥ 2 px, nicht transparent)
+OK   AK-04    pt: Linkname im Barrierebaum ist der Sponsorname (Alpha Assurances S.A. | École Ëmil & Fils S.à r.l. | Ecole Zeta …)
+OK   AK-10    lb / bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    lb /: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    lb /restaurants bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    lb /restaurants: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    lb /sponsoren/nackt (kurze Seite, Vorabladen erlaubt): ohne Scrollen 1 Logoabrufe — nur dokumentiert
+OK   AK-10    lb /sponsoren/nackt: nach dem Scrollen 3 Dateien, je ≤ 25 KB (308/445/638 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    de / bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    de /: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    de /restaurants bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    de /restaurants: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    de /sponsoren/nackt (kurze Seite, Vorabladen erlaubt): ohne Scrollen 1 Logoabrufe — nur dokumentiert
+OK   AK-10    de /sponsoren/nackt: nach dem Scrollen 3 Dateien, je ≤ 25 KB (308/445/638 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    fr / bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    fr /: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    fr /restaurants bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    fr /restaurants: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    fr /sponsoren/nackt (kurze Seite, Vorabladen erlaubt): ohne Scrollen 1 Logoabrufe — nur dokumentiert
+OK   AK-10    fr /sponsoren/nackt: nach dem Scrollen 3 Dateien, je ≤ 25 KB (308/445/638 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    en / bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    en /: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    en /restaurants bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    en /restaurants: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    en /sponsoren/nackt (kurze Seite, Vorabladen erlaubt): ohne Scrollen 1 Logoabrufe — nur dokumentiert
+OK   AK-10    en /sponsoren/nackt: nach dem Scrollen 3 Dateien, je ≤ 25 KB (308/445/638 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    pt / bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    pt /: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    pt /restaurants bei 390 × 844 px: ohne Scrollen 0 Logodateien geladen
+OK   AK-10    pt /restaurants: nach dem Scrollen 3 Dateien, je ≤ 25 KB (445/638/308 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-10    pt /sponsoren/nackt (kurze Seite, Vorabladen erlaubt): ohne Scrollen 1 Logoabrufe — nur dokumentiert
+OK   AK-10    pt /sponsoren/nackt: nach dem Scrollen 3 Dateien, je ≤ 25 KB (308/445/638 B), 12 Logos zusammen 5564 B ≤ 150 KB
+OK   AK-42    lb /: 45 Abrufe, davon fremd 0
+OK   AK-42    lb /sponsoren: 48 Abrufe, davon fremd 0
+OK   AK-55    lb /sponsoren/alpha: 45 Abrufe, davon fremd 0
+OK   AK-55    lb /sponsoren/nurprofil: 45 Abrufe, davon fremd 0
+OK   AK-42    lb /sponsoren/ehem-alt: 45 Abrufe, davon fremd 0
+OK   AK-42    lb /organisationen/unternehmen: 48 Abrufe, davon fremd 0
+OK   AK-42    de /: 45 Abrufe, davon fremd 0
+OK   AK-42    de /sponsoren: 48 Abrufe, davon fremd 0
+OK   AK-55    de /sponsoren/alpha: 45 Abrufe, davon fremd 0
+OK   AK-55    de /sponsoren/nurprofil: 45 Abrufe, davon fremd 0
+OK   AK-42    de /sponsoren/ehem-alt: 45 Abrufe, davon fremd 0
+OK   AK-42    de /organisationen/unternehmen: 45 Abrufe, davon fremd 0
+OK   AK-42    fr /: 45 Abrufe, davon fremd 0
+OK   AK-42    fr /sponsoren: 45 Abrufe, davon fremd 0
+OK   AK-55    fr /sponsoren/alpha: 45 Abrufe, davon fremd 0
+OK   AK-55    fr /sponsoren/nurprofil: 45 Abrufe, davon fremd 0
+OK   AK-42    fr /sponsoren/ehem-alt: 45 Abrufe, davon fremd 0
+OK   AK-42    fr /organisationen/unternehmen: 45 Abrufe, davon fremd 0
+OK   AK-42    en /: 45 Abrufe, davon fremd 0
+OK   AK-42    en /sponsoren: 45 Abrufe, davon fremd 0
+OK   AK-55    en /sponsoren/alpha: 45 Abrufe, davon fremd 0
+OK   AK-55    en /sponsoren/nurprofil: 45 Abrufe, davon fremd 0
+OK   AK-42    en /sponsoren/ehem-alt: 45 Abrufe, davon fremd 0
+OK   AK-42    en /organisationen/unternehmen: 48 Abrufe, davon fremd 0
+OK   AK-42    pt /: 45 Abrufe, davon fremd 0
+OK   AK-42    pt /sponsoren: 48 Abrufe, davon fremd 0
+OK   AK-55    pt /sponsoren/alpha: 45 Abrufe, davon fremd 0
+OK   AK-55    pt /sponsoren/nurprofil: 45 Abrufe, davon fremd 0
+OK   AK-42    pt /sponsoren/ehem-alt: 45 Abrufe, davon fremd 0
+OK   AK-42    pt /organisationen/unternehmen: 45 Abrufe, davon fremd 0
+OK   AK-47    de: Seitenaufruf gezählt mit url „http://endlech.lu:8201/de/sponsoren/alpha“ (Pfad /de/sponsoren/alpha), hostname „endlech.lu“, ohne E-Mail/IP/User-Agent im Rumpf (1 Zählaufruf)
+INFO       Rumpf de: {"type":"event","payload":{"website":"00000000-0000-4000-8000-000000000011","screen":"1280x900","language":"de-DE","title":"Alpha Assurances S.A. · Sponsoren · Endlech.lu","hostname":"endlech.lu","url":"http://endlech.lu:8201/de/sponsoren/alpha","referrer":""}}
+OK   AK-46    de: Klick auf website (https://alpha.example/?ref=abc&x=1) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    de: Klick auf instagram (https://www.instagram.com/alpha/) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    de: Klick auf facebook (https://www.facebook.com/alpha) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    de: Klick auf linkedin (https://lu.linkedin.com/company/alpha) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-47    fr: Seitenaufruf gezählt mit url „http://endlech.lu:8201/fr/sponsoren/alpha“ (Pfad /fr/sponsoren/alpha), hostname „endlech.lu“, ohne E-Mail/IP/User-Agent im Rumpf (1 Zählaufruf)
+INFO       Rumpf fr: {"type":"event","payload":{"website":"00000000-0000-4000-8000-000000000011","screen":"1280x900","language":"de-DE","title":"Alpha Assurances S.A. · Sponsors · Endlech.lu","hostname":"endlech.lu","url":"http://endlech.lu:8201/fr/sponsoren/alpha","referrer":""}}
+OK   AK-46    fr: Klick auf website (https://alpha.example/?ref=abc&x=1) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    fr: Klick auf instagram (https://www.instagram.com/alpha/) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    fr: Klick auf facebook (https://www.facebook.com/alpha) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   AK-55    fr: Klick auf linkedin (https://lu.linkedin.com/company/alpha) → Ziel geladen, 0 Zählaufrufe beim Klick
+OK   EC-09    lb ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /lb/sponsoren/alpha („Alpha Assurances S.A.“)
+OK   EC-09    de ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /de/sponsoren/alpha („Alpha Assurances S.A.“)
+OK   EC-09    fr ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /fr/sponsoren/alpha („Alpha Assurances S.A.“)
+OK   EC-09    en ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /en/sponsoren/alpha („Alpha Assurances S.A.“)
+OK   EC-09    pt ohne JavaScript: 12 Logos sichtbar, Klick auf das erste führt auf /pt/sponsoren/alpha („Alpha Assurances S.A.“)
+OK   BF-236   Linkzeile (Website/Profile) auf 40 Seitenaufrufen: 140 Knöpfe, alle rounded-3xl
+FEHL BF-236   Tabelle „einzeilig bei 48 px Höhe dieselbe Pille“: 0 einzeilige Knöpfe, Höhen  px, genutzter Radius  px
+INFO     rounded-full mit Text: 780 Elemente auf 160 Seitenaufrufen; davon mehrzeilig: 122
+INFO       lb /presse 320px a „Presspak eroflueden
+(ZIP · 1,0 MB)“ 3 Zeilen, 288×48, Radius 24
+INFO       lb /open 320px a „⬇
+Datesaz eroflueden“ 2 Zeilen, 225×48, Radius 24
+INFO       lb /open 320px a „{ }
+Zuelen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       lb /open 320px a „⬇
+Datesaz als CSV“ 2 Zeilen, 200×48, Radius 24
+INFO       lb /open 320px a „⬇
+Datesaz als JSON“ 2 Zeilen, 211×50, Radius 25
+INFO       de /presse 320px a „Presse-Paket herunterladen
+(ZIP · 1,0 MB“ 3 Zeilen, 288×48, Radius 24
+INFO       de /open 320px a „⬇
+Datensatz herunterladen“ 2 Zeilen, 266×48, Radius 24
+INFO       de /open 320px a „{ }
+Zahlen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       de /open 320px a „⬇
+Datensatz als CSV“ 2 Zeilen, 216×48, Radius 24
+INFO       de /open 320px a „⬇
+Datensatz als JSON“ 2 Zeilen, 227×50, Radius 25
+INFO       de /open 320px a „{ }
+Kennzahlen als JSON“ 2 Zeilen, 242×50, Radius 25
+INFO       fr /presse 320px a „Télécharger le kit de presse
+(ZIP · 1,0 “ 3 Zeilen, 288×48, Radius 24
+INFO       fr /open 320px a „⬇
+Télécharger le jeu de données“ 4 Zeilen, 288×72, Radius 36
+INFO       fr /open 320px a „{ }
+Chiffres en JSON“ 2 Zeilen, 210×50, Radius 25
+INFO       fr /open 320px a „⬇
+Jeu de données en CSV“ 2 Zeilen, 257×48, Radius 24
+INFO       fr /open 320px a „⬇
+Jeu de données en JSON“ 2 Zeilen, 269×50, Radius 25
+INFO       en /organisationen/unternehmen 320px a „Enquire about working together“ 2 Zeilen, 288×72, Radius 36
+INFO       en /presse 320px a „Download press kit
+(ZIP · 1.0 MB)“ 3 Zeilen, 288×48, Radius 24
+INFO       en /open 320px a „⬇
+Download dataset“ 2 Zeilen, 213×48, Radius 24
+INFO       en /open 320px a „{ }
+Figures as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       en /open 320px a „⬇
+Dataset as CSV“ 2 Zeilen, 193×48, Radius 24
+INFO       en /open 320px a „⬇
+Dataset as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       pt /presse 320px p „Para imprensa e meios de comunicação“ 2 Zeilen, 288×52, Radius 26
+INFO       pt /presse 320px a „Transferir o kit de imprensa
+(ZIP · 1,0 “ 3 Zeilen, 288×48, Radius 24
+INFO       pt /open 320px a „⬇
+Transferir conjunto de dados“ 4 Zeilen, 288×72, Radius 36
+INFO       pt /open 320px a „{ }
+Números em JSON“ 2 Zeilen, 223×50, Radius 25
+INFO       pt /open 320px a „⬇
+Conjunto de dados em CSV“ 2 Zeilen, 285×48, Radius 24
+INFO       pt /open 320px a „⬇
+Conjunto de dados em JSON“ 4 Zeilen, 288×74, Radius 37
+INFO       pt /open 320px a „{ }
+Indicadores em JSON“ 2 Zeilen, 244×50, Radius 25
+INFO       lb /presse 375px a „Presspak eroflueden
+(ZIP · 1,0 MB)“ 2 Zeilen, 334×48, Radius 24
+INFO       lb /open 375px a „⬇
+Datesaz eroflueden“ 2 Zeilen, 225×48, Radius 24
+INFO       lb /open 375px a „{ }
+Zuelen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       lb /open 375px a „⬇
+Datesaz als CSV“ 2 Zeilen, 200×48, Radius 24
+INFO       lb /open 375px a „⬇
+Datesaz als JSON“ 2 Zeilen, 211×50, Radius 25
+INFO       de /presse 375px a „Presse-Paket herunterladen
+(ZIP · 1,0 MB“ 3 Zeilen, 343×48, Radius 24
+INFO       de /open 375px a „⬇
+Datensatz herunterladen“ 2 Zeilen, 266×48, Radius 24
+INFO       de /open 375px a „{ }
+Zahlen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       de /open 375px a „⬇
+Datensatz als CSV“ 2 Zeilen, 216×48, Radius 24
+INFO       de /open 375px a „⬇
+Datensatz als JSON“ 2 Zeilen, 227×50, Radius 25
+INFO       de /open 375px a „{ }
+Kennzahlen als JSON“ 2 Zeilen, 242×50, Radius 25
+INFO       fr /presse 375px a „Télécharger le kit de presse
+(ZIP · 1,0 “ 3 Zeilen, 343×48, Radius 24
+INFO       fr /open 375px a „⬇
+Télécharger le jeu de données“ 2 Zeilen, 306×48, Radius 24
+INFO       fr /open 375px a „{ }
+Chiffres en JSON“ 2 Zeilen, 210×50, Radius 25
+INFO       fr /open 375px a „⬇
+Jeu de données en CSV“ 2 Zeilen, 257×48, Radius 24
+INFO       fr /open 375px a „⬇
+Jeu de données en JSON“ 2 Zeilen, 269×50, Radius 25
+INFO       en /presse 375px a „Download press kit
+(ZIP · 1.0 MB)“ 2 Zeilen, 321×48, Radius 24
+INFO       en /open 375px a „⬇
+Download dataset“ 2 Zeilen, 213×48, Radius 24
+INFO       en /open 375px a „{ }
+Figures as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       en /open 375px a „⬇
+Dataset as CSV“ 2 Zeilen, 193×48, Radius 24
+INFO       en /open 375px a „⬇
+Dataset as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       pt /presse 375px a „Transferir o kit de imprensa
+(ZIP · 1,0 “ 3 Zeilen, 343×48, Radius 24
+INFO       pt /open 375px a „⬇
+Transferir conjunto de dados“ 2 Zeilen, 297×48, Radius 24
+INFO       pt /open 375px a „{ }
+Números em JSON“ 2 Zeilen, 223×50, Radius 25
+INFO       pt /open 375px a „⬇
+Conjunto de dados em CSV“ 2 Zeilen, 285×48, Radius 24
+INFO       pt /open 375px a „⬇
+Conjunto de dados em JSON“ 2 Zeilen, 296×50, Radius 25
+INFO       pt /open 375px a „{ }
+Indicadores em JSON“ 2 Zeilen, 244×50, Radius 25
+INFO       lb /presse 768px a „Presspak eroflueden
+(ZIP · 1,0 MB)“ 2 Zeilen, 334×48, Radius 24
+INFO       lb /open 768px a „⬇
+Datesaz eroflueden“ 2 Zeilen, 225×50, Radius 25
+INFO       lb /open 768px a „{ }
+Zuelen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       lb /open 768px a „⬇
+Datesaz als CSV“ 2 Zeilen, 200×50, Radius 25
+INFO       lb /open 768px a „⬇
+Datesaz als JSON“ 2 Zeilen, 211×50, Radius 25
+INFO       de /presse 768px a „Presse-Paket herunterladen
+(ZIP · 1,0 MB“ 2 Zeilen, 392×48, Radius 24
+INFO       de /open 768px a „⬇
+Datensatz herunterladen“ 2 Zeilen, 266×50, Radius 25
+INFO       de /open 768px a „{ }
+Zahlen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       de /open 768px a „⬇
+Datensatz als CSV“ 2 Zeilen, 216×50, Radius 25
+INFO       de /open 768px a „⬇
+Datensatz als JSON“ 2 Zeilen, 227×50, Radius 25
+INFO       de /open 768px a „{ }
+Kennzahlen als JSON“ 2 Zeilen, 242×50, Radius 25
+INFO       fr /presse 768px a „Télécharger le kit de presse
+(ZIP · 1,0 “ 2 Zeilen, 387×48, Radius 24
+INFO       fr /open 768px a „⬇
+Télécharger le jeu de données“ 2 Zeilen, 306×50, Radius 25
+INFO       fr /open 768px a „{ }
+Chiffres en JSON“ 2 Zeilen, 210×50, Radius 25
+INFO       fr /open 768px a „⬇
+Jeu de données en CSV“ 2 Zeilen, 257×50, Radius 25
+INFO       fr /open 768px a „⬇
+Jeu de données en JSON“ 2 Zeilen, 269×50, Radius 25
+INFO       en /presse 768px a „Download press kit
+(ZIP · 1.0 MB)“ 2 Zeilen, 321×48, Radius 24
+INFO       en /open 768px a „⬇
+Download dataset“ 2 Zeilen, 213×50, Radius 25
+INFO       en /open 768px a „{ }
+Figures as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       en /open 768px a „⬇
+Dataset as CSV“ 2 Zeilen, 193×50, Radius 25
+INFO       en /open 768px a „⬇
+Dataset as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       pt /presse 768px a „Transferir o kit de imprensa
+(ZIP · 1,0 “ 2 Zeilen, 386×48, Radius 24
+INFO       pt /open 768px a „⬇
+Transferir conjunto de dados“ 2 Zeilen, 297×50, Radius 25
+INFO       pt /open 768px a „{ }
+Números em JSON“ 2 Zeilen, 223×50, Radius 25
+INFO       pt /open 768px a „⬇
+Conjunto de dados em CSV“ 2 Zeilen, 285×50, Radius 25
+INFO       pt /open 768px a „⬇
+Conjunto de dados em JSON“ 2 Zeilen, 296×50, Radius 25
+INFO       pt /open 768px a „{ }
+Indicadores em JSON“ 2 Zeilen, 244×50, Radius 25
+INFO       lb /presse 1280px a „Presspak eroflueden
+(ZIP · 1,0 MB)“ 2 Zeilen, 334×48, Radius 24
+INFO       lb /open 1280px a „⬇
+Datesaz eroflueden“ 2 Zeilen, 225×50, Radius 25
+INFO       lb /open 1280px a „{ }
+Zuelen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       lb /open 1280px a „⬇
+Datesaz als CSV“ 2 Zeilen, 200×50, Radius 25
+INFO       lb /open 1280px a „⬇
+Datesaz als JSON“ 2 Zeilen, 211×50, Radius 25
+INFO       de /presse 1280px a „Presse-Paket herunterladen
+(ZIP · 1,0 MB“ 2 Zeilen, 392×48, Radius 24
+INFO       de /open 1280px a „⬇
+Datensatz herunterladen“ 2 Zeilen, 266×50, Radius 25
+INFO       de /open 1280px a „{ }
+Zahlen als JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       de /open 1280px a „⬇
+Datensatz als CSV“ 2 Zeilen, 216×50, Radius 25
+INFO       de /open 1280px a „⬇
+Datensatz als JSON“ 2 Zeilen, 227×50, Radius 25
+INFO       de /open 1280px a „{ }
+Kennzahlen als JSON“ 2 Zeilen, 242×50, Radius 25
+INFO       fr /presse 1280px a „Télécharger le kit de presse
+(ZIP · 1,0 “ 2 Zeilen, 387×48, Radius 24
+INFO       fr /open 1280px a „⬇
+Télécharger le jeu de données“ 2 Zeilen, 306×50, Radius 25
+INFO       fr /open 1280px a „{ }
+Chiffres en JSON“ 2 Zeilen, 210×50, Radius 25
+INFO       fr /open 1280px a „⬇
+Jeu de données en CSV“ 2 Zeilen, 257×50, Radius 25
+INFO       fr /open 1280px a „⬇
+Jeu de données en JSON“ 2 Zeilen, 269×50, Radius 25
+INFO       en /presse 1280px a „Download press kit
+(ZIP · 1.0 MB)“ 2 Zeilen, 321×48, Radius 24
+INFO       en /open 1280px a „⬇
+Download dataset“ 2 Zeilen, 213×50, Radius 25
+INFO       en /open 1280px a „{ }
+Figures as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       en /open 1280px a „⬇
+Dataset as CSV“ 2 Zeilen, 193×50, Radius 25
+INFO       en /open 1280px a „⬇
+Dataset as JSON“ 2 Zeilen, 204×50, Radius 25
+INFO       pt /presse 1280px a „Transferir o kit de imprensa
+(ZIP · 1,0 “ 2 Zeilen, 386×48, Radius 24
+INFO       pt /open 1280px a „⬇
+Transferir conjunto de dados“ 2 Zeilen, 297×50, Radius 25
+INFO       pt /open 1280px a „{ }
+Números em JSON“ 2 Zeilen, 223×50, Radius 25
+INFO       pt /open 1280px a „⬇
+Conjunto de dados em CSV“ 2 Zeilen, 285×50, Radius 25
+INFO       pt /open 1280px a „⬇
+Conjunto de dados em JSON“ 2 Zeilen, 296×50, Radius 25
+INFO       pt /open 1280px a „{ }
+Indicadores em JSON“ 2 Zeilen, 244×50, Radius 25
+OK   AK-04    axe-core (WCAG 2.x A/AA) auf main und footer: 50 Läufe, 0 Verstöße
+
+Ergebnis: 182 bestanden, 1 fehlgeschlagen

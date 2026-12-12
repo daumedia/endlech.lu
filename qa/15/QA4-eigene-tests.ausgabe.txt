@@ -1,0 +1,37 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.0
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+Time: 00:00.010, Memory: 18.00 MB
+
+Qa15Nachpruefung3 (App\Tests\Unit\Sponsor\Qa15Nachpruefung3)
+ ✔ Bf 189 dateien ohne eintrag auch im unterverzeichnis
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Zeichen·allein·am·Satzende
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Zeichen·mit·Strich-Null
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Abkürzung·allein
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Wort·in·Großbuchstaben
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Wort·in·Anführungszeichen
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Abkürzung·mit·Schrägstrich
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Wort·fr·mit·geschütztem·Leerzeichen
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Wort·pt·in·Klammern
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Wort·mit·Breite-null-Leerzeichen
+ ✔ Bf 196 weitere schreibungen werden gemeldet with Abkürzung·nach·Zahl·mit·Punkt
+ ✔ Bf 196 woerter mit eur innen bleiben erlaubt
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with Tausend·Euro·(TEUR)
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with Kilo-Euro·(kEUR)
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with Millionen·Euro·(MEUR)
+ ✔ Bf 233 euro mit mengenzeichen wird gemeldet with Eurocent
+ ✔ Bf 197 null in beschreibung und profil zugleich
+ ✔ Ak 47 sponsorenseite wird mit eigener adresse gezaehlt
+
+Qa15Nachpruefung4 (App\Tests\Unit\Sponsor\Qa15Nachpruefung4)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with Tausend·Euro·ausgeschrieben·(de)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with Kilo-Euro·ausgeschrieben·(lb)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with Kurzform·in·Klammern·(fr)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with Eurocents·ohne·Bindestrich·(en)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with Eurocent·mit·weichem·Trennzeichen·(pt)
+ ✔ Bf 233 weitere kurzformen werden gemeldet with TEUR·in·voller·Breite·(de)
+ ✔ Bf 233 woerter mit tkm vor eur bleiben erlaubt
+
+OK (25 tests, 83 assertions)

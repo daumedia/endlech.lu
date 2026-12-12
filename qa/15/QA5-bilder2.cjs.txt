@@ -1,0 +1,25 @@
+const path = require('path');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const EXE = process.env.HOME + '/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing';
+const faelle = [
+  [8179, '/fr/sponsoren/grund', 320, '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/QA5-BF-235-vorschlag-grund-fr-320px.png'],
+  [8179, '/de/sponsoren/wwww', 320, '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/QA5-BF-235-vorschlag-80xW-320px.png'],
+  [8171, '/fr/sponsoren/grund', 320, '/Users/michaelferreira/DEV/SaaS/endlech/qa/15/QA5-BF-235-grund-fr-320px.png'],
+  [8171, '/de/sponsoren/acme', 1280, '/tmp/qa15c/acme-arbeit-1280.png'],
+  [8179, '/de/sponsoren/acme', 1280, '/tmp/qa15c/acme-g6-1280.png'],
+  [8171, '/de/sponsoren/acme', 320, '/tmp/qa15c/acme-arbeit-320.png'],
+  [8179, '/de/sponsoren/acme', 320, '/tmp/qa15c/acme-g6-320.png'],
+];
+(async () => {
+  const b = await chromium.launch({ executablePath: EXE });
+  for (const [port, pfad, w, datei] of faelle) {
+    const c = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2 });
+    await c.addCookies([{ name: 'cookie_consent', value: 'declined', domain: '127.0.0.1', path: '/' }, { name: 'qa_satz', value: 'qa5', domain: '127.0.0.1', path: '/' }]);
+    const p = await c.newPage();
+    await p.goto(`http://127.0.0.1:${port}${pfad}`, { waitUntil: 'load' });
+    const box = await p.evaluate(() => { const r = document.querySelector('main a[rel~="sponsored"]').closest('ul').getBoundingClientRect(); return { y: r.top + scrollY, h: r.height }; });
+    await p.screenshot({ path: datei, fullPage: true, clip: { x: 0, y: Math.max(0, box.y - 24), width: w, height: box.h + 48 } });
+    await c.close();
+  }
+  await b.close();
+})();

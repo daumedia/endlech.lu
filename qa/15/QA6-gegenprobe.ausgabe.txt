@@ -1,0 +1,53 @@
+# QA 15, sechste Prüfung (2026-12-11): eigene und vorhandene Prüfläufe gegen Vorlagenvarianten (KERNEL_CLASS=QaKernel, Twig-Pfad vor dem Projekt, keine Datei im Repository geändert)
+# arbeit = Arbeitsstand · vorher = beide Knöpfe rounded-full (Stand nach dem dritten Bau) · profilfull = nur Profilknöpfe rounded-full · eckig = ohne Radius-Klasse
+== arbeit · Qa15Nachpruefung5Test
+OK (12 tests, 59 assertions)
+== arbeit · Qa15Nachpruefung6Test
+OK (10 tests, 90 assertions)
+== vorher · Qa15Nachpruefung5Test
+1) Qa15Nachpruefung5Test::testBf235KnopfMitSponsornamenRundetNichtMitRoundedFull@lb with data ('lb')
+2) Qa15Nachpruefung5Test::testBf235KnopfMitSponsornamenRundetNichtMitRoundedFull@de with data ('de')
+3) Qa15Nachpruefung5Test::testBf235KnopfMitSponsornamenRundetNichtMitRoundedFull@fr with data ('fr')
+4) Qa15Nachpruefung5Test::testBf235KnopfMitSponsornamenRundetNichtMitRoundedFull@en with data ('en')
+5) Qa15Nachpruefung5Test::testBf235KnopfMitSponsornamenRundetNichtMitRoundedFull@pt with data ('pt')
+Tests: 12, Assertions: 59, Failures: 5.
+== vorher · Qa15Nachpruefung6Test
+1) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb mit Website with data ('lb', 'lang', 4)
+2) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb nur Profile with data ('lb', 'nur-profil', 3)
+3) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de mit Website with data ('de', 'lang', 4)
+4) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de nur Profile with data ('de', 'nur-profil', 3)
+5) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr mit Website with data ('fr', 'lang', 4)
+6) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr nur Profile with data ('fr', 'nur-profil', 3)
+7) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en mit Website with data ('en', 'lang', 4)
+8) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en nur Profile with data ('en', 'nur-profil', 3)
+9) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt mit Website with data ('pt', 'lang', 4)
+10) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt nur Profile with data ('pt', 'nur-profil', 3)
+Tests: 10, Assertions: 30, Failures: 10.
+== profilfull · Qa15Nachpruefung5Test
+OK (12 tests, 59 assertions)
+== profilfull · Qa15Nachpruefung6Test
+1) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb mit Website with data ('lb', 'lang', 4)
+2) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb nur Profile with data ('lb', 'nur-profil', 3)
+3) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de mit Website with data ('de', 'lang', 4)
+4) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de nur Profile with data ('de', 'nur-profil', 3)
+5) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr mit Website with data ('fr', 'lang', 4)
+6) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr nur Profile with data ('fr', 'nur-profil', 3)
+7) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en mit Website with data ('en', 'lang', 4)
+8) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en nur Profile with data ('en', 'nur-profil', 3)
+9) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt mit Website with data ('pt', 'lang', 4)
+10) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt nur Profile with data ('pt', 'nur-profil', 3)
+Tests: 10, Assertions: 40, Failures: 10.
+== eckig · Qa15Nachpruefung5Test
+OK (12 tests, 59 assertions)
+== eckig · Qa15Nachpruefung6Test
+1) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb mit Website with data ('lb', 'lang', 4)
+2) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@lb nur Profile with data ('lb', 'nur-profil', 3)
+3) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de mit Website with data ('de', 'lang', 4)
+4) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@de nur Profile with data ('de', 'nur-profil', 3)
+5) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr mit Website with data ('fr', 'lang', 4)
+6) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@fr nur Profile with data ('fr', 'nur-profil', 3)
+7) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en mit Website with data ('en', 'lang', 4)
+8) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@en nur Profile with data ('en', 'nur-profil', 3)
+9) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt mit Website with data ('pt', 'lang', 4)
+10) Qa15Nachpruefung6Test::testBf235JederKnopfDerLinkzeileTraegtDieFesteRundung@pt nur Profile with data ('pt', 'nur-profil', 3)
+Tests: 10, Assertions: 30, Failures: 10.

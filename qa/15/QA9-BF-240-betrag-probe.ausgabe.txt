@@ -1,0 +1,27 @@
+Stand 6 (QA8): SponsorRules aus /private/tmp/qa15g/stand6/Sponsor/SponsorRules.php
+  U+2800 statt Leerzeichen vor „Euro“  "Mitgliedschaft ab fünfzig⠀Euro im Monat."        gemeldet in 5 von 5 Sprachen
+  U+2800 vor und nach „EUR“            "Unser Beitrag⠀EUR⠀fünfhundert."                gemeldet in 5 von 5 Sprachen
+  U+17B4 vor „Euro“                    "Ab fünfzig឴Euro."                                gemeldet in 5 von 5 Sprachen
+  U+180B vor „Euro“                    "Ab fünfzig᠋Euro."                                gemeldet in 5 von 5 Sprachen
+  U+E0100 vor „Euro“                   "Ab fünfzig󠄀Euro."                               gemeldet in 5 von 5 Sprachen
+  NUL vor „Euro“                       "Ab fünfzig\u0000Euro."                             gemeldet in 5 von 5 Sprachen
+  U+180E in „EUR“                      "Unser Paket kostet 500 E᠎UR im Jahr."             gemeldet in 5 von 5 Sprachen
+  U+180E in „Euro“                     "Ab fünfzig Eu᠎ro."                               gemeldet in 5 von 5 Sprachen
+  U+3164 vor „Euro“ (Lo, schon vorher) "Ab fünfzigㅤEuro."                                gemeldet in 0 von 5 Sprachen
+  Kontrolle „fünfzig Euro“            "Mitgliedschaft ab fünfzig Euro im Monat."          gemeldet in 5 von 5 Sprachen
+  Kontrolle „500 EUR“                  "Unser Paket kostet 500 EUR im Jahr."                gemeldet in 5 von 5 Sprachen
+  Kontrolle „Europa“ (erlaubt)         "Barrierefrei durch Europa."                         gemeldet in 0 von 5 Sprachen
+
+Stand 7 (jetzt): SponsorRules aus /private/tmp/qa15g/stand7/Sponsor/SponsorRules.php
+  U+2800 statt Leerzeichen vor „Euro“  "Mitgliedschaft ab fünfzig⠀Euro im Monat."        gemeldet in 0 von 5 Sprachen
+  U+2800 vor und nach „EUR“            "Unser Beitrag⠀EUR⠀fünfhundert."                gemeldet in 0 von 5 Sprachen
+  U+17B4 vor „Euro“                    "Ab fünfzig឴Euro."                                gemeldet in 0 von 5 Sprachen
+  U+180B vor „Euro“                    "Ab fünfzig᠋Euro."                                gemeldet in 0 von 5 Sprachen
+  U+E0100 vor „Euro“                   "Ab fünfzig󠄀Euro."                               gemeldet in 0 von 5 Sprachen
+  NUL vor „Euro“                       "Ab fünfzig\u0000Euro."                             gemeldet in 0 von 5 Sprachen
+  U+180E in „EUR“                      "Unser Paket kostet 500 E᠎UR im Jahr."             gemeldet in 0 von 5 Sprachen
+  U+180E in „Euro“                     "Ab fünfzig Eu᠎ro."                               gemeldet in 0 von 5 Sprachen
+  U+3164 vor „Euro“ (Lo, schon vorher) "Ab fünfzigㅤEuro."                                gemeldet in 0 von 5 Sprachen
+  Kontrolle „fünfzig Euro“            "Mitgliedschaft ab fünfzig Euro im Monat."          gemeldet in 5 von 5 Sprachen
+  Kontrolle „500 EUR“                  "Unser Paket kostet 500 EUR im Jahr."                gemeldet in 5 von 5 Sprachen
+  Kontrolle „Europa“ (erlaubt)         "Barrierefrei durch Europa."                         gemeldet in 0 von 5 Sprachen

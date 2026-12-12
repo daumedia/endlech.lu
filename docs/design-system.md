@@ -249,7 +249,8 @@ zusammen über die Hälfte aller Größenangaben aus, `text-base` kommt kaum vor
 
 | Radius | Bauteil |
 |---|---|
-| `rounded-full` | Aktion, CTA, Abzeichen, Chip |
+| `rounded-full` | Aktion, CTA, Abzeichen, Chip — mit festem Text |
+| `rounded-3xl` | Aktion mit Nutzertext, die umbrechen darf (z. B. der Knopf „Website von …“ auf der Sponsorenseite): einzeilig bei 48 px Höhe dieselbe Pille, mehrzeilig bleibt die Ecke 24 px — `rounded-full` schnitt dort ab fünf Zeilen durch die Schrift (BF-235) |
 | `rounded-lg` | Eingabefeld, Block-Button im Formular |
 | `rounded-xl` | Karte |
 | `rounded-2xl` | großes Panel, Hero-Kachel |

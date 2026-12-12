@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Piri Piri",
+    "suggestionId": 7,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/7",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Brasserie Elmen",
+    "suggestionId": 8,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/8",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Beim Méchel",
+    "suggestionId": 9,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/9",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Kaell",
+    "suggestionId": 10,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/10",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Wasabi",
+    "suggestionId": 11,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/11",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Brasserie Maus Kätti",
+    "suggestionId": 12,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/12",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Bistro Quai",
+    "suggestionId": 13,
+    "admin": "https://endlech.lu/de/admin/vorschlaege/13",
+    "eingereicht": "2026-12-05",
+    "weg": "Web-Formular /de/community/suggest (Koordinaten in der Notiz)"
+  },
+  {
+    "name": "Madame Jeanette",
+    "suggestionId": null,
+    "zurueckgestellt": "erst nach Erhebung vor Ort"
+  }
+]

@@ -1,0 +1,42 @@
+// QA 15, zehnte Prüfung — Vorschub und Tinte jedes Zeichens aus GLYPHLESS (ohne Leerraum) in der Seitenschrift, gemessen
+// auf /de/sponsoren/kontrolle (Chromium 1255). Dazu die Einstufung der Betragsregel (ZERO_WIDTH_PATTERN: entfernt, sonst
+// Leerzeichen) und das Urteil der Regel (Stand 8) über „Ab fünfzig<X>Euro im Monat.“ aus /tmp/qa15h/urteil.json.
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA10-BF-241-breite.cjs.txt.
+'use strict';
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(process.env.NODE_GLOBAL, 'playwright-core'));
+const CHROME = path.join(process.env.HOME, 'Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing');
+const BASIS = 'http://127.0.0.1:8221';
+const liste = JSON.parse(fs.readFileSync('/tmp/qa15h/liste.json', 'utf8'));
+(async () => {
+  const browser = await chromium.launch({ executablePath: CHROME });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await ctx.addCookies([{ name: 'cookie_consent', value: 'declined', url: BASIS }, { name: 'qa_satz', value: 'qa10', url: BASIS }]);
+  const page = await ctx.newPage();
+  await page.goto(`${BASIS}/de/sponsoren/kontrolle`, { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const erg = await page.evaluate((liste) => {
+    const p = [...document.querySelectorAll('main p')].find((e) => e.textContent.includes('Monat'));
+    const stil = getComputedStyle(p);
+    const span = document.createElement('span');
+    span.style.whiteSpace = 'pre';
+    p.appendChild(span);
+    const breite = (t) => { span.textContent = t; return span.getBoundingClientRect().width; };
+    const basis = breite('fünfzigEuro');
+    const leer = breite('fünfzig Euro') - basis;
+    const cv = document.createElement('canvas'); cv.width = 200; cv.height = 80;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    const tinte = (t) => {
+      c.clearRect(0, 0, 200, 80); c.font = `32px ${stil.fontFamily}`; c.fillStyle = '#000'; c.fillText(t, 20, 50);
+      const d = c.getImageData(0, 0, 200, 80).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; return n;
+    };
+    return { leer, ergebnisse: liste.map(({ cp, nullbreite }) => {
+      const x = String.fromCodePoint(cp);
+      return { cp, nullbreite, vorschub: +(breite('fünfzig' + x + 'Euro') - basis).toFixed(2), tinte: tinte(x) };
+    }) };
+  }, liste);
+  await browser.close();
+  fs.writeFileSync('/tmp/qa15h/breite.json', JSON.stringify(erg));
+  console.log('Leerzeichen', erg.leer.toFixed(2), 'px;', erg.ergebnisse.length, 'Zeichen gemessen');
+})();

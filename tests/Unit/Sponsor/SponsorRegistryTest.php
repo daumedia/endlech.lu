@@ -22,14 +22,19 @@ final class SponsorRegistryTest extends TestCase
     public function testAk27JederEintragDerProduktionsquelleIstGueltig(): void
     {
         $registry = new SponsorRegistry();
+        $logos = \dirname(__DIR__, 3).'/assets/'.SponsorRegistry::LOGO_DIRECTORY;
 
-        $verstoesse = SponsorRules::violations(
-            $registry->entries(),
-            $registry->removedSlugs(),
-            \dirname(__DIR__, 3).'/assets/'.SponsorRegistry::LOGO_DIRECTORY,
-            // Die Sprachen der Website, nicht abgeschrieben (Nachtrag design.md, Entscheidung #15).
-            Yaml::parseFile(\dirname(__DIR__, 3).'/config/packages/translation.yaml')['framework']['enabled_locales'],
-        );
+        $verstoesse = [
+            ...SponsorRules::violations(
+                $registry->entries(),
+                $registry->removedSlugs(),
+                $logos,
+                // Die Sprachen der Website, nicht abgeschrieben (Nachtrag design.md, Entscheidung #15).
+                Yaml::parseFile(\dirname(__DIR__, 3).'/config/packages/translation.yaml')['framework']['enabled_locales'],
+            ),
+            // BF-189: Eine liegengebliebene Logodatei eines entfernten Sponsors bliebe ausgeliefert.
+            ...SponsorRules::unlistedLogos($registry->entries(), $logos),
+        ];
 
         self::assertSame([], $verstoesse, "Ungültige Sponsoreneinträge:\n".implode("\n", $verstoesse));
     }

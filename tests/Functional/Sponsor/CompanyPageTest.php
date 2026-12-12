@@ -61,7 +61,9 @@ final class CompanyPageTest extends AbstractWebTestCase
 
         $logos = $anfrage->filter('img')->each(static fn (Crawler $img): string => (string) $img->attr('alt'));
         self::assertSame(['Acme S.à r.l.', 'Ëmil & Fils S.à r.l.'], $logos, 'Dieselbe Auswahl und Reihenfolge wie im Footer.');
-        self::assertStringContainsString('Sie sponsern Endlech.lu bereits', $anfrage->text());
+        // BF-193: dritte Person wie lb/fr/en/pt — „Sie sponsern …“ las sich auf der siezenden Seite als Anrede.
+        self::assertStringContainsString('Diese Sponsoren unterstützen Endlech.lu bereits', $anfrage->text());
+        self::assertStringNotContainsString('Sie sponsern', $anfrage->text());
         self::assertSame('/de/sponsoren/acme', $anfrage->filter('img[alt="Acme S.à r.l."]')->closest('a')?->attr('href'));
     }
 
@@ -89,7 +91,7 @@ final class CompanyPageTest extends AbstractWebTestCase
         $anfrage = $this->seite([TestSponsors::ehemals()])->filter('#anfrage');
 
         self::assertCount(0, $anfrage->filter('img'));
-        self::assertStringNotContainsString('Sie sponsern Endlech.lu bereits', $anfrage->text());
+        self::assertStringNotContainsString('Diese Sponsoren unterstützen Endlech.lu bereits', $anfrage->text());
     }
 
     public function testAk31NurAufDerUnternehmensseite(): void

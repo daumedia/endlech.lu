@@ -1,0 +1,6 @@
+"Wir geben 50 TEuro für Rampen."              alt:nein  neu:ja
+"Mir ginn 20 kEuro all Joer."                  alt:nein  neu:ja
+"Un soutien annuel (5 TEUR) pour les rampes."  alt:nein  neu:ja
+"Only 99 Eurocents per guest."                 alt:nein  neu:ja
+"Apenas 99 Euro­cent por visita."             alt:nein  neu:ja
+"Ein Beitrag von 5 ＴＥＵＲ."              alt:nein  neu:ja

@@ -205,7 +205,7 @@ beiden Fremdschlüsseln.
 
 | Property | Art | Ziel | Details |
 |---|---|---|---|
-| `cuisines` | ManyToMany | `Cuisine` | JoinTable `restaurant_cuisine` (PK aus beiden Spalten), `cascade: ['persist']`, unidirektional |
+| `cuisines` | ManyToMany | `Cuisine` | JoinTable `restaurant_cuisine` (PK aus beiden Spalten), `cascade: ['persist']`, unidirektional, `OrderBy name ASC` (seit 2026-12-11, BF-229: vorher Zeilenreihenfolge der Abfrage, wechselnd zwischen zwei Abrufen) |
 | `verifiedBy` | ManyToOne | `User` | `SET NULL` · Index `IDX_restaurant_verified_by` |
 | `submittedBy` | ManyToOne | `User` | `SET NULL` · Index `IDX_EB95123F79F7D87D` |
 | `images` | OneToMany | `RestaurantImage` | `cascade: persist+remove`, `orphanRemoval`, `OrderBy sortOrder ASC` |

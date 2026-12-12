@@ -1,0 +1,95 @@
+<?php
+
+// QA 15, achte Prüfung (2026-12-11) — BF-237/BF-238: Was meldet die Leerprüfung, was zeigt die Seite?
+// NICHT im Repository; als Nachweis kopiert nach qa/15/QA8-BF-238-zeichen.php.txt.
+// Je Zeichen: Unicode-Kategorie, „Default_Ignorable_Code_Point“, `Sponsor::isBlank()`, die Meldungen der Regeln für
+// Name, Zitat und Kurzbeschreibung (`de`), dazu die Absätze, die die Seite bildet, und ob Twig das Zitat zeigt.
+
+declare(strict_types=1);
+
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+
+use App\Sponsor\Sponsor;
+use App\Sponsor\SponsorPeriod;
+use App\Sponsor\SponsorRules;
+
+const LOGOS = '/Users/michaelferreira/DEV/SaaS/endlech/tests/Fixtures/Sponsor/logos';
+const SPRACHEN = ['lb', 'de', 'fr', 'en', 'pt'];
+
+$meldungen = static fn (Sponsor $s, string $worueber): array => array_values(array_filter(
+    SponsorRules::violations([$s], [], LOGOS, SPRACHEN),
+    static fn (string $z): bool => str_contains($z, $worueber),
+));
+
+$zeichen = [
+    // Klasse aus BF-237 (freigegeben: \s, \p{Z}, \p{Cf})
+    'U+0020 Leerzeichen' => "\u{0020}",
+    'U+00A0 geschütztes Leerzeichen' => "\u{00A0}",
+    'U+202F schmales geschütztes' => "\u{202F}",
+    'U+200B Nullbreite' => "\u{200B}",
+    'U+3000 ideografisches' => "\u{3000}",
+    'U+00AD weiches Trennzeichen' => "\u{00AD}",
+    'U+2060 Wortverbinder' => "\u{2060}",
+    'U+FEFF BOM' => "\u{FEFF}",
+    'U+180E mongol. Vokaltrenner' => "\u{180E}",
+    'U+E0020 Tag-Leerzeichen' => "\u{E0020}",
+    // außerhalb der Klasse, ebenfalls ohne sichtbares Zeichen
+    'U+034F Grapheme-Joiner' => "\u{034F}",
+    'U+FE0F Variantenwähler 16' => "\u{FE0F}",
+    'U+E0100 Variantenwähler 17' => "\u{E0100}",
+    'U+3164 Hangul-Füller' => "\u{3164}",
+    'U+FFA0 halbbreiter Hangul-Füller' => "\u{FFA0}",
+    'U+115F Hangul-Choseong-Füller' => "\u{115F}",
+    'U+1160 Hangul-Jungseong-Füller' => "\u{1160}",
+    'U+17B4 Khmer-Vokal AQ' => "\u{17B4}",
+    'U+180B mongol. Variantenwähler' => "\u{180B}",
+    'U+2800 leeres Braille-Muster' => "\u{2800}",
+    // Gegenrichtung: sichtbarer Text, den Twig für leer hält
+    '"0" (Ziffer null)' => '0',
+];
+
+$invisible = (new ReflectionClassConstant(SponsorRules::class, 'INVISIBLE_PATTERN'))->getValue();
+
+printf("%-34s %-4s %-3s %-5s %-6s | %-9s %-9s %-9s | %-8s %-11s %-10s\n",
+    'Zeichen', 'Kat', 'DI', 'isBl', 'INVIS', 'Name', 'Zitat', 'Beschr.', 'Absätze', 'Twig-Zitat', 'Lücke');
+$luecken = 0;
+foreach ($zeichen as $was => $z) {
+    $cp = mb_ord(mb_substr($z, 0, 1));
+    $kategorie = ['0' => '?'][0];
+    $kategorien = [IntlChar::CHAR_CATEGORY_SPACE_SEPARATOR => 'Zs', IntlChar::CHAR_CATEGORY_FORMAT_CHAR => 'Cf',
+        IntlChar::CHAR_CATEGORY_NON_SPACING_MARK => 'Mn', IntlChar::CHAR_CATEGORY_OTHER_LETTER => 'Lo',
+        IntlChar::CHAR_CATEGORY_OTHER_SYMBOL => 'So', IntlChar::CHAR_CATEGORY_CONTROL_CHAR => 'Cc',
+        IntlChar::CHAR_CATEGORY_DECIMAL_DIGIT_NUMBER => 'Nd'];
+    $kategorie = $kategorien[IntlChar::charType($cp)] ?? (string) IntlChar::charType($cp);
+    $di = IntlChar::hasBinaryProperty($cp, IntlChar::PROPERTY_DEFAULT_IGNORABLE_CODE_POINT) ? 'ja' : '–';
+    $blank = Sponsor::isBlank($z) ? 'ja' : 'nein';
+    $unsichtbarFuerBetrag = 1 === preg_match($invisible, $z) ? 'ja' : '–';
+
+    $name = $meldungen(new Sponsor('probe', $z, 'acme.png', [new SponsorPeriod('2026-01-01')]), 'Name');
+    $zitatSponsor = new Sponsor('probe', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')], quote: $z, quoteLocale: 'fr');
+    $zitat = $meldungen($zitatSponsor, 'Zitat');
+    $beschrSponsor = new Sponsor('probe', 'Probe S.A.', 'acme.png', [new SponsorPeriod('2026-01-01')],
+        description: [...array_fill_keys(SPRACHEN, 'Wir bauen Rampen.'), 'de' => $z]);
+    $beschr = $meldungen($beschrSponsor, 'Kurzbeschreibung');
+    $absaetze = count($beschrSponsor->descriptionParagraphs('de'));
+    // Twig: `{% if sponsor.quote %}` — PHP-Wahrheitswert des Strings
+    $twigZeigt = (bool) $z ? 'Kasten' : 'weg';
+
+    $gemeldet = static fn (array $m): string => [] === $m ? 'still' : 'gemeldet';
+    // Lücke = Zeichen ohne sichtbare Glyphe (alle außer "0"), das die Regel nicht meldet
+    $istLeer = '0' !== $z;
+    $luecke = [];
+    if ($istLeer && [] === $name) { $luecke[] = 'Name'; }
+    if ($istLeer && [] === $zitat) { $luecke[] = 'Zitat'; }
+    if ($istLeer && [] === $beschr) { $luecke[] = 'Beschr.'; }
+    if ('0' === $z && [] === $zitat && 'weg' === $twigZeigt) { $luecke[] = 'Zitat fehlt auf der Seite'; }
+    $luecken += count($luecke) > 0 ? 1 : 0;
+
+    printf("%-34s %-4s %-3s %-5s %-6s | %-9s %-9s %-9s | %-8d %-11s %-10s\n",
+        $was, $kategorie, $di, $blank, $unsichtbarFuerBetrag, $gemeldet($name), $gemeldet($zitat), $gemeldet($beschr),
+        $absaetze, $twigZeigt, [] === $luecke ? '–' : implode('+', $luecke));
+}
+echo "\nZeichen mit Lücke: $luecken von ".count($zeichen)."\n";
+echo "Legende: Kat = Unicode-Kategorie; DI = Default_Ignorable_Code_Point; isBl = Sponsor::isBlank(); INVIS = trifft\n";
+echo "SponsorRules::INVISIBLE_PATTERN (die Regel zählt das Zeichen für die Betragsprüfung als unsichtbar); Absätze = Zahl\n";
+echo "der Absätze, die die Seite für `de` bildet; Twig-Zitat = `{% if sponsor.quote %}` zeigt den Kasten oder nicht.\n";

@@ -1,0 +1,66 @@
+<?php
+// QA10 · Betragsregel Stand 6 / Stand 7 / Stand 8 (Arbeitsstand) über alle Codepunkte, je in mehreren Lagen.
+// NICHT im Repository; Stand 6 und 7 aus den Kopien der neunten Prüfung (/tmp/qa15g/stand6, stand7), Stand 8 = src/.
+declare(strict_types=1);
+require '/Users/michaelferreira/DEV/SaaS/endlech/vendor/autoload.php';
+require '/tmp/qa15h/staende/SponsorRules6.php';
+require '/tmp/qa15h/staende/SponsorRules7.php';
+require '/tmp/qa15h/staende/SponsorRules8.php';
+
+function meldet(int $stand, string $text): bool
+{
+    if (8 === $stand) {
+        return (fn (string $t): bool => self::namesAmount($t))->call(new \Stand8\SponsorRules(), $text) ?? false;
+    }
+    $klasse = 6 === $stand ? \Stand6\SponsorRules::class : \Stand7\SponsorRules::class;
+    $r = new \ReflectionClass($klasse);
+    $muster = $r->getConstant('AMOUNT_PATTERN');
+    $m = $r->getMethod('amountComparable');
+    return 1 === preg_match($muster, $m->invoke(null, $text));
+}
+// Kontrolle: Stand 8 aus src/ selbst (nicht der Kopie) über Reflection
+function meldetSrc(string $text): bool
+{
+    $m = new \ReflectionMethod(\App\Sponsor\SponsorRules::class, 'namesAmount');
+    return $m->invoke(null, $text);
+}
+
+$lagen = [
+    'Eu·ro'        => 'Ab Eu%sro im Monat.',
+    'E·UR'         => 'Kostet 500 E%sUR im Jahr.',
+    'fünfzig·Euro' => 'Ab fünfzig%sEuro im Monat.',
+    'Beitrag·EUR'  => 'Beitrag%sEUR im Jahr.',
+    'ab·€'         => 'Ab%s€ im Monat.',
+    'Ak·teur'      => 'Jeder Ak%steur zählt.',
+    'Euro·pa'      => 'Ganz Euro%spa.',
+    'Eu·ropa'      => 'Ganz Eu%sropa.',
+    'leur·s'       => 'Pour leur%ss clients.',
+];
+$zaehl = [];
+$beispiele = [];
+$gesamt = 0;
+for ($cp = 0; $cp <= 0x10FFFF; $cp++) {
+    if ($cp >= 0xD800 && $cp <= 0xDFFF) continue;
+    $x = mb_chr($cp, 'UTF-8');
+    if (false === $x) continue;
+    $gesamt++;
+    foreach ($lagen as $lage => $vorlage) {
+        $t = sprintf($vorlage, $x);
+        $s6 = meldet(6, $t); $s7 = meldet(7, $t); $s8 = meldet(8, $t);
+        $key = $lage.' '.($s6 ? '6' : '-').($s7 ? '7' : '-').($s8 ? '8' : '-');
+        $zaehl[$key] = ($zaehl[$key] ?? 0) + 1;
+        if (count($beispiele[$key] ?? []) < 12) $beispiele[$key][] = sprintf('U+%04X', $cp);
+    }
+}
+ksort($zaehl);
+echo "Codepunkte geprüft: $gesamt (ohne Surrogate), Lagen: ".count($lagen)."\n";
+echo "Schlüssel: Lage, dann gemeldet von Stand 6 / 7 / 8 ('-' = besteht)\n\n";
+foreach ($zaehl as $k => $n) {
+    printf("%-26s %7d   z. B. %s\n", $k, $n, implode(' ', $beispiele[$k]));
+}
+// Kontrolle Kopie = src
+$diff = 0;
+foreach (["Ab fünfzig\u{2800}Euro.", "Kostet 500 E\u{180E}UR.", 'Europa', "Ak\u{00AD}teur", "Ab fünfzig\u{2800}Eu\u{E0100}ro."] as $t) {
+    if (meldet(8, $t) !== meldetSrc($t)) $diff++;
+}
+echo "\nKontrolle Kopie Stand 8 gegen src/: $diff Abweichungen\n";

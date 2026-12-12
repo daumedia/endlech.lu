@@ -20,9 +20,9 @@ use PHPUnit\Framework\TestCase;
  * - BF-197: Ein `null` in Beschreibung oder Profil bricht den Prüflauf mit `TypeError` ab, statt Sponsor, Sprache
  *   bzw. Plattform zu nennen (AK-51, AK-53).
  *
- * Die Reproduktionen prüfen das richtige Verhalten, waren beim Schreiben rot und überspringen sich, solange der Befund
- * offen ist. Scharf: `QA15_REPRO=1 php bin/phpunit tests/Unit/Sponsor/Qa15NachpruefungTest.php`. Wer den Befund
- * behebt, entfernt den Aufruf `self::offen(…)` — und ändert sonst nichts an der Prüfung.
+ * Die Reproduktionen prüfen das richtige Verhalten und waren beim Schreiben rot. Beide Befunde sind seit 2026-12-11
+ * behoben, die Reproduktionen laufen scharf. `self::offen(…)` bleibt für künftige Reproduktionen: Wer einen Befund
+ * behebt, entfernt den Aufruf — und ändert sonst nichts an der Prüfung.
  */
 final class Qa15NachpruefungTest extends TestCase
 {
@@ -133,13 +133,11 @@ final class Qa15NachpruefungTest extends TestCase
 
     /**
      * BF-196 · AK-51: „nennt einen Eurobetrag → ein Prüflauf schlägt fehl und nennt Sponsor, Sprache und Angabe“.
-     * Die Regel erkennt nur `€` und `EUR` mit Wortgrenze.
+     * Beim Schreiben erkannte die Regel nur `€` und `EUR` mit Wortgrenze; behoben 2026-12-11 (scharf).
      */
     #[DataProvider('ausgeschriebeneBetraege')]
     public function testBf196AusgeschriebenerEurobetragFaelltAuf(string $sprache, string $text): void
     {
-        self::offen('BF-196');
-
         $verstoesse = implode("\n", self::pruefe(self::sponsor(self::beschreibung([$sprache => $text]))));
 
         self::assertStringContainsString('`acme`', $verstoesse, "„{$text}“ ($sprache) passiert den Prüflauf.");
@@ -153,8 +151,6 @@ final class Qa15NachpruefungTest extends TestCase
      */
     public function testBf197NullWirdMitSponsorUndAngabeGemeldet(): void
     {
-        self::offen('BF-197');
-
         $beschreibung = self::beschreibung();
         $beschreibung['pt'] = null;
         $verstoesse = implode("\n", SponsorRules::violations([
