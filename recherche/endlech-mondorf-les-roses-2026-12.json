@@ -1,0 +1,103 @@
+{
+  "schema": "endlech-recherche/1",
+  "area": "Mondorf-les-Bains – Les Roses (Casino 2000)",
+  "generatedAt": "2026-12-12",
+  "restaurants": [
+    {
+      "name": "Les Roses",
+      "city": "Casino 2000, 5 Rue Th. Flammang, 5618 Mondorf-les-Bains",
+      "emoji": "🌹",
+      "cuisines": ["Gastronomisch", "Saisonal"],
+      "accessibility": {
+        "wheelchairAccessible": null,
+        "accessibleToilet": null,
+        "assistanceDogs": null,
+        "brightLighting": null,
+        "changingTable": null,
+        "disabledParking": null
+      },
+      "dietary": {
+        "vegan": null,
+        "vegetarian": true,
+        "halal": null
+      },
+      "payment": {
+        "cash": true,
+        "card": true,
+        "payconiq": null
+      },
+      "contact": {
+        "phone": "+352 23 61 11",
+        "email": "info@casino2000.lu",
+        "website": "https://casino2000.lu/en/eat-drink/#les-roses",
+        "instagramUrl": "https://www.instagram.com/casino2000/",
+        "facebookUrl": "https://www.facebook.com/casino2000lu",
+        "tiktokUrl": null
+      },
+      "location": {
+        "latitude": "49.50745190",
+        "longitude": "6.27944160",
+        "nearbyStopsNote": "Bushaltestelle „Mondorf-les-Bains, Casino 2000“ direkt vor dem Casino."
+      },
+      "notes": "Gourmetrestaurant im Casino 2000, nur für Erwachsene. Online ist kein einziges Barrierefreiheitsmerkmal zu Les Roses belegt — alles vor Ort erheben. Visit Moselle führt für die Purple Lounge im selben Haus ein rollstuhlgerechtes WC; ob Les Roses es mitnutzt, ist offen.",
+      "_sources": {
+        "city": "Casino-Website (Kontakt): „RUE TH. FLAMMANG, L-5618 MONDORF-LES-BAINS“; Hausnummer 5 aus Visit Moselle (Eintrag Purple Lounge, gleiches Haus: „5, Rue Th. Flammang“)",
+        "dietary.vegetarian": "visitluxembourg.com/gastronomy/restaurant-les-roses-casino-2000 und visitmoselle.lu (gleicher Eintrag): „Vegetarian options“; Karte Dez. 2026 führt „Butternut Squash Ravioli“, „Raw and Cooked Mushrooms“ (2026-12-12)",
+        "payment.cash": "visitluxembourg.com/gastronomy/restaurant-les-roses-casino-2000: „Credit Card | Cash“ (2026-12-12)",
+        "payment.card": "visitluxembourg.com (wie oben): „Credit Card“",
+        "contact.phone": "Visit Luxembourg / Visit Moselle, Eintrag Les Roses: „+352 23 61 11“ (= Casino-Zentrale „+(352) 23 611 - 1“)",
+        "contact.instagramUrl": "Kanal des Casino 2000, kein eigener für Les Roses — von der Restaurantseite verlinkt",
+        "contact.facebookUrl": "Kanal des Casino 2000, kein eigener für Les Roses — von der Restaurantseite verlinkt",
+        "location": "Google-Eintrag „CASINO 2000“, verlinkt von casino2000.lu (!3d49.5074519!4d6.2794416) — der Ort des Gebäudes, kein eigener Eintrag für Les Roses gefunden",
+        "location.nearbyStopsNote": "Casino-Website (Kontakt): „Bus stop to Luxembourg city in front of the casino“; OSM: Haltestelle „Mondorf-les-Bains, Casino 2000“ (Node 2866127017)"
+      },
+      "_context": {
+        "streetAddress": "Casino 2000, Rue Th. Flammang, L-5618 Mondorf-les-Bains",
+        "placeId": null,
+        "mapsUrl": "https://www.google.com/maps?cid=2979962439510094662",
+        "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=49.50745190,6.27944160",
+        "googleRating": null,
+        "googleRatingCount": null,
+        "priceLevel": null,
+        "openingHours": [
+          [1, "19:00", "23:00"],
+          [4, "19:00", "23:00"],
+          [5, "19:00", "23:00"],
+          [6, "19:00", "23:00"],
+          [7, "12:00", "14:00"],
+          [7, "19:00", "23:00"]
+        ],
+        "closedDays": "Dienstag und Mittwoch. Außerdem geschlossen am 24. 12. 2026 und vom 4. bis 13. 1. 2027 (Website)",
+        "orderingOptions": [],
+        "doorWidthCm": null,
+        "tableSpacingCm": null,
+        "accessibilityNotes": [],
+        "hints": [
+          "Keine Barrierefreiheitsangabe zu Les Roses gefunden: Casino-Website (Eat & Drink, Kontakt, Hotel), Visit Luxembourg, Visit Moselle, OSM (kein wheelchair-Tag am Casino), Websuche DE/FR/EN (2026-12-12)",
+          "Visit Moselle, Eintrag Purple Lounge (gleiches Haus): „Wheelchair access: Wheelchair-accessible restroom“ — gilt nicht automatisch für Les Roses. Fragen: dasselbe WC? Gleiche Ebene?",
+          "Hotel Casino 2000 auf Buchungsportalen widersprüchlich: teils „rollstuhlgerecht, Aufzug, rollstuhlgerechter Parkplatz“, teils „nicht barrierefrei“ (nur Suchergebnis-Auszüge, Seiten nicht geöffnet) — betrifft das Hotel, als Beleg unbrauchbar",
+          "Casino-Website: „free parking“ — ob ausgewiesene Behindertenplätze, offen",
+          "Nur für Erwachsene (Website). Visit Luxembourg nennt für das Hotel eine Ausweispflicht — klären, ob der Weg zum Restaurant durch die Einlasskontrolle des Spielbereichs führt und wie diese gebaut ist (Drehkreuz? Schleuse?)",
+          "Öffnungszeiten widersprechen sich: Casino-Website 19:00–23:00, Visit Luxembourg 18:30–22:30. Übernommen: Casino-Website",
+          "Reservierung über Zenchef (von der Restaurantseite verlinkt) — keine Bestellplattform, deshalb kein orderingOptions-Eintrag"
+        ],
+        "existingId": null,
+        "hold": true
+      },
+      "_todo": [
+        "⚠ NICHT einreichen vor der Erhebung — ohne Merkmale ergibt die Freigabe eine Punktzahl, die wie ein Befund aussieht",
+        "Weg vom Parkplatz/Bus zum Restaurant: führt er durch die Einlasskontrolle des Casinos? Stufen, Drehkreuz, Aufzug",
+        "Eingang Restaurant: Stufe/Schwelle, Rampe, Türbreite",
+        "WC: dasselbe wie das der Purple Lounge? Ebene, Haltegriffe, Wendefläche",
+        "Parkplatz: ausgewiesene Behindertenplätze, Entfernung zum Eingang",
+        "Tische unterfahrbar, Tischabstand",
+        "Beleuchtung",
+        "Wickeltisch (Haus nur für Erwachsene — trotzdem nachfragen)",
+        "Assistenzhunde",
+        "Personal",
+        "Speisekarte lesbar?",
+        "Vegane Gerichte, Payconiq"
+      ]
+    }
+  ]
+}
