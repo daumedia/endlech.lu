@@ -1,0 +1,26 @@
+AK-53: Spalten von user
+COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE
+id	int	NO
+name	varchar(100)	NO
+email	varchar(180)	NO
+roles	json	NO
+password	varchar(255)	NO
+is_verified	tinyint(1)	NO
+verification_token	varchar(64)	YES
+verification_token_expires_at	datetime	YES
+created_at	datetime	NO
+avatar_filename	varchar(255)	YES
+webauthn_handle	varchar(64)	YES
+pending_email	varchar(180)	YES
+pending_email_token	varchar(64)	YES
+pending_email_token_expires_at	datetime	YES
+password_reset_token	varchar(64)	YES
+password_reset_token_expires_at	datetime	YES
+marketing_consent_at	datetime	YES
+onboarding_due	tinyint	NO
+onboarding_shown_at	datetime	YES
+
+Tabellen mit Bezug zur Einführung:
+metric_snapshot	step_free_entrances
+user	onboarding_due
+user	onboarding_shown_at

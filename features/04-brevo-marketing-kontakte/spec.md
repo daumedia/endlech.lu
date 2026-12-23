@@ -107,8 +107,12 @@ Löschkaskade an einen Widerrufsweg gehängt, den es nicht gibt.
 - **AK-13** · Angenommen, ein Wartelisten-Interessent widerruft über den Abmeldelink
   seiner Bestätigungsmail (Feature `01`/AK-20), wenn danach geprüft wird, dann ist sein
   Eintrag lokal gelöscht **und** sein Brevo-Kontakt entfernt.
-- **AK-14** · Angenommen, ein Nutzer löscht sein Konto (Feature `01`/AK-04), wenn danach
-  geprüft wird, dann ist auch sein Brevo-Kontakt entfernt.
+- **AK-14** · Angenommen, ein Nutzer **mit bestätigter Adresse** löscht sein Konto (Feature
+  `01`/AK-04), wenn danach geprüft wird, dann ist auch sein Brevo-Kontakt entfernt. War die
+  Adresse nie bestätigt, bleibt ein Kontakt unter dieser Adresse unverändert. *(Neu gefasst
+  2026-12-23 nach `12/OF-08`, Betreiber. Vorher „Angenommen, ein Nutzer löscht sein Konto …,
+  dann ist auch sein Brevo-Kontakt entfernt.“ ohne Bedingung. Gleiche Regel wie BF-244. Noch
+  nicht gebaut.)*
 - **AK-15** · Angenommen, ein Kontakt konnte in Brevo nicht entfernt werden, wenn der
   Betreiber die Verwaltung öffnet, dann sieht er das — eine gescheiterte Löschung darf
   nicht stillschweigend untergehen.

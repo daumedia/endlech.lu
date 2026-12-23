@@ -1,0 +1,85 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/phpunit.dist.xml
+
+FFFFF                                                               5 / 5 (100%)
+
+Time: 00:00.201, Memory: 52.50 MB
+
+There were 5 failures:
+
+1) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf242AbbestelltVorDerEigenenZeileLegtKeinenKontaktMehrAn
+Abbestellt, bevor der erste Aufruf für diese Zeile hinausging — angelegt werden darf er nicht mehr.
+Failed asserting that an array does not have the key '469'.
+
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/tests/Functional/Controller/Qa12Nachpruefung5Test.php:183
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/vendor/phpunit/phpunit/phpunit:104
+
+2) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf243StatuswechselWaehrendDesAufrufsGehtNichtVerloren
+Der nächste Lauf muss den neuen Status nachtragen.
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'converted'
++'contacted'
+
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/tests/Functional/Controller/Qa12Nachpruefung5Test.php:206
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/vendor/phpunit/phpunit/phpunit:104
+
+3) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf246GeloeschteKarteikarteLaesstKeinAbonniertesKontoGesperrtZurueck
+Profil und Auftragsbuch müssen dasselbe sagen.
+Failed asserting that false is identical to true.
+
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/tests/Functional/Controller/Qa12Nachpruefung5Test.php:225
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/vendor/phpunit/phpunit/phpunit:104
+
+4) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf244UnbestaetigtesKontoNimmtFremdenKontaktNichtMit
+Der Kontakt des Inhabers darf nicht auf die Adresse des fremden Kontos wandern.
+Failed asserting that App\Entity\MarketingContact Object #4321 (
+    'id' => 472,
+    'email' => 'qa12f-angreifer@example.org',
+    'contactName' => null,
+    'organisationName' => null,
+    'locale' => 'de',
+    'origin' => App\Enum\MarketingOrigin Enum #3257 (APP, 'app'),
+    'funnelStatus' => null,
+    'consentAt' => DateTimeImmutable Object #3097 (
+        'date' => '2026-12-22 10:52:11.000000',
+        'timezone_type' => 3,
+        'timezone' => 'UTC',
+    ),
+    'revokedAt' => null,
+    'syncState' => App\Enum\MarketingSyncState Enum #2960 (PENDING, 'pending'),
+    'syncedAt' => DateTimeImmutable Object #4293 (
+        'date' => '2026-12-22 10:52:11.000000',
+        'timezone_type' => 3,
+        'timezone' => 'UTC',
+    ),
+    'lastError' => null,
+    'attempts' => 0,
+    'createdAt' => DateTimeImmutable Object #3254 (
+        'date' => '2026-12-23 10:52:11.000000',
+        'timezone_type' => 3,
+        'timezone' => 'UTC',
+    ),
+    'updatedAt' => DateTimeImmutable Object #4324 (
+        'date' => '2026-12-23 10:52:11.000000',
+        'timezone_type' => 3,
+        'timezone' => 'UTC',
+    ),
+) is null.
+
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/tests/Functional/Controller/Qa12Nachpruefung5Test.php:255
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/vendor/phpunit/phpunit/phpunit:104
+
+5) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf245WechselAufAdresseMitSpaetUebertragenerSperreHebtSieBeiBrevoAuf
+Das Profil sagt „abonniert", also muss Brevo zustellen.
+Failed asserting that true is false.
+
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/tests/Functional/Controller/Qa12Nachpruefung5Test.php:283
+/private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 5, Assertions: 7, Failures: 5.

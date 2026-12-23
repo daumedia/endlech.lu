@@ -1,0 +1,81 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/phpunit.dist.xml
+
+.............FF.F...............S.                                34 / 34 (100%)
+
+Time: 00:11.124, Memory: 66.50 MB
+
+Qa12Nachpruefung (App\Tests\Functional\Controller\Qa12Nachpruefung)
+ ✔ Ak 35 wieder einwilligung hebt die sperre auf
+ ✔ Bf 165 spaeterer abgleich hebt eine abmeldung bei brevo nicht auf
+ ✔ Bf 165 verspaeteter webhook hinterlaesst keinen entsperrten kontakt
+ ✔ Bf 166 abmeldung waehrend des abgleichs erreicht brevo
+ ✔ Bf 167 abmeldung nach gescheiterter erstuebertragung erreicht brevo
+ ✔ Bf 168 gescheiterter sperrauftrag wird weiter versucht
+ ✔ Bf 169 adresswechsel auf vorhandenen kontakt entfernt den alten
+
+Qa12Nachpruefung3 (App\Tests\Functional\Controller\Qa12Nachpruefung3)
+ ✔ Bf 178 wiedereinwilligung waehrend der sperr uebertragung erreicht brevo
+ ✔ Bf 178 wiedereinwilligung in derselben sekunde wie die sperre erreicht brevo
+ ✔ Bf 175 adresswechsel mit bild und erreichtem deckel wird nicht wirksam
+ ✔ Bf 176 deckel zaehlt am konto nicht an der gewuenschten adresse
+ ✔ Bf 177 messausloeser wird nicht zwischengespeichert
+ ✔ Bf 181 abbestellen nach zurueckgesetztem zaehler erreicht brevo
+ ✔ Bf 180 entfernen neben einem upload hinterlaesst keine datei
+
+Qa12Nachpruefung4 (App\Tests\Functional\Controller\Qa12Nachpruefung4)
+ ✔ Bf 182 name aus leerzeichen zeigt eine meldung statt http 500
+ ✔ Bf 184 adresswechsel auf rfc widrige adresse zeigt eine meldung
+ ✔ Bf 185 gescheiterter abgleich ueberschreibt gleichzeitiges abbestellen nicht
+ ✔ Bf 186 entfernen mit leerem entity namen hinterlaesst keinen toten verweis
+ ✔ Gegenprobe gueltige eingaben im profil laufen wie bisher
+
+Qa12Nachpruefung5 (App\Tests\Functional\Controller\Qa12Nachpruefung5)
+ ✔ Bf 242 abbestellt vor der eigenen zeile legt keinen kontakt mehr an
+ ✘ Bf 243 statuswechsel waehrend des aufrufs geht nicht verloren
+   ┐
+   ├ Der nächste Lauf muss den neuen Status nachtragen.
+   ├ Failed asserting that two strings are identical.   
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -'converted'
+   ┊ +'contacted'
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/tests/Functional/Controller/Qa12Nachpruefung5Test.php:205
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 246 geloeschte karteikarte laesst kein abonniertes konto gesperrt zurueck
+   ┐
+   ├ Profil und Auftragsbuch müssen dasselbe sagen.  
+   ├ Failed asserting that false is identical to true.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/tests/Functional/Controller/Qa12Nachpruefung5Test.php:224
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Bf 244 unbestaetigtes konto nimmt fremden kontakt nicht mit
+ ✘ Bf 245 wechsel auf adresse mit spaet uebertragener sperre hebt sie bei brevo auf
+   ┐
+   ├ Das Profil sagt „abonniert", also muss Brevo zustellen.
+   ├ Failed asserting that true is false.                     
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/tests/Functional/Controller/Qa12Nachpruefung5Test.php:281
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil1/vendor/phpunit/phpunit/phpunit:104
+   ┴
+
+Qa12Onboarding (App\Tests\Functional\Controller\Qa12Onboarding)
+ ✔ Ak 33 ak 40 ak 56 rumpf an brevo nach einwilligung in der einfuehrung
+ ✔ Ak 36 abbestellen schickt nur die sperre
+ ✔ Bf 154 wieder einwilligung hebt die sperre bei brevo auf
+ ✔ Bf 155 unbestaetigtes konto nimmt fremde einwilligung nicht
+ ✔ Bf 157 adresswechsel laesst den sperrauftrag stehen
+ ✔ Bf 158 vorabladen vermerkt keine anzeige
+ ✔ Bf 159 uebergrosser upload zeigt eine meldung
+ ✔ Bf 160 schnelles umschalten endet gesperrt
+ ↩ Bf 156 anmeldung nach double submit in derselben sitzung
+ ✔ Ak 11 absendewege verlangen eine bestaetigte adresse
+
+FAILURES!
+Tests: 34, Assertions: 124, Failures: 3, Skipped: 1.

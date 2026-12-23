@@ -1,0 +1,11 @@
+BF-247 eingetragen, Ereignisse                                 1
+  Fokus auf der Erfolgsmeldung                                 app-waitlist-form
+BF-247 Rückkehr 1, Ereignisse / Meldung noch da                [0,true]
+BF-247 Rückkehr 2, Ereignisse / Meldung noch da                [0,true]
+  Vormerkung | Brevo-Kontakt der Adresse                       ios confirmed | synced
+Konto des Fremden bestätigt?                                   0
+OF-09 Export 200, appWaitlist                                  null
+OF-08 Konto des Fremden gelöscht, verbliebene Konten           0
+  Vormerkung | Brevo-Kontakt der Adresse                       ios confirmed | synced
+Gegenprobe Export, Plattform                                   ios
+Gegenprobe nach Löschen: Vormerkungen | Kontakt                0 | removal_pending

@@ -229,12 +229,20 @@ zutrifft, steht als solches darunter.
 - **AK-49** · Angenommen, der Aufräumlauf ist eingerichtet, wenn nachgesehen wird, ob er
   tatsächlich aufgerufen wird, dann läuft er wiederkehrend von selbst — nicht nur als
   Methode, die es gibt und die niemand ruft (der Fehlbestand FB-02 aus B14).
-- **AK-50** · Angenommen, ein Nutzer löscht sein Konto und dieselbe Adresse steht auf der
-  App-Warteliste, wenn danach der Bestand geprüft wird, dann ist auch dieser Eintrag
-  gelöscht. *(Wird in Feature `01` eingelöst; Zusage an dessen Löschkaskade.)*
-- **AK-51** · Angenommen, ein Nutzer fordert seine Daten an und dieselbe Adresse steht auf
-  der App-Warteliste, wenn er den Export öffnet, dann ist der Eintrag darin enthalten.
-  *(Ebenfalls Feature `01`.)*
+- **AK-50** · Angenommen, ein Nutzer **mit bestätigter Adresse** löscht sein Konto und dieselbe
+  Adresse steht auf der App-Warteliste, wenn danach der Bestand geprüft wird, dann ist auch
+  dieser Eintrag gelöscht. War die Adresse nie bestätigt, bleibt der Eintrag unverändert
+  stehen. *(Wird in Feature `01` eingelöst; Zusage an dessen Löschkaskade.)* *(Neu gefasst
+  2026-12-23 nach `12/OF-08`, Betreiber. Vorher ohne die Bedingung „mit bestätigter Adresse“
+  und ohne den letzten Satz. Ein unbestätigtes Konto belegt nicht, dass ihm die Adresse
+  gehört. Noch nicht gebaut.)*
+- **AK-51** · Angenommen, ein Nutzer **mit bestätigter Adresse** fordert seine Daten an und
+  dieselbe Adresse steht auf der App-Warteliste, wenn er den Export öffnet, dann ist der
+  Eintrag darin enthalten. War die Adresse nie bestätigt, sieht der Export genauso aus wie
+  ohne Eintrag. *(Ebenfalls Feature `01`.)* *(Neu gefasst 2026-12-23 nach `12/OF-09`,
+  Betreiber. Vorher ohne die Bedingung „mit bestätigter Adresse“ und ohne den letzten Satz.
+  Sonst verrät der Export einem Fremden, ob und wofür eine Adresse vorgemerkt ist. Noch nicht
+  gebaut.)*
 - **AK-52** · Angenommen, die Werbe-Einwilligung wird betrachtet, wenn ihr Zustand geprüft
   wird, dann ist sie **freiwillig und nicht vorausgewählt**, und ohne Häkchen entsteht kein
   Marketing-Kontakt. Die Mails zur Beta selbst hängen **nicht** an ihr — sie sind der Zweck

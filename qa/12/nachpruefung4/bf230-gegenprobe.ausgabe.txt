@@ -1,0 +1,7 @@
+BF-230 Gegenprobe: Zurücksetzen der Adresse vor dem Upload zurückgebaut (nur in der Kopie), testBf175 aus Qa12Nachpruefung3Test dreimal hintereinander
+Failed asserting that two strings are identical.
+Tests: 1, Assertions: 8, Failures: 1.
+Failed asserting that two strings are identical.
+Tests: 1, Assertions: 8, Failures: 1.
+Failed asserting that two strings are identical.
+Tests: 1, Assertions: 8, Failures: 1.

@@ -18,7 +18,7 @@ final readonly class MarketingSyncResult
         public int $removed = 0,
         /** Fehlversuche in diesem Lauf. */
         public int $failed = 0,
-        /** Übersprungen, weil gesperrt. */
+        /** Übersprungen, weil gesperrt oder inzwischen nicht mehr offen (BF-242). */
         public int $skipped = 0,
         /** Lief der Dienst überhaupt, oder fehlt der Schlüssel? */
         public bool $configured = true,

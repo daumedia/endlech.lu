@@ -22,13 +22,12 @@
     Screenreader-Nutzer bekämen vom Erfolg nichts mit.
 #}
 <div id="{{ target_id }}" tabindex="-1" autofocus role="status"
-     {% if messliste is defined and messliste %}
-     data-controller="usage-event"
-     data-usage-event-name-value="warteliste_eingetragen"
-     data-usage-event-data-value="{{ {liste: messliste}|json_encode }}"
-     data-usage-event-on-connect-value="true"
-     {% endif %}
      class="rounded-2xl border-2 border-green-700 bg-green-50 p-8 text-center">
+    {% if messliste is defined and messliste %}
+        {# ⚠ BF-247: eigenes Element mit `data-turbo-temporary`, sonst zählt jede Rückkehr aus Turbos Zwischenspeicher
+           erneut. Nicht an den Kasten setzen — dann verschwände bei der Rückkehr die Meldung selbst. #}
+        <div hidden data-turbo-temporary data-controller="usage-event" data-usage-event-name-value="warteliste_eingetragen" data-usage-event-data-value="{{ {liste: messliste}|json_encode }}" data-usage-event-on-connect-value="true"></div>
+    {% endif %}
     <p class="text-4xl mb-3" aria-hidden="true">{{ emoji|default('📬') }}</p>
 
     <h3 class="text-xl font-bold text-gray-900 mb-2">{{ title }}</h3>

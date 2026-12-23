@@ -1,0 +1,7 @@
+Partner-Warteliste eingetragen: 302
+Kontakt des Inhabers: {"id":1,"email":"inhaber6-121741@example.org","origin":"partner","contact_name":"Inga Inhaber","organisation_name":"Haus Inhaber","sync_state":"synced"}
+Fremdes Konto angemeldet, bestätigt: 0
+Konto danach: {"email":"fremd6-121741@example.org","is_verified":0,"marketing_consent_at":null}
+Kontakt unter der Adresse des Inhabers: {"id":1,"email":"inhaber6-121741@example.org","origin":"partner","contact_name":"Inga Inhaber","organisation_name":"Haus Inhaber","sync_state":"synced"}
+Kontakt unter der Adresse des Fremden:  NULL
+Wartelisten-Einwilligung des Inhabers: {"marketing_consent_at":"2026-12-23 12:17:41"}

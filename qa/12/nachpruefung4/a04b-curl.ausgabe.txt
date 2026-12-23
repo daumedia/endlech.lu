@@ -1,0 +1,19 @@
+curl gegen :8099 (PHP-Grenzen 2M/8M) und :8098 (8M/10M), echtes Content-Length
+8099 gross21.png → 422 
+Das Profilbild darf maximal 2 MB groß sein.
+8099 zwei4.jpg → 422 
+Das Profilbild darf maximal 2 MB groß sein.
+8099 ueber2m.png → 422 
+Das Profilbild darf maximal 2000000 bytes groß sein.
+8099 text-bild.jpg → 422 
+Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.
+8099 klein.png → 302 http://127.0.0.1:8099/de/einfuehrung/profilbild
+8098 gross21.png → 422 
+Das Profilbild darf maximal 2 MB groß sein.
+8098 zwei4.jpg → 422 
+Das Profilbild darf maximal 2 MB groß sein.
+8098 ueber2m.png → 422 
+Das Profilbild darf maximal 2000000 bytes groß sein.
+8098 text-bild.jpg → 422 
+Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.
+8098 klein.png → 302 http://127.0.0.1:8098/de/einfuehrung/profilbild

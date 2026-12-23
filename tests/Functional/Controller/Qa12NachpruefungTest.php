@@ -390,7 +390,6 @@ final class Qa12NachpruefungTest extends AbstractWebTestCase
      */
     public function testBf169AdresswechselAufVorhandenenKontaktEntferntDenAlten(): void
     {
-        $this->offen('BF-169');
         $client = $this->client();
         $em = $this->em($client);
         $user = $this->konto($client);

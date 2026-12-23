@@ -1,0 +1,64 @@
+Eingebaut: Abbestellen wirft, sobald es neben einem laufenden Abgleich geschieht (Kopie teil2).
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/phpunit.dist.xml
+
+....FF.FFF.....                                                   15 / 15 (100%)
+
+Time: 00:10.333, Memory: 87.00 MB
+
+Auftragsbuch Invariante (App\Tests\Integration\Marketing\AuftragsbuchInvariante)
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·unbekannt
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·steht·auf·der·App-Warteliste
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·hat·sich·über·Brevo·abgemeldet
+ ✔ Invariante haelt ueber alle ereignisfolgen with Konto·abonniert,·neue·Adresse·danach·abgemeldet
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·Lauf·scheitert,·während·abbestellt·wird
+   ┐
+   ├ Ereignis 5 (lauf-504|ab) konnte nicht eintreten.
+   ├ Failed asserting that false is true.            
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:178
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·Antwort·verloren,·während·abbestellt·wird
+   ┐
+   ├ Ereignis 2 (lauf-antwort-verloren|ab) konnte nicht eintreten.
+   ├ Failed asserting that false is true.                         
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:178
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·Meldung·in·derselben·Sekunde·wie·die·Wieder-Einwilligung
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·übertragener·Aufhebung
+   ┐
+   ├ Ereignis 2 (lauf|ab) konnte nicht eintreten.
+   ├ Failed asserting that false is true.        
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:178
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung,·Antwort·auf·die·Aufhebung·verloren
+   ┐
+   ├ Ereignis 2 (lauf|ab) konnte nicht eintreten.
+   ├ Failed asserting that false is true.        
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:178
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·erneutem·Ab·und·An
+   ┐
+   ├ Ereignis 2 (lauf|ab) konnte nicht eintreten.
+   ├ Failed asserting that false is true.        
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:178
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Invariante haelt auf bekannten folgen with BF-178:·wieder·abonniert,·während·die·Sperre·hinausgeht
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·Adresse·von·der·Warteliste
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·derselbe·Wechsel·während·eines·Laufs
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·abgemeldete·Adresse,·Meldung·verspätet
+ ✔ Invariante haelt auf bekannten folgen with AK-69:·Wechsel·auf·eine·abgemeldete·Adresse,·danach·neu·abonniert
+
+FAILURES!
+Tests: 15, Assertions: 85, Failures: 5.

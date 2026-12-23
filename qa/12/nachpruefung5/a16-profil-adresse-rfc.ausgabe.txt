@@ -1,0 +1,6 @@
+RFC-widrig (27 Zeichen): 422  · Titel „Mein Profil – Endlech.lu“ · email=vera6-121802-c0f0@example.org · pending_email=NULL
+   Profil danach: 200 · Hinweis auf offenen Wechsel: nein
+Punkt am Ende des lokalen Teils (25 Zeichen): 422  · Titel „Mein Profil – Endlech.lu“ · email=vera6-121802-87e8@example.org · pending_email=NULL
+   Profil danach: 200 · Hinweis auf offenen Wechsel: nein
+181 Zeichen (181 Zeichen): 422  · Titel „Mein Profil – Endlech.lu“ · email=vera6-121802-49b0@example.org · pending_email=NULL
+   Profil danach: 200 · Hinweis auf offenen Wechsel: nein

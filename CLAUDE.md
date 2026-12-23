@@ -658,6 +658,9 @@ eigenständige Einwilligung hängt nicht am Konto). Für die App-Warteliste am 2
 Wartelisten verhalten sich damit unterschiedlich, **OF-08** in `features/08-app-warteliste/spec.md` hält die Frage
 offen. Das `flush()` direkt nach dem `remove()` ist Pflicht: `scheduleRemoval()` sucht die Quellen per Abfrage, und
 Doctrine liefert eine bloß vorgemerkte Löschung noch aus dem Identity Map.
+⚠️ **Nur bei bestätigter Adresse** (12/OF-08, 12/OF-09, Muster BF-155): `AccountDeleter` lässt sonst Vormerkung und
+Brevo-Kontakt stehen, `AccountDataExporter` zeigt die Vormerkung nicht. **Wer etwas über `User::getEmail()` sucht statt über
+die Konto-Beziehung, prüft vorher `isVerified()`** — die Adresse kann jemand anderem gehören.
 
 ⚠️ **Die Kennzahl auf `/open` erscheint erst ab 50 selbst bestätigten Vormerkungen — strukturell.** Unterhalb
 fehlen die drei Schlüssel im Ergebnis-Array (nur im Template verborgen wären sie über `/open.json` abrufbar, wie
@@ -746,22 +749,40 @@ bewusst nicht erklärt, bis Feature 12/OF-01 entschieden ist.
 ⚠ **`emailBlacklisted: false` geht nur so lange mit, bis die Aufhebung übertragen ist** (BF-165: zusätzlich
 `syncedAt` fehlt oder liegt vor der Einwilligung). Ohne diese Hälfte hob jeder spätere Abgleich eine Abmeldung über
 den Brevo-Link wieder auf.
-⚠ **Sperraufträge kennen keine Versuchsgrenze** (BF-168) und werden nach einem Lauf nachgetragen, wenn die Abmeldung
-während des Laufs kam (BF-166, bedingtes `UPDATE … WHERE sync_state = 'synced'`). Abbestellen stellt den Auftrag für
-**jede** bestehende Zeile, nie über einen Löschauftrag (BF-181). ⚠ Nicht wieder „nur, wo es den Kontakt bei Brevo
-geben kann" ableiten: `syncedAt`, `attempts` und der Zustand verlieren die Spur (verlorene Antwort, Adresswechsel und
-neue Einwilligung setzen den Zähler zurück). Der Auftrag ist ein `PUT {emailBlacklisted:true}` auf die `ext_id`, eine
-404 gilt als Erfolg — angelegt wird nichts.
-⚠ **Und das Spiegelbild:** Wer wieder einwilligt, WÄHREND der Lauf die Sperre überträgt, geht nach dem Lauf zurück auf
-`pending` mit leerem `synced_at` (BF-178, zweiter Nachtrag). `consentMomentFor()` liegt hinter `max(revoked_at,
-synced_at)` — die Bedingung des Mappers (`syncedAt < consentAt`) scheitert sonst an derselben Sekunde.
+⚠ **Der Brevo-Lauf schreibt jedes Ergebnis bedingt, nie per `flush()`** (BF-185). `MarketingSyncService::festhalten()`
+schreibt je Zeile per `UPDATE … WHERE` auf den gelesenen Stand (Zustand, Adresse, Einwilligung, Sperre). Wer während des
+Aufrufs an Brevo ab- oder wieder abonniert, behält seinen Auftrag. Ein `flush()` in dieser Klasse schriebe `failed` über
+einen Sperrauftrag, und `findOpenForSync()` holte die Zeile nie wieder ab.
+⚠ **Sperraufträge kennen keine Versuchsgrenze** (BF-168). Abbestellen stellt den Auftrag für **jede** bestehende Zeile,
+nie über einen Löschauftrag (BF-181). ⚠ Nicht wieder „nur, wo es den Kontakt bei Brevo geben kann" ableiten: `syncedAt`,
+`attempts` und der Zustand verlieren die Spur (verlorene Antwort, Adresswechsel und neue Einwilligung setzen den Zähler
+zurück). Der Auftrag ist ein `PUT {emailBlacklisted:true}` auf die `ext_id`, eine 404 gilt als Erfolg — angelegt wird nichts.
+⚠ **Der Webhook stellt nur in einer Lage selbst einen Sperrauftrag:** Die Zeile war schon einmal gesperrt und gilt wieder
+als eingewilligt. Dann kann ein Lauf die Sperre bei Brevo nach der gemeldeten Abmeldung aufgehoben haben. Bei einer schon
+gesperrten Zeile nicht, sonst liefe die Rückmeldung unserer eigenen Sperre im Kreis.
+⚠ **Wieder-Einwilligung während der Sperrübertragung:** Der Lauf leert `synced_at` (BF-178), `consentMomentFor()` liegt
+hinter `max(revoked_at, synced_at)` — die Bedingung des Mappers (`syncedAt < consentAt`) scheitert sonst an derselben
+Sekunde.
+⚠ **`sourcesFor()` prüft die Adresse am Objekt nach** (BF-169): Beim Adresswechsel findet die Abfrage das Konto noch unter
+der alten Adresse, weil der `flush()` erst danach kommt.
+⚠ **Wechselt ein Konto auf eine selbst abgemeldete Adresse, endet sein Abo** (AK-69), sofern die Sperre jünger ist als die
+Einwilligung. `changeEmail()` erledigt das **vor** der Suche nach der alten Zeile — auch ein Konto ohne Zeile ist betroffen.
+⚠ **Ein Konto mit nie bestätigter alter Adresse fasst beim Adresswechsel deren Kontakt nicht an** (BF-244, Muster BF-155) —
+die Adresse kann jemand anderem gehören. Eigene Kontakte entstehen erst mit der Bestätigung, verloren geht also nichts.
+⚠ **Der Lauf liest jede Zeile unmittelbar vor ihrem Aufruf neu** (BF-242, `findOpenForSyncFresh()`, mit `HINT_REFRESH`). Der
+Stapel vom Anfang ist Minuten alt; wer inzwischen abbestellt hatte, wurde trotzdem in die Newsletter-Liste gelegt.
+⚠⚠ **Wer Registry, Lauf, Mapper oder `findOpenForSync()` ändert, lässt die Zustandssuche ganz laufen** (~8 Min.):
+`INVARIANTE_VOLL=1 php -d memory_limit=2G bin/phpunit tests/Integration/Marketing/AuftragsbuchInvarianteTest.php`. Der
+gewöhnliche Lauf endet nach drei Ereignissen. Elf Befunde an dieser Zustandsmaschine wurden vorher einzeln geflickt.
 ⚠ **Ein Messereignis, das erst nach gelungener Handlung zählen soll, geht als Flash-Art `usage_event`** (BF-171):
 `addFlash('usage_event', UsageEventCatalogue::…)`, das Flash-Partial rendert es als unsichtbaren Auslöser auf der
 Folgeseite. Ein Auslöser am Knopf zählt auch abgewiesene Absendungen.
 ⚠ **Jeder Auslöser „beim Erscheinen" trägt `data-turbo-temporary`** (BF-177). Turbo speichert die Seite samt Element
-und verbindet es bei jeder Rückkehr aus dem Zwischenspeicher neu — gemessen: ein Absenden, vier Ereignisse. Bei einem
-**vollen** Seitenaufruf verbindet Stimulus vor dem `defer`-Zählskript; `#send` versucht es deshalb einmal beim
-`load`-Ereignis erneut (BF-179). Ein Prüflauf ohne Browser sieht beides nicht.
+und verbindet es bei jeder Rückkehr aus dem Zwischenspeicher neu — gemessen: ein Absenden, vier Ereignisse. Und er
+steht oft **vor** dem Zählskript da: bei einem vollen Aufruf wegen `defer` (BF-179), nach einem Turbo-Besuch aus dem Profil,
+weil Turbo es erst nach dem Rendern einfügt (BF-183). `usage_event_controller.ts` wartet deshalb bis zu 5 s auf
+`window.umami`; `load` oder `readyState` genügt nicht. Ein Prüflauf ohne Browser sieht beides nicht. Der Auslöser ist
+ein eigenes, unsichtbares Element: Am sichtbaren Kasten nähme Turbo bei der Rückkehr auch die Meldung weg (BF-247).
 ⚠ **`AvatarUploadService` arbeitet unter einer Sperre je Konto und räumt auch den frisch gelesenen alten Namen weg**
 (BF-173) — sonst bleiben bei gleichzeitigen Uploads Dateien ohne Konto liegen. `delete()` setzt den Verweis per SQL
 auf `NULL` (BF-186: `null` → `null` ist für Doctrine keine Änderung, der `flush()` schrieb nichts), `AccountDeleter`

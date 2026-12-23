@@ -234,6 +234,10 @@ Jedes Kriterium ist ohne Codekenntnis prüfbar. „Startseite" meint `/{locale}/
 - **AK-39** · Angenommen, der Newsletter ist aus, wenn das Konto irgendetwas anderes tut
   (vorschlagen, abstimmen, Profil ändern), dann gelingt das unverändert — die Einwilligung
   ist für nichts eine Bedingung.
+- **AK-69** · Angenommen, ein Konto mit Newsletter bestätigt den Wechsel auf eine Adresse, die
+  selbst abgemeldet ist und deren Abmeldung jünger ist als die Einwilligung des Kontos, wenn es
+  danach sein Profil öffnet, dann steht dort „nicht abonniert", die Abmeldung bleibt bestehen,
+  und ein Klick auf den Schalter abonniert die neue Adresse. *(Neu 2026-12-22 nach `OF-07`.)*
 
 ### Willkommens-Mail (US-06)
 
@@ -479,6 +483,30 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
   Platte — jeder Upload ersetzt das alte Bild, auch bei gleichzeitigen Uploads (Sperre je Konto seit BF-173). Ein
   Deckel schützte nur noch Bandbreite und träfe, wer mehrere Fotos ausprobiert. Missbrauchsschutz-Abschnitt
   unverändert, Begründung dort ergänzt.
+- **OF-07** · *(beim Bau gefunden, BF-169)* **Was zeigt das Profil, wenn ein abonniertes Konto auf eine Adresse wechselt,
+  die selbst schon abgemeldet ist?** Heute bleibt die jüngere Sperre der neuen Adresse gültig, Brevo sendet nichts. Das
+  Profil zeigt trotzdem „abonniert“, weil die Einwilligung am Konto steht. Wege: (a) so lassen, (b) das Konto beim Wechsel
+  auf „nicht abonniert“ setzen, (c) den Wechsel als neue Einwilligung werten. (c) höbe einen Widerspruch auf, den niemand
+  zurückgenommen hat. — Betreiber, `/sdd-klaeren 12`.
+  ✔ **Beantwortet 2026-12-22 (Betreiber): (b) — das Konto wird beim Wechsel auf „nicht abonniert“ gesetzt.** Neues
+  Kriterium **AK-69**. Bisher ließ sich der Zustand im Profil auch nicht direkt beheben: `NewsletterSubscription::subscribe()`
+  tut nichts, solange das Konto als abonniert gilt. Noch nicht gebaut → `/sdd-build 12`, vor `/sdd-qa 12`.
+
+- **OF-08** · *(beim Bau gefunden, Muster BF-155/BF-244; betrifft 08 und B04)* **Darf ein unbestätigtes Konto beim Löschen die
+  App-Vormerkung und den Marketing-Kontakt seiner Adresse mitnehmen?** `AccountDeleter` fragt nicht, ob die Adresse bestätigt
+  ist. Nachgestellt 2026-12-23: Konto mit fremder Adresse anlegen, nicht bestätigen, löschen → der bestätigte App-Eintrag des
+  echten Inhabers ist weg, sein Kontakt bekommt einen Löschauftrag. Wege: (a) bei unbestätigter Adresse beides stehen lassen
+  (wie BF-244), (b) so lassen. Nicht gebaut, weil nicht im Auftrag. — Betreiber, `/sdd-klaeren 12`.
+  ✔ **Beantwortet 2026-12-23 (Betreiber): (a) — bei nie bestätigter Adresse bleiben App-Vormerkung und Marketing-Kontakt
+  stehen, gelöscht wird nur das Konto.** `08/AK-50` und `04/AK-14` neu gefasst. Wer Inhaber ist und nie bestätigt hat, trägt
+  sich über den Abmeldelink aus; nie bestätigte Vormerkungen räumt der 30-Tage-Lauf weg. Noch nicht gebaut → `/sdd-build 12`.
+- **OF-09** · *(bei der Prüfung von OF-08 gefunden, Muster BF-155/BF-244; betrifft 08 und 01)* **Darf der Datenexport eines
+  unbestätigten Kontos die App-Vormerkung unter seiner Adresse zeigen?** `AccountDataExporter` sucht sie allein über die Adresse
+  (`08/AK-51`). Nachgestellt 2026-12-23 über HTTP: Konto mit fremder Adresse, nicht bestätigt, `/profile/daten` → 200 mit
+  Plattform, Status und allen Zeitpunkten der bestätigten Vormerkung. Wege: (a) bei unbestätigter Adresse nicht mitliefern,
+  (b) so lassen. — Betreiber, `/sdd-klaeren 12`.
+  ✔ **Beantwortet 2026-12-23 (Betreiber): (a) — der Export eines unbestätigten Kontos sieht aus wie ohne Vormerkung.**
+  `08/AK-51` neu gefasst. Mit der Bestätigung erscheint der Eintrag. Noch nicht gebaut → `/sdd-build 12`, zusammen mit OF-08.
 
 ## Decision Log
 
@@ -511,3 +539,6 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
 | 25 | Deckel Bild-Upload (`OF-06`) | kein Deckel | Platte je Konto auf eine Datei begrenzt (Ersetzen + Sperre je Konto); ein Deckel träfe nur Ausprobierende |
 | 26 | Zahl auf der Karte (`OF-01`) | Hand-Zahl `rating` durch berechnete Punktzahl ersetzen → Feature 13 | passt zum PRD (Grundsatz 3); eine Hand-Zahl ohne Kriterien ließe sich nicht ehrlich erklären |
 | 27 | „Nicht verfügbar“ aufspalten (`OF-02`) | eigenes Feature 14 | „nicht vorhanden“ ≠ „nicht erfasst“ ist auf dieser Plattform wesentlich; berührt Filter, iOS-API und Punktzahl |
+| 28 | Wechsel auf eine selbst abgemeldete Adresse (`OF-07`) | Konto wird „nicht abonniert“ (AK-69) | das Profil zeigt, was gilt; eine Abmeldung hebt nur eine ausdrückliche neue Einwilligung auf |
+| 29 | Löschen eines unbestätigten Kontos (`OF-08`) | App-Vormerkung und Marketing-Kontakt der Adresse bleiben stehen (`08/AK-50`, `04/AK-14` neu gefasst) | eine Wirkung auf die ganze Adresse braucht eine belegte Adresse (BF-155, BF-244) |
+| 30 | Datenexport eines unbestätigten Kontos (`OF-09`) | App-Vormerkung nicht mitliefern (`08/AK-51` neu gefasst) | sonst ließe sich über den Export abfragen, was das Wartelisten-Formular verbirgt |

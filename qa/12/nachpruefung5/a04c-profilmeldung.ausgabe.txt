@@ -1,0 +1,3 @@
+Profil ueber2m.png → 422 · Meldung im Dokument: Das Profilbild darf maximal 2000000 bytes groß sein.
+Profil zwei4.jpg → 422 · Meldung im Dokument: Das Profilbild darf maximal 2 MB groß sein.
+Profil text-bild.jpg → 422 · Meldung im Dokument: Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.

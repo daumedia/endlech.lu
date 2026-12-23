@@ -1,0 +1,16 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/phpunit.dist.xml
+
+........S.................................                        42 / 42 (100%)
+
+Time: 00:11.170, Memory: 68.50 MB
+
+There was 1 skipped test:
+
+1) App\Tests\Functional\Controller\Qa12OnboardingTest::testBf156AnmeldungNachDoubleSubmitInDerselbenSitzung
+BF-156 behoben im Browser — dieser Servertest bildet den alten Browser nach, siehe Kommentar.
+
+OK, but some tests were skipped!
+Tests: 42, Assertions: 162, Skipped: 1.

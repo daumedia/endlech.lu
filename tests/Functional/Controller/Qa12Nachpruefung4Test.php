@@ -197,7 +197,6 @@ final class Qa12Nachpruefung4Test extends AbstractWebTestCase
      */
     public function testBf185GescheiterterAbgleichUeberschreibtGleichzeitigesAbbestellenNicht(): void
     {
-        $this->offen('BF-185');
         $client = $this->client();
         $client->loginUser($this->konto($client));
         $this->profilSchalter($client);   // abonnieren

@@ -1,0 +1,8 @@
+en 320px Seitenbreite 320, Ereignisse 1, Überschrift „Almost there“
+de 375px Seitenbreite 375, Ereignisse 1, Überschrift „Fast geschafft“
+fr 375px Seitenbreite 375, Ereignisse 1, Überschrift „Presque terminé“
+pt 320px Seitenbreite 320, Ereignisse 1, Überschrift „Quase concluído“
+lb 320px Seitenbreite 320, Ereignisse 1, Überschrift „Bal fäerdeg“
+organisationen/gemeinden: eingetragen 1, nach Rückkehr insgesamt 1, Meldung noch da true
+partner: eingetragen 1, nach Rückkehr insgesamt 1, Meldung noch da true
+JavaScript-Fehler []

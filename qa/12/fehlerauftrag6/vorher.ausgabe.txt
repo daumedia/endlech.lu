@@ -1,0 +1,10 @@
+BF-247 eingetragen, Ereignisse                                 1
+  Fokus auf der Erfolgsmeldung                                 app-waitlist-form
+BF-247 Rückkehr 1, Ereignisse / Meldung noch da                [1,true]
+BF-247 Rückkehr 2, Ereignisse / Meldung noch da                [1,true]
+  Vormerkung | Brevo-Kontakt der Adresse                       ios confirmed | synced
+Konto des Fremden bestätigt?                                   0
+OF-09 Export 200, appWaitlist                                  {"platform":"ios","status":"confirmed","createdAt":"2026-12-23T12:05:19+00:00","confirmedAt":"2026-12-23T12:05:25+00:00","selfConfirmedAt":"2026-12-23T12:05:25+00:00","marketingConsentAt":"2026-12-23T12:05:19+00:00","betaLinkSentAt":"2026-12-23T12:05:25+00:00"}
+OF-08 Konto des Fremden gelöscht, verbliebene Konten           0
+  Vormerkung | Brevo-Kontakt der Adresse                       WEG | removal_pending
+JavaScript-Fehler                                              []

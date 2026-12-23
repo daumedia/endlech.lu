@@ -1,0 +1,29 @@
+vorher (HEAD 24c146e, Port 8102)
+Turbo-Besuch (gleiches Dokument): true
+1 Profil voll geladen -> „Einführung ansehen" (Turbo), 3 s             []
+2 weiter nach /de/einfuehrung/eintraege, zurück (/de/einfuehrung)      []
+3 voller Seitenaufruf /de/einfuehrung                                  [["einfuehrung_begonnen",null,"/de/einfuehrung",282]]
+4 Neustart aus dem Profil, lb                                          []
+4 Neustart aus dem Profil, fr                                          []
+4 Neustart aus dem Profil, en                                          []
+4 Neustart aus dem Profil, pt                                          []
+5 Neustart aus dem Profil, 375 px                                      []
+  scrollWidth 375: 375
+6 Skript 2 s verspätet, Seite vorher verlassen (/de/einfuehrung/eintraege) []
+7 Zählskript blockiert, 6,5 s                                          []
+JavaScript-Fehler: [] · fremde Anfragen: []
+
+nachher (Fehlerauftrag 4, Port 8101)
+Turbo-Besuch (gleiches Dokument): true
+1 Profil voll geladen -> „Einführung ansehen" (Turbo), 3 s             [["einfuehrung_begonnen",null,"/de/einfuehrung",585]]
+2 weiter nach /de/einfuehrung/eintraege, zurück (/de/einfuehrung)      [["einfuehrung_begonnen",null,"/de/einfuehrung",585]]
+3 voller Seitenaufruf /de/einfuehrung                                  [["einfuehrung_begonnen",null,"/de/einfuehrung",319]]
+4 Neustart aus dem Profil, lb                                          [["einfuehrung_begonnen",null,"/lb/einfuehrung",660]]
+4 Neustart aus dem Profil, fr                                          [["einfuehrung_begonnen",null,"/fr/einfuehrung",655]]
+4 Neustart aus dem Profil, en                                          [["einfuehrung_begonnen",null,"/en/einfuehrung",630]]
+4 Neustart aus dem Profil, pt                                          [["einfuehrung_begonnen",null,"/pt/einfuehrung",655]]
+5 Neustart aus dem Profil, 375 px                                      [["einfuehrung_begonnen",null,"/de/einfuehrung",583]]
+  scrollWidth 375: 375
+6 Skript 2 s verspätet, Seite vorher verlassen (/de/einfuehrung/eintraege) []
+7 Zählskript blockiert, 6,5 s                                          []
+JavaScript-Fehler: [] · fremde Anfragen: []

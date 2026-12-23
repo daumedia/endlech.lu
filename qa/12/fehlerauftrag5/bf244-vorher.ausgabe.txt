@@ -1,0 +1,7 @@
+1 Kontakt des Inhabers vorher:          {"id":1,"email":"inga-110551@example.org","origin":"partner","contact_name":"Inga Inhaber","organisation_name":"Haus Inhaber","sync_state":"synced"}
+2 Konto des Fremden nach dem Wechsel:   {"email":"fritz-110551@example.org","is_verified":0}
+  Kontakt unter der Adresse des Inhabers: NULL
+  Kontakt unter der Adresse des Fremden:  {"id":1,"email":"fritz-110551@example.org","origin":"partner","contact_name":"Inga Inhaber","organisation_name":"Haus Inhaber","sync_state":"pending"}
+3 Fremder bestätigt und abonniert:      {"id":1,"email":"fritz-110551@example.org","origin":"account","contact_name":"Fritz Fremd","organisation_name":null,"sync_state":"pending"}
+  Kontakt unter der Adresse des Inhabers: NULL
+{"eintrag":1,"konto":"fritz-110551@example.org"}

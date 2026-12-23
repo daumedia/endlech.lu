@@ -1,0 +1,54 @@
+AK-01 im Browser nach der Anmeldung: /de/einfuehrung
+Bildschirm: /de/einfuehrung/profilbild
+Bild im Kopf: 1
+AK-50/51 Durchlauf mit Bild + Newsletter                                       [["einfuehrung_begonnen",null,"/de/einfuehrung"],["einfuehrung_abgeschlossen",null,"/de/restaurants"]]
+BF-177 zweimal weg und zurück zur Restaurantliste                              []
+AK-52 Profilschalter zweimal (Zählskript im Profil: 0)                         []
+Turbo-Besuch: true
+EC-09 Neustart aus dem Profil, Skript normal                                   [["einfuehrung_begonnen",null,"/de/einfuehrung"]]
+EC-09 danach Weiter und Zurück (Zurück = neue Anzeige?)                        []
+Turbo-Besuch: true
+EC-09 Neustart aus dem Profil, Skript 2 s verspätet                            [["einfuehrung_begonnen",null,"/de/einfuehrung"]]
+EC-09 danach Weiter und Zurück (Zurück = neue Anzeige?)                        []
+EC-09 Seite vor dem Skript verlassen → /de/einfuehrung/eintraege               [["einfuehrung_begonnen",null,"/de/einfuehrung"]]
+JS-Fehler []
+EC-09 Zählskript blockiert                                                     []
+JS-Fehler []
+AK-50 „Einführung beenden“ auf Bildschirm 2                                    [["einfuehrung_begonnen",null,"/de/einfuehrung"],["einfuehrung_beendet",{"schritt":"2"},"/de/einfuehrung/eintraege"]]
+Klick-Auslöser: kontaktweg_genutzt
+Klick-Auslöser Detailseite, ein Klick                                          [["kontaktweg_genutzt",{"art":"bestellweg","plattform":"uber_eats"},"/de/restaurants/1"]]
+zwei Klicks, bevor das Skript da ist                                           [["kontaktweg_genutzt",{"art":"bestellweg","plattform":"uber_eats"},"/de/restaurants/1"]]
+Warteliste eingetragen                                                         [["warteliste_eingetragen",{"liste":"app"},"/de/app"]]
+Warteliste: weg und zurück (Turbos Speicher)                                   [["warteliste_eingetragen",{"liste":"app"},"/de/app"]]
+JS-Fehler [] fremde Anfragen []
+AK-65 Umschalter vorhanden: 1
+AK-65 nach Umschalten: /fr/einfuehrung/eintraege · Étape 2 sur 4 Lire une fiche
+AK-67 Bildschirm 1 (/de/einfuehrung) Fokus beim Erscheinen: H1#einfuehrung-titel „Schritt 1 von 4 Willkommen“ outline solid 2px oklch(0.52 0.105 223.128) · title Schritt 1 von 4: Willkommen – Endlech.lu
+AK-66 Tab-Weg: „Restaurant vorschlagen“ → „Zur App-Warteliste“ → „Weiter“ · alle mit Rahmen: true
+AK-67 Bildschirm 2 (/de/einfuehrung/eintraege) Fokus beim Erscheinen: H1#einfuehrung-titel „Schritt 2 von 4 Einträge lesen“ outline solid 2px oklch(0.52 0.105 223.128) · title Schritt 2 von 4: Einträge lesen – Endlech.lu
+AK-66 Tab-Weg: „Zurück“ → „Weiter“ · alle mit Rahmen: true
+AK-67 Bildschirm 3 (/de/einfuehrung/profilbild) Fokus beim Erscheinen: H1#einfuehrung-titel „Schritt 3 von 4 Profilbild“ outline solid 2px oklch(0.52 0.105 223.128) · title Schritt 3 von 4: Profilbild – Endlech.lu
+AK-66 Tab-Weg: „onboarding_avatar[avatar]“ → „Bild hochladen“ → „Zurück“ → „Weiter“ · alle mit Rahmen: true
+AK-67 Bildschirm 4 (/de/einfuehrung/newsletter) Fokus beim Erscheinen: H1#einfuehrung-titel „Schritt 4 von 4 Newsletter“ outline solid 2px oklch(0.52 0.105 223.128) · title Schritt 4 von 4: Newsletter – Endlech.lu
+AK-66 Bildschirm 4: INPUT#onboarding_newsletter_consent „onboarding_newsletter[consent]“ outline solid 2px oklch(0.52 0.105 223.128) | A „Zurück“ outline solid 2px oklab(0.278 -0.00750866 -0.0321344) | BUTTON „Restaurants suchen“ outline solid 2px oklab(0.999994 0.0000455678 0.0000200868)
+AK-66 Ende: /de/restaurants · Meldung Du hast den Newsletter abonniert.|
+AK-18/68 375px de/willkommen: ok {"sw":375,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 375px de/eintraege: ok {"sw":375,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 375px de/profilbild: ok {"sw":375,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 375px de/newsletter: ok {"sw":375,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 320px de/willkommen: ok {"sw":320,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 320px de/eintraege: ok {"sw":320,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 320px de/profilbild: ok {"sw":320,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+AK-18/68 320px de/newsletter: ok {"sw":320,"kopf":true,"leiste":61,"klein":[],"verdeckt":false}
+locator.click: Error: strict mode violation: locator('form[action$="/profile/edit"] button[type=submit]') resolved to 2 elements:
+    1) <button type="submit" form="profil-bild-entfernen" class="text-sm text-red-600 hover:text-red-800 font-medium transition">↵                                Profilbild entfe…</button> aka getByRole('button', { name: 'Profilbild entfernen' })
+    2) <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 rounded-lg shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5">↵                    Änderungen speichern↵       …</button> aka getByRole('button', { name: 'Änderungen speichern' })
+
+Call log:
+  - waiting for locator('form[action$="/profile/edit"] button[type=submit]')
+
+    at /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/app/qa/12/nachpruefung4/b01-browser.cjs:72:214 {
+  log: [
+    `  - waiting for locator('form[action$="/profile/edit"] button[type=submit]')`
+  ]
+}

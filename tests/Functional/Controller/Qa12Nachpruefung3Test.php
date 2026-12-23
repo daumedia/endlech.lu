@@ -256,8 +256,12 @@ final class Qa12Nachpruefung3Test extends AbstractWebTestCase
         $neu = 'qa12d-uebernahme@example.org';
 
         // Deckel erschöpfen — an jedem Schlüssel, an dem er zählen könnte (heute die gewünschte Adresse, BF-176).
+        // ⚠ BF-230: vorher leeren. Der Speicher des Deckels überlebt den Prüflauf; ein schon angebrochenes Kontingent
+        // weist die 10 000 ab, ohne etwas zu verbrauchen — der Deckel wäre nie erreicht und der Prüflauf blind grün.
         foreach ([self::ADRESSE, $neu, (string) $user->getId()] as $schluessel) {
-            $client->getContainer()->get('limiter.email_change')->create($schluessel)->consume(10000);
+            $deckel = $client->getContainer()->get('limiter.email_change')->create($schluessel);
+            $deckel->reset();
+            self::assertTrue($deckel->consume(10000)->isAccepted(), 'Vorbedingung: Deckel erschöpft.');
         }
 
         $crawler = $client->request('GET', self::LOCALE.'/profile');
@@ -265,6 +269,9 @@ final class Qa12Nachpruefung3Test extends AbstractWebTestCase
         $form['profile[email]'] = $neu;
         $form['profile[avatar]']->upload($this->png());
         $client->submit($form);
+        self::assertResponseRedirects(self::LOCALE.'/profile');
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'Zu viele Adressänderungen', 'Vorbedingung: der Deckel-Zweig wurde erreicht (BF-230).');
 
         $this->em($client)->clear();
         $gespeichert = $this->em($client)->getRepository(User::class)->find($user->getId());
