@@ -1,0 +1,28 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil9/phpunit.dist.xml
+
+...............                                                   15 / 15 (100%)
+
+Time: 28:37.968, Memory: 109.02 MB
+
+Auftragsbuch Invariante (App\Tests\Integration\Marketing\AuftragsbuchInvariante)
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·unbekannt
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·steht·auf·der·App-Warteliste
+ ✔ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·hat·sich·über·Brevo·abgemeldet
+ ✔ Invariante haelt ueber alle ereignisfolgen with Konto·abonniert,·neue·Adresse·danach·abgemeldet
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·Lauf·scheitert,·während·abbestellt·wird
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·Antwort·verloren,·während·abbestellt·wird
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·Meldung·in·derselben·Sekunde·wie·die·Wieder-Einwilligung
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·übertragener·Aufhebung
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung,·Antwort·auf·die·Aufhebung·verloren
+ ✔ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·erneutem·Ab·und·An
+ ✔ Invariante haelt auf bekannten folgen with BF-178:·wieder·abonniert,·während·die·Sperre·hinausgeht
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·Adresse·von·der·Warteliste
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·derselbe·Wechsel·während·eines·Laufs
+ ✔ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·abgemeldete·Adresse,·Meldung·verspätet
+ ✔ Invariante haelt auf bekannten folgen with AK-69:·Wechsel·auf·eine·abgemeldete·Adresse,·danach·neu·abonniert
+
+OK (15 tests, 127 assertions)
+Ende 0

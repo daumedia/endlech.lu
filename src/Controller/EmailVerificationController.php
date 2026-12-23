@@ -165,7 +165,8 @@ final class EmailVerificationController extends AbstractController
         // der Aufruf folgenlos durch; gibt es eine, gehört sie zu dieser
         // Adresse und muss mitziehen – auch wenn sie aus einer Warteliste
         // stammt. Eine neue Einwilligung ist das nicht: consent_at bleibt
-        // unberührt.
+        // unberührt. Ausnahme (BF-244): War die alte Adresse nie bestätigt,
+        // fasst die Registry deren Zeile nicht an.
         $marketingContacts->changeEmail($previousEmail, $user->getEmail());
 
         $entityManager->flush();

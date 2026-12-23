@@ -1,0 +1,11 @@
+BF-242 zwei frische Abos im selben Lauf: {"id":2,"email":"stapela5-110556@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-23 11:05:57","revoked_at":null,"synced_at":null,"attempts":0} · {"id":3,"email":"stapelb5-110556@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-23 11:05:59","revoked_at":null,"synced_at":null,"attempts":0}
+   (während des PUT für Zeile A) Konto B bestellt im Profil ab: Du hast den Newsletter abbestellt. · Zeile B jetzt {"id":3,"email":"stapelb5-110556@example.org","origin":"account","locale":"de","sync_state":"blacklist_pending","consent_at":"2026-12-23 11:05:59","revoked_at":"2026-12-23 11:06:00","synced_at":null,"attempts":0}
+   Aufruf PUT Zeile A {"listIds":[7]}
+   Aufruf POST Zeile A {"listIds":[7]}
+   Aufruf PUT Zeile B {"listIds":[7]}
+   Aufruf POST Zeile B {"listIds":[7]}
+BF-242 nach dem Lauf: Brevo B {"email":"stapelb5-110556@example.org","blacklisted":false,"listen":[7],"status":""} · Zeile B {"id":3,"email":"stapelb5-110556@example.org","origin":"account","locale":"de","sync_state":"blacklist_pending","consent_at":"2026-12-23 11:05:59","revoked_at":"2026-12-23 11:06:00","synced_at":null,"attempts":0}
+BF-242 nächster Lauf (≤ 5 Minuten später): Brevo B {"email":"stapelb5-110556@example.org","blacklisted":true,"listen":[7],"status":""} · Zeile B {"id":3,"email":"stapelb5-110556@example.org","origin":"account","locale":"de","sync_state":"synced","consent_at":"2026-12-23 11:05:59","revoked_at":"2026-12-23 11:06:00","synced_at":"2026-12-23 11:06:00","attempts":0}
+   (während des POST) Verwaltung setzt „converted“: 302 · {"funnel_status":"converted","sync_state":"pending"}
+BF-243 nach dem Lauf: {"funnel_status":"converted","sync_state":"synced"} · Brevo {"email":"status5-110556@example.org","blacklisted":false,"listen":[7],"status":"confirmed"}
+BF-243 nächster Lauf: Brevo {"email":"status5-110556@example.org","blacklisted":false,"listen":[7],"status":"confirmed"}

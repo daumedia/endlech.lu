@@ -207,9 +207,25 @@ class MarketingContactRegistry
      *
      * Eine unbekannte Adresse läuft folgenlos durch – wer nie im Auftragsbuch
      * stand, hat auch nichts fortzuschreiben (Muster von `scheduleRemoval()`).
+     * Nur eines gilt auch dann: Ist die neue Adresse selbst abgemeldet, endet das Abo des
+     * Kontos (`aboAnAbgemeldeterAdresseBeenden()`, Feature 12 / AK-69).
+     *
+     * ⚠ BF-244: Ein Konto, das seine alte Adresse nie bestätigt hat, nimmt **nichts** mit und räumt nichts auf.
      */
     public function changeEmail(string $previousEmail, string $newEmail): ?MarketingContact
     {
+        $this->aboAnAbgemeldeterAdresseBeenden($previousEmail, $newEmail);
+
+        // ⚠ BF-244: Nur eine BESTÄTIGTE Adresse spricht für ihren Inhaber (wie BF-155). Ein Konto mit fremder Adresse
+        // kann jeder anlegen; ohne diese Schranke wanderte der Kontakt des echten Inhabers samt Name und Organisation
+        // unter die Adresse des Fremden, oder dessen Abmeldung bekam einen Löschauftrag. Ein eigener Kontakt geht dabei
+        // nie verloren: Ein unbestätigtes Konto hat keinen (`recordUser()`), er entsteht erst mit der Bestätigung.
+        foreach ($this->umgezogeneKonten($previousEmail, mb_strtolower(trim($newEmail))) as $konto) {
+            if (!$konto->isVerified()) {
+                return null;
+            }
+        }
+
         $contact = $this->finde($previousEmail);
 
         if (null === $contact) {
@@ -242,7 +258,19 @@ class MarketingContactRegistry
             // der alten also gar nicht mehr auf. Steht dort noch eine
             // Warteliste mit gültiger Einwilligung, erkennt `scheduleRemoval()`
             // sie und lässt den Kontakt stehen (BF-84).
+            // ⚠ BF-169: „Taucht nicht mehr auf" stimmt erst, seit `sourcesFor()` die
+            // Adresse am Objekt nachprüft — die Abfrage findet das Konto noch unter der
+            // alten, weil der `flush()` erst nach diesem Aufruf kommt.
+            $umgezogen = $this->umgezogeneKonten($previousEmail, $normalised);
             $this->scheduleRemoval($contact->getEmail());
+
+            // Das Konto bringt seine Einwilligung mit an die neue Adresse. Gegen eine jüngere
+            // Sperre hat es sie oben schon verloren (AK-69) — dann trägt `recordUser()` nichts ein.
+            foreach ($umgezogen as $konto) {
+                if (null !== $this->recordUser($konto)) {
+                    return $collision;
+                }
+            }
 
             $collision
                 ->setSyncState($this->zustandNachAdresswechsel($collision))
@@ -265,6 +293,35 @@ class MarketingContactRegistry
             ->setAttempts(0);
 
         return $contact;
+    }
+
+    /**
+     * Wechselt ein Konto auf eine Adresse, die selbst abgemeldet ist, endet sein Abo (Feature 12, AK-69).
+     *
+     * Die jüngere Sperre bleibt stehen: Eine Abmeldung hebt nur eine ausdrückliche neue
+     * Einwilligung auf, kein Adresswechsel. Ohne diese Zeile stünde im Profil „abonniert",
+     * obwohl nichts ankommt — und der Schalter böte nur das Abbestellen an. Eine Einwilligung,
+     * die jünger ist als die Sperre, bleibt unberührt.
+     *
+     * Gilt auch für ein unbestätigtes Konto: Es verliert nur seine eigene Einwilligung (vgl. BF-155).
+     */
+    private function aboAnAbgemeldeterAdresseBeenden(string $previousEmail, string $newEmail): void
+    {
+        $normalised = mb_strtolower(trim($newEmail));
+        $contact = $this->finde($normalised);
+
+        // Ein reiner Schreibweisenwechsel ist kein Adresswechsel.
+        if (null === $contact || mb_strtolower(trim($previousEmail)) === $normalised) {
+            return;
+        }
+
+        foreach ($this->umgezogeneKonten($previousEmail, $normalised) as $konto) {
+            $einwilligung = $konto->getMarketingConsentAt();
+
+            if (null !== $einwilligung && $this->wouldStayBlocked($contact, $einwilligung)) {
+                $konto->setMarketingConsentAt(null);
+            }
+        }
     }
 
     /**
@@ -415,7 +472,8 @@ class MarketingContactRegistry
      * Vorrat für eine Adresse, die nie eingewilligt hat, wäre ein Datensatz
      * über einen Menschen, der mit uns nichts zu tun hat.
      *
-     * ⚠ **Der Zustand bleibt, wie er ist.** Insbesondere wird aus einer Sperre
+     * ⚠ **Der Zustand bleibt, wie er ist** — bis auf eine Lage (BF-185, siehe unten im Code): Hat ein
+     * Lauf eine frühere Sperre aufgehoben, geht die neue noch einmal hinaus. Insbesondere wird aus einer Sperre
      * kein Löschauftrag: Der Werbewiderspruch lässt die Anmeldung bestehen
      * (Entscheidung 7), und der Kontakt darf in Brevo stehen bleiben – dort ist
      * er nach der Abmeldung ohnehin auf „blacklisted" und bekommt nichts mehr.
@@ -446,7 +504,21 @@ class MarketingContactRegistry
             return;
         }
 
-        $contact->setRevokedAt(new \DateTimeImmutable());
+        // ⚠ BF-185: Diese Meldung kann verspätet eintreffen. War die Zeile schon einmal gesperrt und gilt
+        // wieder als eingewilligt, hat ein Lauf die Sperre bei Brevo womöglich NACH der gemeldeten Abmeldung
+        // aufgehoben (`emailBlacklisted: false`) — dann ist der Kontakt dort offen, obwohl Brevo ihn eben
+        // als abgemeldet meldet. Nur in dieser Lage wird die Sperre noch einmal übertragen. Ist die Zeile
+        // bereits gesperrt, entsteht kein Auftrag: Meldet Brevo unsere eigene Sperre zurück, liefe er sonst
+        // im Kreis.
+        $aufhebungMoeglich = null !== $contact->getRevokedAt() && !$contact->isBlocked();
+        $this->sperren($contact);
+
+        if ($aufhebungMoeglich && MarketingSyncState::REMOVAL_PENDING !== $contact->getSyncState()) {
+            $contact
+                ->setSyncState(MarketingSyncState::BLACKLIST_PENDING)
+                ->setLastError(null)
+                ->setAttempts(0);
+        }
 
         if (!$einwilligungZurueckziehen) {
             return;
@@ -461,8 +533,10 @@ class MarketingContactRegistry
      * Ein Konto bestellt über Endlech.lu ab — im Profil oder in der Einführung (Feature 12).
      *
      * Dieselbe Wirkung wie der Abmeldelink einer Brevo-Mail (`blockByEmail()`), mit einem
-     * Unterschied: Hier weiß Brevo noch nichts. Deshalb bekommt eine schon übertragene Zeile
-     * den Auftrag `BLACKLIST_PENDING`, und der nächste Lauf sperrt den Kontakt dort.
+     * Unterschied: Hier weiß Brevo noch nichts. Deshalb bekommt **jede bestehende Zeile** den
+     * Auftrag `BLACKLIST_PENDING`, und der nächste Lauf sperrt den Kontakt dort — auch eine, die
+     * nach Aktenlage nie übertragen wurde (BF-181: Verlässlich ablesen lässt sich das nicht). Nur
+     * ein Löschauftrag bleibt stehen, er wiegt schwerer.
      *
      * ⚠ **Gesperrt, nicht gelöscht** (design.md, Entscheidung 4). Ein gelöschter und später
      * neu angelegter Kontakt wäre für Brevo ein neuer — die Willkommens-Mail käme ein zweites
@@ -473,10 +547,9 @@ class MarketingContactRegistry
      * einer Warteliste stehen, behauptete der Datenexport eine Zustimmung, die Brevo nicht mehr
      * ausführt.
      *
-     * Eine nie übertragene Zeile bleibt einfach gesperrt: Bei Brevo gibt es sie nicht, und
-     * `findOpenForSync()` lässt gesperrte Zeilen ohne Auftrag draußen (AK-46). Ohne Zeile
-     * entsteht keine — eine Sperre auf Vorrat wäre ein Datensatz über jemanden, der nie
-     * übertragen wurde.
+     * Gibt es den Kontakt bei Brevo nicht, bleibt der Auftrag folgenlos: Das `PUT` legt nichts an,
+     * und eine 404 gilt als erledigt (AK-46). Ohne Zeile entsteht keine — eine Sperre auf Vorrat
+     * wäre ein Datensatz über jemanden, der nie übertragen wurde.
      */
     public function revokeForAccount(User $user): void
     {
@@ -503,13 +576,7 @@ class MarketingContactRegistry
             return;
         }
 
-        // ⚠ BF-160: Die Sperre darf nie VOR der Einwilligung liegen, die sie aufhebt.
-        // `consentMomentFor()` legt eine Wieder-Einwilligung eine Sekunde hinter die vorige
-        // Sperre; kommt die nächste Abmeldung noch in derselben Sekunde, läge „jetzt" davor —
-        // `isBlocked()` (`consentAt <= revokedAt`) hielte die Zeile für eingewilligt, und der
-        // nächste Lauf trüge die Adresse als Abonnent ein.
-        $jetzt = new \DateTimeImmutable();
-        $contact->setRevokedAt($contact->getConsentAt() > $jetzt ? $contact->getConsentAt() : $jetzt);
+        $this->sperren($contact);
 
         // ⚠ Ein Löschauftrag bleibt einer — die Kontolöschung wiegt schwerer als eine Sperre.
         if (MarketingSyncState::REMOVAL_PENDING === $contact->getSyncState()) {
@@ -525,6 +592,22 @@ class MarketingContactRegistry
             ->setSyncState(MarketingSyncState::BLACKLIST_PENDING)
             ->setLastError(null)
             ->setAttempts(0);
+    }
+
+    /**
+     * Setzt den Zeitpunkt der Sperre.
+     *
+     * ⚠ BF-160: Die Sperre darf nie VOR der Einwilligung liegen, die sie aufhebt.
+     * `consentMomentFor()` legt eine Wieder-Einwilligung eine Sekunde hinter die vorige
+     * Sperre; kommt die nächste Abmeldung noch in derselben Sekunde, läge „jetzt" davor —
+     * `isBlocked()` (`consentAt <= revokedAt`) hielte die Zeile für eingewilligt, und der
+     * nächste Lauf trüge die Adresse als Abonnent ein. Gilt für beide Wege der Abmeldung, den
+     * im Profil und den von Brevo gemeldeten.
+     */
+    private function sperren(MarketingContact $contact): void
+    {
+        $jetzt = new \DateTimeImmutable();
+        $contact->setRevokedAt($contact->getConsentAt() > $jetzt ? $contact->getConsentAt() : $jetzt);
     }
 
     /**
@@ -578,11 +661,29 @@ class MarketingContactRegistry
 
         foreach ([PartnerWaitlistEntry::class, OrganisationWaitlistEntry::class, AppWaitlistEntry::class, User::class] as $class) {
             foreach ($this->entityManager->getRepository($class)->findBy(['email' => $normalised]) as $found) {
-                $sources[] = $found;
+                // ⚠ BF-169: Die Abfrage sieht den Stand der Datenbank, das Objekt kann in diesem Vorgang
+                // schon eine andere Adresse tragen (bestätigter Adresswechsel vor dem `flush()`).
+                if (mb_strtolower(trim($found->getEmail())) === $normalised) {
+                    $sources[] = $found;
+                }
             }
         }
 
         return $sources;
+    }
+
+    /**
+     * Konten, die in diesem Vorgang von der einen auf die andere Adresse wechseln — in der Datenbank
+     * noch unter der alten, am Objekt schon unter der neuen.
+     *
+     * @return list<User>
+     */
+    private function umgezogeneKonten(string $von, string $nach): array
+    {
+        return array_values(array_filter(
+            $this->entityManager->getRepository(User::class)->findBy(['email' => mb_strtolower(trim($von))]),
+            static fn (User $user): bool => mb_strtolower(trim($user->getEmail())) === $nach,
+        ));
     }
 
     /**

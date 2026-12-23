@@ -1,0 +1,12 @@
+EC-09 Skript 3 s verspätet, Seite bleibt offen (/de/einfuehrung)         [["einfuehrung_begonnen",null,"/de/einfuehrung"]]
+EC-09 Skript 3 s verspätet, Seite nach 0,5 s verlassen (/de/einfuehrung/eintraege) []
+EC-09 Skript 7 s verspätet (über der Obergrenze) (/de/einfuehrung)       []
+Partner-Warteliste eingetragen                                           [["warteliste_eingetragen",{"liste":"partner"},"/de/partner"]]
+  Partner-Warteliste 1. Rückkehr aus Turbos Speicher                     [["warteliste_eingetragen",{"liste":"partner"},"/de/partner"]]
+  Partner-Warteliste 2. Rückkehr aus Turbos Speicher                     [["warteliste_eingetragen",{"liste":"partner"},"/de/partner"]]
+BF-164 Name nach Speichern mit Bild: Bea Umbenannt · Bild noch da: 1
+BF-156 nach Abmelden: /profile → /de/login
+BF-156 wieder angemeldet → /de/profile
+Registrierung im Browser → /de/verify
+Bestätigungslink → /de/login
+Anmeldung in derselben Sitzung → /de/einfuehrung

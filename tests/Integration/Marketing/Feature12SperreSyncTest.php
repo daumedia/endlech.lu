@@ -12,6 +12,7 @@ use App\Marketing\MarketingPayloadMapper;
 use App\Marketing\MarketingSyncService;
 use App\Repository\MarketingContactRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
@@ -184,5 +185,118 @@ final class Feature12SperreSyncTest extends KernelTestCase
 
         $this->em->clear();
         self::assertSame(MarketingSyncState::SYNCED, $this->contacts->find($id)?->getSyncState());
+    }
+
+    /**
+     * BF-185: Der Lauf überträgt eine Zeile, während das Konto gelöscht wird. Vorher schrieb er `synced` über den
+     * Löschauftrag — die Adresse blieb bei Brevo stehen, und ihre Quelle, die ihn neu stellen könnte, war schon weg.
+     */
+    public function testBf185LoeschauftragWaehrendDerUebertragungBleibt(): void
+    {
+        $kontakt = $this->gesperrt('f12-loeschen-waehrend@qa.lu', MarketingSyncState::PENDING)->setRevokedAt(null);
+        $this->em->flush();
+        $id = (int) $kontakt->getId();
+
+        $this->dienst($this->nebenher("UPDATE marketing_contact SET sync_state = 'removal_pending' WHERE id = ?", $id))->run();
+
+        $this->em->clear();
+        self::assertSame(MarketingSyncState::REMOVAL_PENDING, $this->contacts->find($id)?->getSyncState());
+    }
+
+    /**
+     * BF-185, Gegenrichtung: Während Brevo löscht, meldet sich dieselbe Adresse neu an. Die neue Einwilligung darf nicht
+     * mit der alten Zeile verschwinden.
+     */
+    public function testBf185NeueEinwilligungWaehrendDerLoeschungBleibt(): void
+    {
+        $kontakt = $this->gesperrt('f12-neu-waehrend@qa.lu', MarketingSyncState::REMOVAL_PENDING)->setRevokedAt(null);
+        $this->em->flush();
+        $id = (int) $kontakt->getId();
+
+        $this->dienst($this->nebenher("UPDATE marketing_contact SET sync_state = 'pending', consent_at = NOW() WHERE id = ?", $id))->run();
+
+        $this->em->clear();
+        self::assertSame(MarketingSyncState::PENDING, $this->contacts->find($id)?->getSyncState());
+    }
+
+    /** @return callable(): MockResponse */
+    private function nebenher(string $sql, int $id): callable
+    {
+        $verbindung = $this->em->getConnection();
+
+        return static function () use ($verbindung, $sql, $id): MockResponse {
+            $verbindung->executeStatement($sql, [$id]);
+
+            return new MockResponse('', ['http_code' => 204]);
+        };
+    }
+
+    /**
+     * BF-242: Was mit der zweiten Zeile geschieht, während die erste übertragen wird, gilt — der Stapel vom Anfang des
+     * Laufs ist dann veraltet.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function zwischenzeiten(): iterable
+    {
+        yield 'von Brevo gemeldete Abmeldung' => ['UPDATE marketing_contact SET revoked_at = NOW() + INTERVAL 1 SECOND WHERE id = ?'];
+        yield 'Zeile gelöscht' => ['DELETE FROM marketing_contact WHERE id = ?'];
+        yield 'schon von einem anderen Lauf übertragen' => ["UPDATE marketing_contact SET sync_state = 'synced', synced_at = NOW() WHERE id = ?"];
+    }
+
+    #[DataProvider('zwischenzeiten')]
+    public function testBf242UeberholteZeileLoestKeinenAufrufAus(string $sql): void
+    {
+        [$erste, $zweite] = $this->zweiOffene();
+        $db = $this->em->getConnection();
+        $aufrufe = [];
+
+        $ergebnis = $this->dienst(function (string $method, string $url, array $options) use (&$aufrufe, $db, $sql, $zweite): MockResponse {
+            $aufrufe[] = $options['body'] ?? '';
+            if (1 === \count($aufrufe)) {
+                $db->executeStatement($sql, [$zweite]);
+            }
+
+            return new MockResponse('', ['http_code' => 204]);
+        })->run();
+
+        self::assertCount(1, $aufrufe, 'Nur die erste Zeile darf noch einen Aufruf auslösen.');
+        self::assertStringContainsString('f12-stapel-1@qa.lu', (string) $aufrufe[0]);
+        self::assertSame([1, 1], [$ergebnis->synced, $ergebnis->skipped]);
+    }
+
+    /** BF-242: Wechselt die Adresse vor dem eigenen Aufruf, geht die neue hinaus — nicht die aus dem Stapel. */
+    public function testBf242AufrufTraegtDenFrischenStand(): void
+    {
+        [, $zweite] = $this->zweiOffene();
+        $db = $this->em->getConnection();
+        $aufrufe = [];
+
+        $this->dienst(function (string $method, string $url, array $options) use (&$aufrufe, $db, $zweite): MockResponse {
+            $aufrufe[] = (string) ($options['body'] ?? '');
+            if (1 === \count($aufrufe)) {
+                $db->executeStatement("UPDATE marketing_contact SET email = 'f12-stapel-neu@qa.lu' WHERE id = ?", [$zweite]);
+            }
+
+            return new MockResponse('', ['http_code' => 204]);
+        })->run();
+
+        self::assertCount(2, $aufrufe);
+        self::assertStringContainsString('f12-stapel-neu@qa.lu', $aufrufe[1]);
+    }
+
+    /** @return array{int, int} Kennungen in der Reihenfolge, in der der Lauf sie abarbeitet */
+    private function zweiOffene(): array
+    {
+        $ids = [];
+        foreach ([1, 2] as $nummer) {
+            $kontakt = $this->gesperrt(\sprintf('f12-stapel-%d@qa.lu', $nummer), MarketingSyncState::PENDING)->setRevokedAt(null);
+            $this->em->flush();
+            $ids[] = (int) $kontakt->getId();
+            $this->em->getConnection()->executeStatement('UPDATE marketing_contact SET updated_at = NOW() - INTERVAL ? HOUR WHERE id = ?', [3 - $nummer, $ids[$nummer - 1]]);
+        }
+        $this->em->clear();
+
+        return $ids;
     }
 }

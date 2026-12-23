@@ -19,6 +19,8 @@ use Doctrine\ORM\EntityManagerInterface;
  * Avatar-Datei im Dateisystem und die App-Vormerkung unter derselben Adresse
  * (Feature 08 / AK-50 — ⚠ nur diese eine Warteliste, siehe unten).
  *
+ * ⚠ Vormerkung und Brevo-Kontakt gehen nur mit, wenn die Adresse bestätigt ist (12/OF-08).
+ *
  * ⚠ **Was bleibt, ist eine Entscheidung und keine Nachlässigkeit:** Restaurants
  * und Vorschläge, die dieser Nutzer eingereicht hat, überleben — ihr Bezug auf
  * die Person wird über `ON DELETE SET NULL` gekappt. Eine Angabe darüber, ob ein
@@ -68,6 +70,30 @@ final readonly class AccountDeleter
         // nach der Löschung liegen. Ohne Bild tut `delete()` nichts.
         $this->avatars->delete($user);
 
+        // ⚠ 12/OF-08 (Muster BF-155, BF-244): Eine nie bestätigte Adresse gehört womöglich jemand anderem.
+        // Dann geht nur das Konto; Vormerkung und Brevo-Kontakt der Adresse bleiben unberührt.
+        if ($user->isVerified()) {
+            $this->datenDerAdresseEntfernen($user);
+        }
+
+        // Feature 06 / EC-09: Noch nicht freigegebene Ideen verschwinden mit dem
+        // Konto. Der Fremdschlüssel ist `SET NULL` — richtig für eine
+        // veröffentlichte Idee (AK-65: andere haben zugestimmt, das Team hat
+        // geantwortet), falsch für eine wartende: Die bliebe als herrenlose
+        // Einreichung in der Moderationsschlange stehen, und eine spätere
+        // Freigabe schickte eine Mail an eine Adresse, die es nicht mehr gibt.
+        //
+        // Abgegebene Zustimmungen brauchen hier nichts: Sie kaskadieren über den
+        // Fremdschlüssel, und weil die Zahl gezählt und nicht mitgeführt wird,
+        // stimmt sie danach von allein (AK-66).
+        $this->boardIdeas->deleteUnpublishedBy($user);
+
+        $this->em->remove($user);
+        $this->em->flush();
+    }
+
+    private function datenDerAdresseEntfernen(User $user): void
+    {
         // Feature 08 / AK-50: Die Vormerkung für die App steht unter derselben
         // Adresse und geht mit dem Konto. Sie muss **vor** `scheduleRemoval()`
         // fallen, denn dieser Aufruf zählt, welche Quellen unter der Adresse
@@ -114,20 +140,5 @@ final readonly class AccountDeleter
         // Adresse noch auf einer Warteliste mit gültiger Einwilligung, bleibt
         // der Kontakt dort bestehen, statt mitgelöscht zu werden.
         $this->marketingContacts->scheduleRemoval($user->getEmail(), $user);
-
-        // Feature 06 / EC-09: Noch nicht freigegebene Ideen verschwinden mit dem
-        // Konto. Der Fremdschlüssel ist `SET NULL` — richtig für eine
-        // veröffentlichte Idee (AK-65: andere haben zugestimmt, das Team hat
-        // geantwortet), falsch für eine wartende: Die bliebe als herrenlose
-        // Einreichung in der Moderationsschlange stehen, und eine spätere
-        // Freigabe schickte eine Mail an eine Adresse, die es nicht mehr gibt.
-        //
-        // Abgegebene Zustimmungen brauchen hier nichts: Sie kaskadieren über den
-        // Fremdschlüssel, und weil die Zahl gezählt und nicht mitgeführt wird,
-        // stimmt sie danach von allein (AK-66).
-        $this->boardIdeas->deleteUnpublishedBy($user);
-
-        $this->em->remove($user);
-        $this->em->flush();
     }
 }

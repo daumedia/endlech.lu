@@ -1,5 +1,9 @@
 import { Controller } from '@hotwired/stimulus';
 
+/** Wie lange nach dem Laden der Seite auf das Zählskript gewartet wird, in Millisekunden. */
+const WARTEZEIT = 5000;
+const ABSTAND = 100;
+
 /**
  * Löst ein Ereignis der Nutzungsmessung aus (Feature 11).
  *
@@ -33,10 +37,17 @@ export default class extends Controller {
     declare readonly dataValue: Record<string, string>;
     declare readonly onConnectValue: boolean;
 
+    #warten: number | undefined;
+
     connect(): void {
         if (this.onConnectValue) {
             this.#send(this.dataValue);
         }
+    }
+
+    disconnect(): void {
+        // Die Seite ist verlassen: Ein jetzt noch gesendetes Ereignis trüge die Adresse der nächsten.
+        window.clearTimeout(this.#warten);
     }
 
     track(): void {
@@ -76,16 +87,12 @@ export default class extends Controller {
         this.#send({ filter: [...new Set(eintraege)].join(',') });
     }
 
-    #send(daten: Record<string, string>, nachLaden = false): void {
+    #send(daten: Record<string, string>): void {
         try {
             const umami = window.umami;
             if (!umami || typeof umami.track !== 'function' || this.nameValue === '') {
-                // ⚠ BF-179: Bei einem vollständigen Seitenaufruf verbindet Stimulus vor dem `defer`-Zählskript —
-                // ein Auslöser „beim Erscheinen" fand `window.umami` noch nicht und ging verloren. Einmal nach dem
-                // Laden der Seite erneut versuchen, nicht öfter: Fehlt das Skript dann noch (Werbeblocker,
-                // Widerspruch), wird nicht gezählt.
-                if (!nachLaden && this.nameValue !== '' && document.readyState !== 'complete') {
-                    window.addEventListener('load', () => this.#send(daten, true), { once: true });
+                if (this.nameValue !== '') {
+                    this.#aufZaehlskriptWarten(daten);
                 }
 
                 return;
@@ -98,5 +105,34 @@ export default class extends Controller {
         } catch {
             // Siehe oben.
         }
+    }
+
+    /**
+     * ⚠ BF-179, BF-183: Ein Auslöser „beim Erscheinen" steht oft vor dem Zählskript im Dokument — bei einem
+     * vollständigen Seitenaufruf, weil das Skript `defer` trägt, und nach einem Turbo-Besuch von einer Seite ohne
+     * Zählskript (Profil, Verwaltung), weil Turbo es erst nach dem Rendern in den Kopf einfügt. Im zweiten Fall ist
+     * `document.readyState` längst `complete`; auf das `load`-Ereignis zu warten genügt also nicht.
+     *
+     * Mit Obergrenze: Fehlt das Skript dann noch (Werbeblocker, Seite ohne Messung), wird nicht gezählt.
+     */
+    #aufZaehlskriptWarten(daten: Record<string, string>): void {
+        let bis = performance.now() + WARTEZEIT;
+
+        const pruefen = (): void => {
+            if (typeof window.umami?.track === 'function') {
+                this.#send(daten);
+
+                return;
+            }
+            if (document.readyState !== 'complete') {
+                bis = performance.now() + WARTEZEIT;
+            }
+            if (performance.now() < bis) {
+                this.#warten = window.setTimeout(pruefen, ABSTAND);
+            }
+        };
+
+        window.clearTimeout(this.#warten);
+        this.#warten = window.setTimeout(pruefen, ABSTAND);
     }
 }

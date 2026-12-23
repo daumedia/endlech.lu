@@ -1,0 +1,12 @@
+Server http://127.0.0.1:8096
+BF-172 Durchgang 1: 302 /de/profile | 302 /de/profile · Kontaktzeilen 1 · Konto abonniert: ja · MySQL-Fehler 1062 (Duplicate entry) in diesem Durchgang: 1
+BF-172 Durchgang 2: 302 /de/profile | 302 /de/profile · Kontaktzeilen 1 · Konto abonniert: ja · MySQL-Fehler 1062 (Duplicate entry) in diesem Durchgang: 1
+BF-172 Durchgang 3: 302 /de/profile | 302 /de/profile · Kontaktzeilen 1 · Konto abonniert: ja · MySQL-Fehler 1062 (Duplicate entry) in diesem Durchgang: 1
+BF-172 Durchgang 4: 302 /de/profile | 302 /de/profile · Kontaktzeilen 1 · Konto abonniert: ja · MySQL-Fehler 1062 (Duplicate entry) in diesem Durchgang: 1
+BF-172 Durchgang 5: 302 /de/profile | 302 /de/profile · Kontaktzeilen 1 · Konto abonniert: ja · MySQL-Fehler 1062 (Duplicate entry) in diesem Durchgang: 1
+BF-172 Summe: 0 × HTTP 500 in 5 Durchgängen
+BF-173 Durchgang 1: 302 | 302 | 302 | 302 · neue Dateien 1 · Konto verweist auf 6b2ba4ed41bba9.64895128.jpg · verwaist 0
+BF-173 Durchgang 2: 302 | 302 | 302 | 302 · neue Dateien 1 · Konto verweist auf 6b2ba4f0405899.36433090.jpg · verwaist 0
+BF-173 Durchgang 3: 302 | 302 | 302 | 302 · neue Dateien 1 · Konto verweist auf 6b2ba4f2e0c7e2.54965731.jpg · verwaist 0
+BF-173 Durchgang 4: 302 | 302 | 302 | 302 · neue Dateien 1 · Konto verweist auf 6b2ba4f59647e8.62772396.jpg · verwaist 0
+BF-173 Durchgang 5: 302 | 302 | 302 | 302 · neue Dateien 1 · Konto verweist auf 6b2ba4f841d007.73193632.jpg · verwaist 0

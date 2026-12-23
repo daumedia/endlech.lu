@@ -25,8 +25,9 @@ enum MarketingSyncState: string
     /**
      * Sperre an Brevo übertragen (Feature 12, AK-36).
      *
-     * Entsteht, wenn jemand im Profil oder in der Einführung abbestellt und der Kontakt schon
-     * einmal übertragen war. Gesperrt wird statt gelöscht: Ein gelöschter und später neu
+     * Entsteht, wenn jemand im Profil oder in der Einführung abbestellt — für jede bestehende
+     * Zeile, auch ohne vermerkte Übertragung (BF-181): Ob es den Kontakt bei Brevo gibt, weiß die
+     * Zeile nicht sicher, und eine Sperre ins Leere schadet nicht. Gesperrt wird statt gelöscht: Ein gelöschter und später neu
      * angelegter Kontakt wäre für Brevo ein neuer, und die Willkommens-Mail käme ein zweites
      * Mal (AK-44). Brevos eigene Abmeldeerinnerung bleibt so ebenfalls erhalten.
      *

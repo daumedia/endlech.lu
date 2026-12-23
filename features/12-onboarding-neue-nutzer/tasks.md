@@ -602,3 +602,192 @@ der QA): voller Aufruf der Willkommensseite zählt „begonnen" einmal, „Zurü
 zählt nicht erneut (`qa/12/fehlerauftrag3/bf179-bf177-browser.ausgabe.txt`). Nicht nachgestellt:
 BF-178 (a) und BF-180 mit echten gleichzeitigen Anfragen — beide sind als das nachgebildet, was die
 andere Anfrage in der Datenbank hinterlässt.
+
+## Abschlussbericht · 2026-12-22 · Vierter Fehlerauftrag (BF-185, BF-169, BF-183, BF-187, BF-230)
+
+### 1 · Umgesetzt
+
+- **BF-185** (*mittel*): Der Brevo-Lauf schreibt sein Ergebnis je Zeile und nur, wenn die Zeile noch so dasteht, wie er sie
+  gelesen hat. Ein Abbestellen während des Aufrufs bleibt als Auftrag stehen. Dazu die geforderte Invariante:
+  `AuftragsbuchInvarianteTest` sucht die erreichbaren Zustände des Auftragsbuchs mit echtem Code gegen einen Brevo-Nachbau ab.
+- **BF-169** (*niedrig*, Feature 04): Beim Wechsel auf eine bekannte Wartelisten-Adresse bekommt der alte Kontakt den Löschauftrag.
+- **BF-183** (*niedrig*): Der Messauslöser wartet auf das Zählskript, höchstens 5 s.
+- **BF-187** (*niedrig*): Kommentare beschreiben die Regel aus BF-181.
+- **BF-230** (*niedrig*): Der Prüflauf gegen BF-175 leert den Deckel und prüft, dass er erreicht wurde.
+
+**Über die fünf Befunde hinaus behoben, weil die Invariante es verlangt.** Beide Lücken liegen in `blockByEmail()` (Webhook):
+- Eine Abmeldung in derselben Sekunde wie eine Wieder-Einwilligung blieb wirkungslos (H-15 der letzten QA).
+- Eine verspätet gemeldete Abmeldung blieb bei Brevo aufgehoben, wenn ein Lauf die Sperre inzwischen freigegeben hatte.
+
+### 2 · Offene Akzeptanzkriterien
+
+- **EC-09**: im Browser erfüllt, die Abnahme gehört der QA.
+- **Restfenster (H-11), Millisekunden**: Eine Anfrage liest, bevor der Lauf schreibt, und schreibt danach. Ganz schließen
+  ließe es sich nur mit einer Versionsspalte, also einer Migration.
+- **Nicht zu beheben**: Meldet Brevo eine Abmeldung für eine Adresse, die das Konto inzwischen gewechselt hat, lässt sie sich
+  keiner Zeile zuordnen.
+- **OF-07** (neu, `spec.md`): Anzeige „abonniert“ nach dem Wechsel auf eine selbst abgemeldete Adresse.
+- Unverändert: AK-19 (Stoppuhr), AK-67 (Screenreader).
+
+### 3 · Getroffene Annahmen
+
+- **5 s Wartezeit, 100 ms Abstand** (BF-183): Vorschlag des Baus, nirgends vorgegeben.
+- **Verlässt jemand die Seite, bevor das Zählskript da ist, wird nicht gezählt.** Das Ereignis trüge sonst die nächste Adresse.
+- **BF-169**: Herkunft wird „Konto“. Das folgt der Regel „die letzte Herkunft gilt“ (OF-03).
+- **Die Zustandssuche endet im gewöhnlichen Lauf nach drei Ereignissen** (~3 s). Vollständig (~6 Min.) läuft sie nur mit
+  `INVARIANTE_VOLL=1`, die CI ruft sie nicht so auf.
+
+### 4 · Systemweite Änderungen
+
+- `MarketingSyncService` (Feature 04): kein `flush()` mehr, kein Sammelschreiben am Laufende. Das ersetzt die Nachträge aus
+  BF-166 und BF-178 und die Bündelung, die BF-87 bewusst stehen ließ.
+- `MarketingContactRegistry` (Feature 04): Webhook, Adresswechsel, Quellensuche. Betrifft auch die drei Wartelisten.
+- `usage_event_controller.ts` (Feature 11): Das Warten gilt für **jeden** Messauslöser im Projekt, auch für Klicks.
+- `CLAUDE.md`: Fallstricke zu Feature 12 nachgezogen.
+- Branch `fix/12-onboarding-befunde` zweigt von `fix/15-sponsoren-befunde` ab, drei Commits vor `main`.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Tests neu geschrieben | 15 — `AuftragsbuchInvarianteTest` (13), `Feature12SperreSyncTest::testBf185…` (2) |
+| davon rot gesehen, dann grün | 14 gegen den alten Code; die Folge zu BF-178 ist eine Schutzprüfung und war dort schon grün |
+| Reproduktionen der QA scharf geschaltet | 2 (BF-185, BF-169), beide vorher rot |
+| berichtigt | 1 (BF-230), mit zurückgebautem BF-175 zweimal rot |
+| gelaufen in der letzten Verifikation | 2604, 0 Fehlschläge, 45 übersprungen (Ausgangsstand 2589 / 47) |
+
+Vollständige Zustandssuche auf dem Endstand grün (6:17 Min.). `typecheck`, `lint`, `lint:container`, `lint:twig` ohne Befund.
+Browser: `qa/12/fehlerauftrag4/bf183-messung.ausgabe.txt`, alter und neuer Stand nebeneinander.
+
+**Nicht gelaufen bzw. nicht sauber, beides vorbestehend:**
+- `make fix`: `vendor/bin/php-cs-fixer` ist im Projekt nicht installiert. Der PHP-Stil ist nur mit `php -l` geprüft.
+- `doctrine:schema:validate` meldet Abweichungen (Indexnamen, Spaltenvorgaben, `cache_items`), im alten Stand ebenso.
+  Dieser Auftrag ändert weder Entities noch Migrationen.
+- BF-185 ist nicht mit zwei echten Prozessen wiederholt. Die zweite Anfrage läuft im Test mit eigenem EntityManager im Aufruf.
+
+## Abschlussbericht · 2026-12-22 · Nachbau AK-69 (aus OF-07)
+
+- [x] **T-AK69** Adresswechsel auf eine selbst abgemeldete Adresse beendet das Abo des Kontos → AK-69
+
+### 1 · Umgesetzt
+
+`MarketingContactRegistry::changeEmail()` nimmt dem wechselnden Konto die Einwilligung, wenn die neue Adresse gesperrt ist
+und die Sperre jünger ist. Das Profil zeigt „nicht abonniert“, ein Klick abonniert neu. Die Sperre bleibt bis dahin stehen.
+
+### 2 · Offene Akzeptanzkriterien
+
+- Keines aus diesem Auftrag. Die Abnahme gehört der QA.
+- **Kein Nachziehen des Bestands**: Ein Konto, das schon vor dieser Änderung so gewechselt hat, zeigt weiter „abonniert“.
+  Ob es auf der Produktion eines gibt, ist nicht geprüft.
+
+### 3 · Getroffene Annahmen
+
+- **Gilt auch für ein unbestätigtes Konto und für eines ohne Zeile im Auftragsbuch.** AK-69 nimmt keines aus.
+- **Jede Sperre zählt als Abmeldung**, auch eine nach Bounce, Beschwerde oder gelöschtem Brevo-Kontakt. Die Zeile
+  unterscheidet das nicht, und in jedem Fall käme nichts an.
+- **Keine eigene Meldung beim Wechsel.** Die Spec verlangt nur die Anzeige im Profil.
+
+### 4 · Systemweite Änderungen
+
+- `MarketingContactRegistry` (Feature 04), nur der Adresswechsel. Einträge der Wartelisten bleiben unberührt.
+- Die Zustandssuche prüft eine vierte Regel und eine vierte Ausgangslage; vollständig dauert sie jetzt ~8 statt ~6 Minuten.
+- `CLAUDE.md`: ein Fallstrick ergänzt, Laufzeit berichtigt.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Tests neu geschrieben | 6 — `AdresswechselAbgemeldetTest` (4), `AuftragsbuchInvarianteTest` (2) |
+| davon rot gesehen, dann grün | 5; die Gegenprobe (jüngere Einwilligung bleibt) ist eine Schutzprüfung |
+| gelaufen in der letzten Verifikation | 2610, 0 Fehlschläge, 45 übersprungen |
+
+Vollständige Zustandssuche: 15 Tests grün (7:48 Min.). Browser: `qa/12/ak69/ak69-messung.ausgabe.txt`, alter und neuer
+Stand. PHP-Stil nur mit `php -l` geprüft (`php-cs-fixer` ist nicht installiert).
+
+## Abschlussbericht · 2026-12-23 · Fünfter Fehlerauftrag (BF-244, BF-242)
+
+- [x] **BUG-35 / BF-244** (*hoch*) Unbestätigtes Konto nimmt beim Adresswechsel den Kontakt des echten Inhabers nicht mehr mit
+- [x] **BUG-33 / BF-242** (*mittel*) Wer während eines Laufs abbestellt, wird nicht mehr bei Brevo angelegt → AK-36, AK-46
+
+### 1 · Umgesetzt
+
+- **BF-244:** `MarketingContactRegistry::changeEmail()` fasst das Auftragsbuch nicht an, wenn das wechselnde Konto unbestätigt
+  ist. Das schließt auch eine Lage, die der Befund nicht nennt: War der Inhaber abgemeldet und die neue Adresse schon bekannt,
+  bekam seine Zeile einen Löschauftrag, und die Abmeldung wäre mit ihr verschwunden.
+- **BF-242:** `MarketingSyncService::run()` liest jede Zeile nach der Wartezeit und direkt vor ihrem Aufruf neu
+  (`findOpenForSyncFresh()`). Ist sie nicht mehr offen, geht nichts hinaus.
+
+### 2 · Offen
+
+- **BF-243, BF-245, BF-246, BF-247** (*niedrig*) sind nicht gebaut; die QA hat sie zurückgestellt. Ihre Reproduktionen
+  bleiben übersprungen (BF-247 hat keine).
+- **Kein Nachziehen des Bestands:** Kontakte, die vor dieser Änderung falsch gewandert sind, bleiben es. Ob es auf der
+  Produktion welche gibt, ist nicht geprüft.
+- **Restfenster (H-11), Millisekunden** zwischen Lesen und Aufruf bzw. Schreiben. Schreibt dort jemand, sperrt der nächste Lauf.
+- **OF-08** (neu, `spec.md`): Dieselbe Lücke bei der Kontolöschung, nachgestellt, nicht gebaut.
+
+### 3 · Annahmen
+
+- Umfang wie von der QA empfohlen: BF-244 und BF-242.
+- Der Wechsel eines unbestätigten Kontos rührt auch eine vorhandene Zeile der **neuen** Adresse nicht an. AK-69 gilt weiter.
+- Eine überholte Zeile zählt in der Ausgabe des Befehls als „Übersprungen“.
+
+### 4 · Systemweite Änderungen
+
+- `MarketingContactRegistry`, `MarketingSyncService`, `MarketingContactRepository` (Feature 04). Eine Abfrage mehr je Zeile und Lauf.
+- Nur Kommentare: `MarketingSyncResult`, `EmailVerificationController`. `CLAUDE.md`: zwei Fallstricke. Keine Migration.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Tests neu geschrieben | 9 — `AdresswechselUnbestaetigtTest` (5), `Feature12SperreSyncTest::testBf242…` (4) |
+| davon rot gesehen, dann grün | 8; die Gegenprobe (bestätigtes Konto nimmt seinen Kontakt mit) ist eine Schutzprüfung |
+| Reproduktionen der QA scharf geschaltet | 2 (BF-244, BF-242), beide vorher rot |
+| gelaufen in der letzten Verifikation | 2624, 18 019 Assertions, 0 Fehlschläge, 48 übersprungen |
+
+Die Suite lief in sechs Teilen gleichzeitig, je mit eigener Projektkopie und Datenbank; die Summe entspricht `--list-tests`. Zwei
+Teile brachen zuerst an PHPs 128-MB-Grenze ab und liefen mit 1 GB durch. Ein Fehlschlag (`AssetUrlBuilderTest`, „Untrusted Host“)
+trat nur auf, als Integrationstests vor den Unit-Tests liefen; in der Reihenfolge des Projekts nicht. Vollständige Zustandssuche: 15 Tests grün.
+`lint:container` (dev, prod) ohne Befund, PHP-Stil nur mit `php -l`.
+
+Am Server, alter und neuer Stand: `qa/12/fehlerauftrag5/` (BF-244 über den ganzen Weg samt Bildern, BF-242 mit zwei echten Prozessen).
+
+## Abschlussbericht · 2026-12-23 · Sechster Auftrag (OF-08, OF-09, BF-247)
+
+- [x] **OF-08** Löschen eines unbestätigten Kontos lässt App-Vormerkung und Marketing-Kontakt der Adresse stehen → `08/AK-50`, `04/AK-14`
+- [x] **OF-09** Der Datenexport eines unbestätigten Kontos sieht aus wie ohne Vormerkung → `08/AK-51`
+- [x] **BUG-38 / BF-247** (*niedrig*) `warteliste_eingetragen` zählt bei der Rückkehr zur Seite nicht mehr erneut
+
+### 1 · Umgesetzt
+
+- **OF-08:** `AccountDeleter::delete()` ruft den Teil, der über die Adresse sucht, nur noch bei `isVerified()`. Der Teil selbst ist
+  unverändert in `datenDerAdresseEntfernen()` gewandert; Avatar, eigene Ideen und das Konto gehen in jedem Fall.
+- **OF-09:** `AccountDataExporter` sucht die Vormerkung nur bei bestätigter Adresse. Sonst steht `appWaitlist: null`, ohne Hinweis.
+- **BF-247:** Der Auslöser ist ein eigenes unsichtbares Element mit `data-turbo-temporary`; die Erfolgsmeldung bleibt bei der Rückkehr stehen.
+
+### 2 · Offen
+
+- **BF-243, BF-245, BF-246** sind zurückgestellt; `src/Marketing` wurde in diesem Auftrag nicht angefasst.
+- **Kein Nachziehen des Bestands:** Schon gelöschte Vormerkungen kommen nicht zurück, alte Messzahlen bleiben zu hoch.
+
+### 3 · Annahmen
+
+- Ein bestätigter Eintrag des Inhabers und ein nie bestätigter werden gleich behandelt: Beide bleiben stehen. Den zweiten räumt der 30-Tage-Lauf weg.
+- Die Bestätigungsmail zur Löschung geht unverändert auch an eine unbestätigte Adresse. Dazu gab es keinen Auftrag.
+
+### 4 · Systemweite Änderungen
+
+- `src/Account` (Features 01, 04, 08) und das gemeinsame Erfolgs-Partial aller drei Wartelisten. Keine Migration, kein neuer Text.
+- `CLAUDE.md` und `docs/datenschutz.md` nachgezogen.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Tests neu geschrieben | 5 — `KontodatenUnbestaetigtTest`; dazu 3 in `WartelistenHooksTest` verschärft |
+| davon rot gesehen, dann grün | 6; die zwei Gegenproben (bestätigtes Konto) sind Schutzprüfungen |
+| gelaufen in der letzten Verifikation | 2629 (= `--list-tests`), 18 057 Assertions, 0 Fehlschläge, 48 übersprungen |
+
+Die Suite lief in fünf Teilen gleichzeitig, je mit eigener Kopie und Datenbank. Die vollständige Zustandssuche lief nicht erneut, weil
+Registry, Lauf und Mapper unverändert sind. PHP-Stil nur mit `php -l`. Browser, alter und neuer Stand: `qa/12/fehlerauftrag6/`.

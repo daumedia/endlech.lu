@@ -177,6 +177,9 @@ gelesen.
 
 ### BF-230 · Der Prüflauf gegen BF-175 ist nach jedem früheren Lauf blind — niedrig
 
+> **Bestätigt behoben 2026-12-23** (`/sdd-qa 12`): mit zurückgebautem BF-175 dreimal hintereinander rot
+> (`qa/12/nachpruefung4/bf230-gegenprobe.ausgabe.txt`).
+
 **Betrifft:** Regression von BF-175 (*hoch*, Adresswechsel ohne Bestätigung). Der Prüflauf
 `Qa12Nachpruefung3Test::testBf175AdresswechselMitBildUndErreichtemDeckelWirdNichtWirksam` stammt aus der QA von Feature 12
 und ist vorbestehend. Das Produkt ist korrekt.
@@ -214,6 +217,10 @@ ein Prüflauf, der Schutz vortäuscht.
 **Vorschlag:** In `testBf175…` vor dem `consume(10000)` den Deckel je Schlüssel mit `reset()` leeren, wie es `testBf176…`
 in derselben Datei tut. Dazu als Regel: Ein Prüflauf, der einen Deckel erschöpft, leert ihn vorher **und** prüft, dass
 der Deckel-Zweig erreicht wurde.
+
+> **Behebung 2026-12-22 (`/sdd-build 12`, von der QA noch zu bestätigen):** `Qa12Nachpruefung3Test::testBf175…` leert den
+> Deckel je Schlüssel, prüft das Erschöpfen und die Meldung „Zu viele Adressänderungen“. Mit zurückgebautem BF-175 zweimal
+> hintereinander rot, die alte Fassung blieb dabei grün.
 
 ### Offen, unverändert, nicht Teil des Auftrags
 

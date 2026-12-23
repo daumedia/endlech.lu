@@ -50,7 +50,10 @@ final readonly class AccountDataExporter
     {
         // Feature 08 / AK-51: Die App-Vormerkung hängt an der Adresse, nicht am
         // Konto — es gibt keine Beziehung, über die sie sonst gefunden würde.
-        $appEntry = $this->appWaitlist->findOneByEmail($user->getEmail());
+        //
+        // ⚠ 12/OF-09: Eine nie bestätigte Adresse gehört womöglich jemand anderem. Dann sieht der Export aus
+        // wie ohne Vormerkung — auch kein Hinweis, sonst ließe sich die Warteliste darüber abfragen.
+        $appEntry = $user->isVerified() ? $this->appWaitlist->findOneByEmail($user->getEmail()) : null;
 
         return [
             'exportedAt' => (new \DateTimeImmutable())->format(\DateTimeInterface::ATOM),

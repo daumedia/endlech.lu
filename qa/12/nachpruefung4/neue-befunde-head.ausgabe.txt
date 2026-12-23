@@ -1,0 +1,12 @@
+Neue Befunde scharf gegen den Produktivcode von HEAD (24c146e), ohne den uncommitteten Bau
+1) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf242AbbestelltVorDerEigenenZeileLegtKeinenKontaktMehrAn
+Failed asserting that an array does not have the key '495'.
+2) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf243StatuswechselWaehrendDesAufrufsGehtNichtVerloren
+Failed asserting that two strings are identical.
+3) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf246GeloeschteKarteikarteLaesstKeinAbonniertesKontoGesperrtZurueck
+Failed asserting that false is identical to true.
+4) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf244UnbestaetigtesKontoNimmtFremdenKontaktNichtMit
+Failed asserting that App\Entity\MarketingContact Object #2740 (
+5) App\Tests\Functional\Controller\Qa12Nachpruefung5Test::testBf245WechselAufAdresseMitSpaetUebertragenerSperreHebtSieBeiBrevoAuf
+Failed asserting that true is false.
+Tests: 5, Assertions: 7, Failures: 5.

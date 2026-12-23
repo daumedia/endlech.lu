@@ -1,0 +1,23 @@
+Paula Anmeldung: 302 → /de/einfuehrung
+Dateien im Avatar-Verzeichnis vorher: 0
+--- AK-25 / AK-29 (nacheinander ersetzen) ---
+klein.jpg          9566 B → 302 /de/einfuehrung/profilbild · Bild NEU 6b2ba47a613182.95179090.jpg · Kopfzeile 6b2ba47a613182.95179090.jpg · Bildschirm 6b2ba47a613182.95179090.jpg · Meldung „“
+klein.png         43479 B → 302 /de/einfuehrung/profilbild · Bild NEU 6b2ba47a7af8c7.33299306.png · Kopfzeile 6b2ba47a7af8c7.33299306.png · Bildschirm 6b2ba47a7af8c7.33299306.png · Meldung „“
+klein.webp        10754 B → 302 /de/einfuehrung/profilbild · Bild NEU 6b2ba47a950279.48551201.webp · Kopfzeile 6b2ba47a950279.48551201.webp · Bildschirm 6b2ba47a950279.48551201.webp · Meldung „“
+mittel.jpg       920932 B → 302 /de/einfuehrung/profilbild · Bild NEU 6b2ba47aaf5ae8.24040489.jpg · Kopfzeile 6b2ba47aaf5ae8.24040489.jpg · Bildschirm 6b2ba47aaf5ae8.24040489.jpg · Meldung „“
+genau2m.png     2000000 B → 302 /de/einfuehrung/profilbild · Bild NEU 6b2ba47ac9ef66.38009599.png · Kopfzeile 6b2ba47ac9ef66.38009599.png · Bildschirm 6b2ba47ac9ef66.38009599.png · Meldung „“
+Dateien nachher: 1 (vorher 0, erwartet +1) · Datei des Kontos vorhanden: ja
+AK-25 Profil zeigt: 6b2ba47ac9ef66.38009599.png (Konto: 6b2ba47ac9ef66.38009599.png)
+--- AK-26 / AK-27 / BF-159 / BF-163 (Einführung) ---
+ueber2m.png     2000001 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Das Profilbild darf maximal 2000000 bytes groß sein.“ · Weiter vorhanden: ja
+zwei4.jpg       2400000 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Das Profilbild darf maximal 2 MB groß sein.“ · Weiter vorhanden: ja
+gross21.png    21600351 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Das Profilbild darf maximal 2 MB groß sein.“ · Weiter vorhanden: ja
+text-bild.jpg        10 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.“ · Weiter vorhanden: ja
+shell.jpg            28 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.“ · Weiter vorhanden: ja
+bild.gif          20472 B → 422  · Bild unverändert · aria-invalid=true · autofocus=ja · Meldung „Bitte lade ein Bild im Format JPG, PNG oder WebP hoch.“ · Weiter vorhanden: ja
+--- Profil zum Vergleich (B04: „dieselbe Meldung wie im Profil") ---
+Profil ueber2m.png    → 422  · aria-invalid=– · autofocus=nein · Meldung „“ · Bild unverändert
+Profil zwei4.jpg      → 422  · aria-invalid=– · autofocus=nein · Meldung „“ · Bild unverändert
+Profil text-bild.jpg  → 422  · aria-invalid=– · autofocus=nein · Meldung „“ · Bild unverändert
+Profil gross21.png    → 302 /de/profile · Flash „Das Profilbild darf maximal 2 MB groß sein.“ · Bild unverändert
+Dateien am Ende: 1

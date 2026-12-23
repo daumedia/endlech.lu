@@ -1,0 +1,611 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/phpunit.dist.xml
+
+FFF.FFFF.FF.F.FFF.........FFFFFFFFFFFFFFFF.FFFF                   47 / 47 (100%)
+
+Time: 00:10.343, Memory: 107.00 MB
+
+Adresswechsel Abgemeldet (App\Tests\Functional\Controller\AdresswechselAbgemeldet)
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with übertragenes·Konto
+   ┐
+   ├ Das Konto gilt nach dem Wechsel nicht als abonniert.  
+   ├ Failed asserting that DateTimeImmutable Object #2828 (
+   ├     'date' => '2026-12-20 12:27:02.000000',           
+   ├     'timezone_type' => 3,                             
+   ├     'timezone' => 'UTC',                              
+   ├ ) is null.                                            
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with ohne·Zeile·im·Auftragsbuch
+   ┐
+   ├ Das Konto gilt nach dem Wechsel nicht als abonniert.  
+   ├ Failed asserting that DateTimeImmutable Object #4034 (
+   ├     'date' => '2026-12-20 12:27:02.000000',           
+   ├     'timezone_type' => 3,                             
+   ├     'timezone' => 'UTC',                              
+   ├ ) is null.                                            
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with unbestätigtes·Konto
+   ┐
+   ├ Das Konto gilt nach dem Wechsel nicht als abonniert.  
+   ├ Failed asserting that DateTimeImmutable Object #2331 (
+   ├     'date' => '2026-12-20 12:27:02.000000',           
+   ├     'timezone_type' => 3,                             
+   ├     'timezone' => 'UTC',                              
+   ├ ) is null.                                            
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Ak 69 juengere einwilligung bleibt
+
+Adresswechsel Unbestaetigt (App\Tests\Functional\Controller\AdresswechselUnbestaetigt)
+ ✘ Bf 244 kontakt des inhabers bleibt unberuehrt with eingewilligt,·neue·Adresse·unbekannt
+   ┐
+   ├ Der Adresswechsel eines unbestätigten Kontos ändert am Auftragsbuch nichts.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊  Array &0 [
+   ┊      0 => Array &1 [
+   ┊          'id' => 63,
+   ┊ -········'email'·=>·'bf244-inhaber@example.org',
+   ┊ +········'email'·=>·'bf244-fremd@example.org',
+   ┊          'contact_name' => 'Inga Inhaber',
+   ┊          'organisation_name' => 'Haus Inhaber',
+   ┊          'locale' => 'de',
+   ┊ @@ @@
+   ┊          'funnel_status' => null,
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => null,
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselUnbestaetigtTest.php:52
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 244 kontakt des inhabers bleibt unberuehrt with eingewilligt,·neue·Adresse·bekannt
+   ┐
+   ├ Der Adresswechsel eines unbestätigten Kontos ändert am Auftragsbuch nichts.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊          'organisation_name' => 'Haus Inhaber',
+   ┊          'locale' => 'de',
+   ┊          'origin' => 'partner',
+   ┊ -········'funnel_status'·=>·null,
+   ┊ +········'funnel_status'·=>·'confirmed',
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => null,
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   ┊ @@ @@
+   ┊          'funnel_status' => null,
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => null,
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselUnbestaetigtTest.php:52
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 244 kontakt des inhabers bleibt unberuehrt with abgemeldet,·neue·Adresse·unbekannt
+   ┐
+   ├ Der Adresswechsel eines unbestätigten Kontos ändert am Auftragsbuch nichts.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊  Array &0 [
+   ┊      0 => Array &1 [
+   ┊          'id' => 66,
+   ┊ -········'email'·=>·'bf244-inhaber@example.org',
+   ┊ +········'email'·=>·'bf244-fremd@example.org',
+   ┊          'contact_name' => 'Inga Inhaber',
+   ┊          'organisation_name' => 'Haus Inhaber',
+   ┊          'locale' => 'de',
+   ┊ @@ @@
+   ┊          'funnel_status' => null,
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => '2026-12-22 12:27:02',
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselUnbestaetigtTest.php:52
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 244 kontakt des inhabers bleibt unberuehrt with abgemeldet,·neue·Adresse·bekannt
+   ┐
+   ├ Der Adresswechsel eines unbestätigten Kontos ändert am Auftragsbuch nichts.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊          'funnel_status' => null,
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => '2026-12-22 12:27:02',
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'removal_pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   ┊ @@ @@
+   ┊          'funnel_status' => null,
+   ┊          'consent_at' => '2026-12-20 12:27:02',
+   ┊          'revoked_at' => null,
+   ┊ -········'sync_state'·=>·'synced',
+   ┊ +········'sync_state'·=>·'pending',
+   ┊          'synced_at' => '2026-12-20 12:27:02',
+   ┊          'last_error' => null,
+   ┊          'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/AdresswechselUnbestaetigtTest.php:52
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Bf 244 bestaetigtes konto nimmt seinen kontakt mit
+
+Auftragsbuch Invariante (App\Tests\Integration\Marketing\AuftragsbuchInvariante)
+ ✘ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·unbekannt
+   ┐
+   ├ 77 Zustände, 188 Übergänge geprüft.        
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)'·=>·'abo·→·lauf-antwort-verloren|ab',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·steht·auf·der·App-Warteliste
+   ┐
+   ├ 77 Zustände, 173 Übergänge geprüft.        
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(pending)'·=>·'abo·→·wechsel',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)'·=>·'abo·→·lauf|wechsel',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(failed)'·=>·'abo·→·lauf-504|wechsel',
+   ┊ +····'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)'·=>·'abo·→·lauf-antwort-verloren|ab',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt ueber alle ereignisfolgen with neue·Adresse·hat·sich·über·Brevo·abgemeldet
+   ┐
+   ├ 71 Zustände, 155 Übergänge geprüft.        
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(pending)'·=>·'abo·→·wechsel',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)'·=>·'abo·→·lauf|wechsel',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(failed)'·=>·'abo·→·lauf-504|wechsel',
+   ┊ +····'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)'·=>·'abo·→·lauf-antwort-verloren|ab',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt ueber alle ereignisfolgen with Konto·abonniert,·neue·Adresse·danach·abgemeldet
+   ┐
+   ├ 74 Zustände, 173 Übergänge geprüft.        
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)'·=>·'wechsel',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(pending)'·=>·'ab·→·abo·→·wechsel',
+   ┊ +····'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)'·=>·'ab·→·abo·→·lauf-504|ab',
+   ┊ +····'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(failed)'·=>·'ab·→·abo·→·lauf-504|wechsel',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·Lauf·scheitert,·während·abbestellt·wird
+   ┐
+   ├ Nach Ereignis 5 (lauf-504|ab).                 
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·Antwort·verloren,·während·abbestellt·wird
+   ┐
+   ├ Nach Ereignis 2 (lauf-antwort-verloren|ab).    
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·Meldung·in·derselben·Sekunde·wie·die·Wieder-Einwilligung
+   ┐
+   ├ Nach Ereignis 4 (lauf|link).                   
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'2:·lokal·eingewilligt,·bei·Brevo·gesperrt,·Aufhebung·steht·nicht·aus·(synced)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·übertragener·Aufhebung
+   ┐
+   ├ Nach Ereignis 7 (meldung).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(synced)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung,·Antwort·auf·die·Aufhebung·verloren
+   ┐
+   ├ Nach Ereignis 7 (meldung).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(failed)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-185:·verspätete·Meldung·nach·erneutem·Ab·und·An
+   ┐
+   ├ Nach Ereignis 8 (meldung).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'1:·lokal·gesperrt,·bei·Brevo·offen,·kein·Auftrag·(pending)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Invariante haelt auf bekannten folgen with BF-178:·wieder·abonniert,·während·die·Sperre·hinausgeht
+ ✘ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·Adresse·von·der·Warteliste
+   ┐
+   ├ Nach Ereignis 4 (wechsel).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-169:·derselbe·Wechsel·während·eines·Laufs
+   ┐
+   ├ Nach Ereignis 2 (lauf|wechsel).                
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with BF-169:·Wechsel·auf·eine·abgemeldete·Adresse,·Meldung·verspätet
+   ┐
+   ├ Nach Ereignis 2 (wechsel).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(pending)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Invariante haelt auf bekannten folgen with AK-69:·Wechsel·auf·eine·abgemeldete·Adresse,·danach·neu·abonniert
+   ┐
+   ├ Nach Ereignis 1 (wechsel).                     
+   ├ Failed asserting that two arrays are identical.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -Array·&0·[]
+   ┊ +Array·&0·[
+   ┊ +····0·=>·'3:·Kontakt·der·aufgegebenen·Adresse·ohne·Löschauftrag·(synced)',
+   ┊ +····1·=>·'4:·Konto·gilt·als·abonniert,·seine·Adresse·ist·gesperrt·(pending)',
+   ┊ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+
+Feature12Sperre Sync (App\Tests\Integration\Marketing\Feature12SperreSync)
+ ✔ Ak 36 sperrauftrag wird trotz sperre abgeholt
+ ✔ Ak 36 lauf sperrt den kontakt bei brevo
+ ✔ Ak 36 fehlschlag behaelt den auftrag
+ ✔ Ak 36 unbekannter kontakt bei brevo gilt als erledigt
+ ✔ Bf 181 nie uebertragener kontakt erzeugt nur den sperraufruf
+ ✔ Bf 178 wiedereinwilligung waehrend des laufs bleibt offen
+ ✔ Bf 178 gewoehnliche sperre bleibt uebertragen
+ ✘ Bf 185 loeschauftrag waehrend der uebertragung bleibt
+   ┐
+   ├ Failed asserting that two variables reference the same object.
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊ -App\Enum\MarketingSyncState·Enum·#624·(REMOVAL_PENDING,·'removal_pending')
+   ┊ +App\Enum\MarketingSyncState·Enum·#626·(SYNCED,·'synced')
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:203
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 185 neue einwilligung waehrend der loeschung bleibt
+   ┐
+   ├ Failed asserting that null is identical to an object of class "App\Enum\MarketingSyncState".
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:219
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 242 ueberholte zeile loest keinen aufruf aus with von·Brevo·gemeldete·Abmeldung
+   ┐
+   ├ Nur die erste Zeile darf noch einen Aufruf auslösen.       
+   ├ Failed asserting that actual size 2 matches expected size 1.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:263
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 242 ueberholte zeile loest keinen aufruf aus with Zeile·gelöscht
+   ┐
+   ├ Nur die erste Zeile darf noch einen Aufruf auslösen.       
+   ├ Failed asserting that actual size 2 matches expected size 1.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:263
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 242 ueberholte zeile loest keinen aufruf aus with schon·von·einem·anderen·Lauf·übertragen
+   ┐
+   ├ Nur die erste Zeile darf noch einen Aufruf auslösen.       
+   ├ Failed asserting that actual size 2 matches expected size 1.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:263
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Bf 242 aufruf traegt den frischen stand
+   ┐
+   ├ Failed asserting that '{"attributes":{"CONTACT_NAME":"","ORGANISATION":"","LOCALE":"de","ORIGIN":"ACCOUNT","FUNNEL_STATUS":"","EMAIL":"f12-stapel-2@qa.lu"},"listIds":[7]}' [ASCII](length: 147) contains "f12-stapel-neu@qa.lu" [ASCII](length: 20).
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Integration/Marketing/Feature12SperreSyncTest.php:285
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+
+Kontodaten Unbestaetigt (App\Tests\Functional\Controller\KontodatenUnbestaetigt)
+ ✘ Of 08 loeschen laesst die daten der adresse unveraendert with Inhaber·eingewilligt
+   ┐
+   ├ App-Vormerkung und Marketing-Kontakt des Inhabers bleiben, wie sie waren.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊  Array &0 [
+   ┊ -····'app'·=>·Array·&1·[
+   ┊ -········0·=>·Array·&2·[
+   ┊ -············'id'·=>·13,
+   ┊ -············'email'·=>·'of08-inhaber@example.org',
+   ┊ -············'platform'·=>·'ios',
+   ┊ -············'status'·=>·'confirmed',
+   ┊ -············'confirmation_token'·=>·null,
+   ┊ -············'confirmed_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'self_confirmed_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'consent_at'·=>·'2026-12-20·12:27:02',
+   ┊ -············'marketing_consent_at'·=>·'2026-12-20·12:27:02',
+   ┊ -············'beta_link_sent_at'·=>·null,
+   ┊ -············'locale'·=>·'de',
+   ┊ -············'source'·=>·null,
+   ┊ -············'created_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'updated_at'·=>·'2026-12-23·12:27:02',
+   ┊ -········],
+   ┊ -····],
+   ┊ -····'kontakt'·=>·Array·&3·[
+   ┊ -········0·=>·Array·&4·[
+   ┊ +····'app'·=>·Array·&1·[],
+   ┊ +····'kontakt'·=>·Array·&2·[
+   ┊ +········0·=>·Array·&3·[
+   ┊              'id' => 70,
+   ┊              'email' => 'of08-inhaber@example.org',
+   ┊              'contact_name' => 'Inga Inhaber',
+   ┊ @@ @@
+   ┊              'funnel_status' => null,
+   ┊              'consent_at' => '2026-12-20 12:27:02',
+   ┊              'revoked_at' => null,
+   ┊ -············'sync_state'·=>·'synced',
+   ┊ +············'sync_state'·=>·'removal_pending',
+   ┊              'synced_at' => null,
+   ┊              'last_error' => null,
+   ┊              'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/KontodatenUnbestaetigtTest.php:47
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Of 08 loeschen laesst die daten der adresse unveraendert with Inhaber·abgemeldet
+   ┐
+   ├ App-Vormerkung und Marketing-Kontakt des Inhabers bleiben, wie sie waren.
+   ├ Failed asserting that two arrays are identical.                          
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊  Array &0 [
+   ┊ -····'app'·=>·Array·&1·[
+   ┊ -········0·=>·Array·&2·[
+   ┊ -············'id'·=>·14,
+   ┊ -············'email'·=>·'of08-inhaber@example.org',
+   ┊ -············'platform'·=>·'ios',
+   ┊ -············'status'·=>·'confirmed',
+   ┊ -············'confirmation_token'·=>·null,
+   ┊ -············'confirmed_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'self_confirmed_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'consent_at'·=>·'2026-12-20·12:27:02',
+   ┊ -············'marketing_consent_at'·=>·null,
+   ┊ -············'beta_link_sent_at'·=>·null,
+   ┊ -············'locale'·=>·'de',
+   ┊ -············'source'·=>·null,
+   ┊ -············'created_at'·=>·'2026-12-23·12:27:02',
+   ┊ -············'updated_at'·=>·'2026-12-23·12:27:02',
+   ┊ -········],
+   ┊ -····],
+   ┊ -····'kontakt'·=>·Array·&3·[
+   ┊ -········0·=>·Array·&4·[
+   ┊ +····'app'·=>·Array·&1·[],
+   ┊ +····'kontakt'·=>·Array·&2·[
+   ┊ +········0·=>·Array·&3·[
+   ┊              'id' => 71,
+   ┊              'email' => 'of08-inhaber@example.org',
+   ┊              'contact_name' => 'Inga Inhaber',
+   ┊ @@ @@
+   ┊              'funnel_status' => null,
+   ┊              'consent_at' => '2026-12-20 12:27:02',
+   ┊              'revoked_at' => '2026-12-22 12:27:02',
+   ┊ -············'sync_state'·=>·'synced',
+   ┊ +············'sync_state'·=>·'removal_pending',
+   ┊              'synced_at' => null,
+   ┊              'last_error' => null,
+   ┊              'attempts' => 0,
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/KontodatenUnbestaetigtTest.php:47
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Of 08 bestaetigtes konto nimmt seine daten mit
+ ✘ Of 09 export sieht aus wie ohne vormerkung
+   ┐
+   ├ Der Export darf nicht verraten, dass die Adresse vorgemerkt ist.
+   ├ Failed asserting that two arrays are identical.                 
+   ┊ ---·Expected
+   ┊ +++·Actual
+   ┊ @@ @@
+   ┊      'suggestions' => Array &5 [],
+   ┊      'boardIdeas' => Array &6 [],
+   ┊      'boardVotes' => Array &7 [],
+   ┊ -····'appWaitlist'·=>·null,
+   ┊ -····'favorites'·=>·Array·&8·[],
+   ┊ -····'savedLists'·=>·Array·&9·[],
+   ┊ -····'notes'·=>·Array·&10·[],
+   ┊ +····'appWaitlist'·=>·Array·&8·[
+   ┊ +········'platform'·=>·'ios',
+   ┊ +········'status'·=>·'confirmed',
+   ┊ +········'createdAt'·=>·'2026-12-23T12:27:02+00:00',
+   ┊ +········'confirmedAt'·=>·'2026-12-23T12:27:02+00:00',
+   ┊ +········'selfConfirmedAt'·=>·'2026-12-23T12:27:02+00:00',
+   ┊ +········'marketingConsentAt'·=>·'2026-12-20T12:27:02+00:00',
+   ┊ +········'betaLinkSentAt'·=>·null,
+   ┊ +····],
+   ┊ +····'favorites'·=>·Array·&9·[],
+   ┊ +····'savedLists'·=>·Array·&10·[],
+   ┊ +····'notes'·=>·Array·&11·[],
+   ┊  ]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Controller/KontodatenUnbestaetigtTest.php:73
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Of 09 bestaetigtes konto sieht seine vormerkung
+
+Wartelisten Hooks (App\Tests\Functional\Usage\WartelistenHooks)
+ ✘ App warteliste
+   ┐
+   ├ Der Auslöser darf nicht im Zwischenspeicher landen.
+   ├ Failed asserting that null is not null.             
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:57
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Partner warteliste
+   ┐
+   ├ Der Auslöser darf nicht im Zwischenspeicher landen.
+   ├ Failed asserting that null is not null.             
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:71
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✘ Organisations warteliste
+   ┐
+   ├ Der Auslöser darf nicht im Zwischenspeicher landen.
+   ├ Failed asserting that null is not null.             
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/tests/Functional/Usage/WartelistenHooksTest.php:85
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/qa12-lauf6/teil2/vendor/phpunit/phpunit/phpunit:104
+   ┴
+ ✔ Fehlerhafte absendung meldet nichts
+ ✔ Formularseite meldet kein ereignis
+
+FAILURES!
+Tests: 47, Assertions: 199, Failures: 33.

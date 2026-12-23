@@ -1,0 +1,58 @@
+== lint:twig
+
+ [OK] All 151 Twig files contain valid syntax.                                  
+
+== lint:yaml
+
+ [OK] All 63 YAML files contain valid syntax.                                   
+
+== lint:container
+
+ [OK] The container was linted successfully: all services are injected with     
+      values that are compatible with their type declarations.                  
+
+== doctrine:schema:validate
+
+Mapping
+-------
+
+ [OK] The mapping files are correct.                                            
+
+Database
+--------
+
+ [ERROR] The database schema is not in sync with the current mapping file.      
+
+== debug:translation lb --only-missing
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+  State   Domain   Id   Message Preview (lb)   Fallback Message Preview (de)   Fallback Message Preview (en)  
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+
+== debug:translation de --only-missing
+ ------- -------- ---- ---------------------- ------------------------------- 
+  State   Domain   Id   Message Preview (de)   Fallback Message Preview (en)  
+ ------- -------- ---- ---------------------- ------------------------------- 
+
+== debug:translation fr --only-missing
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+  State   Domain   Id   Message Preview (fr)   Fallback Message Preview (de)   Fallback Message Preview (en)  
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+
+== debug:translation en --only-missing
+ ------- -------- ---- ---------------------- ------------------------------- 
+  State   Domain   Id   Message Preview (en)   Fallback Message Preview (de)  
+ ------- -------- ---- ---------------------- ------------------------------- 
+
+== debug:translation pt --only-missing
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+  State   Domain   Id   Message Preview (pt)   Fallback Message Preview (de)   Fallback Message Preview (en)  
+ ------- -------- ---- ---------------------- ------------------------------- ------------------------------- 
+
+== typecheck
+Ende 0
+== eslint
+Ende 0
+== php-cs / phpstan vorhanden?
+doctrine-migrations openapi patch-type-declarations php-parse phpunit sql-formatter var-dump-server yaml-lint 
+== Geheimnisse im Diff und in neuen Dateien
+       0

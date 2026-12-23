@@ -21,7 +21,12 @@ final class WartelistenHooksTest extends AbstractWebTestCase
         // Der Turbo-Stream trägt die Meldung in einem <template>; der Crawler liest dessen Inhalt nicht.
         preg_match('#<template>(.*)</template>#s', $inhalt, $treffer);
 
-        return (new Crawler($treffer[1] ?? ''))->filter('[data-controller="usage-event"]');
+        $vorlage = new Crawler($treffer[1] ?? '');
+        $kasten = $vorlage->filter('[role="status"]');
+        self::assertCount(1, $kasten);
+        self::assertNull($kasten->attr('data-turbo-temporary'), 'BF-247: Die Erfolgsmeldung selbst bleibt bei der Rückkehr stehen.');
+
+        return $vorlage->filter('[data-controller="usage-event"]');
     }
 
     private function pruefeMeldung(Crawler $meldung, string $liste): void
@@ -32,6 +37,11 @@ final class WartelistenHooksTest extends AbstractWebTestCase
         self::assertSame('true', $meldung->attr('data-usage-event-on-connect-value'));
         // AK-17: keine Adresse im Ereignis — auch wenn die Meldung selbst sie nennt.
         self::assertStringNotContainsString('@', (string) $meldung->attr('data-usage-event-data-value'));
+        // BF-247: Turbo nimmt nur Elemente mit diesem Attribut aus dem Zwischenspeicher. Ohne es zählt jede
+        // Rückkehr zur Seite erneut; am Kasten selbst verschwände die Erfolgsmeldung mit.
+        self::assertNotNull($meldung->attr('data-turbo-temporary'), 'Der Auslöser darf nicht im Zwischenspeicher landen.');
+        self::assertNotNull($meldung->attr('hidden'));
+        self::assertSame('', trim($meldung->text()), 'Der Auslöser trägt keinen Text der Meldung.');
     }
 
     public function testAppWarteliste(): void

@@ -2,10 +2,11 @@
 
 namespace App\Marketing;
 
-use Doctrine\DBAL\ArrayParameterType;
 use App\Entity\MarketingContact;
 use App\Enum\MarketingSyncState;
 use App\Repository\MarketingContactRepository;
+use Doctrine\DBAL\ArrayParameterType;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -59,12 +60,8 @@ class MarketingSyncService
         $failed = 0;
         $skipped = 0;
         $first = true;
-        /** @var list<int> $angelegt Zeilen, die dieser Lauf bei Brevo angelegt oder fortgeschrieben hat */
-        $angelegt = [];
-        /** @var list<int> $gesperrt Zeilen, deren Sperre dieser Lauf übertragen hat */
-        $gesperrt = [];
 
-        foreach ($open as $contact) {
+        foreach ($open as $ausDemStapel) {
             // AK-39: Mindestabstand zwischen zwei Aufrufen. Vor dem ersten
             // nicht – dort gäbe es nichts, wovon Abstand zu halten wäre.
             if (!$first && $this->delayMs > 0) {
@@ -72,72 +69,49 @@ class MarketingSyncService
             }
             $first = false;
 
-            if (MarketingSyncState::REMOVAL_PENDING === $contact->getSyncState()) {
-                $this->removeOne($contact) ? ++$removed : ++$failed;
+            // ⚠ BF-242: Der Stapel wurde am Anfang des Laufs gelesen, ein Lauf dauert Minuten. Wer in dieser Zeit
+            // abbestellte, wurde mit dem alten Stand trotzdem angelegt — und die Willkommens-Mail startet beim Eintritt
+            // in die Liste (AK-46). Deshalb jede Zeile neu lesen, NACH der Wartezeit und direkt vor ihrem Aufruf.
+            $contact = $this->contacts->findOpenForSyncFresh((int) $ausDemStapel->getId());
 
-                continue;
-            }
-
-            // Feature 12: Abbestellt über Endlech.lu — die Zeile ist gesperrt, der Kontakt
-            // muss es bei Brevo auch werden. Steht vor der Sperrprüfung darunter, die sonst
-            // genau diesen Auftrag überspränge.
-            if (MarketingSyncState::BLACKLIST_PENDING === $contact->getSyncState()) {
-                if ($this->blacklistOne($contact)) {
-                    ++$synced;
-                    $gesperrt[] = (int) $contact->getId();
-                } else {
-                    ++$failed;
-                }
-
-                continue;
-            }
-
-            // Gürtel und Hosenträger: Die Abfrage filtert Gesperrte bereits
-            // heraus (AK-12). Sollte sich das je ändern, geht hier trotzdem
-            // keine Werbung an jemanden, der widersprochen hat.
-            if ($contact->isBlocked()) {
+            if (null === $contact) {
                 ++$skipped;
 
                 continue;
             }
 
-            if ($this->upsertOne($contact)) {
-                ++$synced;
-                $angelegt[] = (int) $contact->getId();
-            } else {
+            $auftrag = $contact->getSyncState();
+
+            // Gürtel und Hosenträger: Die Abfrage filtert Gesperrte bereits
+            // heraus (AK-12). Sollte sich das je ändern, geht hier trotzdem
+            // keine Werbung an jemanden, der widersprochen hat. Lösch- und
+            // Sperraufträge sind ausgenommen: Sie betreffen gerade Gesperrte.
+            if ($contact->isBlocked()
+                && MarketingSyncState::REMOVAL_PENDING !== $auftrag
+                && MarketingSyncState::BLACKLIST_PENDING !== $auftrag) {
+                ++$skipped;
+
+                continue;
+            }
+
+            $gelesen = $this->stand($contact);
+            $gelungen = match ($auftrag) {
+                MarketingSyncState::REMOVAL_PENDING => $this->removeOne($contact),
+                // Feature 12: Abbestellt über Endlech.lu — die Zeile ist gesperrt, der Kontakt
+                // muss es bei Brevo auch werden.
+                MarketingSyncState::BLACKLIST_PENDING => $this->blacklistOne($contact),
+                default => $this->upsertOne($contact),
+            };
+            $entfernt = $gelungen && MarketingSyncState::REMOVAL_PENDING === $auftrag;
+
+            if (!$this->festhalten($contact, $gelesen, $entfernt) || !$gelungen) {
                 ++$failed;
+            } elseif ($entfernt) {
+                ++$removed;
+            } else {
+                ++$synced;
             }
         }
-
-        // ⚠ BF-87: Ein einziger `flush()` für den ganzen Lauf – bis zu
-        // `app.brevo_sync_batch` Zeilen in einer Transaktion. Scheitert er
-        // (Lock-Timeout, Deadlock), gehen die Zustände aller bereits
-        // übertragenen Zeilen verloren. Wegen der Idempotenz von `upsert`
-        // und `delete` ist das kein Korrektheitsproblem – der nächste Lauf
-        // holt sie nach –, aber es kostet unnötige Aufrufe bei Brevo und
-        // verzögert, bis `last_error` in der Verwaltung sichtbar wird.
-        //
-        // Gefangen wird er trotzdem: Eine unbehandelte Ausnahme ließe den
-        // Cron-Job scheitern und verschwiege, dass die Aufrufe bereits
-        // stattgefunden haben.
-        try {
-            $this->entityManager->flush();
-        } catch (\Throwable $e) {
-            $this->logger->error('Brevo-Kontaktabgleich: Zustände konnten nicht gespeichert werden', [
-                'reason' => $e::class,
-                'betroffen' => \count($open),
-            ]);
-
-            return new MarketingSyncResult(
-                synced: 0,
-                removed: 0,
-                failed: $synced + $removed + $failed,
-                skipped: $skipped,
-            );
-        }
-
-        $this->abmeldungenWaehrendDesLaufsNachtragen($angelegt);
-        $this->einwilligungenWaehrendDesLaufsNachtragen($gesperrt);
 
         return new MarketingSyncResult(
             synced: $synced,
@@ -148,77 +122,127 @@ class MarketingSyncService
     }
 
     /**
-     * ⚠ BF-178: das Spiegelbild von BF-166. Abonniert jemand erneut, WÄHREND dieser Lauf die Sperre
-     * überträgt, schrieb der Lauf danach `synced` über das `pending` der neuen Einwilligung — Brevo blieb
-     * gesperrt, das Profil sagte „abonniert". Deshalb: Ist eine eben gesperrte Zeile inzwischen wieder
-     * eingewilligt, geht sie zurück auf `pending`, und `synced_at` wird geleert, damit der Mapper die
-     * Aufhebung mitschickt (seine Bedingung vergleicht mit `synced_at`).
+     * Woran sich erkennen lässt, ob eine andere Anfrage die Zeile während des Aufrufs geändert hat.
      *
-     * @param list<int> $ids
+     * @return array{state: string, email: string, consent: \DateTimeImmutable, revoked: \DateTimeImmutable|null}
      */
-    private function einwilligungenWaehrendDesLaufsNachtragen(array $ids): void
+    private function stand(MarketingContact $contact): array
     {
-        if ([] === $ids) {
-            return;
-        }
+        return [
+            'state' => $contact->getSyncState()->value,
+            'email' => $contact->getEmail(),
+            'consent' => $contact->getConsentAt(),
+            'revoked' => $contact->getRevokedAt(),
+        ];
+    }
+
+    /**
+     * Schreibt das Ergebnis eines Aufrufs — **nur, wenn die Zeile noch so dasteht, wie dieser Lauf sie gelesen hat**.
+     *
+     * ⚠ BF-185 (davor BF-166, BF-178): Ein Aufruf an Brevo dauert Sekunden, und in dieser Zeit kann im Profil
+     * abbestellt, wieder abonniert oder die Adresse gewechselt werden. Bis 2026-12-22 schrieb ein gemeinsamer `flush()`
+     * am Laufende `synced` bzw. `failed` ohne Ansehen darüber; zwei Nachträge danach reparierten einzelne Fälle, aber
+     * nur bei gelungenen Zeilen. Ein `failed` über einem Sperrauftrag blieb für immer liegen: Die Zeile war gesperrt,
+     * `findOpenForSync()` ließ sie aus, und Brevo schrieb weiter an jemanden, der widersprochen hatte.
+     *
+     * Deshalb **bedingt**: Hat sich die Zeile geändert, gilt der neuere Auftrag, und das Ergebnis des alten verfällt.
+     * Der nächste Lauf arbeitet ihn ab; alle drei Aufrufe sind idempotent, ein doppelter schadet nicht. Geschrieben wird
+     * je Zeile direkt nach ihrem Aufruf, nicht gesammelt (löst BF-87 mit): Ein Fehler beim Schreiben kostet eine Zeile,
+     * nicht den ganzen Lauf.
+     *
+     * ⚠ **Kein `flush()` in dieser Klasse.** Er schriebe die im Speicher geänderte Zeile unbedingt.
+     *
+     * @param array{state: string, email: string, consent: \DateTimeImmutable, revoked: \DateTimeImmutable|null} $gelesen
+     */
+    private function festhalten(MarketingContact $contact, array $gelesen, bool $entfernt): bool
+    {
+        $id = (int) $contact->getId();
+        $db = $this->entityManager->getConnection();
+        $bedingung = ' WHERE id = :id AND sync_state = :alt_state AND email = :alt_email'
+            .' AND consent_at = :alt_consent AND (revoked_at = :alt_revoked OR (revoked_at IS NULL AND :alt_revoked IS NULL))';
+        $werte = [
+            'id' => $id,
+            'alt_state' => $gelesen['state'],
+            'alt_email' => $gelesen['email'],
+            'alt_consent' => $gelesen['consent'],
+            'alt_revoked' => $gelesen['revoked'],
+        ];
+        $typen = ['alt_consent' => Types::DATETIME_IMMUTABLE, 'alt_revoked' => Types::DATETIME_IMMUTABLE];
 
         try {
-            $this->entityManager->getConnection()->executeStatement(
-                'UPDATE marketing_contact SET sync_state = :offen, synced_at = NULL, attempts = 0, last_error = NULL'
-                .' WHERE id IN (:ids) AND sync_state = :uebertragen AND revoked_at IS NOT NULL AND consent_at > revoked_at',
-                [
-                    'offen' => MarketingSyncState::PENDING->value,
-                    'uebertragen' => MarketingSyncState::SYNCED->value,
-                    'ids' => $ids,
-                ],
-                ['ids' => ArrayParameterType::INTEGER],
-            );
+            if ($entfernt) {
+                $geschrieben = $db->executeStatement('DELETE FROM marketing_contact'.$bedingung, $werte, $typen);
+            } else {
+                $geschrieben = $db->executeStatement(
+                    'UPDATE marketing_contact SET sync_state = :state, synced_at = :synced, last_error = :fehler,'
+                    .' attempts = :versuche, updated_at = :jetzt'.$bedingung,
+                    $werte + [
+                        'state' => $contact->getSyncState()->value,
+                        'synced' => $contact->getSyncedAt(),
+                        'fehler' => $contact->getLastError(),
+                        'versuche' => $contact->getAttempts(),
+                        'jetzt' => new \DateTimeImmutable(),
+                    ],
+                    $typen + ['synced' => Types::DATETIME_IMMUTABLE, 'jetzt' => Types::DATETIME_IMMUTABLE],
+                );
+            }
+
+            if (0 === $geschrieben) {
+                $this->neuerenAuftragAbsichern($id, $gelesen['state']);
+            }
+
+            // Der Speicherstand muss der Datenbank folgen: Sonst trüge ein späterer `flush()` in
+            // demselben Prozess das verfallene Ergebnis doch noch ein.
+            if ($entfernt && $geschrieben > 0) {
+                $this->entityManager->detach($contact);
+            } else {
+                $this->entityManager->refresh($contact);
+            }
+
+            return true;
         } catch (\Throwable $e) {
-            $this->logger->error('Brevo-Kontaktabgleich: Nachtrag von Wieder-Einwilligungen gescheitert', [
+            // Protokollieren, nicht abbrechen: Eine unbehandelte Ausnahme ließe den Lauf scheitern
+            // und verschwiege, dass der Aufruf bereits stattgefunden hat. Die Zeile behält ihren
+            // Auftrag, der nächste Lauf holt sie erneut.
+            $this->logger->error('Brevo-Kontaktabgleich: Zustand konnte nicht gespeichert werden', [
+                'contact_id' => $id,
                 'reason' => $e::class,
-                'betroffen' => \count($ids),
             ]);
+            $this->entityManager->detach($contact);
+
+            return false;
         }
     }
 
     /**
-     * ⚠ BF-166: Eine Abmeldung, die eintrifft, WÄHREND dieser Lauf den Kontakt bei Brevo anlegt,
-     * erreichte Brevo nie. Der Lauf hatte die Zeile am Anfang geladen und schrieb am Ende `synced`;
-     * die zweite Anfrage sah noch keine Übertragung und setzte nur `revoked_at` — danach war die Zeile
-     * gesperrt, bei Brevo aber offen, und kein Auftrag stand mehr aus.
-     *
-     * Deshalb nach dem Schreiben frisch nachsehen: Ist eine eben übertragene Zeile inzwischen gesperrt,
-     * bekommt sie den Sperrauftrag, den die zweite Anfrage nicht stellen konnte. Bedingt geschrieben
-     * (`sync_state = 'synced'`), damit ein zwischenzeitlich gestellter Lösch- oder Sperrauftrag bleibt.
-     * Eine Abmeldung, die erst NACH diesem Schreiben kommt, sieht `synced_at` und stellt den Auftrag
-     * selbst.
-     *
-     * @param list<int> $ids
+     * Die Zeile wurde während des Aufrufs geändert. Der neuere Auftrag bleibt; zwei Dinge kann er aber nicht wissen, weil
+     * sie dieser Lauf gerade erst bei Brevo bewirkt hat.
      */
-    private function abmeldungenWaehrendDesLaufsNachtragen(array $ids): void
+    private function neuerenAuftragAbsichern(int $id, string $auftrag): void
     {
-        if ([] === $ids) {
-            return;
-        }
+        $db = $this->entityManager->getConnection();
 
-        try {
-            $this->entityManager->getConnection()->executeStatement(
-                'UPDATE marketing_contact SET sync_state = :sperre, attempts = 0, last_error = NULL'
-                .' WHERE id IN (:ids) AND sync_state = :uebertragen AND revoked_at IS NOT NULL AND consent_at <= revoked_at',
-                [
-                    'sperre' => MarketingSyncState::BLACKLIST_PENDING->value,
-                    'uebertragen' => MarketingSyncState::SYNCED->value,
-                    'ids' => $ids,
-                ],
-                ['ids' => ArrayParameterType::INTEGER],
+        // BF-166: gesperrt, ohne dass ein Auftrag steht (eine Abmeldung, die Brevo meldete) — und dieser Lauf hat den
+        // Kontakt womöglich angelegt oder freigegeben.
+        $db->executeStatement(
+            'UPDATE marketing_contact SET sync_state = :sperre, attempts = 0, last_error = NULL'
+            .' WHERE id = :id AND sync_state NOT IN (:auftraege) AND revoked_at IS NOT NULL AND consent_at <= revoked_at',
+            [
+                'sperre' => MarketingSyncState::BLACKLIST_PENDING->value,
+                'id' => $id,
+                'auftraege' => [MarketingSyncState::REMOVAL_PENDING->value, MarketingSyncState::BLACKLIST_PENDING->value],
+            ],
+            ['auftraege' => ArrayParameterType::STRING],
+        );
+
+        // BF-178: wieder eingewilligt, während dieser Lauf die Sperre übertrug. `synced_at` leeren, damit der Mapper die
+        // Aufhebung mitschickt (seine Bedingung vergleicht mit `synced_at`).
+        if (MarketingSyncState::BLACKLIST_PENDING->value === $auftrag) {
+            $db->executeStatement(
+                'UPDATE marketing_contact SET synced_at = NULL'
+                .' WHERE id = :id AND revoked_at IS NOT NULL AND consent_at > revoked_at',
+                ['id' => $id],
             );
-        } catch (\Throwable $e) {
-            // Wie der `flush()` darüber: protokollieren, nicht abbrechen. Der nächste Abbestell-Vorgang
-            // oder ein erneuter Lauf über dieselbe Zeile holt es nicht von selbst nach — deshalb laut.
-            $this->logger->error('Brevo-Kontaktabgleich: Nachtrag von Abmeldungen gescheitert', [
-                'reason' => $e::class,
-                'betroffen' => \count($ids),
-            ]);
         }
     }
 
@@ -269,9 +293,9 @@ class MarketingSyncService
     /**
      * Löschauftrag ausführen.
      *
-     * Erst wenn Brevo die Löschung bestätigt hat, verschwindet die Zeile. Bis
-     * dahin bleibt sie stehen – sonst wäre der Auftrag weg und der Kontakt
-     * dort geblieben.
+     * Erst wenn Brevo die Löschung bestätigt hat, verschwindet die Zeile
+     * (in `festhalten()`). Bis dahin bleibt sie stehen – sonst wäre der Auftrag
+     * weg und der Kontakt dort geblieben.
      */
     private function removeOne(MarketingContact $contact): bool
     {
@@ -283,7 +307,6 @@ class MarketingSyncService
 
         try {
             $this->client->delete($id);
-            $this->entityManager->remove($contact);
 
             return true;
         } catch (\Throwable $e) {

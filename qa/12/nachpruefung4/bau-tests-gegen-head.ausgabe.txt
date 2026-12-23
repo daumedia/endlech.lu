@@ -1,0 +1,301 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/phpunit.dist.xml
+
+FFF.FFFFFFFFFF.FFFF.......FF                                      28 / 28 (100%)
+
+Time: 00:06.174, Memory: 93.00 MB
+
+Adresswechsel Abgemeldet (App\Tests\Functional\Controller\AdresswechselAbgemeldet)
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with data set "übertragenes Konto"
+   │
+   │ Das Konto gilt nach dem Wechsel nicht als abonniert.
+   │ Failed asserting that DateTimeImmutable Object #2120 (
+   │     'date' => '2026-12-20 10:48:22.000000',
+   │     'timezone_type' => 3,
+   │     'timezone' => 'UTC',
+   │ ) is null.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with data set "ohne Zeile im Auftragsbuch"
+   │
+   │ Das Konto gilt nach dem Wechsel nicht als abonniert.
+   │ Failed asserting that DateTimeImmutable Object #3286 (
+   │     'date' => '2026-12-20 10:48:22.000000',
+   │     'timezone_type' => 3,
+   │     'timezone' => 'UTC',
+   │ ) is null.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Ak 69 profil zeigt nicht abonniert und ein klick abonniert with data set "unbestätigtes Konto"
+   │
+   │ Das Konto gilt nach dem Wechsel nicht als abonniert.
+   │ Failed asserting that DateTimeImmutable Object #3008 (
+   │     'date' => '2026-12-20 10:48:22.000000',
+   │     'timezone_type' => 3,
+   │     'timezone' => 'UTC',
+   │ ) is null.
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Functional/Controller/AdresswechselAbgemeldetTest.php:42
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✔ Ak 69 juengere einwilligung bleibt
+
+Auftragsbuch Invariante (App\Tests\Integration\Marketing\AuftragsbuchInvariante)
+ ✘ Invariante haelt ueber alle ereignisfolgen with data set "neue Adresse unbekannt"
+   │
+   │ 73 Zustände, 188 Übergänge geprüft.
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)' => 'abo → lauf-antwort-verloren|ab',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt ueber alle ereignisfolgen with data set "neue Adresse steht auf der App-Warteliste"
+   │
+   │ 75 Zustände, 173 Übergänge geprüft.
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (pending)' => 'abo → wechsel',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)' => 'abo → lauf|wechsel',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (failed)' => 'abo → lauf-504|wechsel',
+   │ +    '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)' => 'abo → lauf-antwort-verloren|ab',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt ueber alle ereignisfolgen with data set "neue Adresse hat sich über Brevo abgemeldet"
+   │
+   │ 71 Zustände, 155 Übergänge geprüft.
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (pending)' => 'abo → wechsel',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)' => 'abo → lauf|wechsel',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (failed)' => 'abo → lauf-504|wechsel',
+   │ +    '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)' => 'abo → lauf-antwort-verloren|ab',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt ueber alle ereignisfolgen with data set "Konto abonniert, neue Adresse danach abgemeldet"
+   │
+   │ 69 Zustände, 173 Übergänge geprüft.
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)' => 'wechsel',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (pending)' => 'ab → abo → wechsel',
+   │ +    '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)' => 'ab → abo → lauf-504|ab',
+   │ +    '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (failed)' => 'ab → abo → lauf-504|wechsel',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:147
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: Lauf scheitert, während abbestellt wird"
+   │
+   │ Nach Ereignis 5 (lauf-504|ab).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: Antwort verloren, während abbestellt wird"
+   │
+   │ Nach Ereignis 2 (lauf-antwort-verloren|ab).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: Meldung in derselben Sekunde wie die Wieder-Einwilligung"
+   │
+   │ Nach Ereignis 4 (lauf|link).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '2: lokal eingewilligt, bei Brevo gesperrt, Aufhebung steht nicht aus (synced)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: verspätete Meldung nach übertragener Aufhebung"
+   │
+   │ Nach Ereignis 7 (meldung).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '1: lokal gesperrt, bei Brevo offen, kein Auftrag (synced)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: verspätete Meldung, Antwort auf die Aufhebung verloren"
+   │
+   │ Nach Ereignis 7 (meldung).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '1: lokal gesperrt, bei Brevo offen, kein Auftrag (failed)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-185: verspätete Meldung nach erneutem Ab und An"
+   │
+   │ Nach Ereignis 8 (meldung).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '1: lokal gesperrt, bei Brevo offen, kein Auftrag (pending)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✔ Invariante haelt auf bekannten folgen with data set "BF-178: wieder abonniert, während die Sperre hinausgeht"
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-169: Wechsel auf eine Adresse von der Warteliste"
+   │
+   │ Nach Ereignis 4 (wechsel).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-169: derselbe Wechsel während eines Laufs"
+   │
+   │ Nach Ereignis 2 (lauf|wechsel).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "BF-169: Wechsel auf eine abgemeldete Adresse, Meldung verspätet"
+   │
+   │ Nach Ereignis 2 (wechsel).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (pending)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Invariante haelt auf bekannten folgen with data set "AK-69: Wechsel auf eine abgemeldete Adresse, danach neu abonniert"
+   │
+   │ Nach Ereignis 1 (wechsel).
+   │ Failed asserting that two arrays are identical.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -Array &0 []
+   │ +Array &0 [
+   │ +    0 => '3: Kontakt der aufgegebenen Adresse ohne Löschauftrag (synced)',
+   │ +    1 => '4: Konto gilt als abonniert, seine Adresse ist gesperrt (pending)',
+   │ +]
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/AuftragsbuchInvarianteTest.php:179
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+
+Feature12Sperre Sync (App\Tests\Integration\Marketing\Feature12SperreSync)
+ ✔ Ak 36 sperrauftrag wird trotz sperre abgeholt
+ ✔ Ak 36 lauf sperrt den kontakt bei brevo
+ ✔ Ak 36 fehlschlag behaelt den auftrag
+ ✔ Ak 36 unbekannter kontakt bei brevo gilt als erledigt
+ ✔ Bf 181 nie uebertragener kontakt erzeugt nur den sperraufruf
+ ✔ Bf 178 wiedereinwilligung waehrend des laufs bleibt offen
+ ✔ Bf 178 gewoehnliche sperre bleibt uebertragen
+ ✘ Bf 185 loeschauftrag waehrend der uebertragung bleibt
+   │
+   │ Failed asserting that two variables reference the same object.
+   │ --- Expected
+   │ +++ Actual
+   │ @@ @@
+   │ -App\Enum\MarketingSyncState Enum #659 (REMOVAL_PENDING, 'removal_pending')
+   │ +App\Enum\MarketingSyncState Enum #661 (SYNCED, 'synced')
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/Feature12SperreSyncTest.php:202
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+ ✘ Bf 185 neue einwilligung waehrend der loeschung bleibt
+   │
+   │ Failed asserting that null is identical to an object of class "App\Enum\MarketingSyncState".
+   │
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/tests/Integration/Marketing/Feature12SperreSyncTest.php:218
+   │ /private/tmp/claude-501/-Users-michaelferreira-DEV-SaaS-endlech/6a81b01b-f8a9-4d16-ba36-260580d4af31/scratchpad/head/vendor/phpunit/phpunit/phpunit:104
+   │
+
+FAILURES!
+Tests: 28, Assertions: 130, Failures: 19.

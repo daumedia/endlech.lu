@@ -1,0 +1,6 @@
+Protokolle des Produktionsmodus (:8095, :8093):      615 Zeilen stderr, var/log:        0 Dateien
+„rosa.geheim“: 0 Treffer
+„Rosa“: 0 Treffer
+„Geheimname“: 0 Treffer
+„xkeysib“: 0 Treffer
+„example.org“: 0 Treffer

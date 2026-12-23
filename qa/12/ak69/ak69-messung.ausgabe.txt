@@ -1,0 +1,20 @@
+== vorher ==
+1 vor dem Wechsel                  Abonniert seit 19.12.2026 · Knopf: Newsletter abbestellen
+2 nach dem Wechsel                 Abonniert seit 19.12.2026 · Knopf: Newsletter abbestellen
+JavaScript-Fehler: []
+email	sync_state	gesperrt
+user@endlech.lu	synced	0
+neu@endlech.lu	pending	1
+== nachher ==
+1 vor dem Wechsel                  Abonniert seit 19.12.2026 · Knopf: Newsletter abbestellen
+2 nach dem Wechsel                 Nicht abonniert · Knopf: Newsletter abonnieren
+  lb                               Net abonnéiert · Knopf: Newsletter abonnéieren
+  fr                               Non abonné · Knopf: S’abonner à la newsletter
+  en                               Not subscribed · Knopf: Subscribe to the newsletter
+  pt                               Sem subscrição · Knopf: Subscrever a newsletter
+  scrollWidth 375: 375
+3 ein Klick auf den Schalter       Abonniert seit 22.12.2026 · Knopf: Newsletter abbestellen
+JavaScript-Fehler: []
+email	sync_state	gesperrt
+user@endlech.lu	removal_pending	0
+neu@endlech.lu	pending	0

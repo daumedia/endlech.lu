@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Entity\MarketingContact;
 use App\Enum\MarketingSyncState;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\Query;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -51,6 +53,31 @@ class MarketingContactRepository extends ServiceEntityRepository
      */
     public function findOpenForSync(int $limit): array
     {
+        return $this->offeneAuftraege()
+            ->orderBy('m.updatedAt', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Liest eine Zeile des Stapels unmittelbar vor ihrem Aufruf neu — `null`, wenn sie nicht mehr offen ist (BF-242).
+     *
+     * ⚠ `HINT_REFRESH` ist Pflicht: Ohne ihn gäbe Doctrine das schon geladene Objekt mit dem Stand vom Anfang des Laufs
+     * zurück. Dieselben Bedingungen wie im Stapel, damit beide Abfragen nie Verschiedenes für offen halten.
+     */
+    public function findOpenForSyncFresh(int $id): ?MarketingContact
+    {
+        return $this->offeneAuftraege()
+            ->andWhere('m.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getOneOrNullResult();
+    }
+
+    private function offeneAuftraege(): QueryBuilder
+    {
         return $this->createQueryBuilder('m')
             ->where('m.syncState IN (:states)')
             // ⚠ BF-168: Ein Sperrauftrag kennt keine Versuchsgrenze. Nach fünf Fehlversuchen (etwa ein
@@ -79,11 +106,7 @@ class MarketingContactRepository extends ServiceEntityRepository
                 MarketingSyncState::FAILED,
             ])
             ->setParameter('trotzSperre', [MarketingSyncState::REMOVAL_PENDING, MarketingSyncState::BLACKLIST_PENDING])
-            ->setParameter('maxAttempts', MarketingContact::MAX_ATTEMPTS)
-            ->orderBy('m.updatedAt', 'ASC')
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
+            ->setParameter('maxAttempts', MarketingContact::MAX_ATTEMPTS);
     }
 
     /**

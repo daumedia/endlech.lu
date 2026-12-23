@@ -330,6 +330,10 @@ unter derselben Adresse **mitgelöscht**; Partner- und Organisationseinträge bl
 ausdrücklich stehen. Begründung und offene Frage: `features/08-app-warteliste/spec.md`,
 OF-08.
 
+⚠ **Nur bei bestätigter Adresse** (Entscheidung 2026-12-23, `12/OF-08` und `12/OF-09`): Hat ein
+Konto seine Adresse nie bestätigt, bleiben App-Vormerkung und Marketing-Kontakt beim Löschen
+stehen, und der Datenexport zeigt die Vormerkung nicht. Die Adresse kann jemand anderem gehören.
+
 **An Apple geht aus diesem Feature nichts.** Der TestFlight-Link ist ein Link in einer
 Mail; die Anwendung ruft Apple nicht auf. Wer ihn anklickt, tritt selbst in Apples
 Reichweite — das ist seine Handlung, nicht die der Plattform.
