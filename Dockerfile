@@ -23,7 +23,11 @@
 # gefixt in 8.4.27). Bei jeder PHP-Sicherheitsmeldung von Hand anheben.
 # 2026-12-06 auf 8.4.28 (19.11.2026): schließt die RCEs über Sessions
 # (CVE-2026-126714, CVE-2026-115560) und den Zeitzonen-Cache (CVE-2026-129496).
-ARG PHP_VERSION=8.4.28
+# 2026-12-23 auf 8.4.29 (17.12.2026): schließt u. a. den Absturz über den
+# OPcache (CVE-2026-150690), volllaufende Platten durch liegengebliebene
+# Upload-Dateien (CVE-2024-8928) und einen Hänger in der Shell-Maskierung bei
+# ZTS-Builds wie FrankenPHP (CVE-2026-150185).
+ARG PHP_VERSION=8.4.29
 ARG FRANKENPHP_VERSION=1
 
 # ---------------------------------------------------------------------------

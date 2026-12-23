@@ -7,6 +7,12 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Sicherheitsupdate Symfony 8.1.15, Twig 3.32.1, PHP 8.4.29 (Wartung 23.12.2026):** `composer audit` meldete 93
+  Lücken, jetzt keine mehr. Darunter eine kritische in der PSR-7-Bridge (CVE-2026-149647, Umgehung signierter
+  Adressen). Mitgezogen: WebAuthn 5.3.19, `lcobucci/jwt` 5.7.0, `cbor-php` 3.5.0, `pki-framework` 1.6.5 und UX Turbo
+  2.36.5. `config/reference.php` hat Symfony neu erzeugt. Das `Dockerfile` pinnt `ARG PHP_VERSION=8.4.29` statt 8.4.28
+  (17.12.2026, u. a. CVE-2026-150690, CVE-2024-8928, CVE-2026-150185). Keine Migration, keine Änderung an eigenem Code.
+  Erst die App, dann den Worker ausrollen.
 - **Sicherheitsupdate PHP 8.4.28 (Wartung 06.12.2026):** Das `Dockerfile` pinnt `ARG PHP_VERSION=8.4.28` statt 8.4.27.
   8.4.28 (19.11.2026) schließt u. a. die RCEs über Sessions (CVE-2026-126714, CVE-2026-115560) und den Zeitzonen-Cache
   (CVE-2026-129496). Erst die App, dann den Worker ausrollen; beide laufen aus demselben Image. `composer audit` und
