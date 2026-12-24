@@ -92,6 +92,12 @@ final readonly class SeoUrlBuilder
         return $verweise;
     }
 
+    /** Die absolute Adresse einer Datei aus `public/`, z. B. des Vorschaubilds für geteilte Links. */
+    public function file(string $path): string
+    {
+        return rtrim($this->baseUrl, '/').'/'.ltrim($path, '/');
+    }
+
     /** @return list<string> */
     public function locales(): array
     {

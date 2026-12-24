@@ -20,9 +20,7 @@
 
 {% block title %}{{ 'meta_title'|trans({}, 'press') }}{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ 'meta_description'|trans({}, 'press') }}">
-{% endblock %}
+{% block meta_description %}{{ 'meta_description'|trans({}, 'press') }}{% endblock %}
 
 {% block body %}
     {# === KOPFBAND ========================================================= #}

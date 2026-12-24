@@ -25,9 +25,7 @@
 
 {% block title %}{{ sponsor.name }} · {{ 'sponsor.meta_title'|trans }} · Endlech.lu{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ 'sponsor.meta_description'|trans }}">
-{% endblock %}
+{% block meta_description %}{{ 'sponsor.meta_description'|trans }}{% endblock %}
 
 {% block body %}
     {% set _zeitraeume = include('sponsor/_periods.html.twig', {sponsor: sponsor}) %}

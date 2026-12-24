@@ -8,9 +8,7 @@
 
 {% block title %}{{ 'index.meta_title'|trans({}, 'comparison') }} – Endlech.lu{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ 'index.meta_description'|trans({}, 'comparison') }}">
-{% endblock %}
+{% block meta_description %}{{ 'index.meta_description'|trans({}, 'comparison') }}{% endblock %}
 
 {% block body %}
     <section class="bg-linear-to-r from-cyan-700 to-purple-800 text-white py-20">
