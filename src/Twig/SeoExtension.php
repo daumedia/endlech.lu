@@ -37,6 +37,7 @@ final class SeoExtension extends AbstractExtension
         return [
             new TwigFunction('seo_canonical_url', [$this, 'canonicalUrl']),
             new TwigFunction('seo_alternate_urls', [$this, 'alternateUrls']),
+            new TwigFunction('seo_file_url', [$this->urls, 'file']),
         ];
     }
 

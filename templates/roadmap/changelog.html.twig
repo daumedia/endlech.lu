@@ -15,9 +15,7 @@
 
 {% block title %}{{ 'meta_title'|trans({}, 'changelog') }}{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ 'meta_description'|trans({}, 'changelog') }}">
-{% endblock %}
+{% block meta_description %}{{ 'meta_description'|trans({}, 'changelog') }}{% endblock %}
 
 {% macro entry(item, domain) %}
     {% if item.version is defined %}

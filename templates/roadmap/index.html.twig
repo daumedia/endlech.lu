@@ -22,9 +22,7 @@
 
 {% block title %}{{ 'meta_title'|trans({}, 'roadmap') }}{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ 'meta_description'|trans({}, 'roadmap') }}">
-{% endblock %}
+{% block meta_description %}{{ 'meta_description'|trans({}, 'roadmap') }}{% endblock %}
 
 {% block body %}
     {# === BEREICHSKOPF (Feature 16) ======================================= #}

@@ -25,7 +25,7 @@
         ? 'restaurant.detail.meta_description_no_features'|trans({'%name%': restaurant.name})
         : 'restaurant.detail.meta_description'|trans({'%name%': restaurant.name, '%features%': _merkmale|join(', ')}) -%}
     {%- set _adresse = restaurant.city|trim -%}
-    <meta name="description" content="{{ _adresse is empty ? _beschreibung : _beschreibung ~ ' ' ~ _adresse ~ '.' }}">
+    {{- _adresse is empty ? _beschreibung : _beschreibung ~ ' ' ~ _adresse ~ '.' -}}
 {% endblock %}
 
 {% block body %}
