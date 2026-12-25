@@ -7,6 +7,11 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Newsletter: Abmeldungen gehen nicht mehr verloren (Feature 12, BF-243 bis BF-256):** Traf eine Abmeldung, ein
+  Widerruf oder ein Statuswechsel mit einem anderen Vorgang an derselben Adresse zusammen, konnte er überschrieben
+  werden. Jetzt laufen alle Wege ins Auftragsbuch unter Sperre; ist es belegt, kommt eine 503 mit `Retry-After`, und
+  geändert ist nichts. Das Profil zeigt bei gesperrter Adresse „nicht abonniert“. Nach einem Adresswechsel bekommt kein
+  Konto mehr Werbung, das nicht eingewilligt hat. Der Bestandsimport speichert je Eintrag. Keine Migration.
 - **Link-Vorschau mit Bild und Beschreibung:** Geteilte Links zu Endlech.lu zeigten auf LinkedIn, WhatsApp und Co. nur
   den Titel. Jede Seite nennt jetzt `og:`-Angaben mit einem gemeinsamen Vorschaubild (`public/images/og/endlech.png`,
   ohne Text, weil für alle Sprachen dasselbe). Die Startseite hat erstmals eine Kurzbeschreibung — der vorhandene
