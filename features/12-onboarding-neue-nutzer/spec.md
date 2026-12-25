@@ -523,6 +523,8 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
   den Abmeldelink einer Kampagne bleibt er aber gesperrt stehen, ebenso im Fall aus OF-10. Zudem fehlt das Profil als Weg zum
   Widerruf. Vorschlag: „Nach einem Widerruf wird der Kontakt bei Brevo gesperrt oder gelöscht; Werbung erhält er nicht mehr. Mit
   der Löschung des Kontos wird er entfernt.“ — Betreiber, `/sdd-klaeren 12`.
+  ✔ **Beantwortet 2026-12-25 (Betreiber): ersetzen, in allen fünf Sprachen.** Umgesetzt am selben Tag, das Profil ist als Weg zum
+  Widerruf ergänzt. Dazu ein Satz zur Ausnahme aus `04/AK-13`: Besteht für die Adresse eine andere Einwilligung, gilt beides nicht.
 
 ## Decision Log
 
@@ -559,3 +561,4 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
 | 29 | Löschen eines unbestätigten Kontos (`OF-08`) | App-Vormerkung und Marketing-Kontakt der Adresse bleiben stehen (`08/AK-50`, `04/AK-14` neu gefasst) | eine Wirkung auf die ganze Adresse braucht eine belegte Adresse (BF-155, BF-244) |
 | 30 | Datenexport eines unbestätigten Kontos (`OF-09`) | App-Vormerkung nicht mitliefern (`08/AK-51` neu gefasst) | sonst ließe sich über den Export abfragen, was das Wartelisten-Formular verbirgt |
 | 31 | Widerruf bei überholter Einwilligung an Konto oder anderer Warteliste (`OF-10`) | Brevo-Kontakt sperren statt löschen (AK-13, `04/AK-13`, `04/AK-43` neu gefasst) | mit der Zeile verschwände auch die Sperre, und die alte Einwilligung könnte wieder gelten (BF-252) |
+| 32 | Satz zum Widerruf in der Datenschutzerklärung (`OF-11`) | „gesperrt oder gelöscht“, Profil als Weg genannt | die Erklärung muss sagen, was geschieht; abbestellte Kontakte bleiben gesperrt stehen |

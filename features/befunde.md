@@ -15,8 +15,8 @@ B12 (15/15 nach der Reparatur), B13 (14/14), B16 (29/29), B24 (16/16) — abgeno
 ist damit keiner mehr offen; 56 von 69 Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja.**
 Neu gemessen sind Adresswechsel und Widerruf, Suite und Zustandssuche; der Rest ist aus der Prüfung vom selben Tag übernommen. 2950 Tests, 0
 Fehlschläge, 45 übersprungen; Zustandssuche grün (72 Tests). Bericht `features/12-onboarding-neue-nutzer/qa-report.md`, Nachweise
-`qa/12/nachpruefung8/`. Nächster Schritt `/sdd-deploy 12`. OF-10 ist seit 2026-12-25 beantwortet (gesperrt statt gelöscht); offen ist
-OF-11, der Satz zum Widerruf in der Datenschutzerklärung.
+`qa/12/nachpruefung8/`. Nächster Schritt `/sdd-deploy 12`. OF-10 (gesperrt statt gelöscht) und
+OF-11 (Satz zum Widerruf in der Datenschutzerklärung) sind seit 2026-12-25 beantwortet und umgesetzt.
 
 **2026-12-25 · Feature `12` (Onboarding), Nachprüfung des achten Auftrags: BF-251, BF-252, BF-253 und BF-254 behoben; 56 von 69
 Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja.** Zwei neue Befunde:
