@@ -106,7 +106,12 @@ Löschkaskade an einen Widerrufsweg gehängt, den es nicht gibt.
   dann wird er **nicht erneut** als Kontakt angelegt.
 - **AK-13** · Angenommen, ein Wartelisten-Interessent widerruft über den Abmeldelink
   seiner Bestätigungsmail (Feature `01`/AK-20), wenn danach geprüft wird, dann ist sein
-  Eintrag lokal gelöscht **und** sein Brevo-Kontakt entfernt.
+  Eintrag lokal gelöscht **und** sein Brevo-Kontakt entfernt. Zwei Ausnahmen: Steht
+  an einem Konto oder einer anderen Warteliste derselben Adresse noch eine Einwilligung,
+  die nicht jünger ist als die Sperre der Adresse („überholt“), wird der Kontakt in Brevo **gesperrt** statt gelöscht und bekommt keine Werbung. Gilt
+  für die Adresse eine andere, gültige Einwilligung, bleibt der Kontakt bestehen. *(Neu
+  gefasst 2026-12-25 nach `12/OF-10`, Betreiber. Vorher ohne die Ausnahmen. Gebaut mit
+  BF-249 und BF-252.)*
 - **AK-14** · Angenommen, ein Nutzer **mit bestätigter Adresse** löscht sein Konto (Feature
   `01`/AK-04), wenn danach geprüft wird, dann ist auch sein Brevo-Kontakt entfernt. War die
   Adresse nie bestätigt, bleibt ein Kontakt unter dieser Adresse unverändert. *(Neu gefasst
@@ -222,7 +227,7 @@ Durchgang durch `~/.claude/sdd/sicherheit.md`, alle sechs Abschnitte. Datenschut
 **5 · Löschen und Auskunft**
 
 - **AK-43** · Siehe AK-13 und AK-14 — Widerruf und Kontolöschung entfernen den
-  Brevo-Kontakt.
+  Brevo-Kontakt, mit den dort genannten Ausnahmen.
 - **AK-44** · Angenommen, ein Nutzer fordert seinen Datenexport an (Feature `01`/AK-09),
   wenn die Datei geöffnet wird, dann steht darin, ob er der Werbung zugestimmt hat und
   wann.
@@ -386,3 +391,4 @@ Durchgang durch `~/.claude/sdd/sicherheit.md`, alle sechs Abschnitte. Datenschut
 | 14 | Herkunftssatz bei mehreren Gruppen (OF-08) | ein Satz je `ORIGIN` per Bedingung, sonst je Gruppe eine Kampagne (2026-11-14, Betreiber) | ein falscher Herkunftssatz behauptet etwas über die Person |
 | 15 | Parallele Bestätigungen (OF-09) | ⏳ bis zur ersten Sentry-Meldung (2026-11-14, Betreiber) | selten und durch erneuten Klick heilbar; eine Transaktionsumstellung kostet heute mehr, als sie bringt |
 | 16 | UTM-Herkunft im Organisationsformular (OF-07) | ⏳ bis zum ersten UTM-Link auf `/organisationen` (2026-11-14, Betreiber) | ohne solche Links gibt es keine Herkunft, die verloren gehen kann |
+| 17 | Widerruf bei überholter Einwilligung an Konto oder anderer Warteliste (`12/OF-10`) | sperren statt löschen (2026-12-25, Betreiber); ergänzt Nr. 6 | mit dem Kontakt verschwände auch die Sperre, und die alte Einwilligung könnte wieder gelten |

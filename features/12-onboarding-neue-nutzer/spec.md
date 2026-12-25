@@ -128,9 +128,12 @@ Jedes Kriterium ist ohne Codekenntnis prüfbar. „Startseite" meint `/{locale}/
   gewählt wird, dann folgen genau diese Bildschirme in dieser Reihenfolge:
   **1 Willkommen · 2 Einträge lesen · 3 Profilbild · 4 Newsletter** — und danach die
   Restaurantsuche.
-- **AK-13** · Angenommen, das Konto hat der Werbung bereits zugestimmt (bei der
-  Registrierung oder im Profil), wenn die Einführung läuft, dann entfällt der
-  Newsletter-Bildschirm, und der letzte Bildschirm ist das Profilbild.
+- **AK-13** · Angenommen, das Konto hat den Newsletter bereits abonniert — es hat
+  eingewilligt (bei der Registrierung oder im Profil) **und** seine Adresse ist nicht
+  gesperrt —, wenn die Einführung läuft, dann entfällt der Newsletter-Bildschirm, und der
+  letzte Bildschirm ist das Profilbild. Ist die Adresse gesperrt, erscheint der Bildschirm
+  trotz früherer Einwilligung. *(Neu gefasst 2026-12-25 nach `OF-10`, Betreiber. Vorher
+  „hat der Werbung bereits zugestimmt“, ohne die Sperre. Gebaut mit BF-246.)*
 - **AK-14** · Angenommen, ein beliebiger Bildschirm der Einführung, wenn man ihn
   betrachtet, dann steht dort als Text „Schritt N von M", wobei M die tatsächliche Zahl
   der Bildschirme ist (4, oder 3 nach AK-13).
@@ -513,6 +516,13 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
   Brevo-Kontakt entfernt“; steht am Konto derselben Adresse noch eine überholte Einwilligung, wird der Kontakt seit BF-249 in Brevo
   **gesperrt** statt gelöscht (Werbung bekommt er so oder so nicht). Vorschlag: beide Kriterien entsprechend fassen. — Betreiber,
   `/sdd-klaeren 12`.
+  ✔ **Beantwortet 2026-12-25 (Betreiber): gesperrt statt gelöscht gilt.** AK-13, `04/AK-13` und `04/AK-43` neu gefasst; am Code
+  ändert sich nichts. Name und Organisation fallen im Auftragsbuch weg, im gesperrten Kontakt bei Brevo bleiben sie stehen.
+- **OF-11** · *(bei OF-10 gefunden)* **Die öffentliche Datenschutzerklärung verspricht mehr, als geschieht.** `legal.marketing_text`
+  endet in allen fünf Sprachen mit „Nach einem Widerruf wird der Kontakt bei Brevo entfernt.“ Beim Abbestellen im Profil und über
+  den Abmeldelink einer Kampagne bleibt er aber gesperrt stehen, ebenso im Fall aus OF-10. Zudem fehlt das Profil als Weg zum
+  Widerruf. Vorschlag: „Nach einem Widerruf wird der Kontakt bei Brevo gesperrt oder gelöscht; Werbung erhält er nicht mehr. Mit
+  der Löschung des Kontos wird er entfernt.“ — Betreiber, `/sdd-klaeren 12`.
 
 ## Decision Log
 
@@ -548,3 +558,4 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
 | 28 | Wechsel auf eine selbst abgemeldete Adresse (`OF-07`) | Konto wird „nicht abonniert“ (AK-69) | das Profil zeigt, was gilt; eine Abmeldung hebt nur eine ausdrückliche neue Einwilligung auf |
 | 29 | Löschen eines unbestätigten Kontos (`OF-08`) | App-Vormerkung und Marketing-Kontakt der Adresse bleiben stehen (`08/AK-50`, `04/AK-14` neu gefasst) | eine Wirkung auf die ganze Adresse braucht eine belegte Adresse (BF-155, BF-244) |
 | 30 | Datenexport eines unbestätigten Kontos (`OF-09`) | App-Vormerkung nicht mitliefern (`08/AK-51` neu gefasst) | sonst ließe sich über den Export abfragen, was das Wartelisten-Formular verbirgt |
+| 31 | Widerruf bei überholter Einwilligung an Konto oder anderer Warteliste (`OF-10`) | Brevo-Kontakt sperren statt löschen (AK-13, `04/AK-13`, `04/AK-43` neu gefasst) | mit der Zeile verschwände auch die Sperre, und die alte Einwilligung könnte wieder gelten (BF-252) |

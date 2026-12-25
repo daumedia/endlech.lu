@@ -184,7 +184,10 @@ je um einen Wert erweitert, prüft diesen Satz zuerst.
   gelöscht.
 - Kontolöschung und Wartelisten-Widerruf entfernen den Brevo-Kontakt mit
   (Art. 17). Der Löschauftrag überlebt die Löschung seiner Quelle — dafür hat
-  `marketing_contact` bewusst keinen Fremdschlüssel.
+  `marketing_contact` bewusst keinen Fremdschlüssel. **Ausnahme seit 2026-12-25
+  (Feature 12, OF-10):** Steht an einem Konto oder einer anderen Warteliste
+  derselben Adresse noch eine überholte Einwilligung, sperrt der Wartelisten-Widerruf den Kontakt in Brevo, statt ihn zu
+  löschen. Name und Organisation bleiben im gesperrten Kontakt bei Brevo stehen.
 - Der Datenexport eines Kontos (Art. 20) gibt aus, ob und wann eingewilligt
   wurde.
 
