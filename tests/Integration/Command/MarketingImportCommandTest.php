@@ -198,4 +198,43 @@ final class MarketingImportCommandTest extends KernelTestCase
         self::assertStringNotContainsString('geheim@qa.lu', $ausgabe, 'Die vollständige Adresse steht in der Ausgabe');
         self::assertStringContainsString('@qa.lu', $ausgabe, 'Die Domain sollte zur Einordnung sichtbar bleiben');
     }
+
+    /**
+     * BF-250: Widerruft jemand, während die Bestandsübertragung läuft, darf sie weder seinen Löschauftrag überschreiben
+     * noch die Adresse neu eintragen — und die übrigen Einträge gehen trotzdem hinaus.
+     */
+    public function testBf250WiderrufWaehrendDesLaufsBleibtStehen(): void
+    {
+        $this->partner('bf250-bleibt@qa.lu', true, true);
+        $this->partner('bf250-weg@qa.lu', true, true);
+        $db = $this->em->getConnection();
+        $db->executeStatement(
+            "INSERT INTO marketing_contact (email, locale, origin, consent_at, sync_state, attempts, created_at, updated_at)"
+            ." VALUES ('bf250-weg@qa.lu', 'de', 'partner', NOW(), 'synced', 0, NOW(), NOW())",
+        );
+        $this->em->clear();
+
+        // Sobald der Lauf die Zeile im Auftragsbuch geladen hat, widerruft eine andere Anfrage.
+        $lauscher = new class {
+            public int $eingetreten = 0;
+
+            public function postLoad(\Doctrine\ORM\Event\PostLoadEventArgs $args): void
+            {
+                if (0 === $this->eingetreten && $args->getObject() instanceof \App\Entity\MarketingContact) {
+                    ++$this->eingetreten;
+                    $db = $args->getObjectManager()->getConnection();
+                    $db->executeStatement("UPDATE marketing_contact SET sync_state = 'removal_pending' WHERE email = 'bf250-weg@qa.lu'");
+                    $db->executeStatement("DELETE FROM partner_waitlist_entry WHERE email = 'bf250-weg@qa.lu'");
+                }
+            }
+        };
+        $this->em->getEventManager()->addEventListener(\Doctrine\ORM\Events::postLoad, $lauscher);
+
+        $this->tester->execute(['--commit' => true]);
+        $this->tester->assertCommandIsSuccessful();
+
+        self::assertSame(1, $lauscher->eingetreten);
+        self::assertSame('removal_pending', $db->fetchOne("SELECT sync_state FROM marketing_contact WHERE email = 'bf250-weg@qa.lu'"));
+        self::assertSame('pending', $db->fetchOne("SELECT sync_state FROM marketing_contact WHERE email = 'bf250-bleibt@qa.lu'"));
+    }
 }

@@ -1,0 +1,7 @@
+<?php require __DIR__.'/treiber.php'; $x='ec02-'.date('His').'@example.org'; registriere('Ed Zwei',$x); (new Geraet())->get(bestaetigungslink($x));
+$jar=tempnam('/tmp','ec'); $c=static function($p,$f=null) use($jar){$h=curl_init('http://127.0.0.1:8099'.$p); curl_setopt_array($h,[CURLOPT_RETURNTRANSFER=>true,CURLOPT_COOKIEJAR=>$jar,CURLOPT_COOKIEFILE=>$jar,CURLOPT_HTTPHEADER=>['Origin: http://127.0.0.1:8099']]); if($f){curl_setopt($h,CURLOPT_POSTFIELDS,$f);} $r=curl_exec($h); $k=curl_getinfo($h,CURLINFO_RESPONSE_CODE); unset($h); return [$k,$r];};
+[, $s]=$c('/de/login'); preg_match('/name="_csrf_token"[^>]*value="([^"]*)"/',$s,$t); $c('/de/login',http_build_query(['_username'=>$x,'_password'=>'Sicher-Passwort-2026!','_csrf_token'=>$t[1]])); 
+$bild=dirname(__DIR__,4).'/bilder/'; aus('Upload vorher: '.$c('/de/einfuehrung/profilbild',['onboarding_avatar[_token]'=>'csrf-token','onboarding_avatar[avatar]'=>new CURLFile($bild.'klein.jpg')])[0]);
+gc_collect_cycles(); preg_match('/PHPSESSID\s+(\S+)/',file_get_contents($jar),$m); $d=dirname(__DIR__,3).'/public/uploads/avatars'; $n=count(glob("$d/*")); $v=konto($x)['avatar_filename'];
+passthru('php '.__DIR__.'/abbruch.php 8099 '.$m[1].' '.escapeshellarg($bild.'mittel.jpg')); sleep(1); clearstatcache();
+aus("Bild vorher $v · nachher ".konto($x)['avatar_filename']." · Dateien $n → ".count(glob("$d/*"))); aus('Bildschirm danach '.$c('/de/einfuehrung/profilbild')[0]); unlink($jar);

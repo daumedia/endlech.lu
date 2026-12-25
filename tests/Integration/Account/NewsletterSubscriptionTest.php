@@ -7,6 +7,7 @@ namespace App\Tests\Integration\Account;
 use App\Account\NewsletterSubscription;
 use App\Entity\User;
 use App\Enum\MarketingSyncState;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use App\Repository\MarketingContactRepository;
 use Doctrine\ORM\EntityManagerInterface;
@@ -32,7 +33,7 @@ final class NewsletterSubscriptionTest extends KernelTestCase
         // Direkt gebaut: Bis die Controller ihn benutzen, entfernt der Container den Dienst.
         $this->newsletter = new NewsletterSubscription(
             static::getContainer()->get(MarketingContactRegistry::class),
-            $this->em,
+            static::getContainer()->get(FreshContactWriter::class),
         );
         $this->contacts = static::getContainer()->get(MarketingContactRepository::class);
     }

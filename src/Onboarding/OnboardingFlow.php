@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Onboarding;
 
+use App\Account\NewsletterSubscription;
 use App\Entity\User;
 
 /**
@@ -14,7 +15,8 @@ use App\Entity\User;
  * verteilt liefen sie beim ersten zusätzlichen Schritt auseinander.
  *
  * Der Newsletter steht zuletzt, damit er nicht wie ein Eintrittspreis wirkt (Spec, Decision
- * Log 5), und entfällt ganz, wenn das Konto schon eingewilligt hat (AK-13).
+ * Log 5), und entfällt ganz, wenn das Konto schon abonniert hat (AK-13).
+ * Ob das so ist, sagt `NewsletterSubscription::isSubscribed()` — dieselbe Antwort wie im Profil (BF-246).
  */
 final readonly class OnboardingFlow
 {
@@ -26,15 +28,18 @@ final readonly class OnboardingFlow
     /** Alle Schritte, die es überhaupt gibt — Grundlage der Routenbedingung. */
     public const array ALL = [self::WELCOME, self::ENTRIES, self::AVATAR, self::NEWSLETTER];
 
+    public function __construct(private NewsletterSubscription $newsletter)
+    {
+    }
+
     /**
      * @return list<string>
      */
     public function stepsFor(User $user): array
     {
-        return array_values(array_filter(
-            self::ALL,
-            static fn (string $step): bool => self::NEWSLETTER !== $step || !$user->hasMarketingConsent(),
-        ));
+        return $this->newsletter->isSubscribed($user)
+            ? array_values(array_diff(self::ALL, [self::NEWSLETTER]))
+            : self::ALL;
     }
 
     /**

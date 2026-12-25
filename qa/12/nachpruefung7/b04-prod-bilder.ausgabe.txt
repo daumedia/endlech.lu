@@ -1,0 +1,10 @@
+375 willkommen {"knopfUnten":357,"leisteOben":606,"breite":375}
+375 eintraege {"knopfUnten":357,"leisteOben":606,"breite":375}
+375 profilbild {"knopfUnten":357,"leisteOben":606,"breite":375}
+375 newsletter {"knopfUnten":358,"leisteOben":606,"breite":375}
+Fehler []
+320 willkommen {"knopfUnten":308,"leisteOben":507,"breite":320}
+320 eintraege {"knopfUnten":308,"leisteOben":507,"breite":320}
+320 profilbild {"knopfUnten":308,"leisteOben":507,"breite":320}
+320 newsletter {"knopfUnten":308,"leisteOben":507,"breite":320}
+Fehler []

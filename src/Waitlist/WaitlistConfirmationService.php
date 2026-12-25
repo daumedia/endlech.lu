@@ -2,10 +2,13 @@
 
 namespace App\Waitlist;
 
+use App\Marketing\ContactWriteResult;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\HttpKernel\Exception\ServiceUnavailableHttpException;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
@@ -55,6 +58,7 @@ final class WaitlistConfirmationService
         #[Autowire('%app.contact_email%')]
         private readonly string $contactEmail,
         private readonly MarketingContactRegistry $marketingContacts,
+        private readonly FreshContactWriter $contactWriter,
     ) {
     }
 
@@ -182,6 +186,12 @@ final class WaitlistConfirmationService
      * Sieben Tage, nicht 24 Stunden: Eine Wartelisten-Anmeldung ist kein
      * Anmeldevorgang: Wer sie an einem Freitagabend abschickt, liest die Mail
      * vielleicht erst am Montag.
+     *
+     * ⚠ BF-253: Geschrieben wird auf dem neuesten Stand und unter Sperre. Vorher überschrieb der Klick einen Status, den die
+     * Verwaltung im selben Augenblick gesetzt hatte, und neben einem Widerruf blieb eine eintragbare Zeile ohne Quelle.
+     * `RESULT_CONFIRMED` bekommt von mehreren gleichzeitigen Klicks genau einer — daran hängt die Folgemail.
+     *
+     * @throws ServiceUnavailableHttpException wenn kein Platz zu bekommen war. Dann ist nichts geändert, der Link gilt weiter
      */
     public function confirm(?WaitlistEntryInterface $entry): string
     {
@@ -189,6 +199,41 @@ final class WaitlistConfirmationService
             return self::RESULT_INVALID;
         }
 
+        $ergebnis = $this->nichtsZuBestaetigen($entry);
+
+        if (null !== $ergebnis) {
+            return $ergebnis;
+        }
+
+        $geschrieben = $this->contactWriter->write($entry, function () use ($entry, &$ergebnis): void {
+            // Ein zweiter Klick kann eben schneller gewesen sein.
+            $ergebnis = $this->nichtsZuBestaetigen($entry);
+
+            if (null !== $ergebnis) {
+                return;
+            }
+
+            $entry->confirm();
+
+            // Feature 04 / AK-05: Erst jetzt ist belegt, dass die Adresse dem
+            // Anmelder gehört – vorher geht sie nicht nach Brevo. Die Registry
+            // schreibt nur ins Auftragsbuch und ruft keinen fremden Dienst; der
+            // Versand hinge sonst an dessen Erreichbarkeit (AK-17).
+            $this->marketingContacts->recordWaitlistEntry($entry);
+            $ergebnis = self::RESULT_CONFIRMED;
+        });
+
+        return match ($geschrieben) {
+            ContactWriteResult::Written => $ergebnis,
+            // Eben widerrufen: dieselbe Antwort wie bei jedem späteren Klick.
+            ContactWriteResult::SourceGone => self::RESULT_INVALID,
+            ContactWriteResult::Busy => throw new ServiceUnavailableHttpException(5),
+        };
+    }
+
+    /** @return self::RESULT_ALREADY|self::RESULT_EXPIRED|null `null`, wenn die Bestätigung noch aussteht */
+    private function nichtsZuBestaetigen(WaitlistEntryInterface $entry): ?string
+    {
         // ⚠ BF-89, die Kehrseite: **`hasSelfConfirmed()`, nicht `isConfirmed()`.**
         //
         // Hat ein Admin den Eintrag zwischenzeitlich weitergesetzt, steht
@@ -200,21 +245,7 @@ final class WaitlistConfirmationService
             return self::RESULT_ALREADY;
         }
 
-        if ($this->isExpired($entry)) {
-            return self::RESULT_EXPIRED;
-        }
-
-        $entry->confirm();
-
-        // Feature 04 / AK-05: Erst jetzt ist belegt, dass die Adresse dem
-        // Anmelder gehört – vorher geht sie nicht nach Brevo. Die Registry
-        // schreibt nur ins Auftragsbuch und ruft keinen fremden Dienst; der
-        // Versand hinge sonst an dessen Erreichbarkeit (AK-17).
-        $this->marketingContacts->recordWaitlistEntry($entry);
-
-        $this->entityManager->flush();
-
-        return self::RESULT_CONFIRMED;
+        return $this->isExpired($entry) ? self::RESULT_EXPIRED : null;
     }
 
     /**
@@ -253,10 +284,13 @@ final class WaitlistConfirmationService
         // an einem Nutzerkonto –, wird der Kontakt **nicht** gelöscht, sondern
         // auf jene Quelle umgeschrieben. Vorher nahm dieser Widerruf die
         // fremde, nie zurückgenommene Einwilligung mit.
-        $this->marketingContacts->scheduleRemoval($entry->getEmail(), $entry);
-
-        $this->entityManager->remove($entry);
-        $this->entityManager->flush();
+        // ⚠ BF-251: beides in `withdraw()`, sonst legt die Verwaltung die Zeile an,
+        // nachdem hier keine gefunden wurde. Ist der Eintrag inzwischen weg — ein
+        // zweiter Klick zur selben Zeit —, ist erreicht, was verlangt war.
+        $this->marketingContacts->withdraw($entry, function () use ($entry): void {
+            $this->marketingContacts->scheduleRemoval($entry->getEmail(), $entry);
+            $this->entityManager->remove($entry);
+        });
 
         return self::RESULT_REVOKED;
     }

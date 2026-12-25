@@ -1,0 +1,12 @@
+Neue Bau-Tests gegen den Produktivcode von HEAD (cb47268), 2026-12-25. Rot = Gegenprobe gelungen.
+Verhaltensbelege (Funktionstests):
+  Bf250StatuswechselNebenherTest          22 von 24 rot
+  Bf251AdresswechselUnterSperreTest        1 von  1 rot
+  Bf253BestaetigungNebenherTest           34 von 37 rot
+  Bf254AdresswechselWiderrufTest           2 von  2 rot
+  Qa12Nachpruefung6Test                    3 von  7 rot (1 Fehler, 2 Fehlschläge)
+Nur bedingt ein Beleg — auf HEAD fehlen die Klassen/Methoden, die der Test ruft:
+  Bf251WiderrufOhneZeileTest              14 von 14 Fehler
+  Bf252…                                  11 Fehler, 5 Fehlschläge von 20
+  Bf253…UnterSperre                       10 von 10 Fehler
+  Bf254…MitWarteliste                     25 von 25 Fehler

@@ -752,7 +752,27 @@ den Brevo-Link wieder auf.
 ⚠ **Der Brevo-Lauf schreibt jedes Ergebnis bedingt, nie per `flush()`** (BF-185). `MarketingSyncService::festhalten()`
 schreibt je Zeile per `UPDATE … WHERE` auf den gelesenen Stand (Zustand, Adresse, Einwilligung, Sperre). Wer während des
 Aufrufs an Brevo ab- oder wieder abonniert, behält seinen Auftrag. Ein `flush()` in dieser Klasse schriebe `failed` über
-einen Sperrauftrag, und `findOpenForSync()` holte die Zeile nie wieder ab.
+einen neueren Auftrag. Verglichen werden auch die übertragenen Werte, binär und mit `<=>` (BF-243) — **bekommt der Mapper ein
+Attribut dazu, gehört es auch in `stand()`**, sonst gilt eine Änderung während des Aufrufs als übertragen.
+⚠ **Was für eine Zeile zu tun ist, sagt `MarketingContact::dueSyncState()`, nicht `getSyncState()`** (BF-248): gesperrt und
+noch `pending`/`failed` heißt Sperrauftrag. `findOpenForSync()` hält dieselbe Regel — beide zusammen ändern.
+⚠⚠ **Jeder Weg ins Auftragsbuch läuft unter Sperre, und es gibt genau zwei Rahmen** (BF-250, BF-251, BF-253). Lesen und am Ende
+der Anfrage `flush()` überschrieb den Löschauftrag eines gleichzeitigen Widerrufs, der nächste Lauf trug die Adresse neu ein.
+- **Zeile anlegen oder fortschreiben** (Bestätigungsklick, Kontobestätigung, Abonnieren, Verwaltung, Import) →
+  `FreshContactWriter::write()`. Wartet nur auf die Zeile im Auftragsbuch und nimmt die Quelle mit `SKIP LOCKED`.
+- **Zurücknehmen** (Widerruf, Abbestellen, Kontolöschung, Brevo-Abmeldung, Adresswechsel) → `MarketingContactRegistry::withdraw()`.
+  Sperrt erst **alle** Quellen der Adresse, dann das Auftragsbuch; `scheduleRemoval()` und `changeEmail()` nur darin rufen.
+  Vor der letzten Sperre nichts gewöhnlich lesen; ein Adresswechsel gibt die **neue** Adresse mit, damit beide gesperrt sind (BF-255).
+
+Die Reihenfolgen sind absichtlich entgegengesetzt; erst das `SKIP LOCKED` verhindert die Verklemmung. Keine Mail, kein HTTP in
+einem der beiden. Kein Platz zu bekommen → 503 mit `Retry-After`, geändert ist dann nichts (Ausnahme Kontobestätigung: Sie gelingt immer).
+⚠ **Beim Adresswechsel bleibt die Zeile bei dem Wartelisten-Eintrag, der unter der alten Adresse steht** (BF-254); das Konto
+bekommt für seine eigene, gültige Einwilligung eine eigene. Zog sie mit, bekam ein Konto ohne Einwilligung Werbung, und der
+Widerruf auf der Warteliste fand nichts mehr.
+⚠ **Verschwindet eine gesperrte Zeile, darf keine von ihr überholte Einwilligung zurückbleiben** (BF-252) — sie gälte beim nächsten
+Bestätigungsklick wieder. Trägt sie ein Konto, bestätigt oder nicht, sperrt der Widerruf deshalb, statt zu löschen.
+⚠ **Transaktionen am Auftragsbuch über `ContactTransaction::run()`**, nicht `transactional()`: MySQL nimmt bei einer Verklemmung auch
+die Savepoints zurück, Doctrines Rückschritt scheitert daran und verdeckt sie — HTTP 500 statt „belegt".
 ⚠ **Sperraufträge kennen keine Versuchsgrenze** (BF-168). Abbestellen stellt den Auftrag für **jede** bestehende Zeile,
 nie über einen Löschauftrag (BF-181). ⚠ Nicht wieder „nur, wo es den Kontakt bei Brevo geben kann" ableiten: `syncedAt`,
 `attempts` und der Zustand verlieren die Spur (verlorene Antwort, Adresswechsel und neue Einwilligung setzen den Zähler
@@ -771,9 +791,16 @@ Einwilligung. `changeEmail()` erledigt das **vor** der Suche nach der alten Zeil
 die Adresse kann jemand anderem gehören. Eigene Kontakte entstehen erst mit der Bestätigung, verloren geht also nichts.
 ⚠ **Der Lauf liest jede Zeile unmittelbar vor ihrem Aufruf neu** (BF-242, `findOpenForSyncFresh()`, mit `HINT_REFRESH`). Der
 Stapel vom Anfang ist Minuten alt; wer inzwischen abbestellt hatte, wurde trotzdem in die Newsletter-Liste gelegt.
-⚠⚠ **Wer Registry, Lauf, Mapper oder `findOpenForSync()` ändert, lässt die Zustandssuche ganz laufen** (~8 Min.):
+⚠ **„Abonniert?“ beantwortet allein `NewsletterSubscription::isSubscribed()`** (BF-246) — Profil, Einführung, Schalter. Die
+Einwilligung am Konto genügt nicht: Nach `contactDeleted` bleibt sie als Nachweis stehen, die Adresse ist aber gesperrt.
+`unsubscribe()` richtet sich bewusst weiter nach der Einwilligung. Bei unbestätigten Konten zählt die Sperre nicht (BF-155).
+⚠ **Beim Widerruf trägt eine zweite Quelle die Zeile nur, wenn ihre Einwilligung jünger ist als die Sperre** (BF-249). Steht nur
+eine überholte da, wird gesperrt statt gelöscht (04/AK-13); bei Kontolöschung wird gelöscht.
+⚠⚠ **Wer Registry, Lauf, Mapper oder `findOpenForSync()` ändert, lässt die Zustandssuche ganz laufen** (am Stück rund 9 Min., je
+Ausgangslage per `--filter` auf eigener Test-DB gleichzeitig rund 3):
 `INVARIANTE_VOLL=1 php -d memory_limit=2G bin/phpunit tests/Integration/Marketing/AuftragsbuchInvarianteTest.php`. Der
 gewöhnliche Lauf endet nach drei Ereignissen. Elf Befunde an dieser Zustandsmaschine wurden vorher einzeln geflickt.
+Statuswechsel mit gleichzeitigem Widerruf stehen dort nur als feste Folgen, nicht in der allgemeinen Suche.
 ⚠ **Ein Messereignis, das erst nach gelungener Handlung zählen soll, geht als Flash-Art `usage_event`** (BF-171):
 `addFlash('usage_event', UsageEventCatalogue::…)`, das Flash-Partial rendert es als unsichtbaren Auslöser auf der
 Folgeseite. Ein Auslöser am Knopf zählt auch abgewiesene Absendungen.

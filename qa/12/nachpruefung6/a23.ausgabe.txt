@@ -1,0 +1,37 @@
+== alt (HEAD), Durchgang 1
+Anmeldung 302
+65 × Status 302 / Widerruf 200
+52 × Status 404 / Widerruf 200
+60 × Status 429 / Widerruf 200
+3 × Status 500 / Widerruf 200
+Einträge übrig: 0
+Kontakte pending: 15
+Kontakte removal_pending: 148
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"failed":4,"synced":6,"ohne Zeile":5}
+== neu (Arbeitsstand), Durchgang 1
+Anmeldung 302
+52 × Status 302 / Widerruf 200
+68 × Status 404 / Widerruf 200
+60 × Status 429 / Widerruf 200
+Einträge übrig: 0
+Kontakte pending: 11
+Kontakte removal_pending: 152
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"ohne Zeile":11}
+== alt (HEAD), Durchgang 2
+Anmeldung 302
+70 × Status 302 / Widerruf 200
+50 × Status 404 / Widerruf 200
+60 × Status 429 / Widerruf 200
+Einträge übrig: 0
+Kontakte pending: 18
+Kontakte removal_pending: 144
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"failed":8,"synced":5,"ohne Zeile":5}
+== neu (Arbeitsstand), Durchgang 2
+Anmeldung 302
+45 × Status 302 / Widerruf 200
+75 × Status 404 / Widerruf 200
+60 × Status 429 / Widerruf 200
+Einträge übrig: 0
+Kontakte pending: 6
+Kontakte removal_pending: 147
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"ohne Zeile":6}

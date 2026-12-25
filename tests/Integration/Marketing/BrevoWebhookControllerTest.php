@@ -4,10 +4,16 @@ namespace App\Tests\Integration\Marketing;
 
 use App\Controller\Marketing\BrevoWebhookController;
 use App\Entity\PartnerWaitlistEntry;
+use App\Marketing\BrevoContactClient;
 use App\Marketing\MarketingContactRegistry;
+use App\Marketing\MarketingPayloadMapper;
+use App\Marketing\MarketingSyncService;
 use App\Repository\MarketingContactRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -42,7 +48,6 @@ final class BrevoWebhookControllerTest extends KernelTestCase
     {
         $controller = new BrevoWebhookController(
             $this->registry,
-            $this->em,
             $token,
             static::getContainer()->get(RateLimiterFactoryInterface::class . ' $marketingWebhookLimiter'),
         );
@@ -101,6 +106,9 @@ final class BrevoWebhookControllerTest extends KernelTestCase
 
     /**
      * AK-12: Nach der Abmeldung trägt der nächste Lauf die Adresse nicht erneut ein.
+     *
+     * ⚠ Angepasst mit BF-248: Vorher hieß es „nicht in der offenen Liste" — das Mittel, nicht die Wirkung. Eine gesperrte
+     * offene Zeile kann ein überschriebener Sperrauftrag sein; der Lauf holt sie jetzt ab, überträgt aber nur die Sperre.
      */
     public function testAk12NachAbmeldungKeineErneuteEintragung(): void
     {
@@ -108,10 +116,22 @@ final class BrevoWebhookControllerTest extends KernelTestCase
 
         $this->controller()->webhook($this->anfrage(['event' => 'unsubscribed', 'email' => 'nicht-erneut@qa.lu']));
 
-        self::assertNotContains(
-            'nicht-erneut@qa.lu',
-            array_map(static fn ($c): string => $c->getEmail(), $this->contacts->findOpenForSync(100)),
-        );
+        $kontakt = $this->contacts->findOneByEmail('nicht-erneut@qa.lu');
+        $aufrufe = [];
+        $handler = static function (string $method, string $url, array $options) use (&$aufrufe, $kontakt): MockResponse {
+            if (str_contains($url, '/contacts/'.$kontakt->getId().'?') || str_contains((string) ($options['body'] ?? ''), $kontakt->getEmail())) {
+                $aufrufe[] = [$method, $options['body'] ?? ''];
+            }
+
+            return new MockResponse('', ['http_code' => 404]);
+        };
+        (new MarketingSyncService(
+            $this->contacts, new MarketingPayloadMapper('7'),
+            new BrevoContactClient(new MockHttpClient($handler), new NullLogger(), 'test-key', '7'),
+            $this->em, new NullLogger(), 200, 0,
+        ))->run();
+
+        self::assertSame([['PUT', '{"emailBlacklisted":true}']], $aufrufe, 'Nur die Sperre darf hinausgehen, nie ein Eintrag.');
     }
 
     /**

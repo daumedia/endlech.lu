@@ -6,7 +6,6 @@ namespace App\Controller\Marketing;
 
 use App\Marketing\MarketingContactRegistry;
 use App\RateLimit\ActionLimiter;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -62,7 +61,6 @@ class BrevoWebhookController extends AbstractController
 
     public function __construct(
         private readonly MarketingContactRegistry $registry,
-        private readonly EntityManagerInterface $entityManager,
         #[Autowire('%app.brevo_webhook_token%')]
         private readonly string $webhookToken,
         #[Autowire(service: 'limiter.marketing_webhook')]
@@ -119,11 +117,12 @@ class BrevoWebhookController extends AbstractController
             return $this->ok();
         }
 
-        $this->registry->blockByEmail(
+        // ⚠ BF-251: `withdraw()`, damit diese Meldung in derselben Reihenfolge sperrt wie ein Widerruf im selben Augenblick —
+        // sie schrieb sonst erst das Auftragsbuch und dann die Quellen, und beide verklemmten sich.
+        $this->registry->withdraw($email, fn () => $this->registry->blockByEmail(
             $email,
             \in_array($event, self::CONSENT_WITHDRAWING_EVENTS, true),
-        );
-        $this->entityManager->flush();
+        ));
 
         return $this->ok();
     }

@@ -1,0 +1,30 @@
+Gast GET /de/admin/warteliste → 302 http://127.0.0.1:8093/de/login
+Gast GET /de/admin/warteliste/partner/{id} → 302 http://127.0.0.1:8093/de/login
+Gast POST /de/admin/warteliste/partner/{id}/status → 302 http://127.0.0.1:8093/de/login
+Gast POST /de/profile/newsletter → 302 http://127.0.0.1:8093/de/login
+Gast POST /de/profile/loeschen → 302 http://127.0.0.1:8093/de/login
+Gast GET /de/einfuehrung/newsletter → 302 http://127.0.0.1:8093/de/login
+Gast GET /de/profile/daten → 302 http://127.0.0.1:8093/de/login
+Nutzer GET /de/admin/warteliste → 403
+Nutzer GET /de/admin/warteliste/partner/{id} → 403
+Eintrag nach den Versuchen: {"status":"confirmed"} · Kontakt synced/offen
+Webhook null → 401 · Kontakt synced/offen
+Webhook "" → 401 · Kontakt synced/offen
+Webhook "falsch" → 401 · Kontakt synced/offen
+Webhook "qa12-dritte-pruefung-webhoo" → 401 · Kontakt synced/offen
+Webhook Rumpf { → 200
+Webhook Rumpf [] → 200
+Webhook Rumpf "x" → 200
+Webhook Rumpf {"event":["unsubscribed"],"email":["a"]} → 200
+Webhook Rumpf {"event":"unsubscribed"} → 200
+Webhook Rumpf {"event":"unsubscribed","email":"aaaaaaaaaaaa → 200
+Token 0 · abmelden 404 · confirmation 404 · email-change 404 · verify 404
+Token ffffffffffffffff · abmelden 404 · confirmation 404 · email-change 302 · verify 302
+Token '%20OR%201=1-- · abmelden 404 · confirmation 404 · email-change 404 · verify 404
+Token aaaaaaaaaaaaaaaa · abmelden 404 · confirmation 404 · email-change 404 · verify 404
+Token ..%2f..%2f · abmelden 404 · confirmation 404 · email-change 404 · verify 404
+HEAD auf Abmeldelink (Mail-Scanner) → 200 · Kontakt removal_pending/offen
+Wirklicher Widerruf → 404 · Kontakt removal_pending/offen
+Zweiter Klick → 404
+Nutzer POST Status → 403
+Nutzer Newsletter ohne Token → 302 /de/profile · Einwilligung null

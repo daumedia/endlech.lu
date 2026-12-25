@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\MarketingContact;
 use App\Enum\MarketingSyncState;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
@@ -32,6 +33,21 @@ class MarketingContactRepository extends ServiceEntityRepository
     }
 
     /**
+     * Sperrt die Zeile bis zum Ende der Transaktion und liest dabei ihren neuesten Stand — `null`, wenn sie weg ist
+     * (BF-250). Ohne `HINT_REFRESH` bliebe das schon geladene Objekt auf dem alten.
+     */
+    public function findForUpdate(int $id): ?MarketingContact
+    {
+        return $this->createQueryBuilder('m')
+            ->where('m.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->setLockMode(LockMode::PESSIMISTIC_WRITE)
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getOneOrNullResult();
+    }
+
+    /**
      * Die eine Abfrage des Sync-Laufs: was ist offen, ältestes zuerst.
      *
      * Deckt sich mit dem Index `(sync_state, updated_at)`. Zeilen, deren
@@ -40,14 +56,13 @@ class MarketingContactRepository extends ServiceEntityRepository
      * Ohne diesen Rückzug kostete jede dauerhaft scheiternde Zeile bei jedem
      * Lauf erneut einen Aufruf samt Wartezeit.
      *
-     * ⚠ Gesperrte Zeilen bleiben draußen (AK-12): Wer sich abgemeldet hat, wird
-     * nicht erneut eingetragen. Maßgeblich ist der jüngere Zeitpunkt – liegt
-     * die Einwilligung nach dem Widerruf, ist die Sperre überholt und die
-     * Adresse wieder frei (AK-45).
+     * ⚠ **Auch gesperrte Zeilen sind dabei, eingetragen werden sie nie** (AK-12). Was mit einer Zeile geschieht,
+     * entscheidet `MarketingContact::dueSyncState()`: Eine gesperrte, die noch offen ist, wird gesperrt (BF-248), ein
+     * Löschauftrag gelöscht. Bis 2026-12-24 blieben gesperrte ohne einen dieser Aufträge draußen — und ein überschriebener
+     * Sperrauftrag damit für immer liegen. Maßgeblich ist der jüngere Zeitpunkt: Liegt die Einwilligung nach dem Widerruf,
+     * ist die Sperre überholt und die Adresse wieder frei (AK-45).
      *
-     * ⚠ **Ein Löschauftrag ist von der Sperre ausgenommen.** Er muss gerade
-     * dann durchkommen, wenn die Adresse gesperrt ist – sonst bliebe der
-     * Kontakt bei Brevo stehen, obwohl lokal alles gelöscht ist.
+     * Verdrängen kann eine dauerhaft scheiternde Zeile niemanden: Jeder Versuch setzt `updated_at`, sie rückt ans Ende.
      *
      * @return MarketingContact[]
      */
@@ -84,11 +99,10 @@ class MarketingContactRepository extends ServiceEntityRepository
             // abgelaufener API-Schlüssel) blieb er sonst für immer liegen — und für Konto-Kontakte zeigt
             // keine Verwaltungsseite das an. Eine Abmeldung, die Brevo nicht erreicht, heißt Werbung nach
             // einem Widerspruch; ein Aufruf je Lauf und gesperrtem Kontakt ist der kleinere Preis.
-            ->andWhere('m.attempts < :maxAttempts OR m.syncState = :sperre')
+            // ⚠ BF-248: Für eine gesperrte Zeile, die noch offen ist, gilt dasselbe — auch sie ist ein Sperrauftrag.
+            ->andWhere('m.attempts < :maxAttempts OR m.syncState = :sperre OR (m.syncState != :loeschung AND m.consentAt <= m.revokedAt)')
             ->setParameter('sperre', MarketingSyncState::BLACKLIST_PENDING)
-            // Feature 12: Ein Sperrauftrag betrifft per Definition eine gesperrte Zeile — ohne
-            // diese Ausnahme holte der Lauf ihn nie ab, und der Kontakt bekäme weiter Werbung.
-            ->andWhere('m.syncState IN (:trotzSperre) OR m.revokedAt IS NULL OR m.consentAt > m.revokedAt')
+            ->setParameter('loeschung', MarketingSyncState::REMOVAL_PENDING)
             ->setParameter('states', [
                 MarketingSyncState::PENDING,
                 MarketingSyncState::REMOVAL_PENDING,
@@ -105,7 +119,6 @@ class MarketingContactRepository extends ServiceEntityRepository
                 // scheiternde Zeile am Ende liegen.
                 MarketingSyncState::FAILED,
             ])
-            ->setParameter('trotzSperre', [MarketingSyncState::REMOVAL_PENDING, MarketingSyncState::BLACKLIST_PENDING])
             ->setParameter('maxAttempts', MarketingContact::MAX_ATTEMPTS);
     }
 

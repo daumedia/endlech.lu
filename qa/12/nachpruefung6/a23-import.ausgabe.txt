@@ -1,0 +1,33 @@
+== Import alt
+Import rc 0 · artelisten-Einträge 89 --------------------------------------- ---- [OK] 89 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":90}
+Einträge übrig: 0
+Kontakte pending: 5
+Kontakte removal_pending: 84
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"mit Zeile":4,"ohne Zeile":1}
+== Import neu
+Import rc 0 · artelisten-Einträge 87 --------------------------------------- ---- [OK] 76 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":90}
+Einträge übrig: 0
+Kontakte removal_pending: 85
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: []
+== Import alt
+Import rc 0 · artelisten-Einträge 87 --------------------------------------- ---- [OK] 87 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":90}
+Einträge übrig: 0
+Kontakte pending: 3
+Kontakte removal_pending: 86
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"mit Zeile":2,"ohne Zeile":1}
+== Import neu
+Import rc 0 · artelisten-Einträge 87 --------------------------------------- ---- [OK] 72 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":90}
+Einträge übrig: 0
+Kontakte pending: 1
+Kontakte removal_pending: 83
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"ohne Zeile":1}
+== Import neu
+Import rc 0 · artelisten-Einträge 87 --------------------------------------- ---- [OK] 72 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":90}
+Einträge übrig: 0
+Kontakte removal_pending: 84
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: []

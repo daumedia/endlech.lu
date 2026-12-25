@@ -70,10 +70,20 @@ final readonly class AccountDeleter
         // nach der Löschung liegen. Ohne Bild tut `delete()` nichts.
         $this->avatars->delete($user);
 
+        // ⚠ BF-251: alles Weitere in einer Transaktion und in derselben Sperrreihenfolge wie jeder andere Widerruf.
+        // Gibt es das Konto nicht mehr (zweite Sitzung), ist nichts zu tun.
+        $this->marketingContacts->withdraw($user, fn () => $this->zeilenEntfernen($user));
+    }
+
+    private function zeilenEntfernen(User $user): void
+    {
         // ⚠ 12/OF-08 (Muster BF-155, BF-244): Eine nie bestätigte Adresse gehört womöglich jemand anderem.
         // Dann geht nur das Konto; Vormerkung und Brevo-Kontakt der Adresse bleiben unberührt.
         if ($user->isVerified()) {
             $this->datenDerAdresseEntfernen($user);
+        } else {
+            // BF-252: außer einer Sperre, die nur noch dieses Kontos wegen dasteht.
+            $this->marketingContacts->releaseUnverified($user->getEmail(), $user);
         }
 
         // Feature 06 / EC-09: Noch nicht freigegebene Ideen verschwinden mit dem
@@ -89,7 +99,6 @@ final readonly class AccountDeleter
         $this->boardIdeas->deleteUnpublishedBy($user);
 
         $this->em->remove($user);
-        $this->em->flush();
     }
 
     private function datenDerAdresseEntfernen(User $user): void
@@ -107,9 +116,8 @@ final readonly class AccountDeleter
         // die Quellen über eine Abfrage, und Doctrine liefert eine bloß
         // vorgemerkte Löschung weiterhin aus dem Identity Map mit. Ohne den
         // Schreibvorgang wäre die Reihenfolge auf dem Papier richtig und in der
-        // Wirkung wirkungslos. Bricht danach etwas ab, steht ein Konto ohne
-        // Vormerkung da — ärgerlich und nachholbar; umgekehrt bliebe eine
-        // Adresse in Brevo, deren Löschung jemand ausdrücklich verlangt hat.
+        // Wirkung wirkungslos. Bricht danach etwas ab, nimmt die Transaktion
+        // auch diese Löschung zurück.
         //
         // ⚠ **Bewusste Abweichung vom Bestandsverhalten.** Partner- und
         // Organisationseinträge bleiben beim Kontolöschen ausdrücklich stehen;

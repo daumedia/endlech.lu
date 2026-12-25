@@ -1,0 +1,18 @@
+AK-34 vorher: Nicht abonniert / Knopf „Newsletter abonnieren“
+AK-12/14 nicht abonniert: Schritt 1 von 4 → Schritt 2 von 4 → Schritt 3 von 4 → Schritt 4 von 4 → /de/restaurants
+  AK-15/32: Konto ohne Einwilligung · kein Kontakt
+AK-35 abonniert: Abonniert seit 25.12.2026 / Knopf „Newsletter abbestellen“ · pending - account de nie gesperrt
+AK-13/14 abonniert: Schritt 1 von 3 → Schritt 2 von 3 → Schritt 3 von 3 → /de/restaurants
+contactDeleted: 200
+BF-246: Nicht abonniert / Knopf „Newsletter abonnieren“ · synced - account de gesperrt
+BF-246 Einführung: Schritt 1 von 4 → Schritt 2 von 4 → Schritt 3 von 4 → Schritt 4 von 4 → /de/restaurants
+AK-33 über die Einführung: Abonniert seit 25.12.2026 / Knopf „Newsletter abbestellen“ · pending - account de aufgehoben
+AK-36 abbestellt: Nicht abonniert / Knopf „Newsletter abonnieren“ · blacklist_pending - account de gesperrt
+AK-35 wieder: Abonniert seit 25.12.2026 / Knopf „Newsletter abbestellen“ · pending - account de aufgehoben
+unsubscribed: 200
+AK-37: Nicht abonniert / Knopf „Newsletter abonnieren“ · blacklist_pending - account de gesperrt · Einwilligung weg
+Status partner: contacted · pending contacted partner fr nie gesperrt · Status auf "Kontaktiert" geändert.
+Eintrag belegt: nach 793 ms „ Der Server hat nicht geantwortet. Bitte versuche es später noch einmal. “ · Status contacted
+Status organisation: contacted · pending contacted company fr nie gesperrt · Status auf "Kontaktiert" geändert.
+Status app: contacted · pending contacted app fr nie gesperrt · Status auf "Kontaktiert" geändert.
+aufgeräumt, Kontakte: 38

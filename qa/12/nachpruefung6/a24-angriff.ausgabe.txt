@@ -1,0 +1,8 @@
+Gast GET /de/admin/warteliste → 302 http://127.0.0.1:8197/de/login
+Gast POST /de/admin/warteliste/partner/1/status → 302 http://127.0.0.1:8197/de/login
+Gast POST /de/profile/newsletter → 302 http://127.0.0.1:8197/de/login
+Gast GET /de/einfuehrung/newsletter → 302 http://127.0.0.1:8197/de/login
+Webhook falsches Geheimnis → 401
+Nutzer POST Status → 403
+Nutzer Newsletter ohne Token → 302 http://127.0.0.1:8197/de/profile, Einwilligung: keine
+Adressen/Namen im Entwicklungsprotokoll, Kanal app ab warning: 0

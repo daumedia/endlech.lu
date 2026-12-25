@@ -1,0 +1,29 @@
+--- Fall 1 · Abmeldung jünger als Einwilligung
+   Profil vorher: Abonniert seit 25.12.2026
+   Webhook unsubscribed für ziel6-juenger-114447@example.org: 200 · {"id":24,"email":"ziel6-juenger-114447@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:44:47","revoked_at":"2026-12-25 11:44:49","synced_at":"2026-12-25 11:44:47","attempts":0}
+   Bestätigungslink: 302 → /de/login
+   Profil nach dem Wechsel: Nicht abonniert · Konto-Einwilligung NULL
+   Zeile neu: {"id":24,"email":"ziel6-juenger-114447@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:44:47","revoked_at":"2026-12-25 11:44:49","synced_at":"2026-12-25 11:44:47","attempts":0}
+   Zeile alt: {"id":25,"email":"ada6-juenger-114447@example.org","origin":"account","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:44:48","revoked_at":null,"synced_at":"2026-12-25 11:44:48","attempts":0}
+   ein Klick auf den Schalter → Abonniert seit 25.12.2026 · {"id":24,"email":"ziel6-juenger-114447@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-25 11:44:50","revoked_at":"2026-12-25 11:44:49","synced_at":"2026-12-25 11:44:47","attempts":0}
+--- Fall 2 · Konto ohne eigene Zeile
+   Profil vorher: Abonniert seit 25.12.2026
+   Webhook unsubscribed für ziel6-ohnezeile-114447@example.org: 200 · {"id":26,"email":"ziel6-ohnezeile-114447@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:44:50","revoked_at":"2026-12-25 11:44:52","synced_at":"2026-12-25 11:44:50","attempts":0}
+   Bestätigungslink: 302 → /de/login
+   Profil nach dem Wechsel: Nicht abonniert · Konto-Einwilligung NULL
+   Zeile neu: {"id":26,"email":"ziel6-ohnezeile-114447@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:44:50","revoked_at":"2026-12-25 11:44:52","synced_at":"2026-12-25 11:44:50","attempts":0}
+   Zeile alt: NULL
+   ein Klick auf den Schalter → Abonniert seit 25.12.2026 · {"id":26,"email":"ziel6-ohnezeile-114447@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-25 11:44:53","revoked_at":"2026-12-25 11:44:52","synced_at":"2026-12-25 11:44:50","attempts":0}
+--- Fall 3 · Einwilligung jünger als Abmeldung
+   Webhook unsubscribed für ziel6-aelter-114447@example.org: 200 · {"id":28,"email":"ziel6-aelter-114447@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:44:53","revoked_at":"2026-12-25 11:44:53","synced_at":"2026-12-25 11:44:53","attempts":0}
+   Profil vorher: Abonniert seit 25.12.2026
+   Bestätigungslink: 302 → /de/login
+   Profil nach dem Wechsel: Abonniert seit 25.12.2026 · Konto-Einwilligung 2026-12-25 11:44:55
+   Zeile neu: {"id":28,"email":"ziel6-aelter-114447@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-25 11:44:55","revoked_at":"2026-12-25 11:44:53","synced_at":"2026-12-25 11:44:53","attempts":0}
+   Zeile alt: {"id":29,"email":"ada6-aelter-114447@example.org","origin":"account","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:44:55","revoked_at":null,"synced_at":"2026-12-25 11:44:55","attempts":0}
+--- Fall 4 · Zieladresse nicht abgemeldet (BF-169)
+   Profil vorher: Abonniert seit 25.12.2026
+   Bestätigungslink: 302 → /de/login
+   Profil nach dem Wechsel: Abonniert seit 25.12.2026 · Konto-Einwilligung 2026-12-25 11:44:58
+   Zeile neu: {"id":30,"email":"ziel6-offen-114447@example.org","origin":"account","locale":"de","sync_state":"pending","consent_at":"2026-12-25 11:44:58","revoked_at":null,"synced_at":"2026-12-25 11:44:56","attempts":0}
+   Zeile alt: {"id":31,"email":"ada6-offen-114447@example.org","origin":"account","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:44:58","revoked_at":null,"synced_at":"2026-12-25 11:44:58","attempts":0}

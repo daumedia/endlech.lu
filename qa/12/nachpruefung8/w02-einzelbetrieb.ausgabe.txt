@@ -1,0 +1,105 @@
+# Arbeitsstand
+1 · Konto mit Großbuchstaben wechselt
+     302 /de/login 22 ms
+     user Neu@Example.org abo=1 · marketing neu@example.org pending/account
+2 · neue Adresse = alte bis auf Groß-/Kleinschreibung
+     302 /de/profile 7 ms
+     user alt@example.org abo=1 · marketing alt@example.org synced/account
+3 · Konto ohne Einwilligung und ohne Zeile, neue Adresse unbekannt
+     302 /de/login 11 ms
+     user neu@example.org abo=0
+4 · neue Adresse gehört drei Einträgen samt Zeile
+     302 /de/login 23 ms
+     user neu@example.org abo=1 · partner neu@example.org confirmed · organisation neu@example.org confirmed · app neu@example.org confirmed · marketing alt@example.org removal_pending/account · marketing neu@example.org pending/account
+5 · 40 Einträge an jeder der beiden Adressen
+     302 /de/login 40 ms
+     user neu@example.org abo=1 · partner alt@example.org confirmed ×40 · partner neu@example.org confirmed ×40 · marketing alt@example.org pending/partner · marketing neu@example.org pending/account
+6 · unbestätigtes Konto verlässt die Adresse eines Fremden (BF-244)
+     302 /de/login 12 ms
+     user neu@example.org abo=1 · partner alt@example.org confirmed · marketing alt@example.org synced/partner
+7 · unbestätigtes Konto wechselt auf eine Adresse mit fremdem Eintrag (BF-155)
+     302 /de/login 12 ms
+     user neu@example.org abo=1 · partner neu@example.org confirmed · marketing neu@example.org synced/partner
+8 · Umlaut und Pluszeichen im lokalen Teil
+     302 /de/login 14 ms
+     user möller+b@example.org abo=1 · marketing möller+b@example.org pending/account
+9 · neue Adresse 180 Zeichen
+     302 /de/login 16 ms
+     user nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn abo=1 · marketing nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn pending/account
+10 · zweimal derselbe Wechsel-Link
+     302 /de/login 14 ms | 302 /de/ 5 ms
+     user neu@example.org abo=1 · marketing neu@example.org pending/account
+11 · Widerruf partner, Zeile da, danach derselbe Link noch einmal
+     200  17 ms | 404  10 ms
+     marketing x@example.org removal_pending/partner
+12 · Widerruf organisation, Zeile da, danach derselbe Link noch einmal
+     200  21 ms | 404  9 ms
+     marketing x@example.org removal_pending/company
+13 · Widerruf app, Zeile da, danach derselbe Link noch einmal
+     200  22 ms | 200  11 ms
+     marketing x@example.org removal_pending/app
+14 · Widerruf eines von drei Einträgen derselben Adresse
+     200  18 ms
+     partner x@example.org confirmed · organisation x@example.org confirmed · marketing x@example.org pending/partner
+15 · Widerruf, Eintrag in Großschreibung gespeichert, Konto unbestätigt mit Häkchen
+     200  20 ms
+     user x@example.org offen abo=1 · marketing x@example.org removal_pending/partner
+16 · Webhook: unbekannte Adresse, Leerzeichen, Großschreibung
+     200  9 ms | 200  12 ms
+     user x@example.org offen abo=0 · marketing x@example.org synced/account/zu
+17 · neue Adresse wird gleichzeitig von einem anderen Konto belegt
+     gleichzeitig 503 | zweiter Klick 302 /de/profile 22 ms
+     user alt@example.org abo=0 · user neu@example.org abo=0
+
+# HEAD
+1 · Konto mit Großbuchstaben wechselt
+     302 /de/login 11 ms
+     user Neu@Example.org abo=1 · marketing neu@example.org pending/account
+2 · neue Adresse = alte bis auf Groß-/Kleinschreibung
+     302 /de/profile 8 ms
+     user alt@example.org abo=1 · marketing alt@example.org synced/account
+3 · Konto ohne Einwilligung und ohne Zeile, neue Adresse unbekannt
+     302 /de/login 8 ms
+     user neu@example.org abo=0
+4 · neue Adresse gehört drei Einträgen samt Zeile
+     302 /de/login 11 ms
+     user neu@example.org abo=1 · partner neu@example.org confirmed · organisation neu@example.org confirmed · app neu@example.org confirmed · marketing alt@example.org removal_pending/account · marketing neu@example.org pending/account
+5 · 40 Einträge an jeder der beiden Adressen
+     302 /de/login 13 ms
+     user neu@example.org abo=1 · partner alt@example.org confirmed ×40 · partner neu@example.org confirmed ×40 · marketing alt@example.org pending/partner · marketing neu@example.org pending/account
+6 · unbestätigtes Konto verlässt die Adresse eines Fremden (BF-244)
+     302 /de/login 8 ms
+     user neu@example.org abo=1 · partner alt@example.org confirmed · marketing alt@example.org synced/partner
+7 · unbestätigtes Konto wechselt auf eine Adresse mit fremdem Eintrag (BF-155)
+     302 /de/login 8 ms
+     user neu@example.org abo=1 · partner neu@example.org confirmed · marketing neu@example.org synced/partner
+8 · Umlaut und Pluszeichen im lokalen Teil
+     302 /de/login 8 ms
+     user möller+b@example.org abo=1 · marketing möller+b@example.org pending/account
+9 · neue Adresse 180 Zeichen
+     302 /de/login 9 ms
+     user nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn abo=1 · marketing nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn pending/account
+10 · zweimal derselbe Wechsel-Link
+     302 /de/login 8 ms | 302 /de/ 5 ms
+     user neu@example.org abo=1 · marketing neu@example.org pending/account
+11 · Widerruf partner, Zeile da, danach derselbe Link noch einmal
+     200  13 ms | 404  10 ms
+     marketing x@example.org removal_pending/partner
+12 · Widerruf organisation, Zeile da, danach derselbe Link noch einmal
+     200  15 ms | 404  10 ms
+     marketing x@example.org removal_pending/company
+13 · Widerruf app, Zeile da, danach derselbe Link noch einmal
+     200  16 ms | 200  9 ms
+     marketing x@example.org removal_pending/app
+14 · Widerruf eines von drei Einträgen derselben Adresse
+     200  15 ms
+     partner x@example.org confirmed · organisation x@example.org confirmed · marketing x@example.org pending/partner
+15 · Widerruf, Eintrag in Großschreibung gespeichert, Konto unbestätigt mit Häkchen
+     200  14 ms
+     user x@example.org offen abo=1 · marketing x@example.org removal_pending/partner
+16 · Webhook: unbekannte Adresse, Leerzeichen, Großschreibung
+     200  7 ms | 200  9 ms
+     user x@example.org offen abo=0 · marketing x@example.org synced/account/zu
+17 · neue Adresse wird gleichzeitig von einem anderen Konto belegt
+     gleichzeitig 500 | zweiter Klick 302 /de/profile 24 ms
+     user alt@example.org abo=0 · user neu@example.org abo=0

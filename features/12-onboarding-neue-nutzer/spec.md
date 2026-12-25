@@ -1,6 +1,6 @@
 # 12 · Onboarding für neue Nutzer — Spezifikation
 
-Status: `tasked` · Stand: 2026-10-22 · freigegeben vom Betreiber am 2026-10-22 · Entwurf: `design.md` · Plan: `tasks.md`
+Status: `deployed` · Ausgeliefert 2026-12-23 · Stand: 2026-10-22 · freigegeben vom Betreiber am 2026-10-22 · Entwurf: `design.md` · Plan: `tasks.md`
 
 Auf der Seite heißt das Onboarding **„Einführung"**; so heißt es auch in dieser Spec.
 
@@ -507,6 +507,12 @@ verlangt vollständige Kataloge, Feature 02 die Bedienbarkeit für alle Seiten.*
   (b) so lassen. — Betreiber, `/sdd-klaeren 12`.
   ✔ **Beantwortet 2026-12-23 (Betreiber): (a) — der Export eines unbestätigten Kontos sieht aus wie ohne Vormerkung.**
   `08/AK-51` neu gefasst. Mit der Bestätigung erscheint der Eintrag. Noch nicht gebaut → `/sdd-build 12`, zusammen mit OF-08.
+
+- **OF-10** · *(beim Bau gefunden, BF-246/BF-249)* **Zwei Kriterien beschreiben den neuen Stand nicht mehr genau.** AK-13 sagt
+  „hat bereits zugestimmt“; seit BF-246 entscheidet, ob zugestellt wird (Einwilligung **und** keine Sperre). `04/AK-13` sagt „sein
+  Brevo-Kontakt entfernt“; steht am Konto derselben Adresse noch eine überholte Einwilligung, wird der Kontakt seit BF-249 in Brevo
+  **gesperrt** statt gelöscht (Werbung bekommt er so oder so nicht). Vorschlag: beide Kriterien entsprechend fassen. — Betreiber,
+  `/sdd-klaeren 12`.
 
 ## Decision Log
 

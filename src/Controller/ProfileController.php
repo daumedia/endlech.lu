@@ -15,6 +15,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\HeaderUtils;
 use Symfony\Component\HttpFoundation\Request;
@@ -68,6 +69,7 @@ final class ProfileController extends AbstractController
         // Feature 12, AK-59: dasselbe Kontingent wie der Newsletter-Schritt der Einführung.
         #[Autowire(service: 'limiter.newsletter_toggle')]
         private readonly RateLimiterFactoryInterface $newsletterLimiter,
+        private readonly NewsletterSubscription $newsletter,
     ) {
     }
 
@@ -82,11 +84,7 @@ final class ProfileController extends AbstractController
             'action' => $this->generateUrl('app_profile_password'),
         ]);
 
-        return $this->render('profile/index.html.twig', [
-            'profileForm' => $profileForm,
-            'passwordForm' => $passwordForm,
-            'submittedRestaurants' => $this->restaurantRepository->findBySubmitter($this->getUser()),
-        ]);
+        return $this->profilseite($profileForm, $passwordForm);
     }
 
     #[Route('/edit', name: 'app_profile_edit', methods: ['POST'])]
@@ -196,11 +194,7 @@ final class ProfileController extends AbstractController
             'action' => $this->generateUrl('app_profile_password'),
         ]);
 
-        return $this->render('profile/index.html.twig', [
-            'profileForm' => $profileForm,
-            'passwordForm' => $passwordForm,
-            'submittedRestaurants' => $this->restaurantRepository->findBySubmitter($this->getUser()),
-        ]);
+        return $this->profilseite($profileForm, $passwordForm);
     }
 
     /**
@@ -378,10 +372,24 @@ final class ProfileController extends AbstractController
             'action' => $this->generateUrl('app_profile_edit'),
         ]);
 
+        return $this->profilseite($profileForm, $passwordForm);
+    }
+
+    /**
+     * Die Profilseite — auch nach einem abgewiesenen Formular, dann setzt `render()` selbst den Status 422.
+     *
+     * ⚠ Die Adresse am Konto muss hier schon wieder die eigene sein (BF-22): An ihr hängt der Stand des Newsletters.
+     */
+    private function profilseite(FormInterface $profileForm, FormInterface $passwordForm): Response
+    {
+        /** @var \App\Entity\User $user */
+        $user = $this->getUser();
+
         return $this->render('profile/index.html.twig', [
             'profileForm' => $profileForm,
             'passwordForm' => $passwordForm,
-            'submittedRestaurants' => $this->restaurantRepository->findBySubmitter($this->getUser()),
+            'submittedRestaurants' => $this->restaurantRepository->findBySubmitter($user),
+            'newsletterAbonniert' => $this->newsletter->isSubscribed($user),
         ]);
     }
 
@@ -450,7 +458,7 @@ final class ProfileController extends AbstractController
      * schickt, obwohl nichts abonniert ist, hat nichts getan.
      */
     #[Route('/newsletter', name: 'app_profile_newsletter', methods: ['POST'])]
-    public function newsletter(Request $request, NewsletterSubscription $newsletter): Response
+    public function newsletter(Request $request): Response
     {
         if (!$this->isCsrfTokenValid('profile-newsletter', $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('flash.invalid_csrf'));
@@ -477,8 +485,8 @@ final class ProfileController extends AbstractController
         }
 
         $geaendert = 'subscribe' === $aktion
-            ? $newsletter->subscribe($user, $request->getLocale())
-            : $newsletter->unsubscribe($user);
+            ? $this->newsletter->subscribe($user, $request->getLocale())
+            : $this->newsletter->unsubscribe($user);
 
         if ($geaendert) {
             $limiter->consume();

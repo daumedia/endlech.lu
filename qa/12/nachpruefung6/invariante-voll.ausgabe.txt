@@ -1,0 +1,6 @@
+i1.log rc 0 Tests 1 Zeit 01:40.652
+i2.log rc 0 Tests 1 Zeit 03:15.488
+i3.log rc 0 Tests 1 Zeit 02:32.161
+i4.log rc 0 Tests 1 Zeit 02:36.212
+i5.log rc 0 Tests 47 Zeit 00:02.576
+GESAMT 51 Tests (Soll 51), 4310 Assertions, 0 übersprungen -> GRÜN

@@ -1,0 +1,7 @@
+abmelden, Auftragsbuch belegt: 503 · 4.1 s · Retry-After: 5 · Oops! An Error Occurred · nichts Internes · Stand ["confirmed","synced"]
+abmelden, danach noch einmal: 200 · 0.1 s · kein Retry-After · Du stehst nicht mehr auf der Liste · nichts Internes · Stand [null,"removal_pending"]
+confirmation, Auftragsbuch belegt: 503 · 4 s · Retry-After: 5 · Oops! An Error Occurred · nichts Internes · Stand ["pending","synced"]
+confirmation, danach noch einmal: 200 · 0 s · kein Retry-After · Sie stehen auf der Warteliste. · nichts Internes · Stand ["confirmed","pending"]
+Kontobestätigung, Auftragsbuch belegt: 302 · 8 s · kein Retry-After · – · nichts Internes
+   Konto {"id":429,"name":"Belegt Konto","email":"belegt-konto-114818@example.org","is_verified":1,"onboarding_due":1,"onboarding_shown_at":null,"marketing_consent_at":"2026-12-25 11:48:27","avatar_filename":null,"pending_email":null}
+   Kontakt {"id":1005,"email":"belegt-konto-114818@example.org","origin":"partner","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:48:27","revoked_at":null,"synced_at":"2026-12-25 11:48:27","attempts":0}

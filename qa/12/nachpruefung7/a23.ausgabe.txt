@@ -1,0 +1,29 @@
+== Arbeitsstand 8096
+Anmeldung 302
+34 × Status 302 / Widerruf 200
+46 × Status 404 / Widerruf 200
+Einträge übrig: 0
+Kontakte removal_pending: 77
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: []
+== Arbeitsstand 8093
+Anmeldung 302
+38 × Status 302 / Widerruf 200
+42 × Status 404 / Widerruf 200
+Einträge übrig: 0
+Kontakte removal_pending: 78
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: []
+== Import
+Import rc 0 · artelisten-Einträge 59 --------------------------------------- ---- [OK] 56 Eintrag/Einträge ins Auftragsbuch geschrieben. ! [NOTE] Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt ! der reguläre Lauf von `bin/console app:marketing:sync`.
+Widerrufe {"200":60}
+Einträge übrig: 0
+Kontakte removal_pending: 58
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: []
+== HEAD 8092
+Anmeldung 302
+50 × Status 302 / Widerruf 200
+3 × Status 302 / Widerruf 500
+27 × Status 404 / Widerruf 200
+Einträge übrig: 3
+Kontakte pending: 14
+Kontakte removal_pending: 64
+VERLOREN (Eintrag weg, Kontakt nicht removal_pending), nach Zeile vorher: {"failed":4,"ohne Zeile":2,"synced":5}

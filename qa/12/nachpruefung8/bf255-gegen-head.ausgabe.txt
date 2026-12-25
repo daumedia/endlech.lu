@@ -1,0 +1,25 @@
+# Bf255AdresswechselWiderrufNebenherTest gegen den Produktivcode von HEAD
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.1
+Configuration: head/phpunit.dist.xml
+
+F                                                                   1 / 1 (100%)
+
+Time: 00:00.142, Memory: 48.50 MB
+
+There was 1 failure:
+
+1) App\Tests\Functional\Controller\Bf255AdresswechselWiderrufNebenherTest::testLoeschauftragUnterDerNeuenAdresseBleibt
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'removal_pending'
++'pending'
+
+head/tests/Functional/Controller/Bf255AdresswechselWiderrufNebenherTest.php:67
+head/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 1, Assertions: 4, Failures: 1.

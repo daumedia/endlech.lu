@@ -235,17 +235,21 @@ final class Feature12SperreSyncTest extends KernelTestCase
      * BF-242: Was mit der zweiten Zeile geschieht, während die erste übertragen wird, gilt — der Stapel vom Anfang des
      * Laufs ist dann veraltet.
      *
-     * @return iterable<string, array{string}>
+     * ⚠ Angepasst mit BF-248: Die gemeldete Abmeldung löste vorher gar keinen Aufruf aus. Jetzt geht die Sperre hinaus —
+     * geprüft wird weiter, worum es BF-242 geht: Eingetragen wird niemand, der inzwischen abbestellt hat.
+     *
+     * @return iterable<string, array{string, list<string>}> was dazwischen geschieht, was danach noch hinausgeht
      */
     public static function zwischenzeiten(): iterable
     {
-        yield 'von Brevo gemeldete Abmeldung' => ['UPDATE marketing_contact SET revoked_at = NOW() + INTERVAL 1 SECOND WHERE id = ?'];
-        yield 'Zeile gelöscht' => ['DELETE FROM marketing_contact WHERE id = ?'];
-        yield 'schon von einem anderen Lauf übertragen' => ["UPDATE marketing_contact SET sync_state = 'synced', synced_at = NOW() WHERE id = ?"];
+        yield 'von Brevo gemeldete Abmeldung' => ['UPDATE marketing_contact SET revoked_at = NOW() + INTERVAL 1 SECOND WHERE id = ?', ['{"emailBlacklisted":true}']];
+        yield 'Zeile gelöscht' => ['DELETE FROM marketing_contact WHERE id = ?', []];
+        yield 'schon von einem anderen Lauf übertragen' => ["UPDATE marketing_contact SET sync_state = 'synced', synced_at = NOW() WHERE id = ?", []];
     }
 
+    /** @param list<string> $danach */
     #[DataProvider('zwischenzeiten')]
-    public function testBf242UeberholteZeileLoestKeinenAufrufAus(string $sql): void
+    public function testBf242UeberholteZeileWirdNichtEingetragen(string $sql, array $danach): void
     {
         [$erste, $zweite] = $this->zweiOffene();
         $db = $this->em->getConnection();
@@ -260,9 +264,9 @@ final class Feature12SperreSyncTest extends KernelTestCase
             return new MockResponse('', ['http_code' => 204]);
         })->run();
 
-        self::assertCount(1, $aufrufe, 'Nur die erste Zeile darf noch einen Aufruf auslösen.');
         self::assertStringContainsString('f12-stapel-1@qa.lu', (string) $aufrufe[0]);
-        self::assertSame([1, 1], [$ergebnis->synced, $ergebnis->skipped]);
+        self::assertSame($danach, \array_slice($aufrufe, 1), 'Die zweite Zeile darf niemanden mehr eintragen.');
+        self::assertSame([1 + \count($danach), 1 - \count($danach)], [$ergebnis->synced, $ergebnis->skipped]);
     }
 
     /** BF-242: Wechselt die Adresse vor dem eigenen Aufruf, geht die neue hinaus — nicht die aus dem Stapel. */
