@@ -62,7 +62,7 @@ final class OnboardingController extends AbstractController
 
         $position = $this->flow->locate($user, $schritt);
 
-        // AK-13: Wer schon eingewilligt hat, hat keinen Newsletter-Bildschirm.
+        // AK-13: Wer schon abonniert hat, hat keinen Newsletter-Bildschirm.
         if (null === $position) {
             return $this->redirectToRoute('app_restaurant_index');
         }

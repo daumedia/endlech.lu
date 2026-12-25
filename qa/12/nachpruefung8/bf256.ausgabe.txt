@@ -1,0 +1,7 @@
+# VerklemmungIstBelegtTest, zwei Datenbanken zugleich, 8 CPU-Lastprozesse, innodb_trx alle 10 ms fremd abgefragt (6094-mal)
+Läufe: 130 · grün: 130
+
+# Gegenprobe: alte Fassung des Prüflaufs unter derselben Störabfrage, drei Läufe (Konsolenausgabe übertragen)
+   4 Die andere Anfrage wartet nicht.
+   4 Die andere Anfrage wartet nicht.
+   2 Die andere Anfrage wartet nicht.

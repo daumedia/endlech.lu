@@ -1,0 +1,27 @@
+/de/app eingetragen: [["warteliste_eingetragen",{"liste":"app"},"/de/app"]] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+/de/partner eingetragen: [["warteliste_eingetragen",{"liste":"partner"},"/de/partner"]] · Meldung sichtbar „📬 Fast geschafft! Wir haben eine E-Mail an br-z2-1798200304“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Fast geschafft! Wir haben eine E-Mail an br-z2-1798200304“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Fast geschafft! Wir haben eine E-Mail an br-z2-1798200304“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Fast geschafft! Wir haben eine E-Mail an br-z2-1798200304“ · Auslöser weg
+/de/organisationen/gemeinden eingetragen: [["warteliste_eingetragen",{"liste":"organisation"},"/de/organisationen/gemeinden"]] · Meldung sichtbar „📬 Anfrage ist angekommen. Wir haben eine E-Mail an br-z3-17“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Anfrage ist angekommen. Wir haben eine E-Mail an br-z3-17“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Anfrage ist angekommen. Wir haben eine E-Mail an br-z3-17“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Anfrage ist angekommen. Wir haben eine E-Mail an br-z3-17“ · Auslöser weg
+/de/organisationen/unternehmen eingetragen: [["warteliste_eingetragen",{"liste":"organisation"},"/de/organisationen/unternehmen"]] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z4-1“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z4-1“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z4-1“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z4-1“ · Auslöser weg
+/de/organisationen eingetragen: [["warteliste_eingetragen",{"liste":"organisation"},"/de/organisationen"]] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z5-1“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z5-1“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z5-1“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📬 Danke für Ihr Interesse. Wir haben eine E-Mail an br-z5-1“ · Auslöser weg
+/de/app (Skript verspätet) eingetragen: [["warteliste_eingetragen",{"liste":"app"},"/de/app"]] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser da, hidden=true, Höhe 0
+   1. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+   2. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+   3. Rückkehr (Turbo-Speicher: true): [] · Meldung sichtbar „📱 Fast geschafft Wir haben dir eine E-Mail geschickt. Bestä“ · Auslöser weg
+JS-Fehler []
+AK-20 „Restaurant vorschlagen“ → /de/community/suggest · Restaurant vorschlagen
+AK-20 „Zur App-Warteliste“ → /de/app · Endlech.lu als App auf dem Telefon

@@ -4,8 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Onboarding;
 
+use App\Account\NewsletterSubscription;
 use App\Entity\User;
+use App\Marketing\FreshContactWriter;
+use App\Marketing\MarketingContactRegistry;
 use App\Onboarding\OnboardingFlow;
+use App\Repository\MarketingContactRepository;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,11 +29,23 @@ final class OnboardingFlowTest extends TestCase
         return $user;
     }
 
+    /** Der echte Dienst; nur das Auftragsbuch dahinter ist ersetzt. */
+    private function ablauf(bool $adresseGesperrt = false): OnboardingFlow
+    {
+        $auftragsbuch = $this->createStub(MarketingContactRegistry::class);
+        $auftragsbuch->method('isBlocked')->willReturn($adresseGesperrt);
+
+        return new OnboardingFlow(new NewsletterSubscription($auftragsbuch, new FreshContactWriter(
+            $this->createStub(EntityManagerInterface::class),
+            $this->createStub(MarketingContactRepository::class),
+        )));
+    }
+
     public function testAk12VierBildschirmeInDieserReihenfolge(): void
     {
         self::assertSame(
             ['willkommen', 'eintraege', 'profilbild', 'newsletter'],
-            (new OnboardingFlow())->stepsFor($this->konto(abonniert: false)),
+            $this->ablauf()->stepsFor($this->konto(abonniert: false)),
         );
     }
 
@@ -36,13 +53,25 @@ final class OnboardingFlowTest extends TestCase
     {
         self::assertSame(
             ['willkommen', 'eintraege', 'profilbild'],
-            (new OnboardingFlow())->stepsFor($this->konto(abonniert: true)),
+            $this->ablauf()->stepsFor($this->konto(abonniert: true)),
+        );
+    }
+
+    /** Die Einwilligung steht noch, zugestellt wird nichts: Der Schritt gehört wieder dazu. */
+    public function testBf246GesperrteAdresseBringtDenNewsletterZurueck(): void
+    {
+        $bestaetigt = $this->konto(abonniert: true)->setEmail('ablauf@qa.lu')->setIsVerified(true);
+        self::assertNotContains('newsletter', $this->ablauf()->stepsFor($bestaetigt));
+
+        self::assertSame(
+            ['willkommen', 'eintraege', 'profilbild', 'newsletter'],
+            $this->ablauf(adresseGesperrt: true)->stepsFor($bestaetigt),
         );
     }
 
     public function testAk14NummerUndZahlFolgenDerTatsaechlichenLaenge(): void
     {
-        $flow = new OnboardingFlow();
+        $flow = $this->ablauf();
 
         $vier = $flow->locate($this->konto(abonniert: false), 'eintraege');
         self::assertSame(2, $vier?->number);
@@ -56,7 +85,7 @@ final class OnboardingFlowTest extends TestCase
 
     public function testAk16VorigerUndNaechsterSchritt(): void
     {
-        $flow = new OnboardingFlow();
+        $flow = $this->ablauf();
         $user = $this->konto(abonniert: false);
 
         $erster = $flow->locate($user, 'willkommen');
@@ -71,11 +100,11 @@ final class OnboardingFlowTest extends TestCase
 
     public function testAk13NewsletterGehoertNichtZumAblaufEinesAbonnenten(): void
     {
-        self::assertNull((new OnboardingFlow())->locate($this->konto(abonniert: true), 'newsletter'));
+        self::assertNull($this->ablauf()->locate($this->konto(abonniert: true), 'newsletter'));
     }
 
     public function testUnbekannterSchrittGehoertZuKeinemAblauf(): void
     {
-        self::assertNull((new OnboardingFlow())->locate($this->konto(abonniert: false), 'admin'));
+        self::assertNull($this->ablauf()->locate($this->konto(abonniert: false), 'admin'));
     }
 }

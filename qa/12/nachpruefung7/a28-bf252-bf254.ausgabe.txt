@@ -1,0 +1,16 @@
+== 8099
+BF-254 nur der Eintrag: nach dem Wechsel alt pending/partner/Haus Qa · neu keine Zeile
+   Widerruf an der alten Adresse 200: alt removal_pending/partner/Haus Qa · neu keine Zeile
+BF-254 beide eingewilligt: nach dem Wechsel alt pending/partner/Haus Qa · neu pending/account/–
+   Widerruf an der alten Adresse 200: alt removal_pending/partner/Haus Qa · neu pending/account/–
+BF-252 nach dem Widerruf: blacklist_pending/partner/–/gesperrt
+   nach der Bestätigung: blacklist_pending/partner/–/gesperrt
+   Profil: Nicht abonniert
+== 8092
+BF-254 nur der Eintrag: nach dem Wechsel alt keine Zeile · neu pending/partner/Haus Qa
+   Widerruf an der alten Adresse 200: alt keine Zeile · neu pending/partner/Haus Qa
+BF-254 beide eingewilligt: nach dem Wechsel alt keine Zeile · neu pending/partner/Haus Qa
+   Widerruf an der alten Adresse 200: alt keine Zeile · neu pending/partner/Haus Qa
+BF-252 nach dem Widerruf: removal_pending/partner/Haus Qa/gesperrt
+   nach der Bestätigung: removal_pending/partner/Haus Qa/gesperrt
+   Profil: Abonniert seit

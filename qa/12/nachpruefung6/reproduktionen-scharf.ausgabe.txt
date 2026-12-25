@@ -1,0 +1,36 @@
+PHPUnit 12.5.45 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.6.1
+Configuration: /Users/michaelferreira/DEV/SaaS/endlech/phpunit.dist.xml
+
+Time: 00:00.453, Memory: 62.50 MB
+
+There were 3 failures:
+
+1) App\Tests\Functional\Controller\Qa12Nachpruefung6Test::testBestaetigungNebenOffenemLoeschauftragHinterlaesstKeinLeeresAbo
+Profil und Auftragsbuch müssen dasselbe sagen.
+Failed asserting that false is identical to true.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Functional/Controller/Qa12Nachpruefung6Test.php:139
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+2) App\Tests\Functional\Controller\Qa12Nachpruefung6Test::testBestaetigungsklickUeberschreibtKeinenGleichzeitigenStatus
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'contacted'
++'confirmed'
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Functional/Controller/Qa12Nachpruefung6Test.php:180
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+3) App\Tests\Functional\Controller\Qa12Nachpruefung6Test::testWiderrufOhneZeileNebenStatuswechselHinterlaesstKeinenKontakt
+Nach dem Widerruf darf niemand mehr zur Eintragung anstehen.
+Failed asserting that false is true.
+
+/Users/michaelferreira/DEV/SaaS/endlech/tests/Functional/Controller/Qa12Nachpruefung6Test.php:224
+/Users/michaelferreira/DEV/SaaS/endlech/vendor/phpunit/phpunit/phpunit:104
+
+FAILURES!
+Tests: 7, Assertions: 24, Failures: 3.

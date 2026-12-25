@@ -185,6 +185,10 @@ final class OrganisationController extends AbstractController
 
         $state = $this->confirmationService->confirm($entry);
 
+        // ⚠ BF-253: Danach ist der Eintrag frisch gelesen. Steht er nicht auf
+        // `confirmed`, hat ihn das Team im selben Augenblick weitergesetzt.
+        $warNeu = $warNeu && WaitlistStatus::CONFIRMED === $entry->getStatus();
+
         if (WaitlistConfirmationService::RESULT_CONFIRMED === $state && $entry && $warNeu) {
             // Typ steht im Betreff, damit sich die Meldungen filtern lassen.
             $this->confirmationService->notifyTeam(

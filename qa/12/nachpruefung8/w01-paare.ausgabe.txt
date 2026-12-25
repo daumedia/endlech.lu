@@ -1,0 +1,72 @@
+# 8151 = Arbeitsstand, 8152 = HEAD (cb47268). Produktionsmodus, 8 Arbeitsprozesse, MySQL 8.0.
+== http://127.0.0.1:8151 · Startwert 11 · 60 Lagen · 480 gleichzeitige Paare · 240 Einzelvorgänge
+Leck: 0 · Verlust: 8 · Ergebnis in keiner Reihenfolge möglich: 0 · längstes Paar 0.53 s
+Antworten nacheinander: {"CB 200":12,"DB 200":12,"HA 200":12,"HB 200":12,"L 302":12,"RA 200":12,"RB 200":12,"S 302":12,"U 302":12,"W 302":120,"W2 302":12}
+Antworten gleichzeitig: {"CB 200":48,"DB 200":48,"HA 200":48,"HB 200":48,"L 302":48,"RA 200":48,"RB 200":48,"S 302":48,"U 302":48,"W 302":480,"W2 302":48}
+  nacheinander: VERLUST RB→W RB {"abo":1,"bestaetigt":true,"gross":true,"eintragA":1,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"} => Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/removal_pending/partner/confirmed
+  nacheinander: VERLUST RB→W RB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":0,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"} => Konto B/abo=1 · Zeile B/removal_pending/partner/confirmed
+  4 × VERLUST (auch nacheinander) RB {"abo":1,"bestaetigt":true,"gross":true,"eintragA":1,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"}
+      ist:     Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/removal_pending/partner/confirmed
+  4 × VERLUST (auch nacheinander) RB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":0,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"}
+      ist:     Konto B/abo=1 · Zeile B/removal_pending/partner/confirmed
+
+== http://127.0.0.1:8151 · Startwert 12 · 60 Lagen · 480 gleichzeitige Paare · 240 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.71 s
+Antworten nacheinander: {"CB 200":12,"DB 200":12,"HA 200":12,"HB 200":12,"L 302":12,"RA 200":12,"RB 200":12,"S 302":12,"U 302":12,"W 302":120,"W2 302":12}
+Antworten gleichzeitig: {"CB 200":48,"DB 200":48,"HA 200":48,"HB 200":48,"L 302":48,"RA 200":48,"RB 200":48,"S 302":48,"U 302":48,"W 302":480,"W2 302":48}
+
+== http://127.0.0.1:8151 · Startwert 13 · 60 Lagen · 480 gleichzeitige Paare · 240 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.79 s
+Antworten nacheinander: {"CB 200":12,"DB 200":12,"HA 200":12,"HB 200":12,"L 302":12,"RA 200":12,"RB 200":12,"S 302":12,"U 302":12,"W 302":120,"W2 302":12}
+Antworten gleichzeitig: {"CB 200":48,"DB 200":48,"HA 200":48,"HB 200":48,"L 302":48,"RA 200":48,"RB 200":48,"S 302":48,"U 302":48,"W 302":480,"W2 302":48}
+
+== http://127.0.0.1:8151 · Startwert 41 · 80 Lagen · 640 gleichzeitige Paare · 320 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.53 s
+Antworten nacheinander: {"CB 200":16,"DB 200":16,"HA 200":16,"HB 200":16,"L 302":16,"RA 200":16,"RB 200":16,"S 302":16,"U 302":16,"W 302":160,"W2 302":16}
+Antworten gleichzeitig: {"CB 200":64,"DB 200":64,"HA 200":64,"HB 200":64,"L 302":64,"RA 200":64,"RB 200":64,"S 302":64,"U 302":64,"W 302":640,"W2 302":64}
+
+== http://127.0.0.1:8151 · Startwert 42 · 80 Lagen · 640 gleichzeitige Paare · 320 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.52 s
+Antworten nacheinander: {"CB 200":16,"DB 200":16,"HA 200":16,"HB 200":16,"L 302":16,"RA 200":16,"RB 200":16,"S 302":16,"U 302":16,"W 302":160,"W2 302":16}
+Antworten gleichzeitig: {"CB 200":64,"DB 200":64,"HA 200":64,"HB 200":64,"L 302":64,"RA 200":64,"RB 200":64,"S 302":64,"U 302":64,"W 302":640,"W2 302":64}
+
+== http://127.0.0.1:8151 · Startwert 43 · 80 Lagen · 640 gleichzeitige Paare · 320 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.53 s
+Antworten nacheinander: {"CB 200":16,"DB 200":16,"HA 200":16,"HB 200":16,"L 302":16,"RA 200":16,"RB 200":16,"S 302":16,"U 302":16,"W 302":160,"W2 302":16}
+Antworten gleichzeitig: {"CB 200":64,"DB 200":64,"HA 200":64,"HB 200":64,"L 302":64,"RA 200":64,"RB 200":64,"S 302":64,"U 302":64,"W 302":640,"W2 302":64}
+
+== http://127.0.0.1:8152 · Startwert 11 · 60 Lagen · 480 gleichzeitige Paare · 240 Einzelvorgänge
+Leck: 20 · Verlust: 45 · Ergebnis in keiner Reihenfolge möglich: 29 · längstes Paar 0.47 s
+Antworten nacheinander: {"CB 200":12,"DB 200":12,"HA 200":12,"HB 200":12,"L 302":12,"RA 200":12,"RB 200":12,"S 302":12,"U 302":12,"W 302":120,"W2 302":12}
+Antworten gleichzeitig: {"CB 200":48,"DB 200":48,"HA 200":48,"HB 200":48,"L 302":48,"RA 200":48,"RB 200":48,"S 302":48,"U 302":48,"W 302":479,"W 500":1,"W2 302":48}
+  nacheinander: VERLUST RB→W RB {"abo":1,"bestaetigt":true,"gross":true,"eintragA":1,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"} => Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/removal_pending/partner/confirmed
+  nacheinander: LECK W→RA RA {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":0,"zeileA":"da","zeileB":"da"} => Konto B/abo=0 · Zeile B/pending/partner/confirmed
+  nacheinander: VERLUST W→DB DB {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"fehlt"} => Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/partner/confirmed/zu
+  nacheinander: VERLUST DB→W DB {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"fehlt"} => Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/partner/confirmed
+  nacheinander: VERLUST W→S S {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"zu","zeileB":"fehlt"} => Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/partner/confirmed/zu
+  nacheinander: VERLUST S→W S {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"zu","zeileB":"fehlt"} => Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/account/
+  nacheinander: VERLUST RB→W RB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":0,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"} => Konto B/abo=1 · Zeile B/removal_pending/partner/confirmed
+  nacheinander: VERLUST W→HB HB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":0,"zeileA":"zu","zeileB":"fehlt"} => Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Zeile B/pending/partner/confirmed/zu
+  7 × L {"abo":1,"bestaetigt":true,"gross":true,"eintragA":0,"eintraegeB":0,"zeileA":"zu","zeileB":"zu"}
+      ist:     Zeile A/removal_pending/account//zu · Zeile B/pending/partner/confirmed/zu
+      erlaubt: Konto B/abo=0 · Zeile A/removal_pending/account//zu · Zeile B/pending/partner/confirmed/zu
+               Zeile A/removal_pending/account//zu · Zeile B/synced/partner/confirmed/zu
+               Zeile A/removal_pending/account//zu · Zeile B/removal_pending/partner/confirmed/zu
+  6 × VERLUST (auch nacheinander) HB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":0,"zeileA":"zu","zeileB":"fehlt"}
+      ist:     Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/pending/partner/confirmed/zu
+  6 × L {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":0,"zeileA":"zu","zeileB":"zu"}
+      ist:     Eintrag A/confirmed/abo=1 · Zeile A/synced/partner/confirmed/zu · Zeile B/pending/partner/confirmed/zu
+      erlaubt: Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Zeile A/synced/partner/confirmed/zu · Zeile B/pending/partner/confirmed/zu
+               Eintrag A/confirmed/abo=1 · Zeile A/synced/partner/confirmed/zu · Zeile B/synced/partner/confirmed/zu
+               Eintrag A/confirmed/abo=1 · Zeile A/synced/partner/confirmed/zu · Zeile B/removal_pending/partner/confirmed/zu
+  5 × VERLUST (auch nacheinander) RB {"abo":1,"bestaetigt":true,"gross":true,"eintragA":1,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"}
+      ist:     Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/removal_pending/partner/confirmed
+  5 × VERLUST (auch nacheinander) DB {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"fehlt"}
+      ist:     Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/partner/confirmed
+  5 × VERLUST (auch nacheinander) S {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"zu","zeileB":"fehlt"}
+      ist:     Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/account/
+  4 × VERLUST (auch nacheinander) RB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":0,"eintraegeB":1,"zeileA":"fehlt","zeileB":"da"}
+      ist:     Konto B/abo=1 · Zeile B/removal_pending/partner/confirmed
+  4 × VERLUST (auch nacheinander) S {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":0,"zeileA":"da","zeileB":"da"}
+      ist:     Konto B/abo=1 · Eintrag A/confirmed/abo=1 · Zeile B/pending/account/
+

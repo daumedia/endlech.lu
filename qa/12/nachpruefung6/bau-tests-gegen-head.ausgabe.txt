@@ -1,0 +1,82 @@
+== tests/Integration/Marketing/Bf243NutzdatenwechselTest.php
+1) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Status with data ('funnel_status'
+2) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Status neu gesetzt with data ('fu
+3) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Name, nur Akzent with data ('cont
+4) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Name, nur Großschreibung with dat
+5) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Name weggefallen with data ('cont
+6) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Organisation with data ('organisa
+7) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Organisation neu gesetzt with dat
+8) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Sprache with data ('locale', 'LOC
+9) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Herkunft with data ('origin', 'OR
+10) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testWechselWaehrendDesAufrufsGehtImNaechstenLaufHinaus@Adresse, nur Akzent with data ('
+11) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testUebertrageneAufhebungGehtNichtNochEinmalHinaus@Status, offene Zeile with data ('pen
+12) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testUebertrageneAufhebungGehtNichtNochEinmalHinaus@Status, vorher gescheiterte Zeile wi
+13) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testUebertrageneAufhebungGehtNichtNochEinmalHinaus@Adresswechsel with data ('pending', 
+14) App\Tests\Integration\Marketing\Bf243NutzdatenwechselTest::testGescheiterterAufrufLaesstDenNeuenAuftragUnberuehrt
+== tests/Integration/Marketing/Bf245AufhebungNachAdresswechselTest.php
+1) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testAdresswechselHebtDieUebertrageneSperreAuf@nach der Einwilligung with data 
+2) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testAdresswechselHebtDieUebertrageneSperreAuf@in derselben Sekunde with data (
+3) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testSpaetBestaetigteWartelisteHebtDieUebertrageneSperreAuf@nach der Einwilligu
+4) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testSpaetBestaetigteWartelisteHebtDieUebertrageneSperreAuf@in derselben Sekund
+5) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testAeltereEinwilligungNimmtDieAusstehendeAufhebungNichtMit
+6) App\Tests\Integration\Marketing\Bf245AufhebungNachAdresswechselTest::testZweiEintragungenOhneFlushBehaltenDieAufhebung
+== tests/Functional/Controller/Bf246NichtAbonniertBeiGesperrterAdresseTest.php
+1) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testProfilZeigtNichtAbonniertUndBietetDasAbonnierenAn
+2) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testEinKlickAbonniertNeuUndHebtDieSperreBeiBrevoAuf
+3) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testZweitesAbonnierenAendertNichts
+4) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testEinfuehrungBietetDenNewsletterSchrittAn
+5) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testNichtAbonniertUeberlebtDenWechselAufEineBekannteAdresse@neue Adres
+6) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testNichtAbonniertUeberlebtDenWechselAufEineBekannteAdresse@neue Adres
+7) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testNichtAbonniertUeberlebtDenWechselAufEineUnbekannteAdresse
+8) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testBestaetigungNachDerSperreZeigtNichtAbonniert
+9) App\Tests\Functional\Controller\Bf246NichtAbonniertBeiGesperrterAdresseTest::testNeuableitungAusDemKontoHebtDieSperreNichtAuf
+== tests/Integration/Marketing/Bf248VerlorenerSperrauftragTest.php
+1) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAbmeldungUeberlebtDenGleichzeitigenStatuswechsel@übertragene Zeile, im Profil 
+2) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAbmeldungUeberlebtDenGleichzeitigenStatuswechsel@gescheiterte Zeile, im Profil
+3) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAbmeldungUeberlebtDenGleichzeitigenStatuswechsel@übertragene Zeile, von Brevo 
+4) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testWiederEinwilligungHebtDieNachgeholteSperreAuf
+5) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testWiederEinwilligungWaehrendDerUebertragung@pending with data ('pending')
+6) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testWiederEinwilligungWaehrendDerUebertragung@failed with data ('failed')
+7) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testFehlversucheVerlierenDenAuftragNicht@pending with data ('pending')
+8) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testFehlversucheVerlierenDenAuftragNicht@failed with data ('failed')
+9) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testUnbekannterKontaktEntstehtNicht
+10) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testRueckmeldungDerEigenenSperreLaeuftNichtImKreis
+11) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAdresswechselEinerGesperrtenZeile@übertragen with data ('synced', [])
+12) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAdresswechselEinerGesperrtenZeile@überschriebener Sperrauftrag with data ('pe
+13) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testAdresswechselEinerGesperrtenZeile@gescheitert with data ('failed', [['PUT', [
+14) App\Tests\Integration\Marketing\Bf248VerlorenerSperrauftragTest::testScheiterndeSperrenHungernAndereAuftraegeNichtAus
+== tests/Integration/Marketing/Bf249UeberholteEinwilligungTest.php
+1) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testUeberholteEinwilligungLebtNichtWiederAuf
+2) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testBestehenderLoeschauftragBleibt
+1) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testWiderrufSperrtStattDieEinwilligungStehenZuLassen
+2) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testSchonGesperrteZeileBekommtDenSperrauftrag
+3) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testGleicheSekundeGiltAlsUeberholt
+4) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testSperreLiegtNieVorDerWiderrufenenEinwilligung
+5) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testZweiteQuelleTraegtDenKontaktWeiter
+6) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testKontoloeschungLoeschtWirklich@Konto hatte neu eingewilligt with data ('-1 hour
+7) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testKontoloeschungLoeschtWirklich@Zeile gesperrt with data ('-3 hours')
+8) App\Tests\Integration\Marketing\Bf249UeberholteEinwilligungTest::testAufgegebeneAdresseWirdBeimWechselGesperrt
+== tests/Functional/Controller/Bf249WiderrufWartelisteTest.php
+1) App\Tests\Functional\Controller\Bf249WiderrufWartelisteTest::testAbmeldelinkBeendetDieWerbungTrotzUeberholterEinwilligungAmKonto
+== tests/Functional/Controller/Bf250StatuswechselNebenherTest.php
+1) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Eintrag geladen, synced with data ('
+2) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Eintrag geladen, pending with data (
+3) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Eintrag geladen, failed with data ('
+4) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Zeile geladen, synced with data ('pa
+5) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Zeile geladen, pending with data ('p
+6) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@partner, Zeile geladen, failed with data ('pa
+7) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Eintrag geladen, synced with da
+8) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Eintrag geladen, pending with d
+9) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Eintrag geladen, failed with da
+10) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Zeile geladen, synced with dat
+11) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Zeile geladen, pending with da
+12) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@organisation, Zeile geladen, failed with dat
+13) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Eintrag geladen, synced with data ('app
+14) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Eintrag geladen, pending with data ('ap
+15) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Eintrag geladen, failed with data ('app
+16) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Zeile geladen, synced with data ('app',
+17) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Zeile geladen, pending with data ('app'
+18) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testWiderrufUeberlebtDenStatuswechsel@app, Zeile geladen, failed with data ('app',
+19) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testAbmeldungUeberlebtDenStatuswechsel@im Profil, Zeile geladen with data ('App\En
+20) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testAbmeldungUeberlebtDenStatuswechsel@von Brevo gemeldet, Zeile geladen with data
+21) App\Tests\Functional\Controller\Bf250StatuswechselNebenherTest::testStatuswechselGehtNichtVerlorenWennDerLaufDazwischenkommt@pending with data ('p

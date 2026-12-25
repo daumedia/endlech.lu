@@ -791,3 +791,134 @@ Am Server, alter und neuer Stand: `qa/12/fehlerauftrag5/` (BF-244 über den ganz
 
 Die Suite lief in fünf Teilen gleichzeitig, je mit eigener Kopie und Datenbank. Die vollständige Zustandssuche lief nicht erneut, weil
 Registry, Lauf und Mapper unverändert sind. PHP-Stil nur mit `php -l`. Browser, alter und neuer Stand: `qa/12/fehlerauftrag6/`.
+
+## Abschlussbericht · 2026-12-24 · Siebter Auftrag (BF-243, BF-245, BF-246, dazu BF-248 bis BF-250)
+
+- [x] **BUG-34 / BF-243** (*niedrig*) Statuswechsel während der Übertragung geht nicht mehr verloren
+- [x] **BUG-36 / BF-245** (*niedrig*) Wechsel auf eine spät gesperrte Adresse hebt die Sperre bei Brevo auf
+- [x] **BUG-37 / BF-246** (*niedrig*) Profil und Einführung zeigen „nicht abonniert“, wenn die Adresse gesperrt ist → AK-34, AK-13
+- [x] **BF-248** (*niedrig*, im Bau gefunden) Abmeldung neben einem Statuswechsel geht nicht mehr verloren → AK-36
+- [x] **BF-249** (*mittel*, im Bau gefunden) Widerruf auf der Warteliste wirkt auch neben einer überholten Konto-Einwilligung → 04/AK-13
+- [x] **BF-250** (*mittel*, im Bau gefunden) Widerruf neben einem Statuswechsel verliert den Löschauftrag nicht mehr → 04/AK-13
+
+### 1 · Umgesetzt
+
+- **BF-243:** `festhalten()` vergleicht auch die übertragenen Werte; war etwas neuer, bleibt der Auftrag offen.
+- **BF-245:** `record()` leert `synced_at`, wenn die Aufhebung der Sperre noch aussteht. Eine schon übertragene geht nicht erneut hinaus (BF-165).
+- **BF-246:** `NewsletterSubscription::isSubscribed()` ist die eine Stelle für „abonniert?“.
+- **BF-248:** `MarketingContact::dueSyncState()`: gesperrt und noch offen heißt Sperrauftrag.
+- **BF-249:** `scheduleRemoval()` misst jede verbleibende Einwilligung an der Sperre.
+- **BF-250:** `FreshContactWriter` schreibt für Verwaltung und Bestandsimport auf frischem Stand und unter Sperre.
+
+### 2 · Offen
+
+- **OF-10** (`spec.md`): Wortlaut von AK-13 und `04/AK-13`.
+- **Nur gelesen, nicht nachgestellt:** Steht ein Löschauftrag und wird im selben Fenster (bis zum nächsten Lauf) ein Konto mit
+  überholter Einwilligung bestätigt, geht die Sperre mit der Zeile weg, das Profil zeigte „abonniert“. `confirm()` kann einen im selben Augenblick
+  gesetzten Verwaltungsstatus überschreiben. H-18 (Einwilligungszeitpunkt kurz in der Zukunft) gilt weiter.
+- **Nicht gegen Brevo geprüft:** ob nach Löschung in Brevo und neuem Abo die Willkommens-Mail ein zweites Mal kommt.
+- **Bestand:** Gesperrte Zeilen auf `pending`/`failed` holt der erste Lauf nach dem Ausrollen ab (höchstens 200 je Lauf). Menge nicht gemessen.
+
+### 3 · Annahmen
+
+- „keine offenen Befunde“ schließt die im Bau gefundenen ein; deshalb BF-248 bis BF-250 im selben Auftrag.
+- Ist ein Eintrag dauerhaft belegt, zeigt die Verwaltung den vorhandenen Text `passkey.error.server`. Widerrufen → 404.
+
+### 4 · Systemweite Änderungen
+
+- `src/Marketing`, `MarketingContact` samt Repository (Feature 04), `AdminWaitlistController` (B14, B15, 08), `ProfileController` (B04).
+- `app:marketing:import --commit` schreibt je Eintrag statt alles in einem `flush()`; Belegtes meldet er und endet mit Fehlercode.
+- `SKIP LOCKED` verlangt MySQL 8 (Produktion, CI, lokal erfüllt). Keine Migration, keine Abhängigkeit, kein neuer Text.
+- `CLAUDE.md`: vier Fallstricke neu, einer berichtigt.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Suite vorher → nachher | 2629 → 2784 |
+| gelaufen in der letzten Verifikation | 2784, 0 Fehlschläge, 45 übersprungen (vorher 48: drei Reproduktionen jetzt scharf) |
+| vollständige Zustandssuche | 51, 4506 Assertions, 0 Fehlschläge |
+
+Zu jedem Befund war mindestens ein Test vor der Reparatur rot. `FreshContactWriterTest` (9) entstand nach dem Dienst und war nie rot.
+BF-250 zusätzlich mit zwei echten Prozessen: 900 Runden ohne Verklemmung und ohne verlorenen Auftrag. `php-cs-fixer` ist nicht installiert.
+
+## Abschlussbericht · 2026-12-25 · Achter Auftrag (BF-251 bis BF-254)
+
+- [x] **BF-251** (*mittel*) Widerruf ohne Kontaktzeile neben einem Statuswechsel geht nicht mehr verloren → 04/AK-13
+- [x] **BF-252** (*niedrig*) Eine überholte Einwilligung lebt nicht wieder auf, wenn die Sperre mit der Zeile verschwindet → AK-34, 04/AK-12
+- [x] **BF-253** (*niedrig*) Der Bestätigungsklick überschreibt keinen gleichzeitig gesetzten Status mehr
+- [x] **BF-254** (*mittel*, im Bau gefunden) Ein Konto ohne Einwilligung nimmt beim Adresswechsel keinen fremden Kontakt mehr mit
+
+### 1 · Umgesetzt
+
+- **BF-251:** `MarketingContactRegistry::withdraw()` ist der eine Rahmen für jedes Zurücknehmen: Widerruf, Abbestellen, Kontolöschung,
+  Brevo-Abmeldung, Adresswechsel. Anlegen und Fortschreiben laufen über `FreshContactWriter`.
+- **BF-252:** Trägt ein Konto noch eine überholte Einwilligung, sperrt der Widerruf, statt zu löschen; das gilt jetzt auch für unbestätigte
+  Konten. Wird die Zeile gelöscht, fällt die überholte Einwilligung mit. `releaseUnverified()` räumt die Sperre auf, wenn das Konto geht.
+- **BF-253:** `WaitlistConfirmationService::confirm()` prüft und schreibt unter Sperre. Die Folgemail löst genau ein Klick aus.
+- **BF-254:** Steht unter der alten Adresse noch ein Eintrag, bleibt die Zeile dort; das Konto bekommt für seine gültige Einwilligung eine eigene.
+- **Verklemmung mit HTTP 500** (in einer Messung 1 von 900): Doctrine verdeckte sie beim Rückschritt auf den Savepoint. `ContactTransaction`
+  meldet sie als „belegt“ (503 mit `Retry-After`).
+
+### 2 · Offen
+
+- **OF-10** (`spec.md`): Wortlaut von AK-13 und `04/AK-13`, jetzt auch für unbestätigte Konten.
+- **Bestand:** Vor dem Ausrollen falsch umgezogene Zeilen (BF-254) werden nicht repariert. Menge auf der Produktion nicht gemessen.
+- Ein unbestätigtes Konto nimmt beim Adresswechsel seine Einwilligung mit, auch wenn die alte Adresse gesperrt war.
+- Ist das Auftragsbuch bei der Kontobestätigung zweimal hintereinander belegt, gelingt die Bestätigung, der Kontakt fehlt; es steht als Fehler
+  im Protokoll.
+- **Nicht gegen Brevo geprüft:** Nach BF-254 kann die neue Adresse eine zweite Willkommens-Mail bekommen.
+
+### 3 · Annahmen
+
+- Kollidiert ein Widerruf oder ein Bestätigungsklick dauerhaft, ist 503 richtig: Geändert ist nichts, der Link gilt weiter.
+
+### 4 · Systemweite Änderungen
+
+- Alle drei Wartelisten (B14, B15, 08), Kontobestätigung und Adresswechsel (B01, B04), Kontolöschung (02), Brevo-Webhook (04).
+- Keine Migration, keine Abhängigkeit, kein neuer Text. `CLAUDE.md` nachgezogen.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Suite vorher → nachher | 2784 → 2927, 0 Fehlschläge, 45 übersprungen |
+| vollständige Zustandssuche | 51 → 72, 5188 Assertions, 0 Fehlschläge |
+
+Zu jedem Befund war mindestens ein Test vor der Reparatur rot. Zwei Bestandstests erwarten jetzt etwas anderes: `Bf172GleichzeitigesAboTest`
+(503 statt stillem `false`) und `Bf249UeberholteEinwilligungTest` (unbestätigtes Konto hält die Sperre). BF-251, 253 und 254 zusätzlich mit echten
+gleichzeitigen Prozessen; die Verklemmung nur mit einer nachgestellten, nicht erneut über HTTP. `php-cs-fixer` ist nicht installiert.
+
+## Abschlussbericht · 2026-12-25 · Neunter Auftrag (BF-255, BF-256)
+
+- [x] **BUG-41 / BF-255** (*niedrig*) Adresswechsel neben einem Widerruf an der neuen Adresse verliert weder Löschauftrag noch Kontakt
+- [x] **BUG-42 / BF-256** (*niedrig*) `VerklemmungIstBelegtTest` schlägt nicht mehr zufällig fehl
+
+### 1 · Umgesetzt
+
+- **BF-255:** `withdraw()` nimmt die neue Adresse als drittes Argument, sperrt Quellen und Zeilen beider Adressen nach Nummer und liest erst
+  danach gewöhnlich. Hat sich inzwischen etwas verschoben, beginnt der Versuch von vorn. Das gilt für jeden Weg über `withdraw()`.
+- **BF-256:** Der Test fragt `performance_schema.data_lock_waits` statt `innodb_trx`. Der Vorschlag aus der QA (150 ms Abstand) reichte nicht.
+
+### 2 · Offen
+
+- Unverändert OF-10, der Altbestand zu BF-254 und die Prüfung gegen Brevo (siehe achter Auftrag).
+
+### 3 · Annahmen
+
+- Ist die neue Adresse dauerhaft belegt, antwortet der Bestätigungslink mit 503 und gilt weiter.
+
+### 4 · Systemweite Änderungen
+
+- Jeder Aufruf von `withdraw()` führt einige kurze Abfragen mehr aus. Keine Migration, keine Abhängigkeit, kein neuer Text.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| Suite vorher → nachher | 2929 → 2950, 0 Fehlschläge, 45 übersprungen |
+| vollständige Zustandssuche | 72, 0 Fehlschläge |
+| echte gleichzeitige Anfragen, vorher → nachher | Löschauftrag verloren 149 → 0, Kontakt verloren 15 → 0, je 480 Paare |
+
+Vor der Reparatur waren 7 der 20 neuen Fälle rot. Die Zahl der Assertions der Zustandssuche schwankt bei gleichem Code (4 408 bis 5 458): Sie hängt
+davon ab, ob zwei Ereignisse in dieselbe Sekunde fallen. Gesucht wird immer, bis kein neuer Zustand offen ist.

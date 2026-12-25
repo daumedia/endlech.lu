@@ -5,13 +5,20 @@ namespace App\Tests\Integration\Marketing;
 use App\Entity\MarketingContact;
 use App\Entity\OrganisationWaitlistEntry;
 use App\Entity\PartnerWaitlistEntry;
+use App\Entity\User;
 use App\Enum\MarketingOrigin;
 use App\Enum\MarketingSyncState;
 use App\Enum\OrganisationType;
+use App\Marketing\BrevoContactClient;
 use App\Marketing\MarketingContactRegistry;
+use App\Marketing\MarketingPayloadMapper;
+use App\Marketing\MarketingSyncService;
 use App\Repository\MarketingContactRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Log\NullLogger;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 
 /**
  * Das Auftragsbuch (Feature 04) — Zustandsübergänge und Sperrlogik.
@@ -136,9 +143,12 @@ final class MarketingContactRegistryTest extends KernelTestCase
     }
 
     /**
-     * AK-12: Die Sperre wirkt auch in der Abfrage des Sync-Laufs.
+     * AK-12: Die Sperre wirkt auch im Sync-Lauf.
+     *
+     * ⚠ Angepasst mit BF-248: Vorher hieß es „nicht in der offenen Liste" — das Mittel, nicht die Wirkung. Eine gesperrte
+     * offene Zeile kann ein überschriebener Sperrauftrag sein; der Lauf holt sie jetzt ab, überträgt aber nur die Sperre.
      */
-    public function testAk12GesperrteZeileWirdVomLaufNichtAufgegriffen(): void
+    public function testAk12GesperrteZeileWirdVomLaufNichtEingetragen(): void
     {
         $this->registry->recordWaitlistEntry($this->partner('gesperrt@qa.lu'));
         $this->em->flush();
@@ -147,11 +157,21 @@ final class MarketingContactRegistryTest extends KernelTestCase
         $kontakt->setRevokedAt(new \DateTimeImmutable('+1 hour'));
         $this->em->flush();
 
-        self::assertNotContains(
-            'gesperrt@qa.lu',
-            array_map(static fn (MarketingContact $c): string => $c->getEmail(), $this->contacts->findOpenForSync(100)),
-            'Eine gesperrte Zeile darf der Lauf nicht aufgreifen',
-        );
+        $aufrufe = [];
+        $handler = static function (string $method, string $url, array $options) use (&$aufrufe, $kontakt): MockResponse {
+            if (str_contains($url, '/contacts/'.$kontakt->getId().'?') || str_contains((string) ($options['body'] ?? ''), $kontakt->getEmail())) {
+                $aufrufe[] = [$method, $options['body'] ?? ''];
+            }
+
+            return new MockResponse('', ['http_code' => 404]);
+        };
+        (new MarketingSyncService(
+            $this->contacts, new MarketingPayloadMapper('7'),
+            new BrevoContactClient(new MockHttpClient($handler), new NullLogger(), 'test-key', '7'),
+            $this->em, new NullLogger(), 200, 0,
+        ))->run();
+
+        self::assertSame([['PUT', '{"emailBlacklisted":true}']], $aufrufe, 'Nur die Sperre darf hinausgehen, nie ein Eintrag.');
     }
 
     /**
@@ -254,11 +274,15 @@ final class MarketingContactRegistryTest extends KernelTestCase
      */
     public function testEc02AdresswechselFuehrtDieselbeZeileFort(): void
     {
-        $this->registry->recordWaitlistEntry($this->partner('alt@qa.lu'));
+        $konto = (new User())->setName('Umzug')->setEmail('alt@qa.lu')->setPassword('unbenutzt')->setRoles([])->setIsVerified(true)
+            ->setMarketingConsentAt(new \DateTimeImmutable('-1 day'));
+        $this->em->persist($konto);
+        $this->registry->recordUser($konto);
         $this->em->flush();
 
         $id = $this->contacts->findOneByEmail('alt@qa.lu')->getId();
 
+        $konto->setEmail('neu@qa.lu');
         $this->registry->changeEmail('alt@qa.lu', 'neu@qa.lu');
         $this->em->flush();
 

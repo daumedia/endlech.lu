@@ -78,6 +78,8 @@ final class AdresswechselUnbestaetigtTest extends AbstractWebTestCase
     {
         $em = $client->getContainer()->get(EntityManagerInterface::class);
         $user = (new User())->setName('Fritz Fremd')->setEmail(self::INHABER)->setPassword('unbenutzt')->setRoles([])->setIsVerified($bestaetigt);
+        // Mitnehmen darf ein Konto den Kontakt nur, wenn es selbst eingewilligt hat (BF-254).
+        $user->setMarketingConsentAt($bestaetigt ? new \DateTimeImmutable('-3 days') : null);
         $token = $user->requestEmailChange(self::FREMD);
         $em->persist($user);
         $em->flush();

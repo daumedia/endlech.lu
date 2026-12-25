@@ -1,0 +1,9 @@
+b1.log rc 0 Tests 288 Zeit 00:12.967
+b2.log rc 0 Tests 363 Zeit 00:11.629
+b3.log rc 0 Tests 413 Zeit 00:16.796
+b4.log rc 0 Tests 364 Zeit 00:11.667
+b5.log rc 0 Tests 318 Zeit 00:12.325
+b6.log rc 0 Tests 333 Zeit 00:29.312
+b7.log rc 0 Tests 432 Zeit 00:24.327
+b8.log rc 0 Tests 280 Zeit 00:15.536
+GESAMT 2791 Tests (Soll 2791), 19591 Assertions, 48 übersprungen -> GRÜN

@@ -3,10 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Marketing\ContactWriteResult;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use App\Onboarding\OnboardingFlow;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\Persistence\ManagerRegistry;
+use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -47,6 +51,9 @@ final class EmailVerificationController extends AbstractController
         UserRepository $userRepository,
         EntityManagerInterface $entityManager,
         MarketingContactRegistry $marketingContacts,
+        FreshContactWriter $contactWriter,
+        ManagerRegistry $doctrine,
+        LoggerInterface $logger,
     ): Response {
         $user = $userRepository->findByVerificationToken($token);
 
@@ -62,30 +69,55 @@ final class EmailVerificationController extends AbstractController
             return $this->redirectToRoute('app_verify_notice');
         }
 
-        $user->setIsVerified(true);
-        $user->setVerificationToken(null);
-        $user->setVerificationTokenExpiresAt(null);
-
-        // Feature 12: Ab hier ist die Einführung für dieses Konto vorgesehen. Bestandskonten
-        // sind nie durch diese Zeile gegangen und bekommen sie deshalb nicht (AK-06); wer bei
-        // der Auslieferung noch unbestätigt war, bekommt sie jetzt (AK-07). Konten aus der
-        // App bestätigen über denselben Link (AK-08).
-        $user->markOnboardingDue();
-
         // Feature 04 / AK-05: Erst hier ist belegt, dass die Adresse dem Konto
         // gehört – vorher geht sie nicht nach Brevo (EC-03). Der Aufruf steht
         // deshalb NACH setIsVerified(true): Die Registry prüft die Bedingung
         // selbst, und davor liefe die Prüfung ins Leere.
         //
-        // Sie schreibt nur ins Auftragsbuch und persist()et; der flush() unten
-        // nimmt die neue Zeile mit. Ein fremder Dienst wird hier nicht gerufen
-        // (AK-17).
+        // Sie schreibt nur ins Auftragsbuch und persist()et; der flush() in
+        // `write()` nimmt die neue Zeile mit. Ein fremder Dienst wird hier nicht
+        // gerufen (AK-17).
         //
         // Feature 12, AK-40: Die Sprache dieser Anfrage wird die Sprache des Kontakts — der
         // Link trägt die Sprache, in der registriert wurde. Bis dahin stand hier fest `de`.
-        $marketingContacts->recordUser($user, $request->getLocale());
+        //
+        // ⚠ BF-251: unter Sperre — neben einer Kontolöschung blieb sonst eine Zeile ohne Quelle. Das Konto ist dann frisch
+        // gelesen; ein zweiter Klick zur selben Zeit findet den Token schon eingelöst und hat nichts mehr zu tun.
+        $ergebnis = $contactWriter->write($user, function () use ($user, $request, $marketingContacts): void {
+            if (null !== $user->getVerificationToken()) {
+                $this->einloesen($user);
+                $marketingContacts->recordUser($user, $request->getLocale());
+            }
+        });
 
-        $entityManager->flush();
+        // ⚠ Die Bestätigung scheitert nie am Auftragsbuch: Ist es belegt, wird sie allein gespeichert und der Kontakt danach noch
+        // einmal versucht. Der EntityManager ist nach einem Fehler geschlossen, deshalb mit einem neuen.
+        if (ContactWriteResult::Busy === $ergebnis) {
+            $doctrine->resetManager();
+            $id = (int) $user->getId();
+            $frisch = $userRepository->find($id);
+
+            if (null !== $frisch && null !== $frisch->getVerificationToken()) {
+                $this->einloesen($frisch);
+                $entityManager->flush();
+            }
+
+            $ergebnis = null === $frisch ? ContactWriteResult::SourceGone : $contactWriter->write(
+                $frisch,
+                static fn () => $marketingContacts->recordUser($frisch, $request->getLocale()),
+            );
+
+            if (ContactWriteResult::Busy === $ergebnis) {
+                $logger->error('Konto bestätigt, aber sein Marketing-Kontakt ließ sich nicht vormerken.', ['konto' => $id]);
+            }
+        }
+
+        // Eben gelöscht: Der Link führt ins Leere wie jeder unbekannte.
+        if (ContactWriteResult::SourceGone === $ergebnis) {
+            $this->addFlash('error', $this->translator->trans('flash.verify_invalid_link'));
+
+            return $this->redirectToRoute('app_home');
+        }
 
         // Feature 12, AK-05: Wer schon mit genau diesem Konto angemeldet ist, landet direkt in
         // der Einführung. Die Anmeldeseite schickte ihn sonst auf die Startseite weiter, und
@@ -102,6 +134,19 @@ final class EmailVerificationController extends AbstractController
         $this->addFlash('success', $this->translator->trans('flash.verify_success'));
 
         return $this->redirectToRoute('app_login');
+    }
+
+    private function einloesen(User $user): void
+    {
+        $user->setIsVerified(true);
+        $user->setVerificationToken(null);
+        $user->setVerificationTokenExpiresAt(null);
+
+        // Feature 12: Ab hier ist die Einführung für dieses Konto vorgesehen. Bestandskonten
+        // sind nie durch diese Zeile gegangen und bekommen sie deshalb nicht (AK-06); wer bei
+        // der Auslieferung noch unbestätigt war, bekommt sie jetzt (AK-07). Konten aus der
+        // App bestätigen über denselben Link (AK-08).
+        $user->markOnboardingDue();
     }
 
     /**
@@ -156,20 +201,36 @@ final class EmailVerificationController extends AbstractController
         // confirmEmailChange() steht am Konto bereits die neue; wer erst dann
         // nachschlägt, legt eine zweite Zeile an, während die alte mit der
         // aufgegebenen Adresse stehenbleibt und weiter bespielt wird.
-        $previousEmail = $user->getEmail();
-
-        $user->confirmEmailChange();
-
+        //
         // Fortgeschrieben wird ohne Rücksicht auf die Werbe-Einwilligung: Ob
         // eine Zeile existiert, entscheidet die Registry. Gibt es keine, läuft
-        // der Aufruf folgenlos durch; gibt es eine, gehört sie zu dieser
-        // Adresse und muss mitziehen – auch wenn sie aus einer Warteliste
-        // stammt. Eine neue Einwilligung ist das nicht: consent_at bleibt
-        // unberührt. Ausnahme (BF-244): War die alte Adresse nie bestätigt,
-        // fasst die Registry deren Zeile nicht an.
-        $marketingContacts->changeEmail($previousEmail, $user->getEmail());
+        // der Aufruf folgenlos durch; gibt es eine, zieht sie mit – außer sie
+        // gehört (auch) einem Eintrag auf einer Warteliste (BF-254), der seine
+        // Adresse behält. Eine neue Einwilligung ist das nicht: consent_at
+        // bleibt unberührt. War die alte Adresse nie bestätigt (BF-244), fasst
+        // die Registry deren Zeile nicht an.
+        //
+        // ⚠ BF-251: unter Sperre, denn das Konto verlässt hier als Quelle seine alte Adresse. Widerruft daneben jemand den
+        // Wartelisten-Eintrag, hielt sonst jeder der beiden den anderen noch für eine gültige Quelle. Das Konto ist
+        // danach frisch gelesen: Hat ein zweiter Klick den Link schon eingelöst, ist nichts mehr zu tun.
+        // BF-255: Die neue Adresse geht mit, damit auch ihre Quellen und ihre Zeile gesperrt sind.
+        $gewuenscht = $user->getPendingEmail();
+        $marketingContacts->withdraw($user, static function () use ($user, $token, $marketingContacts): void {
+            if ($user->getPendingEmailToken() !== $token) {
+                return;
+            }
 
-        $entityManager->flush();
+            $previousEmail = $user->getEmail();
+            $user->confirmEmailChange();
+            $marketingContacts->changeEmail($previousEmail, $user->getEmail());
+        }, $gewuenscht);
+
+        // Im selben Augenblick abgebrochen oder durch einen neuen Wunsch ersetzt: Der Link gilt nicht mehr.
+        if ($user->getEmail() !== $gewuenscht) {
+            $this->addFlash('error', $this->translator->trans('flash.verify_invalid_link'));
+
+            return $this->redirectToRoute('app_home');
+        }
 
         // Die Adresse ist der Anmeldename (User::getUserIdentifier()). Nach dem
         // Wechsel passt die laufende Sitzung nicht mehr zum Konto und Symfony

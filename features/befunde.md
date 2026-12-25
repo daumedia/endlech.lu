@@ -1,6 +1,6 @@
 # Befunde — projektweit
 
-Stand: 2026-12-23 · Quelle: die `qa-report.md` aller geprüften Features
+Stand: 2026-12-25 · Quelle: die `qa-report.md` aller geprüften Features
 
 Diese Liste wird von `sdd-qa` fortgeschrieben, nicht von Hand. Sie ist die Grundlage
 des Auditberichts, den `/sdd-erfassen abschluss` daraus baut.
@@ -11,10 +11,29 @@ B14 (28/28), B15 (27/27), B22 (30/30), B17 (25/25) — abgenommen.
 B10 (24/24 im zweiten Durchlauf), B18 (29/29), B11 (18/19, eines nicht prüfbar), B20 (19/20), B21 (20/20), B09 (18/18), B05 (24/24), **B06 (23/23 — das erste Feature ohne eigenen Befund)**, B07 (17/17, eines nicht ausgeführt), B08 (16/16) — abgenommen.
 B12 (15/15 nach der Reparatur), B13 (14/14), B16 (29/29), B24 (16/16) — abgenommen.
 
+**2026-12-25 · Feature `12` (Onboarding), Nachprüfung des neunten Auftrags: BF-255 und BF-256 behoben, kein neuer Befund, bei Feature 12
+ist damit keiner mehr offen; 56 von 69 Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja.**
+Neu gemessen sind Adresswechsel und Widerruf, Suite und Zustandssuche; der Rest ist aus der Prüfung vom selben Tag übernommen. 2950 Tests, 0
+Fehlschläge, 45 übersprungen; Zustandssuche grün (72 Tests). Bericht `features/12-onboarding-neue-nutzer/qa-report.md`, Nachweise
+`qa/12/nachpruefung8/`. Nächster Schritt `/sdd-deploy 12`. OF-10 (gesperrt statt gelöscht) und
+OF-11 (Satz zum Widerruf in der Datenschutzerklärung) sind seit 2026-12-25 beantwortet und umgesetzt.
+
+**2026-12-25 · Feature `12` (Onboarding), Nachprüfung des achten Auftrags: BF-251, BF-252, BF-253 und BF-254 behoben; 56 von 69
+Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja.** Zwei neue Befunde:
+BF-255 (*niedrig*, vorbestehend, durch den Bau häufiger: Widerruf an der neuen Adresse neben einem Adresswechsel) und BF-256 (*niedrig*, wackelnder Prüflauf aus diesem Bau). 2929 Tests, 46 übersprungen, ein Lauf ohne Fehlschlag, einer mit 2 (BF-256); vollständige
+Zustandssuche grün (72 Tests). Bericht `features/12-onboarding-neue-nutzer/qa-report.md`, Nachweise `qa/12/nachpruefung7/`. Nächster
+Schritt `/sdd-klaeren 12` (BF-255, BF-256, OF-10); ausliefern geht auch vorher.
+
+**2026-12-24 · Feature `12` (Onboarding), Nachprüfung des siebten Auftrags: BF-243, BF-245, BF-246, BF-248, BF-249 und BF-250 behoben;
+56 von 69 Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja.** Drei neue Befunde, **alle
+vorbestehend, keiner aus dem Bau:** BF-251 (*mittel*, Widerruf ohne Kontaktzeile neben einem Statuswechsel), BF-252 und BF-253 (*niedrig*).
+2791 Tests, 0 Fehlschläge, 48 übersprungen; vollständige Zustandssuche grün (51 Tests). Bericht
+`features/12-onboarding-neue-nutzer/qa-report.md`, Nachweise `qa/12/nachpruefung6/`. Nächster Schritt `/sdd-build 12`.
+
 **2026-12-23 · Feature `12` (Onboarding), Nachprüfung des fünften und sechsten Auftrags: BF-242, BF-244 und BF-247 behoben, `12/OF-08`
 und `12/OF-09` bestätigt; 56 von 69 Kriterien bestanden, 0 durchgefallen, 13 nicht prüfbar, 10 von 10 Randfällen — Production-ready ja,
 kein neuer Befund.** BF-243, BF-245 und BF-246 (*niedrig*) bleiben zurückgestellt, scharf weiter rot. 2629 Tests, im Endstand 0
-Fehlschläge, 48 übersprungen; vollständige Zustandssuche grün (15 Tests). ⚠ BF-244 liegt bis zur Auslieferung weiter auf der Produktion. Bericht
+Fehlschläge, 48 übersprungen; vollständige Zustandssuche grün (15 Tests). Ausgeliefert 2026-12-23 (`e33adb8`), BF-244 ist damit auf der Produktion geschlossen. Bericht
 `features/12-onboarding-neue-nutzer/qa-report.md`, Nachweise `qa/12/nachpruefung5/`. Nächster Schritt `/sdd-deploy 12`.
 
 **2026-12-23 · Feature `12`, Entscheidungen des Betreibers (`/sdd-klaeren 12`):** BF-247 zur Behebung freigegeben. BF-243, BF-245
@@ -426,9 +445,6 @@ ausliefert, hat sie gebaut, ohne es zu merken.
 
 | ID | Feature | Befund | Grad | Fundstelle | Status |
 |---|---|---|---|---|---|
-| BF-243 | 04 | **Vorbestehend:** Ein Statuswechsel in der Verwaltung während der Übertragung geht verloren — Zeile `synced`, Brevo behält den alten Status. Am Server (`a19-…`). Reproduktion `testBf243…` | niedrig | `MarketingSyncService::festhalten()` (vergleicht Status, Name, Sprache, Herkunft nicht) | **zurückgestellt** 2026-12-23 bis zum nächsten Auftrag, der `src/Marketing` anfasst (Betreiber; der Bau zu 12/OF-08 und OF-09 in `src/Account` löst das nicht aus) |
-| BF-245 | 12 / 04 | **Vorbestehend:** Wechsel auf eine Adresse, deren Sperre erst nach der Einwilligung des Kontos übertragen wurde → Profil „abonniert“, Brevo bleibt gesperrt, kein Auftrag. Sehr seltene Lage, als Zustand konstruiert. Reproduktion `testBf245…` | niedrig | `MarketingContactRegistry::changeEmail()`, Bedingung `syncedAt < consentAt` im Mapper | **zurückgestellt** 2026-12-23 bis zum nächsten Auftrag, der `src/Marketing` anfasst (Betreiber; der Bau zu 12/OF-08 und OF-09 in `src/Account` löst das nicht aus) |
-| BF-246 | 04 | **Vorbestehend (Umfeld BF-90):** Meldet Brevo `contactDeleted` für ein wieder eingewilligtes Konto, ist die Zeile gesperrt, das Profil zeigt weiter „abonniert“. Reproduktion `testBf246…` | niedrig | `BrevoWebhookController`, `MarketingContactRegistry` (Webhook-Zweig) | **zurückgestellt** 2026-12-23 bis zum nächsten Auftrag, der `src/Marketing` anfasst (Betreiber; der Bau zu 12/OF-08 und OF-09 in `src/Account` löst das nicht aus) |
 | BF-221 | 06 / 16 / B20 / B23 | **Vorbestehend: Die Seitenzahl aus BF-214 ergibt an drei weiteren Stellen HTTP 500** — `?page=9223372036854775807` auf `/de/roadmap/ideen` (Gast), `/api/v1/restaurants` (ohne Anmeldung, `{"error":{"code":500}}`) und `/de/admin/restaurants`: `TypeError: QueryBuilder::setFirstResult(): … float given`. In Produktion je Aufruf ein Sentry-Ereignis. Der Fehlerauftrag hat nur die Suche begrenzt. Reproduktion: `Qa17NachpruefungTest::testBf221…` (3 Fälle) | niedrig | `src/Controller/BoardController.php:59` → `src/Repository/BoardIdeaRepository.php:73`; `src/Controller/Api/V1/RestaurantApiController.php:59` und `src/Controller/AdminRestaurantController.php:35` → `src/Repository/RestaurantRepository.php:188`, `:76` | offen |
 | BF-222 | B10 / 17 | **Vorbestehend:** Die Gehweite der Haltestellen steht in `text-xs text-gray-400` `#99a1af` auf `bg-gray-50` — axe **2,48 : 1** auf mehreren Detailseiten (375/1280 px). Im Abschlussbericht des Fehlerauftrags als „außerhalb des Auftrags“ genannt, in keinem Befund. `qa/17/QA2-axe.txt`. Reproduktion: `Qa17NachpruefungTest::testBf222…` | mittel | `templates/partials/_nearby_stops.html.twig:41` | offen |
 | BF-223 | B03 / 17 | **Vorbestehend:** Der Knopf „Passkey hinzufügen“ im Profil ist Weiß auf `bg-cyan-600` `#0092b8` — axe **3,61 : 1** bei 16 px fett (keine große Schrift, verlangt 4,5 : 1). Im Abschlussbericht des Fehlerauftrags genannt, in keinem Befund. Reproduktion: `Qa17NachpruefungTest::testBf223…` | mittel | `templates/partials/_passkey_manage.html.twig:98` | offen |
@@ -515,6 +531,40 @@ Die drei Befunde des ersten `03`-Durchlaufs (BF-77/78/79), BF-81 sowie die vier 
 > Behebungsdatum.
 
 ## Behoben
+
+### Feature 12 · Onboarding für neue Nutzer — neunter Auftrag (QA / Bau 2026-12-25, behoben 2026-12-25, nachgeprüft 2026-12-25, ausgeliefert: noch nicht)
+
+Ausgeliefert: **noch nicht** — uncommittet auf `fix/12-restbefunde`, zusammen mit dem siebten und achten Auftrag. Keine Migration.
+
+| ID | Feature | Befund | Grad | Fundstelle | Status |
+|---|---|---|---|---|---|
+| BF-255 | 04 / B04 | **Vorbestehend: Wechselt ein Konto auf eine Adresse, unter der ein Wartelisten-Eintrag steht, und wird dieser Eintrag im selben Augenblick widerrufen, geht der Löschauftrag verloren.** `changeEmail()` schreibt `pending` darüber, der nächste Lauf überträgt den Widerrufenen erneut. Umgekehrt verliert ein abonniertes Konto in derselben Lage gelegentlich seinen Kontakt. Echte gleichzeitige Anfragen: 21 bzw. 2 von je 60, HEAD 11 bzw. 3 (`qa/12/nachpruefung7/a24`). **Durch den Bau zu BF-251 bis BF-254 häufiger:** mit höherer Fallzahl 78 von 240, HEAD 49 von 240 (`a29`). Niedrig, weil beide Links an dasselbe Postfach gehen und binnen Millisekunden aufgerufen werden müssten. Reproduktion `Qa12Nachpruefung7Test` (`QA12_REPRO=1`), BUG-41 | niedrig | `MarketingContactRegistry::changeEmail()` liest die Zeile der neuen Adresse ohne Sperre, `withdraw()` sperrt nur die alte | **zur Behebung freigegeben** 2026-12-25 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (`withdraw()` sperrt beim Adresswechsel beide Adressen und liest erst danach). **Behoben und bestätigt 2026-12-25** — echte gleichzeitige Anfragen: 0 von 480 Löschaufträgen und 0 von 480 Kontakten verloren, HEAD 72 und 15; 3360 Zufallspaare ohne Abweichung (`qa/12/nachpruefung8/`) |
+| BF-256 | 04 (Prüflauf) | **Neu, aus dem Bau zu BF-254: `VerklemmungIstBelegtTest` schlägt zufällig fehl** („Die andere Anfrage wartet nicht.“) und färbt die Suite rot; der Produktivcode ist nicht betroffen. In acht Bahnen neben der Zustandssuche 2 Fehlschläge, allein 1 von 36 Läufen. Die Abfrage von `innodb_trx` alle 25 ms hält deren Zwischenspeicher (100 ms) auf altem Stand; mit 150 ms grün (`qa/12/nachpruefung7/a30`). BUG-42 | niedrig | `tests/Integration/Marketing/VerklemmungIstBelegtTest.php::gegnerWartet()` | **zur Behebung freigegeben** 2026-12-25 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (`gegnerWartet()` fragt `performance_schema.data_lock_waits`; 150 ms Abstand genügten nicht, der Zwischenspeicher gilt für den ganzen Server). **Behoben und bestätigt 2026-12-25** — 130 von 130 Läufen grün unter Last und fremder Abfrage von `innodb_trx`, alte Fassung dabei in drei von drei Läufen rot (`qa/12/nachpruefung8/bf256`) |
+
+### Feature 12 · Onboarding für neue Nutzer — achter Auftrag (QA 2026-12-24 / Bau 2026-12-25, behoben 2026-12-25, nachgeprüft 2026-12-25, ausgeliefert: noch nicht)
+
+Ausgeliefert: **noch nicht** — uncommittet auf `fix/12-restbefunde`, zusammen mit dem siebten Auftrag. Keine Migration.
+
+| ID | Feature | Befund | Grad | Fundstelle | Status |
+|---|---|---|---|---|---|
+| BF-251 | 04 / 12 | **Vorbestehend: Ein Widerruf auf der Warteliste geht verloren, wenn die Adresse noch keine Zeile im Auftragsbuch hat und im selben Augenblick die Verwaltung den Status speichert (oder der Bestandsimport läuft).** Der Widerruf findet keine Zeile und stellt keinen Auftrag; danach entsteht sie als `pending`, der nächste Lauf trägt den Widerrufenen in den Newsletter ein. Rest der Lücke neben BF-250. Die Zeile fehlt nach einem Adresswechsel des gleichnamigen Kontos oder bei nie importiertem Bestand. Echte gleichzeitige Anfragen: 11 und 6 Verluste von je rund 30, auf HEAD 5 und 5 (`qa/12/nachpruefung6/a23`; ob der Unterschied Streuung ist, ist offen). Reproduktion `Qa12Nachpruefung6Test::testWiderrufOhneZeile…` | mittel | `WaitlistConfirmationService::revoke()`, `MarketingContactRegistry::scheduleRemoval()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (`withdraw()`: erst alle Quellen, dann das Auftragsbuch sperren), **nachgeprüft 2026-12-25** — Echte gleichzeitige Anfragen: 160 Runden und 60 neben dem Import, kein Auftrag verloren; HEAD 11 von 80 (`a23`) |
+| BF-252 | 12 / 04 | **Vorbestehend:** Unbestätigtes Konto mit Häkchen, Adresse nach `contactDeleted` gesperrt und nach Wartelisten-Widerruf mit offenem Löschauftrag; wird das Konto vor dem nächsten Lauf bestätigt, zeigt das Profil dauerhaft „Abonniert“, es gibt aber weder Kontakt noch Auftrag. Seltene Lage, als Zustand konstruiert, auf HEAD ebenso rot. Reproduktion `testBestaetigungNebenOffenemLoeschauftrag…` | niedrig | `EmailVerificationController` → `MarketingContactRegistry::recordUser()`, `record()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (Widerruf sperrt statt zu löschen, solange ein Konto eine überholte Einwilligung trägt; sonst fällt sie mit der Zeile), **nachgeprüft 2026-12-25** — Über die Oberfläche: HEAD zeigt „Abonniert“ bei offenem Löschauftrag, der Arbeitsstand behält die Sperre und zeigt „Nicht abonniert“ (`a28`) |
+| BF-253 | 04 / 08 / B14 / B15 | **Vorbestehend:** Der Bestätigungsklick überschreibt einen gleichzeitig gesetzten Status der Verwaltung mit „bestätigt“, auch im Marketing-Kontakt. Auf HEAD ebenso rot. Reproduktion `testBestaetigungsklickUeberschreibt…` | niedrig | `WaitlistConfirmationService::confirm()` (liest `pending`, schreibt ohne Bedingung) | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (`confirm()` schreibt über `FreshContactWriter` auf frischem Stand), **nachgeprüft 2026-12-25** — 79 wirksame gleichzeitige Paare ohne Abweichung, HEAD 5 von 120 (`a24`); Bau-Tests auf HEAD 34 von 37 rot |
+| BF-254 | 04 / B04 | **Vorbestehend: Ein Konto ohne Werbe-Einwilligung nimmt beim Adresswechsel den Kontakt eines Wartelisten-Eintrags mit.** Konto und Eintrag haben dieselbe Adresse, eingewilligt hat nur der Eintrag. Nach dem bestätigten Wechsel steht die Zeile unter der neuen Adresse; ein späterer Widerruf an der alten findet nichts, der Kontakt bekommt weiter Werbung. Ohne Wettlauf, 20 von 20. Gefunden im Bau zu BF-251 | mittel | `MarketingContactRegistry::changeEmail()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12); **im Bau behoben** 2026-12-25 (Die Zeile bleibt beim Eintrag, das Konto bekommt eine eigene), **nachgeprüft 2026-12-25** — Über die Oberfläche: Die Zeile bleibt beim Eintrag, der Widerruf wirkt; auf HEAD wandert sie samt Organisationsnamen mit (`a28`). Neben einem Widerruf 60 von 60 richtig, HEAD 33 von 60 falsch (`a24`) |
+
+### Feature 12 · Onboarding für neue Nutzer — siebter Auftrag (QA 2026-12-23 / Bau 2026-12-24, behoben 2026-12-24, nachgeprüft 2026-12-24, ausgeliefert: noch nicht)
+
+Ausgeliefert: **noch nicht** — uncommittet auf `fix/12-restbefunde`. Nachweise unter `qa/12/nachpruefung6/`, Gegenprobe gegen den alten
+Produktivcode in `bau-tests-gegen-head`.
+
+| ID | Feature | Befund | Grad | Fundstelle | Status |
+|---|---|---|---|---|---|
+| BF-243 | 04 | **Vorbestehend:** Ein Statuswechsel in der Verwaltung während der Übertragung geht verloren — Zeile `synced`, Brevo behält den alten Status. Am Server (`a19-…`). Reproduktion `testBf243…` | niedrig | `MarketingSyncService::festhalten()` (vergleicht Status, Name, Sprache, Herkunft nicht) | **zur Behebung freigegeben** 2026-12-24 (Betreiber). **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD 14-mal rot, jetzt grün |
+| BF-245 | 12 / 04 | **Vorbestehend:** Wechsel auf eine Adresse, deren Sperre erst nach der Einwilligung des Kontos übertragen wurde → Profil „abonniert“, Brevo bleibt gesperrt, kein Auftrag. Sehr seltene Lage, als Zustand konstruiert. Reproduktion `testBf245…` | niedrig | `MarketingContactRegistry::changeEmail()`, Bedingung `syncedAt < consentAt` im Mapper | **zur Behebung freigegeben** 2026-12-24 (Betreiber). **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD 6-mal rot, jetzt grün |
+| BF-246 | 04 | **Vorbestehend (Umfeld BF-90):** Meldet Brevo `contactDeleted` für ein wieder eingewilligtes Konto, ist die Zeile gesperrt, das Profil zeigt weiter „abonniert“. Reproduktion `testBf246…` | niedrig | `BrevoWebhookController`, `MarketingContactRegistry` (Webhook-Zweig) | **zur Behebung freigegeben** 2026-12-24 (Betreiber). Entscheidung: Die Sperre und der Einwilligungsnachweis am Konto bleiben (BF-84b); Profil und Einführung zeigen „nicht abonniert“, solange die Adresse des Kontos gesperrt ist. Neu abonnieren hebt die Sperre auf. **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD 9-mal rot, jetzt grün; im Browser „Nicht abonniert“ nach `contactDeleted`, neu abonnieren hebt die Sperre auf (`b05`) |
+| BF-248 | 04 / 12 | **Vorbestehend: Speichert die Verwaltung einen Statuswechsel im selben Augenblick, in dem jemand abbestellt, geht die Abmeldung verloren.** Die Verwaltung hat die Zeile als `synced` gelesen, ihr `flush()` schreibt `pending` über den inzwischen gestellten Sperrauftrag; die Zeile ist gesperrt und `pending`, kein Lauf holt sie ab, Brevo schreibt weiter. Gefunden und gemessen im Bau zu BF-245. Fenster: Dauer einer Anfrage | niedrig | `MarketingContactRegistry::record()`, `MarketingContactRepository::findOpenForSync()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12) **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD 14-mal rot, jetzt grün |
+| BF-249 | 04 / 12 | **Vorbestehend: Ein Widerruf auf der Warteliste bleibt wirkungslos, wenn am Konto derselben Adresse eine überholte Einwilligung steht.** Kontakt in Brevo gelöscht (`contactDeleted`) → Adresse willigt auf einer Warteliste neu ein → widerruft dort: `scheduleRemoval()` hält die ältere Einwilligung des Kontos für gültig, `record()` lehnt sie wegen der Sperre ab, die Zeile bleibt eingewilligt. Gefunden und nachgestellt im Bau zu BF-246 | mittel | `MarketingContactRegistry::scheduleRemoval()`, `aktiveQuellen()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12) **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD rot (8 Fehlschläge, 2 Fehler, 1 Funktionstest), jetzt grün |
+| BF-250 | 04 / 12 | **Vorbestehend: Speichert die Verwaltung einen Statuswechsel im selben Augenblick, in dem jemand widerruft, geht der Löschauftrag verloren.** `flush()` schreibt `pending` über `removal_pending`; der nächste Lauf überträgt den Kontakt samt Newsletter-Liste, eine Quelle gibt es nicht mehr. Dieselbe Wurzel (lesen, dann schreiben ohne Sperre) hat das Restfenster von BF-243: Verwaltung liest `pending`, der Lauf schreibt `synced`, der neue Status geht nie hinaus. Nachgestellt im Bau zu BF-248. Fenster: Dauer einer Anfrage | mittel | `AdminWaitlistController` (Statuswechsel), `MarketingContactRegistry::record()` | **zur Behebung freigegeben** 2026-12-24 (Auftrag des Betreibers: keine offenen Befunde bei Feature 12) **Behoben und bestätigt 2026-12-24** — Bau-Tests auf HEAD 21-mal rot, jetzt grün; echte gleichzeitige Anfragen: HEAD verliert 10 und 13 Aufträge, der Arbeitsstand 0 (`a23`). Gilt für Einträge mit Kontaktzeile, der Rest ist BF-251 |
 
 ### Feature 12 · Onboarding für neue Nutzer — fünfter und sechster Auftrag (QA 2026-12-23, behoben 2026-12-23, nachgeprüft 2026-12-23, ausgeliefert: noch nicht)
 
@@ -922,6 +972,13 @@ sondern vergessen.
   Suche nachspielt: der veraltete Stapel zwischen zwei Zeilen (BF-242), der Statuswechsel (BF-243), `contactDeleted` (BF-246).
   **Regel: Eine Zustandssuche beweist nur etwas über die Ereignisse, die sie kennt** — ein neuer Weg ins Auftragsbuch kommt
   zuerst in ihre Ereignisliste. Und ein Lauf liest jede Zeile unmittelbar vor ihrem Aufruf, nicht nur am Anfang.
+  *Nachtrag 2026-12-24 (siebter Durchlauf):* Die Reparatur von BF-250 sperrt die Kontaktzeile — eine Zeile, die es nicht gibt, sperrt niemand
+  (BF-251). **Regel: Wer „lesen, dann schreiben“ mit einer Sperre schließt, prüft auch den Fall, dass der Datensatz noch fehlt**, und auf beiden
+  Seiten des Wettlaufs. Ein Status wird nur geändert, wenn er in der Datenbank noch der gelesene ist (BF-253).
+  *Nachtrag 2026-12-25 (achter Durchlauf):* Der Adresswechsel schreibt zwei Zeilen und sperrt eine (BF-255). **Regel: Ein Vorgang sperrt
+  jede Zeile, die er schreibt** — wer eine Sperre einführt, listet zuerst alle Schreibziele auf, nicht nur das, an dem der Befund hing.
+  *Nachtrag 2026-12-25 (neunter Durchlauf):* Reparatur hält. Belegt nicht am gemeldeten Fall allein, sondern an zufälligen Paaren, deren
+  Ergebnis einer Reihenfolge nacheinander gleichen muss (`qa/12/nachpruefung8/w01-serialisierbar.php`, wiederverwendbar).
 
 - **Gleichzeitigkeit sieht der lokale Server nicht — `php -S` arbeitet Anfragen nacheinander ab (BF-121 → BF-172,
   BF-166, BF-173).** Der erste Durchlauf von Feature 12 hat drei Wettlauf-Funde des `code-reviewer` als „nicht

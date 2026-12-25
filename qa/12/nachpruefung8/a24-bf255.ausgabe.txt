@@ -1,0 +1,33 @@
+# 8151 = Arbeitsstand, 8152 = HEAD; je Lauf 240 Paare
+== wechsel-widerruf-alt @ http://127.0.0.1:8151
+240 × HTTP 302 / 200
+   127 × Eintrag weg · Konto neu/abo=1 · alt: keine Zeile · neu: pending/account/
+   113 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/partner/confirmed · neu: pending/account/
+== wechsel-widerruf-neu-mit-abo @ http://127.0.0.1:8151
+240 × HTTP 302 / 200
+   240 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: pending/account/
+== wechsel-widerruf-neu-mit-abo @ http://127.0.0.1:8151
+240 × HTTP 302 / 200
+   240 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: pending/account/
+== wechsel-widerruf-neu-ohne-abo @ http://127.0.0.1:8151
+240 × HTTP 302 / 200
+   240 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: removal_pending/partner/confirmed
+== wechsel-widerruf-neu-ohne-abo @ http://127.0.0.1:8151
+240 × HTTP 302 / 200
+   240 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: removal_pending/partner/confirmed
+== wechsel-widerruf-neu-mit-abo @ http://127.0.0.1:8152
+240 × HTTP 302 / 200
+   230 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: pending/account/
+   10 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: removal_pending/account/
+== wechsel-widerruf-neu-mit-abo @ http://127.0.0.1:8152
+240 × HTTP 302 / 200
+   235 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: pending/account/
+   5 × Eintrag weg · Konto neu/abo=1 · alt: removal_pending/account/confirmed · neu: removal_pending/account/
+== wechsel-widerruf-neu-ohne-abo @ http://127.0.0.1:8152
+240 × HTTP 302 / 200
+   206 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: removal_pending/partner/confirmed
+   34 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: pending/partner/confirmed
+== wechsel-widerruf-neu-ohne-abo @ http://127.0.0.1:8152
+240 × HTTP 302 / 200
+   202 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: removal_pending/partner/confirmed
+   38 × Eintrag weg · Konto neu/abo=0 · alt: removal_pending/account/confirmed/gesperrt · neu: pending/partner/confirmed

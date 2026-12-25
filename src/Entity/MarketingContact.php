@@ -310,6 +310,23 @@ class MarketingContact
     }
 
     /**
+     * Was der Lauf für diese Zeile zu tun hat — der Zustand, bis auf eine Lage.
+     *
+     * ⚠ BF-248: **Gesperrt und noch offen heißt Sperrauftrag.** Speichert die Verwaltung einen Statuswechsel, während
+     * jemand abbestellt, schreibt ihr `flush()` `pending` über `blacklist_pending`; `revokedAt` bleibt stehen. Brevo ist
+     * dann womöglich noch offen, und eintragen darf der Lauf die Adresse nicht. Die Sperre zu übertragen ist in jeder
+     * dieser Lagen richtig, auch wenn Brevo die Abmeldung selbst gemeldet hat: Der Aufruf ist idempotent und legt nichts an.
+     *
+     * Die Abfrage in `MarketingContactRepository::offeneAuftraege()` hält dieselbe Regel.
+     */
+    public function dueSyncState(): MarketingSyncState
+    {
+        return $this->isBlocked() && \in_array($this->syncState, [MarketingSyncState::PENDING, MarketingSyncState::FAILED], true)
+            ? MarketingSyncState::BLACKLIST_PENDING
+            : $this->syncState;
+    }
+
+    /**
      * Hat diese Zeile ihren Rückzug erreicht?
      *
      * Danach bleibt sie auf `failed` stehen und wartet sichtbar in der
@@ -349,11 +366,11 @@ class MarketingContact
     {
         // Lösch- und Sperraufträge behalten ihren Zustand: Als `FAILED` wüsste der nächste Lauf
         // nicht mehr, was zu tun war — und bei einer gesperrten Zeile holte er sie gar nicht
-        // mehr ab (Feature 12, AK-36).
-        if (MarketingSyncState::REMOVAL_PENDING !== $this->syncState
-            && MarketingSyncState::BLACKLIST_PENDING !== $this->syncState) {
-            $this->syncState = MarketingSyncState::FAILED;
-        }
+        // mehr ab (Feature 12, AK-36). Ein verlorener Sperrauftrag steht danach wieder als solcher da (BF-248).
+        $auftrag = $this->dueSyncState();
+        $this->syncState = MarketingSyncState::REMOVAL_PENDING === $auftrag || MarketingSyncState::BLACKLIST_PENDING === $auftrag
+            ? $auftrag
+            : MarketingSyncState::FAILED;
 
         $this->setLastError($reason);
         ++$this->attempts;

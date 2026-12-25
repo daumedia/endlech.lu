@@ -1,6 +1,6 @@
 # 15 · Sponsoren — Spezifikation
 
-Status: `planned` · Stand: 2026-10-28 · **Überarbeitet 2026-10-28** (Kurzbeschreibung und Profillinks, AK-49 bis AK-55)
+Status: `deployed` · Ausgeliefert 2026-12-23 · Stand: 2026-10-28 · **Überarbeitet 2026-10-28** (Kurzbeschreibung und Profillinks, AK-49 bis AK-55)
 
 > **Überarbeitung nach der Abnahme, vor dem Deploy** (Betreiber, 2026-10-28): Die Sponsorenseite bekommt eine
 > **Kurzbeschreibung in fünf Sprachen** und **Links auf die Profile bei Instagram, Facebook und LinkedIn**. Neu sind

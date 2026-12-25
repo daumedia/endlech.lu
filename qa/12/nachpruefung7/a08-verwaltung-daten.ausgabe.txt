@@ -1,0 +1,19 @@
+AK-49 SQL: {"vorgesehen":"21","angezeigt":"10"}
+AK-49 Kachel: 👋 Einführung 10 / 21 21 Konten mit Einführung · 10 davon angezeigt Konten, die ihre Adresse bestätigt haben, seit es die Einführung gibt. · Links in der Kachel: 0 · @ in der Kachel: 0
+AK-49 /de/admin als Nutzer: 403
+EC-09 Neustart: 200 „Schritt 1 von 4 Willkommen“ · shown vorher 2026-12-25 11:41:45 nachher 2026-12-25 11:41:45 · Kachel: 👋 Einführung 10 / 21 21 Konten mit Einführung · 10 davon angezeigt Konten, die ihre Adresse bestätigt haben, seit es die Einführung gibt. · Links in der Kachel: 0 · @ in der Kachel: 0
+AK-57 Newsletter-Schritt mit Admin-Kennung: 302 → /de/restaurants · Anna abonniert · Admin vorher {"id":1,"name":"Admin User","email":"admin@endlech.lu","is_verified":1,"onboarding_due":0,"onboarding_shown_at":null,"marketing_consent_at":null,"avatar_filename":null,"pending_email":null} nachher {"id":1,"name":"Admin User","email":"admin@endlech.lu","is_verified":1,"onboarding_due":0,"onboarding_shown_at":null,"marketing_consent_at":null,"avatar_filename":null,"pending_email":null}
+AK-57 Upload mit Admin-Kennung: 302 → /de/einfuehrung/profilbild · Anna Bild 6b2e56e501c164.75807860.png · Admin Bild NULL
+AK-57 Profilschalter mit Admin-Kennung: 302 → /de/profile · Anna nicht abonniert · Admin nachher {"id":1,"name":"Admin User","email":"admin@endlech.lu","is_verified":1,"onboarding_due":0,"onboarding_shown_at":null,"marketing_consent_at":null,"avatar_filename":null,"pending_email":null}
+AK-58 Upload von fremder Herkunft: 422 · Meldung „Der CSRF-Token ist ungültig. Versuchen Sie bitte, das Formular erneut zu senden.“
+AK-58 Profilschalter mit falschem Token: → /de/profile · Flash „Ungültiges CSRF-Token. Bitte versuche es erneut.“
+AK-58 Newsletter-Schritt ohne Token-Cookie, fremde Herkunft: 422
+AK-58 Anna vorher = nachher: ja
+AK-62 Export 200 application/json; charset=utf-8: {"account.marketingConsent":true,"account.marketingConsentAt":"2026-12-25T11:42:04+00:00","account.onboardingDue":true,"account.onboardingShownAt":"2026-12-25T11:42:05+00:00"} · DB {"onboarding_due":1,"onboarding_shown_at":"2026-12-25 11:42:05","marketing_consent_at":"2026-12-25 11:42:04"}
+AK-61 vorher: {"id":26,"name":"Ines Vierte","email":"ines6-114329@example.org","is_verified":1,"onboarding_due":1,"onboarding_shown_at":"2026-12-25 11:43:34","marketing_consent_at":"2026-12-25 11:43:35","avatar_filename":"6b2e56e7090748.41125582.png","pending_email":null} · Datei vorhanden ja · Kontakt {"id":10,"email":"ines6-114329@example.org","origin":"account","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:43:35","revoked_at":null,"synced_at":"2026-12-25 11:43:35","attempts":0}
+AK-61 löschen: 302 → /de/
+AK-61 nachher: Konto NULL · Datei vorhanden JA · Kontakt {"id":10,"email":"ines6-114329@example.org","origin":"account","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:43:35","revoked_at":null,"synced_at":"2026-12-25 11:43:35","attempts":0}
+AK-61 Anmeldung danach: 302 → /de/login
+EC-10 Sitzung B löscht: 302 → /de/ · Konto NULL
+EC-10 Sitzung A nächster Schritt: 302 → /de/login
+EC-10 Sitzung A Newsletter absenden: 302 → /de/login · Kontakt NULL · Konto NULL

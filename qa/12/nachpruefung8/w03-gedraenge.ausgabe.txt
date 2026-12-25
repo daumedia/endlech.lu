@@ -1,0 +1,32 @@
+# QA8_GEDRAENGE=5: Adresswechsel und fünf weitere Vorgänge zugleich. 8151 = Arbeitsstand, 8152 = HEAD. Geprüft werden nur Leck und Verlust.
+== http://127.0.0.1:8151 · Startwert 31 · 80 Lagen · 240 gleichzeitige Paare · 0 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.59 s
+Antworten nacheinander: []
+Antworten gleichzeitig: {"CB 200":108,"DB 200":132,"HA 200":138,"HB 200":111,"L 302":138,"RA 200":129,"RB 200":105,"S 302":113,"S 503":1,"S 503, zweiter Klick 302":1,"U 302":96,"W 302":240,"W2 302":129}
+
+== http://127.0.0.1:8151 · Startwert 32 · 80 Lagen · 240 gleichzeitige Paare · 0 Einzelvorgänge
+Leck: 0 · Verlust: 0 · Ergebnis in keiner der beiden Reihenfolgen möglich: 0 · längstes Paar 0.61 s
+Antworten nacheinander: []
+Antworten gleichzeitig: {"CB 200":105,"DB 200":132,"HA 200":129,"HB 200":102,"L 302":126,"RA 200":153,"RB 200":114,"S 302":123,"U 302":93,"W 302":240,"W2 302":123}
+
+== http://127.0.0.1:8152 · Startwert 31 · 80 Lagen · 240 gleichzeitige Paare · 0 Einzelvorgänge
+Leck: 7 · Verlust: 8 · Ergebnis in keiner der beiden Reihenfolgen möglich: 14 · längstes Paar 0.69 s
+Antworten nacheinander: []
+Antworten gleichzeitig: {"CB 200":107,"CB 500":1,"DB 200":132,"HA 200":138,"HB 200":111,"L 302":138,"RA 200":129,"RB 200":105,"S 302":114,"U 302":96,"W 302":236,"W 500":4,"W2 302":129}
+  2 × VERLUST W+CB+HB+DB+S+L {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":2,"zeileA":"zu","zeileB":"fehlt"}
+      ist:     Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=0 · Eintrag B/confirmed/abo=0 · Eintrag B/confirmed/abo=0 · Zeile B/pending/partner/confirmed/zu
+  2 × VERLUST W+DB+S+CB+HA+L {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":2,"zeileA":"zu","zeileB":"fehlt"}
+      ist:     Konto B/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Eintrag B/confirmed/abo=1 · Zeile B/pending/partner/confirmed/zu
+  1 × LECK W+L+HB+RB+DB+W2 {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"fehlt"}
+      ist:     Konto C/abo=1 · Eintrag A/confirmed/abo=1 · Zeile C/synced/account/ · Zeile B/pending/partner/confirmed
+  1 × LECK W+RA+CB+U+DB+HB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"da"}
+      ist:     Konto B/abo=0 · Eintrag B/confirmed/abo=0 · Eintrag B/confirmed/abo=0 · Zeile A/pending/account/ · Zeile B/pending/partner/confirmed/zu
+  1 × LECK W+RA+CB+U+DB+HB {"abo":1,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"da"}
+      ist:     Konto B/abo=0 · Eintrag B/confirmed/abo=0 · Eintrag B/confirmed/abo=0 · Zeile A/pending/account/ · Zeile B/pending/account//zu
+  1 × LECK W+S+HB+W2+DB+L {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"zu","zeileB":"da"}
+      ist:     Konto B/abo=0 · Konto A/abo=0 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=0 · Zeile A/pending/account/ · Zeile C/removal_pending/account/ · Zeile B/pending/partner/confirmed/zu
+  1 × LECK W+S+HB+W2+DB+L {"abo":0,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"zu","zeileB":"da"}
+      ist:     Konto B/abo=1 · Konto C/abo=1 · Eintrag A/confirmed/abo=1 · Eintrag B/confirmed/abo=0 · Zeile A/pending/account/ · Zeile C/synced/account/ · Zeile B/pending/partner/confirmed/zu
+  1 × VERLUST W+S+RB+DB+W2+RA {"abo":1,"bestaetigt":true,"gross":false,"eintragA":1,"eintraegeB":1,"zeileA":"da","zeileB":"da"}
+      ist:     Konto B/abo=1 · Konto A/abo=1 · Zeile A/removal_pending/account/ · Zeile C/removal_pending/account/ · Zeile B/pending/account//zu
+

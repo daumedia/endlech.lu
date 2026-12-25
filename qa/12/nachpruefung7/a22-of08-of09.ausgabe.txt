@@ -1,0 +1,15 @@
+[unbestätigt] Vormerkung {"id":6,"platform":"android","self_confirmed_at":"2026-12-25 11:45:01","marketing_consent_at":"2026-12-25 11:45:01"} · Kontakt {"id":33,"email":"inhaber7-114501@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:45:01","revoked_at":null,"synced_at":"2026-12-25 11:45:01","attempts":0}
+[unbestätigt] is_verified 0 · Export 200 appWaitlist null · irgendwo „android“: nein
+[unbestätigt] Schalter subscribe: 302 · Kontakt des Inhabers {"id":33,"email":"inhaber7-114501@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:45:01","revoked_at":null,"synced_at":"2026-12-25 11:45:01","attempts":0}
+[unbestätigt] Schalter unsubscribe: 302 · Kontakt des Inhabers {"id":33,"email":"inhaber7-114501@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:45:01","revoked_at":null,"synced_at":"2026-12-25 11:45:01","attempts":0}
+[unbestätigt] löschen: 302 → /de/ · Konto NULL
+[unbestätigt] danach Vormerkung {"id":6,"platform":"android","self_confirmed_at":"2026-12-25 11:45:01","marketing_consent_at":"2026-12-25 11:45:01"} · Kontakt {"id":33,"email":"inhaber7-114501@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:45:01","revoked_at":null,"synced_at":"2026-12-25 11:45:01","attempts":0}
+[bestätigt] Vormerkung {"id":7,"platform":"android","self_confirmed_at":"2026-12-25 11:45:03","marketing_consent_at":"2026-12-25 11:45:03"} · Kontakt {"id":34,"email":"echt7-114501@example.org","origin":"app","locale":"de","sync_state":"synced","consent_at":"2026-12-25 11:45:03","revoked_at":null,"synced_at":"2026-12-25 11:45:03","attempts":0}
+[bestätigt] is_verified 1 · Export 200 appWaitlist {"platform":"android","status":"confirmed","createdAt":"2026-12-25T11:45:03+00:00","confirmedAt":"2026-12-25T11:45:03+00:00","selfConfirmedAt":"2026-12-25T11:45:03+00:00","marketingConsentAt":"2026-12-25T11:45:03+00:00","betaLinkSentAt":"2026-12-25T11:45:03+00:00"} · irgendwo „android“: ja
+[bestätigt] löschen: 302 → /de/ · Konto NULL
+[bestätigt] danach Vormerkung NULL · Kontakt {"id":34,"email":"echt7-114501@example.org","origin":"app","locale":"de","sync_state":"removal_pending","consent_at":"2026-12-25 11:45:03","revoked_at":null,"synced_at":"2026-12-25 11:45:03","attempts":0}
+Export mit = ohne fremde Vormerkung (Adresse und Zeiten ersetzt): zeichengleich
+nach Adresswechsel: is_verified 0 · eigene Vormerkung {"id":9,"platform":"android","self_confirmed_at":"2026-12-25 11:45:07","marketing_consent_at":"2026-12-25 11:45:07"} · Export 200 appWaitlist null · irgendwo „android“: nein
+dasselbe, dann löschen: 302 → /de/ · Konto NULL · eigene Vormerkung {"id":10,"platform":"android","self_confirmed_at":"2026-12-25 11:45:09","marketing_consent_at":"2026-12-25 11:45:09"}
+Bestätigungslink der ALTEN Adresse steht noch am Konto: ja
+  alter Link: 302 → /de/login · is_verified 1

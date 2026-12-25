@@ -7,6 +7,8 @@ namespace App\Command;
 use App\Entity\OrganisationWaitlistEntry;
 use App\Entity\PartnerWaitlistEntry;
 use App\Enum\MarketingOrigin;
+use App\Marketing\ContactWriteResult;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use App\Repository\OrganisationWaitlistEntryRepository;
 use App\Repository\PartnerWaitlistEntryRepository;
@@ -65,6 +67,7 @@ final class MarketingImportCommand extends Command
         private readonly OrganisationWaitlistEntryRepository $organisationEntries,
         private readonly MarketingContactRegistry $registry,
         private readonly EntityManagerInterface $entityManager,
+        private readonly FreshContactWriter $contactWriter,
     ) {
         parent::__construct();
     }
@@ -97,13 +100,28 @@ final class MarketingImportCommand extends Command
         $zeilen = [];
         $uebertragen = 0;
         $uebersprungen = 0;
+        $belegt = 0;
 
         foreach ($kandidaten as $eintrag) {
             // Auch im Trockenlauf läuft die Registry: Nur sie kennt eine
             // bestehende Sperre, und nur so zeigt die Vorschau denselben Kreis,
             // den `--commit` danach wirklich schreibt (AK-22). Geschrieben wird
             // dabei nichts – `recordWaitlistEntry()` flusht nicht.
-            $kontakt = $this->registry->recordWaitlistEntry($eintrag);
+            $kontakt = null;
+            $eintragen = function () use ($eintrag, &$kontakt): void {
+                $kontakt = $this->registry->recordWaitlistEntry($eintrag);
+            };
+
+            // ⚠ BF-250: Geschrieben wird je Eintrag, auf dem neuesten Stand und unter Sperre. Bis 2026-12-24 schrieb ein
+            // gemeinsamer `flush()` am Ende — wer in der Zwischenzeit widerrief, verlor seinen Löschauftrag. Ein Abbruch
+            // in der Mitte schadet nicht: Was dasteht, stimmt, und ein zweiter Lauf holt den Rest (AK-25).
+            if (!$schreiben) {
+                $eintragen();
+            } elseif (!$this->entityManager->isOpen()
+                || ContactWriteResult::Busy === $this->contactWriter->write($eintrag, $eintragen)) {
+                ++$belegt;
+                continue;
+            }
 
             if (null === $kontakt) {
                 ++$uebersprungen;
@@ -150,9 +168,14 @@ final class MarketingImportCommand extends Command
             return Command::SUCCESS;
         }
 
-        // Ein einziger flush() für den ganzen Bestand: Die Übertragung ist
-        // entweder vollständig oder gar nicht passiert.
-        $this->entityManager->flush();
+        if ($belegt > 0) {
+            $io->warning(sprintf(
+                '%d Eintrag/Einträge nicht geschrieben, weil gerade eine andere Anfrage daran arbeitete. Bitte den Befehl noch einmal aufrufen.',
+                $belegt,
+            ));
+
+            return Command::FAILURE;
+        }
 
         $io->success(sprintf('%d Eintrag/Einträge ins Auftragsbuch geschrieben.', $uebertragen));
         $io->note('Damit ist noch nichts bei Brevo. Die eigentliche Übertragung erledigt der reguläre Lauf von `bin/console app:marketing:sync`.');

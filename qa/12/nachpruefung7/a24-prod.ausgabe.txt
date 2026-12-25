@@ -1,0 +1,6 @@
+Anmeldung 302
+== bestaetigung-status @ http://127.0.0.1:8093
+40 × HTTP 200 / 302
+60 × HTTP 200 / 429
+   60 × Eintrag confirmed/selbst=1 · Konto – · alt: pending/partner/confirmed · neu: keine Zeile
+   40 × Eintrag contacted/selbst=1 · Konto – · alt: pending/partner/contacted · neu: keine Zeile

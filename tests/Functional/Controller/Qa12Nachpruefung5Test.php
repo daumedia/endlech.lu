@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Controller;
 
+use App\Account\NewsletterSubscription;
 use App\Entity\AppWaitlistEntry;
 use App\Entity\MarketingContact;
 use App\Entity\User;
@@ -26,10 +27,8 @@ use Symfony\Component\HttpClient\Response\MockResponse;
 /**
  * QA Feature 12 — fünfter Durchlauf (vierte Nachprüfung, 2026-12-23).
  *
- * Reproduktionen der in diesem Durchlauf gefundenen Befunde. Sie prüfen das richtige Verhalten, waren beim Schreiben
- * rot und überspringen sich, solange der Befund offen ist. Scharf:
- * `QA12_REPRO=1 php bin/phpunit tests/Functional/Controller/Qa12Nachpruefung5Test.php`.
- * Wer den Befund behebt, entfernt den Aufruf `$this->offen(…)` — und ändert sonst nichts an der Prüfung.
+ * Reproduktionen der in diesem Durchlauf gefundenen Befunde. Sie prüfen das richtige Verhalten und waren beim Schreiben
+ * rot; seit 2026-12-24 sind alle behoben und scharf.
  *
  * Eine gleichzeitige zweite Anfrage ist als das nachgebildet, was sie in die Datenbank schreibt, an der Unit of Work des
  * Laufs vorbei. Mit zwei echten Prozessen steht dasselbe in `qa/12/nachpruefung4/`.
@@ -41,13 +40,6 @@ final class Qa12Nachpruefung5Test extends AbstractWebTestCase
 
     /** @var list<array{string, string, array<string, mixed>}> */
     private array $aufrufe = [];
-
-    private function offen(string $befund): void
-    {
-        if ('1' !== getenv('QA12_REPRO')) {
-            self::markTestSkipped($befund.' offen — Reproduktion, siehe features/12-onboarding-neue-nutzer/qa-report.md. Scharf mit QA12_REPRO=1.');
-        }
-    }
 
     private function client(): KernelBrowser
     {
@@ -189,7 +181,6 @@ final class Qa12Nachpruefung5Test extends AbstractWebTestCase
      */
     public function testBf243StatuswechselWaehrendDesAufrufsGehtNichtVerloren(): void
     {
-        $this->offen('BF-243');
         $client = $this->client();
         $id = (string) $this->zeile($client, 'qa12f-status@example.org', MarketingSyncState::PENDING, '-2 minutes', herkunft: MarketingOrigin::PARTNER)->getId();
         $db = $this->em($client)->getConnection();
@@ -211,7 +202,6 @@ final class Qa12Nachpruefung5Test extends AbstractWebTestCase
      */
     public function testBf246GeloeschteKarteikarteLaesstKeinAbonniertesKontoGesperrtZurueck(): void
     {
-        $this->offen('BF-246');
         $client = $this->client();
         $this->konto($client, 'qa12f-karte@example.org', true, '-1 hour');
         $this->zeile($client, 'qa12f-karte@example.org', MarketingSyncState::SYNCED, '-1 hour', '-2 hours', '-50 minutes');
@@ -221,7 +211,11 @@ final class Qa12Nachpruefung5Test extends AbstractWebTestCase
 
         $kontakt = $this->kontakt($client, 'qa12f-karte@example.org');
         $konto = $this->em($client)->getRepository(User::class)->findOneBy(['email' => 'qa12f-karte@example.org']);
-        self::assertSame($konto?->hasMarketingConsent(), !$kontakt?->isBlocked(), 'Profil und Auftragsbuch müssen dasselbe sagen.');
+        self::assertNotNull($konto);
+        // Verglichen wird, was das Profil sagt, nicht das Feld: Nach der Entscheidung vom 2026-12-24 bleibt die Einwilligung
+        // als Nachweis stehen, gilt aber nicht als Abo, solange die Adresse gesperrt ist.
+        $abonniert = $client->getContainer()->get(NewsletterSubscription::class)->isSubscribed($konto);
+        self::assertSame($abonniert, !$kontakt?->isBlocked(), 'Profil und Auftragsbuch müssen dasselbe sagen.');
     }
 
     /**
@@ -261,7 +255,6 @@ final class Qa12Nachpruefung5Test extends AbstractWebTestCase
      */
     public function testBf245WechselAufAdresseMitSpaetUebertragenerSperreHebtSieBeiBrevoAuf(): void
     {
-        $this->offen('BF-245');
         $client = $this->client();
         $alt = 'qa12f-alt@example.org';
         $neu = 'qa12f-neu@example.org';

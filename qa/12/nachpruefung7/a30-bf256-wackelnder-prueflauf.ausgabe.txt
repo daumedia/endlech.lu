@@ -1,0 +1,9 @@
+BF-256: VerklemmungIstBelegtTest, 2026-12-25. Meldung jeweils "Die andere Anfrage wartet nicht."
+
+tests-parallel.sh suite neben invariante: 2 von 5 Tests rot, Suite damit ROT (2929 Tests, 23814 Assertions, 46 übersprungen)
+allein, unverändert:                      1 von 36 Läufen rot
+Kopie, Gegner wartet 40 ms vor dem UPDATE, Abfrage wie bisher alle 25 ms:  2 Läufe, je 4 von 4 betroffenen Tests rot
+dieselbe Kopie, Abfrage alle 150 ms:                                       2 Läufe, alles grün
+
+Ursache: InnoDB frischt information_schema.innodb_trx nur auf, wenn die letzte Abfrage mindestens 100 ms zurückliegt.
+Trifft die erste Abfrage vor dem Warten des Gegners ein, sieht gegnerWartet() bis zum Abbruch den alten Stand.

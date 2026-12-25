@@ -6,17 +6,19 @@ namespace App\Tests\Integration\Account;
 
 use App\Account\NewsletterSubscription;
 use App\Entity\User;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Events;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 
 /**
  * BF-172 — zwei gleichzeitige Erst-Abos desselben Kontos aus zwei Sitzungen ergaben HTTP 500.
  *
  * Beide Anfragen fanden noch keine Zeile im Auftragsbuch und legten eine an; die zweite scheiterte
- * am Unique-Index auf `email`. Nachgestellt wird der Augenblick dazwischen: Kurz vor dem Schreiben
- * dieser Anfrage hat die andere ihre Zeile schon gespeichert. Muster BF-121.
+ * am Unique-Index auf `email`. Seit dem Rest von BF-251 sperrt das Abonnieren das Konto: Die zweite
+ * Anfrage kommt erst dran, wenn die erste fertig ist, und liest dann deren Stand. Nachgestellt ist
+ * genau dieser Augenblick — das Konto ist noch ohne Abo geladen, die andere Anfrage hat gespeichert.
+ * Dass eine FREMDE Quelle dieselbe Adresse anlegt, prüft `Bf253BestaetigungNebenherTest`.
  */
 final class Bf172GleichzeitigesAboTest extends KernelTestCase
 {
@@ -30,34 +32,23 @@ final class Bf172GleichzeitigesAboTest extends KernelTestCase
         $em->flush();
 
         $verbindung = $em->getConnection();
-        $andereAnfrage = new class($verbindung) {
-            public bool $erledigt = false;
+        $verbindung->executeStatement("UPDATE `user` SET marketing_consent_at = '2026-12-01 10:00:00' WHERE id = ?", [$user->getId()]);
+        $verbindung->executeStatement(
+            "INSERT INTO marketing_contact (email, locale, origin, consent_at, sync_state, attempts, created_at, updated_at) VALUES (?, 'de', 'account', '2026-12-01 10:00:00', 'synced', 0, NOW(), NOW())",
+            ['f12-gleichzeitig@qa.lu'],
+        );
+        self::assertFalse($user->hasMarketingConsent(), 'Voraussetzung: Diese Anfrage weiß noch nichts davon.');
 
-            public function __construct(private readonly \Doctrine\DBAL\Connection $verbindung)
-            {
-            }
+        $dienst = new NewsletterSubscription(
+            static::getContainer()->get(MarketingContactRegistry::class),
+            static::getContainer()->get(FreshContactWriter::class),
+        );
 
-            public function preFlush(): void
-            {
-                if ($this->erledigt) {
-                    return;
-                }
-                $this->erledigt = true;
-                $this->verbindung->executeStatement(
-                    "INSERT INTO marketing_contact (email, locale, origin, consent_at, sync_state, attempts, created_at, updated_at) VALUES (?, 'de', 'account', NOW(), 'pending', 0, NOW(), NOW())",
-                    ['f12-gleichzeitig@qa.lu'],
-                );
-            }
-        };
-        $em->getEventManager()->addEventListener(Events::preFlush, $andereAnfrage);
-
-        $dienst = new NewsletterSubscription(static::getContainer()->get(MarketingContactRegistry::class), $em);
-
-        try {
-            self::assertFalse($dienst->subscribe($user, 'de'), 'Die andere Anfrage hat das Abo schon angelegt — für diese ist nichts geschehen.');
-        } finally {
-            $em->getEventManager()->removeEventListener(Events::preFlush, $andereAnfrage);
-        }
-        self::assertTrue($andereAnfrage->erledigt);
+        self::assertFalse($dienst->subscribe($user, 'fr'), 'Die andere Anfrage hat das Abo schon angelegt — für diese ist nichts geschehen.');
+        self::assertSame(
+            ['synced', 'de', '2026-12-01 10:00:00'],
+            $verbindung->fetchNumeric('SELECT sync_state, locale, consent_at FROM marketing_contact WHERE email = ?', ['f12-gleichzeitig@qa.lu']),
+        );
+        self::assertTrue($em->isOpen());
     }
 }

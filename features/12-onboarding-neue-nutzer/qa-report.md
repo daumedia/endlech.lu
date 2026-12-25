@@ -1,65 +1,83 @@
 # 12 · Onboarding für neue Nutzer — Testbericht
 
-Stand: 2026-12-23 · **Fünfte Nachprüfung** (sechster Durchlauf) nach dem fünften und sechsten Auftrag: BF-244, BF-242, BF-247 und
-die Entscheidungen OF-08 und OF-09 · Geprüft gegen `spec.md` (AK-01 bis AK-69, EC-01 bis EC-10), dazu `08/AK-50`, `08/AK-51` und
-`04/AK-14` in neuer Fassung · in eigener Session, ohne Bauverlauf · Vorstufe `building`, die Abschlussberichte als Suchliste gelesen ·
-Branch `fix/12-onboarding-befunde` (HEAD `24c146e`), der Bau liegt uncommittet im Arbeitsstand. Archiv unter `qa/12/`:
-`qa-report-erster-…` bis `-vierter-durchlauf-2026-10-23.md` und `-fuenfter-durchlauf-2026-12-23.md`.
+Stand: 2026-12-25 · **Achte Nachprüfung** (neunter Durchlauf) nach dem neunten Auftrag: BF-255 und BF-256 · Geprüft gegen `spec.md`
+(AK-01 bis AK-69, EC-01 bis EC-10), dazu die berührten Kriterien aus Feature 04 · unabhängig vom Bau, Abschlussbericht als Suchliste
+gelesen · Vorstufe `building` · Branch `fix/12-restbefunde` (HEAD `cb47268`), der Bau liegt uncommittet im Arbeitsstand. Archiv unter
+`qa/12/`, zuletzt `qa-report-achter-durchlauf-2026-12-25.md`.
 
-**Prüfumgebung.** Kopie des Arbeitsstands (Quellen, Templates, Tests am Ende Datei für Datei gleich), eigener Container MySQL 8.0 mit
-frischen Fixtures, PHP 8.5.14. Server aus der Kopie: `:8099` Entwicklung, `:8098` mit den Upload-Grenzen des Produktionsbildes
-(8M/10M), `:8097` mit `TRUSTED_PROXIES` und Webhook-Geheimnis (Attrappe), `:8096` mit vier Arbeitsprozessen, `:8095` und
-`:8093` Produktionsmodus (`:8093` vier Prozesse), `:8094` mit Zählskript-Attrappe unter der echten Adresse `/zaehler.js`.
-Browser: Chromium über Playwright, ohne Oberfläche. Brevo ist ein Nachbau; Wettläufe mit zwei echten Prozessen. Nichts ging an die
-Produktion, an Brevo oder an Umami, die Entwicklungsdatenbank blieb unberührt. Nachweise: `qa/12/nachpruefung5/`.
+**Was heute gemessen ist und was übernommen.** Seit der siebten Nachprüfung hat der Bau in `src/` drei Dateien geändert:
+`MarketingContactRegistry`, `EmailVerificationController` und `ContactTransaction` (dort nur eine Diagnosezeile entfernt). Vorlagen,
+Konfiguration, Übersetzungen, Skripte und Migrationen sind gleich. Neu gemessen habe ich deshalb nur, was über den Adresswechsel und den Widerruf
+läuft, dazu die volle Suite und die Zustandssuche. **Alle übrigen Kriterien sind aus der siebten Nachprüfung vom selben Tag übernommen**
+(`qa/12/nachpruefung7/`), auch alle Browserprüfungen.
+
+**Prüfumgebung.** Arbeitsstand und HEAD nebeneinander im Produktionsmodus, je acht Arbeitsprozesse, eigene Datenbank (MySQL 8.0). Nichts
+ging an die Produktion, an Brevo oder in ein Postfach. Nachweise: `qa/12/nachpruefung8/`.
 
 ## Fazit
 
-**Production-ready: ja.** Kein Befund *kritisch* oder *hoch* ist offen.
+**Production-ready: ja.** BF-255 und BF-256 sind behoben, neue Befunde gibt es nicht. **Bei Feature 12 ist damit kein Befund mehr offen.**
 
-**56 von 69 Kriterien bestanden, keines durchgefallen, 13 nicht prüfbar; 10 von 10 Randfällen bestanden.** BF-244 (*hoch*), BF-242
-(*mittel*) und BF-247 (*niedrig*) sind behoben, OF-08 und OF-09 wirken wie entschieden. **Kein neuer Befund.** Weiter offen und vom
-Betreiber zurückgestellt: BF-243, BF-245, BF-246 (alle *niedrig*); sie blockieren nicht.
+**56 von 69 Kriterien bestanden, keines durchgefallen, 13 nicht prüfbar; 10 von 10 Randfällen bestanden** (überwiegend übernommen, siehe oben).
 
-⚠ **BF-244 liegt weiter auf der Produktion**, bis dieser Branch ausgeliefert ist. Der Code dort ist seit `v2026.10.23` unverändert.
+Offen bleibt eine Frage an den Betreiber, kein Fehler: **OF-10**, der Wortlaut von AK-13 und `04/AK-13`.
 
-**Nächster Aufruf:** `/sdd-deploy 12`.
+**Nächster Aufruf:** `/sdd-deploy 12`. OF-10 lässt sich davor oder danach mit `/sdd-klaeren 12` beantworten.
 
 | | Anzahl |
 |---|---|
-| Akzeptanzkriterien | 69, davon 56 bestanden, 0 durchgefallen, **13 nicht prüfbar** |
-| Edge Cases | 10 von 10 bestanden |
-| Behobene Befunde | 3 von 3 bestätigt (BF-242, BF-244, BF-247), dazu OF-08 und OF-09 |
+| Akzeptanzkriterien | 69, davon 56 bestanden, 0 durchgefallen, **13 nicht prüfbar** (wie bisher) |
+| Edge Cases | 10 von 10 bestanden (übernommen) |
+| Beauftragte Befunde | 2 von 2 behoben |
 | Neue Befunde | 0 |
-| Zurückgestellte Befunde | 3, alle *niedrig*; Beschreibung und Grad stimmen noch |
-| Tests neu geschrieben | 0 — die Reproduktionen und Bau-Tests decken die Fälle; Messskripte `a22`, `b03`, `b04` neu |
-| Volle Suite | **2629 Tests, 18 057 Assertions, 48 übersprungen, im Endstand 0 Fehlschläge** |
-| Vollständige Zustandssuche | `INVARIANTE_VOLL=1`: **15 Tests, 127 Assertions, grün** (28:38 Min., weil die übrigen Messungen daneben liefen; `invariante-voll`) |
+| Tests neu geschrieben | keine; der Bau bringt seine Prüfläufe mit, der wichtigste ist auf HEAD rot (`bf255-gegen-head`) |
+| Volle Suite | **2950 Tests, 23 981 Assertions, 45 übersprungen, 0 Fehlschläge**, neben der Zustandssuche gelaufen (`volle-suite`) |
+| Vollständige Zustandssuche | `INVARIANTE_VOLL=1`: **72 Tests, 5096 Assertions, grün** (`invariante-voll`) |
 
 **Nicht prüfbar (13):** AK-19 verlangt eine Person mit Stoppuhr, AK-67 einen Screenreader. AK-33, AK-35 und AK-36 hängen zur Hälfte
-an Brevo; ihre Anwendungsseite ist belegt. AK-40, 41 und 43 bis 48 liegen ganz in Brevo oder im Postfach, und der Auftrag schließt
-den echten Dienst aus.
+an Brevo; ihre Anwendungsseite ist belegt. AK-40, 41 und 43 bis 48 liegen ganz in Brevo oder im Postfach.
 
-## Nachprüfung der behobenen Befunde und Entscheidungen
+## Nachprüfung der beauftragten Befunde
 
-| Befund | Ergebnis | Nachweis |
+### BF-255 · Widerruf neben einem Adresswechsel — ✅ behoben
+
+Echte gleichzeitige Anfragen, je zwei Läufe mit 240 Paaren (`a24-bf255`):
+
+| Lage | Arbeitsstand | HEAD |
 |---|---|---|
-| BF-244 · Unbestätigtes Konto nimmt den Kontakt des echten Inhabers mit | ✅ **behoben** | Ganzer Weg über den Server: Der Kontakt des Inhabers bleibt mit Name, Organisation und Herkunft stehen, unter der Adresse des Fremden entsteht keiner (`a18`). Vier Testfälle auf HEAD rot, jetzt grün; ein bestätigtes Konto nimmt seinen Kontakt weiter mit |
-| BF-242 · Abbestellen während eines Laufs | ✅ **behoben** | Zwei echte Prozesse: Für Konto B geht nur noch der Sperraufruf hinaus, bei Brevo wird es nicht angelegt (`a19`). Vier Testfälle auf HEAD rot, jetzt grün |
-| BF-247 · Wartelisten-Eintragung zählt bei jeder Rückkehr | ✅ **behoben** | Browser, alle fünf Formulare der drei Listen: beim Eintragen genau ein Ereignis, bei je drei Rückkehren keines, die Meldung bleibt sichtbar; ebenso bei verspätetem Zählskript (`b03`). Drei Tests auf HEAD rot, jetzt grün |
-| OF-08 · Löschen eines unbestätigten Kontos (`08/AK-50`, `04/AK-14`) | ✅ **bestanden** | Server: Vormerkung und Kontakt der Adresse unverändert, nur das Konto ist weg. Gegenprobe bestätigt: Vormerkung weg, Kontakt `removal_pending` (`a22`) |
-| OF-09 · Datenexport eines unbestätigten Kontos (`08/AK-51`) | ✅ **bestanden** | Export mit und ohne fremde Vormerkung zeichengleich; Gegenprobe bestätigt: Eintrag steht darin (`a22`) |
+| Konto ohne Abo, Widerruf an der neuen Adresse: Löschauftrag verloren | **0 von 480** | 72 von 480 |
+| Konto mit Abo, dieselbe Lage: Kontakt des Kontos verloren | **0 von 480** | 15 von 480 |
+| Widerruf an der alten Adresse: falsches Ergebnis | 0 von 240 | nicht gemessen |
 
-**Sind die mitgelieferten Tests echte Nachweise?** Gegen den Produktivcode von HEAD fallen von 47 Prüfläufen des Baus **33** durch
-(`bau-tests-gegen-head`); die 14 grünen sind Gegenproben oder sichern älteres Verhalten.
+Um nicht nur den gemeldeten Fall zu prüfen, habe ich den Adresswechsel in 420 zufälligen Ausgangslagen gegen zehn andere Vorgänge
+laufen lassen: Widerruf und Webhook an beiden Adressen, `contactDeleted`, Bestätigungsklick, Abbestellen, Abonnieren, Kontolöschung und
+einen zweiten Wechsel auf die frei werdende Adresse. Maßstab: Das Ergebnis muss dem einer Reihenfolge nacheinander gleichen.
 
-**Frühere Befunde:** alle Reproduktionen scharf (`QA12_REPRO=1`): 34 Tests, rot sind genau die drei zurückgestellten; übersprungen ist
-BF-156 (bildet einen alten Browser nach, im echten Browser bestanden). Am Server bzw. im Browser erneut gemessen und weiter behoben: BF-155, BF-156,
-BF-158, BF-159, BF-164, BF-169 bis BF-178, BF-182 bis BF-185.
+| Messung | Arbeitsstand | HEAD |
+|---|---|---|
+| Paare mit unmöglichem Ergebnis (`w01-paare`) | **0 von 3360** | 29 von 480 |
+| Widerrufene Adresse weiter eintragbar | **0 von 3360** | 20 von 480 |
+| Sechs Vorgänge zugleich, 0 Lecks und 0 Verluste verlangt (`w03-gedraenge`) | **0 / 0 in 480 Runden** | 7 / 8 in 240 Runden, fünfmal HTTP 500 |
+
+**Erzeugt die neue Sperre selbst Probleme?** Danach habe ich gezielt gesucht:
+
+- **Unnötige 503 oder Endlosversuche:** keine. In 3360 Paaren und 1680 einzelnen Vorgängen kein 503, das längste Paar dauerte 0,79 s. Bei
+  sechs Vorgängen zugleich kam in 480 Runden ein 503 (Abonnieren), der zweite Klick gelang.
+- **Einzelbetrieb** (`w02`, 17 Lagen): 5 bis 40 ms, auch mit 80 Einträgen, also kein zusätzlicher Anlauf. Darunter Großschreibung,
+  Umlaut und Pluszeichen, sehr lange Adresse, doppelter Link, Konto ohne Kontaktzeile.
+- **Verlorene Einwilligungen:** keine durch den Bau. Die acht Verluste in `w01-paare` treten auch nacheinander und auf HEAD auf (H-39).
+- **Unbestätigte Konten:** Fremder Kontakt und fremder Eintrag bleiben unberührt, beim Verlassen wie beim Betreten der Adresse (BF-244, BF-155).
+- **Neue Adresse inzwischen vergeben:** Belegt ein anderes Konto sie im selben Augenblick, kommt 503 und beim zweiten Klick „vergeben“. HEAD antwortet mit 500.
+
+### BF-256 · Wackelnder Prüflauf — ✅ behoben
+
+130 von 130 Läufen grün (650 Tests), auf zwei Datenbanken zugleich, unter CPU-Last und während ein fremder Prozess `innodb_trx` alle 10 ms
+abfragte, also unter der Bedingung, an der die alte Fassung scheitert. Gegenprobe mit der alten Fassung: drei Läufe, 4, 4 und 2 Fehlschläge (`bf256`).
 
 ## Akzeptanzkriterien im Einzelnen
 
-Ausgaben unter `qa/12/nachpruefung5/<Name>.ausgabe.txt`. ✅ bestanden, ⚠️ nicht prüfbar.
+Übernommen aus der siebten Nachprüfung, soweit nicht **„Heute neu“** dabeisteht; die Belege `a…`, `b…`, `ak…` und `ec…` liegen in
+`qa/12/nachpruefung7/`. ✅ bestanden, ⚠️ nicht prüfbar.
 
 ### Wann die Einführung erscheint — `a01-wann`, `a01b-ak07`
 
@@ -81,16 +99,16 @@ Ausgaben unter `qa/12/nachpruefung5/<Name>.ausgabe.txt`. ✅ bestanden, ⚠️ n
 
 | AK | Ergebnis | Nachweis |
 |---|---|---|
-| AK-12 | ✅ | „Weiter" durch vier Bildschirme, am Ende die Suche |
-| AK-13 | ✅ | Bereits abonniert: drei Schritte, der Newsletter-Schritt entfällt |
-| AK-14 | ✅ | „Schritt N von 4" bzw. „von 3" in Überschrift und Titel, fünf Sprachen |
-| AK-15 | ✅ | Durchklicken ändert weder Konto noch Kontakte (Kontaktzeilen 39 → 39) |
+| AK-12 | ✅ | „Weiter" durch vier Bildschirme, am Ende die Suche (`a02`, `b05`) |
+| AK-13 | ✅ | Bereits abonniert → drei Schritte. Ist die Adresse gesperrt, gilt das Konto als nicht abonniert und bekommt vier (Wortlaut: OF-10) (`a02`, `b05`) |
+| AK-14 | ✅ | „Schritt N von 4" bzw. „von 3" in fünf Sprachen |
+| AK-15 | ✅ | Durchklicken legt weder Einwilligung noch Kontakt an; Absenden ohne Datei ändert nichts |
 | AK-16 | ✅ | „Zurück" führt ab Bildschirm 2 auf den vorigen |
 | AK-17 | ✅ | „Einführung beenden" auf jedem Bildschirm → Suche |
-| AK-18 | ✅ | 375 und 320 px, vier Bildschirme, fünf Sprachen: Kopfzeile und untere Leiste da, nichts verdeckt, kein Überlauf (`b01`); Bilder im Produktionsmodus angesehen (`b04`, `telefon-…png`) |
+| AK-18 | ✅ | 375 und 320 px, vier Bildschirme, fünf Sprachen: Kopfzeile und untere Leiste da, nichts verdeckt, kein Überlauf (40 Ansichten im Produktionsmodus, `b06`); ein Bild davon liegt bei (`telefon-320-newsletter-unten.png`) |
 | AK-19 | ⚠️ | Verlangt eine Person, die Endlech.lu nicht kennt, mit Stoppuhr |
 
-### Bildschirm 1 bis 3 — `a02`, `a03-begriffe`, `a04-upload`, `a04b-curl`, `a04c-profilmeldung`
+### Bildschirm 1 bis 3 — `a02`, `a03-begriffe`, `a04-upload`, `a04c-profilmeldung`
 
 | AK | Ergebnis | Nachweis |
 |---|---|---|
@@ -113,19 +131,19 @@ Ausgaben unter `qa/12/nachpruefung5/<Name>.ausgabe.txt`. ✅ bestanden, ⚠️ n
 | AK-31 | ✅ | Text nennt Inhalt, Willkommens-Mail und beide Abmeldewege, fünf Sprachen |
 | AK-32 | ✅ | Ohne Häkchen weiter zur Suche, keine Einwilligung, kein Kontakt |
 | AK-33 | ⚠️ | Anwendungsseite belegt (Einwilligung, Auftrag `pending`, Sprache `fr`, Rumpf am HTTP-Client); ob der Kontakt binnen 15 Minuten bei Brevo steht, nicht |
-| AK-34 | ✅ | „Nicht abonniert" ↔ „Abonniert seit 23.12.2026" mit passendem Schalter |
+| AK-34 | ✅ | „Nicht abonniert" ↔ „Abonniert seit …", auch nach `contactDeleted` (`a06`, `b05`). Die seltene Lage aus BF-252 stimmt jetzt ebenfalls (`a28`) |
 | AK-35 | ⚠️ | wie AK-33 |
-| AK-36 | ⚠️ | Anwendungsseite belegt: Einwilligung weg, Sperrauftrag gestellt und von einem Lauf übertragen, auch nach 504. Brevos Versandstopp nicht prüfbar |
-| AK-37 | ✅ | Webhook mit falschem Geheimnis 401; `unsubscribed` → Profil „Nicht abonniert" |
+| AK-36 | ⚠️ | Anwendungsseite belegt: Einwilligung weg, Sperrauftrag gestellt und von einem Lauf übertragen, auch nach 504. Brevos Versandstopp nicht prüfbar. **Heute neu:** Abbestellen neben einem Adresswechsel (`w01-paare`) |
+| AK-37 | ✅ | **Heute neu:** `unsubscribed` und `contactDeleted` neben einem Adresswechsel, auch in Großschreibung und für unbekannte Adressen (`w01-paare`, `w02`). Übernommen: `unsubscribed` → Profil „Nicht abonniert"; fehlendes, leeres, falsches und um ein Zeichen gekürztes Geheimnis je 401 (`a06`, `a27`) |
 | AK-38 | ✅ | Unbestätigt: Einwilligung ohne Kontakt, Hinweis im Profil; nach der Bestätigung Kontakt `pending` |
 | AK-39 | ✅ | Name ändern ohne Einwilligung gelingt; Vorschlagen und Abstimmen in der Suite grün |
-| AK-69 | ✅ | Abmeldung jünger als die Einwilligung → „Nicht abonniert", Sperre bleibt, ein Klick abonniert die neue Adresse; ebenso ohne eigene Kontaktzeile. Gegenprobe: jüngere Einwilligung bleibt „Abonniert" |
+| AK-69 | ✅ | **Heute neu:** Wechsel auf gesperrte Adressen in den Zufallslagen und in der Zustandssuche. Übernommen: Abmeldung jünger als die Einwilligung → „Nicht abonniert", Sperre bleibt, ein Klick abonniert die neue Adresse; ebenso ohne eigene Kontaktzeile. Gegenprobe: jüngere Einwilligung bleibt „Abonniert" |
 
 ### Willkommens-Mail (Einstellung in Brevo)
 
 Die Automation läuft seit dem 2026-10-23. Belege des Betreibers liegen in `qa/12/t06/` und
 `features/12-onboarding-neue-nutzer/willkommens-mail/README.md`. Ich habe sie gelesen, aber **nicht selbst ausgeführt**:
-Der Auftrag schließt den echten Dienst aus.
+Gegen den echten Dienst prüfe ich nicht, das schriebe an Produktion und in ein Postfach.
 
 | AK | Ergebnis | Nachweis |
 |---|---|---|
@@ -143,19 +161,19 @@ Der Auftrag schließt den echten Dienst aus.
 
 | AK | Ergebnis | Nachweis |
 |---|---|---|
-| AK-49 | ✅ | Kachel 10 / 30 = SQL, ohne Links und Adressen; als Nutzer 403 |
+| AK-49 | ✅ | Kachel 10 / 21 = SQL, ohne Links und Adressen; als Nutzer 403 |
 | AK-50 | ✅ | Browser: genau `einfuehrung_begonnen`, `_abgeschlossen`, `_beendet`; Upload und Häkchen zählen nichts |
 | AK-51 | ✅ | Ereignisse ohne Daten außer `schritt` |
 | AK-52 | ✅ | Profil ohne Zählskript, Schalter löst nichts aus |
 | AK-53 | ✅ | Datenbank: nur `onboarding_due` und `onboarding_shown_at`, keine weitere Spalte (`ak53-spalten`) |
 | AK-54 | ✅ | Eingabefelder aller Bildschirme, fünf Sprachen: nur Datei und Häkchen |
-| AK-55 | ✅ | Produktionsmodus: 615 Protokollzeilen, 0 Treffer für Adresse, Name, Dateiname, Schlüssel (`ak55-protokolle`) |
+| AK-55 | ✅ | Produktionsmodus: 4310 Protokollzeilen, 0 Treffer für Adresse, Name, Dateiname, Schlüssel (`ak55-protokolle`) |
 | AK-56 | ✅ | `Feature12PayloadMapperTest`: Attributliste genau die aus 04 |
 | AK-57 | ✅ | Untergeschobene fremde Kennung ändert nur das eigene Konto |
 | AK-58 | ✅ | Fremde Herkunft bzw. falsches Token abgewiesen, mit Meldung, Konto unverändert |
 | AK-59 | ✅ | 11. und 12. Wechsel abgewiesen, trotz wechselnder Absenderadresse; der Einführungsschritt ebenso |
 | AK-60 | ✅ | Drei Absendungen ohne Wechsel verbrauchen nichts |
-| AK-61 | ✅ | Bestätigtes Konto: Konto, Bilddatei, Merker weg; Kontakt `removal_pending`. Unbestätigtes Konto: siehe OF-08. „Datei vorhanden JA" in `a08` ist der Zwischenspeicher von PHP, `a08b` prüft sauber |
+| AK-61 | ✅ | **Heute neu:** Löschung neben einem Adresswechsel, Kontakt und Konto stimmen danach (`w01-paare`). Übernommen: Bestätigtes Konto: Konto, Bilddatei, Merker weg; Kontakt `removal_pending`. Unbestätigtes Konto: siehe OF-08. „Datei vorhanden JA" in `a08` ist der Zwischenspeicher von PHP, `a08b` prüft sauber |
 | AK-62 | ✅ | Datenexport nennt beide Angaben und die Einwilligung, gleich der Datenbank |
 | AK-63 | ✅ | Kein Schlüssel im Quelltext von fünf Seiten |
 
@@ -167,14 +185,14 @@ Der Auftrag schließt den echten Dienst aus.
 | AK-65 | ✅ | Sprachwechsel de → fr bleibt auf Schritt 2 |
 | AK-66 | ✅ | Ganzer Weg nur mit Tastatur, sichtbarer Fokusrahmen an jedem Element |
 | AK-67 | ⚠️ | Kein Screenreader. Mechanik belegt: Fokus auf „Schritt N von 4 …", Titel passend |
-| AK-68 | ✅ | Kein Bedienelement unter 44 × 44 px bei 375 und 320 px, fünf Sprachen |
+| AK-68 | ✅ | Kein Bedienelement unter 44 × 44 px bei 375 und 320 px, fünf Sprachen (`b06`; `b01` misst nur Deutsch, der vorige Bericht nannte dafür fälschlich fünf) |
 
 ## Edge Cases
 
 | EC | Ergebnis | Nachweis |
 |---|---|---|
 | EC-01 | ✅ | Auf Gerät A gesehen → auf B nicht mehr (`a01`) |
-| EC-02 | ✅ | Verbindung nach 40 000 Byte gekappt: Bild und Dateizahl unverändert, Bildschirm 200 (`ec02-abbruch`) |
+| EC-02 | ✅ | Verbindung nach 40 000 von 979 652 Byte gekappt: Bild und Dateizahl unverändert, Bildschirm 200 (`ec02-abbruch`) |
 | EC-03 | ✅ | Abos ohne erreichbares Brevo: Erfolgsmeldung, Zeile `pending`; 504 → Auftrag bleibt und wird nachgeholt (`a06`, `a17`) |
 | EC-04 | ✅ | Fremdes Konto bleibt angemeldet; das bestätigte bekommt die Einführung (`a01`) |
 | EC-05 | ✅ | Abgelaufener Link → `/de/verify`, Merker 0 |
@@ -184,86 +202,68 @@ Der Auftrag schließt den echten Dienst aus.
 | EC-09 | ✅ | Neustart zählt „begonnen" einmal, auch bei 3 s verspätetem Skript; Kachel unverändert (`b01`, `b02`, `a08`) |
 | EC-10 | ✅ | Konto in anderer Sitzung gelöscht → Anmeldeseite, nichts gespeichert (`a08`) |
 
-## Regression
+### Feature 04, soweit berührt
 
-**Volle Suite** (`php bin/phpunit`, in fünf Teilen gleichzeitig, je eigene Kopie und Datenbank): 2629 Tests = `--list-tests`, 18 057
-Assertions, 48 übersprungen (`volle-suite`). Im ersten Lauf ein Fehlschlag: `UserRepositoryTest::testFindRecentReturnsNewestFirst`.
-Fixtures und Test lagen in derselben Sekunde, und `findRecent()` sortiert nur nach `created_at`. Mit gleichem Zeitstempel
-nachgestellt, einzeln dreimal grün, der Teil wiederholt mit 0 Fehlschlägen; älter als dieser Bau (H-25). Typprüfung, ESLint, `lint:twig`,
-`lint:yaml`, `lint:container` ohne Befund, keine fehlenden Übersetzungen. `schema:update --dump-sql` meldet nur vorbestehende
-Abweichungen; der Bau enthält keine Migration.
+| AK | Ergebnis | Nachweis |
+|---|---|---|
+| 04/AK-09 | ✅ | Statuswechsel an Partner-, Organisations- und App-Eintrag im Browser: Eintrag und Kontakt tragen den neuen Status (`b05`). Der Bestätigungsklick überschreibt keinen gleichzeitigen Status mehr (`a24`, BF-253) |
+| 04/AK-11, 12, 14, 15 | ✅ | **Heute neu:** Suite und Zustandssuche, Widerruf auf allen drei Wartelisten (`w02`). Übernommen: Löschung und Export mit bestätigtem und unbestätigtem Konto |
+| 04/AK-13 | ✅ | Widerruf hält neben Statuswechsel und Import, mit und ohne Kontaktzeile (`a23`), auch nach einem Adresswechsel (`a28`). **Heute neu:** Auch neben einem Adresswechsel, an alter und neuer Adresse (BF-255 behoben). Wortlaut: OF-10 |
+| 04/AK-22, 25, 45 | ✅ | **Heute neu**, Suite: Fehlschläge und Wiederholung, Import wiederholbar, Webhook |
+
+## Regression
 
 | Feature | Warum berührt | Hauptweg |
 |---|---|---|
-| 04 | Lauf, Auftragsbuch, Webhook, Adresswechsel | ✅ `a06`, `a17`, `a19` bis `a21` (offen: BF-243, BF-245, BF-246) |
-| B04 | Adresswechsel ruft `changeEmail()` | ✅ Wechsel mit Bild, Deckel, 422 bei ungültigen Eingaben (`a05`, `a05b`, `a15`, `a16`) |
-| 01 | Löschung und Datenexport geändert | ✅ `a08`, `a08b`, `a22` |
-| 08, B14, B15 | Erfolgsmeldung, Auftragsbuch, Löschung | ✅ alle drei Listen im Browser eingetragen (`b03`), App-Vormerkung bestätigt (`a22`) |
-| 11 | jeder Messauslöser wartet auf das Zählskript | ✅ Klick auf Bestellweg zählt einmal, keine JS-Fehler (`b01`) |
-| B01, B02, B03 | Bestätigung, Anmeldung, Passkey-Weg | ✅ Browser: Registrierung → Link → Anmeldung in derselben Sitzung (`b02`); Passkey-Challenge 200 (`a11`) |
-| B06, B11, B19, 10 | Suche, Vorschlagen, Verwaltung, Sitemap | ✅ `a08`, `a11`, `b01` |
+| 04 | Auftragsbuch, Widerruf, Webhook | ✅ heute: `w01`, `w02`, Zustandssuche |
+| B04 | Adresswechsel, Kontolöschung | ✅ heute: `w01`, `w02`; Bild und Export übernommen |
+| 08, B14, B15 | Bestätigen und Widerrufen | ✅ heute: Widerruf auf allen drei Listen (`w02`), Bestätigung am Partnereintrag (`w01`); Formulare übernommen |
+| B01, B02, B03, B05, B06, B11, B22, B23, 01, 10, 11 | Code seither unverändert | ✅ heute nur über die Suite; Hauptwege übernommen |
+
+Alle älteren Reproduktionen zu Feature 12 laufen scharf ohne Fehlschlag (`QA12_REPRO=1`: 43 Tests, 1 übersprungen, der bildet den alten
+Browser aus BF-156 nach).
 
 ## Sicherheitsprüfung
 
 | Prüfung | Ergebnis | Beleg |
 |---|---|---|
-| Zugriff auf fremde Daten | bestanden | Unbestätigtes Konto mit fremder Adresse: Adresswechsel, Newsletter-Schalter, Export und Löschung lassen Kontakt und Vormerkung des Inhabers unverändert (`a18`, `a22`). Untergeschobene Kennungen wirkungslos (AK-57) |
-| Rate Limits | bestanden | `newsletter_toggle` am Konto (AK-59), `email_change` ab dem 4. Wechsel, auch auf neue Adressen (`a05b`) |
-| Personendaten in Protokollen | bestanden | AK-55 |
-| Rumpf an Brevo | bestanden | nur die vereinbarten Attribute (AK-56), Zählaufrufe ohne Personenbezug (AK-51) |
-| Zugriffsregeln am Server | bestanden | Gast, Unbestätigte, Nutzer auf `/admin` (AK-10, AK-11, AK-49) |
-| CSRF | bestanden | AK-58 |
-| Eingaben | bestanden | Überlange, falsch geformte und schädliche Werte: nie HTTP 500 (`a12`) |
-| Geheimnisse | bestanden | keine im Diff und in neuen Dateien, keine im Seitenquelltext (AK-63) |
-| Wettläufe | bestanden, **BF-243** offen (*niedrig*) | Abos, Uploads, Upload neben Löschen: auch im Produktionsmodus kein 500, keine verwaiste Datei (`a10`, `a10-prod`, `a13`); Abbestellen neben dem Lauf (`a17`, `a19`) |
+| Wettläufe | bestanden | **heute:** `a24-bf255`, `w01-paare`, `w03-gedraenge`; kein HTTP 500 im Arbeitsstand |
+| Fremde Daten | bestanden | **heute:** unbestätigtes Konto rührt fremden Kontakt und Eintrag nicht an (`w02`); untergeschobene Kennungen übernommen |
+| Geheimnisse | bestanden | **heute:** keiner im Diff; `composer audit` ohne Meldung |
+| Zugriffsregeln, CSRF, Webhook-Geheimnis, Rate Limits, Protokolle, Eingaben, Löschen | bestanden | übernommen aus `nachpruefung7/`; der Code dahinter ist unverändert |
 
 ## Fehler
 
-**Keine neuen.** Drei bleiben offen, alle vorbestehend, am 2026-12-23 vom Betreiber zurückgestellt bis zum nächsten Auftrag, der
-`src/Marketing` anfasst. Reproduktionen in `Qa12Nachpruefung5Test`, scharf 3 von 3 rot (`reproduktionen-scharf`). Beschreibung und Grad
-stimmen unverändert.
-
-### BUG-34 · Statuswechsel in der Verwaltung während der Übertragung geht verloren — niedrig (BF-243, 04)
-
-**Reproduktion** (zwei echte Prozesse, `a19`, `testBf243…`): Während des Aufrufs setzt die Verwaltung einen Eintrag auf „converted".
-**Erwartet:** Der nächste Lauf überträgt den neuen Status. **Tatsächlich:** Die Zeile gilt als `synced`, Brevo behält „confirmed".
-**Ort:** `MarketingSyncService::festhalten()` vergleicht Status, Name, Sprache und Herkunft nicht. **Vorschlag:** `updated_at` in die Bedingung.
-
-### BUG-36 · Adresswechsel auf spät gesperrte Adresse: Profil „abonniert", Brevo gesperrt — niedrig (BF-245, 12 / 04)
-
-**Reproduktion** (`testBf245…`, Zustand konstruiert, am Server nicht nachgestellt): Das Konto willigt nach der Abmeldung der
-neuen Adresse ein, deren Sperre wird aber erst danach an Brevo übertragen; dann wechselt das Konto dorthin.
-**Erwartet:** Die Sperre wird bei Brevo aufgehoben. **Tatsächlich:** Kein Auftrag dafür; das Profil sagt „abonniert", es kommt nichts an. Seltene Lage.
-**Ort:** `changeEmail()` zusammen mit der Bedingung `syncedAt < consentAt` im Mapper. **Vorschlag:** `synced_at` beim Wechsel leeren (wie BF-178).
-
-### BUG-37 · Bei Brevo gelöschter Kontakt: Profil „abonniert", Zeile gesperrt — niedrig (BF-246, 04)
-
-**Reproduktion** (`testBf246…`): Konto bestellt ab und willigt wieder ein; danach meldet Brevo `contactDeleted`.
-**Erwartet:** Profil und Auftragsbuch sagen dasselbe. **Tatsächlich:** Die Zeile ist gesperrt, die Einwilligung am Konto bleibt.
-**Ort:** Webhook-Zweig `contactDeleted`. **Vorschlag:** Einwilligung mit zurücknehmen oder die Zeile neu übertragen — eine Entscheidung des Betreibers (Umfeld BF-90).
+Keine.
 
 ## Hinweise (keine Befunde)
 
-- **Unverändert gültig** aus den vorigen Berichten: H-1 (Linktext „Einführung ansehen" weicht von AK-09 ab), H-2, H-3, H-5 bis H-10, H-12 bis H-14, H-16, H-19, H-20.
-- **H-11** · Ein Fenster von Millisekunden zwischen Lesen und Aufruf besteht weiter; der Auftrag bleibt dabei erhalten.
-- **H-18** · Bei schnellem Hin und Her kann der Einwilligungszeitpunkt bis zu 6 s vor der Uhr liegen (`a21`), so auch im Datenexport.
-- **H-21** · Die Zustandssuche deckt Kontolöschung, `contactDeleted` und Statuswechsel nicht ab.
-- **H-22 (erweitert)** · Veraltete Texte: Der Kopf der Spec nennt den Status `tasked`; OF-07, OF-08, OF-09 sowie `08/AK-50`, `08/AK-51` und `04/AK-14` sagen „noch nicht gebaut".
-- **H-23** · Der Branch trägt die Commits zu Sponsoren und Recherche, die beim Merge mitgehen.
-- **H-24 (neu)** · Wer die Registrierung nie bestätigt, aber einen Adresswechsel bestätigt, gilt weiter als unbestätigt (`a22`). Seit OF-08 und OF-09
-  heißt das auch: Die eigene App-Vormerkung bleibt beim Löschen stehen und fehlt im Export. Die Ursache ist entschieden (`B04/OF-05`: der
-  Wechsel bestätigt das Konto) und gehört zu Feature `18`; dessen Auftrag sollte diese Folge mitprüfen.
-- **H-25 (neu)** · `UserRepositoryTest::testFindRecentReturnsNewestFirst` fällt durch, wenn Fixtures und Test in dieselbe Sekunde fallen.
-- **H-26 (neu, nur Test)** · Die Zustandssuche merkt nicht, wenn eine Anfrage **neben** einem Lauf abstürzt: `lauf()` fängt die Ausnahme und meldet
-  „Ereignis kann hier nicht eintreten", die Suche geht weiter. Nachgestellt mit einer eingebauten Ausnahme beim Abbestellen: alle vier Suchen
-  bleiben grün, nur fünf der elf festen Folgen werden rot (`reviewer-fund-invariante`). Vorschlag: die Ausnahme nach dem Lauf erneut werfen.
+- **H-39 (vorbestehend, neu notiert)** · Hat ein bestätigtes Konto eine Einwilligung, aber keine Zeile im Auftragsbuch, legt der Adresswechsel
+  keine an: Das Profil zeigt „Abonniert“, einen Kontakt gibt es nicht. HEAD verhält sich gleich. Einen gewöhnlichen Weg in diese Lage habe
+  ich nicht gefunden. Denkbar sind Altbestand vor dem Import, der Fall aus H-35 und Konten, deren Kontakt BF-255 auf der
+  Produktion schon gelöscht hat. Ob es dort solche Konten gibt, habe ich nicht geprüft.
+- **H-27** · OF-10 ist offen: Der Wortlaut von AK-13 und `04/AK-13` passt nicht ganz zum gebauten Verhalten. Der Teil über Name und
+  Organisation ist im Auftragsbuch erledigt, beide fallen dort weg (`a28`); im gesperrten Kontakt bei Brevo bleiben sie stehen.
+- **H-33** · Ist das Auftragsbuch länger belegt als die Sperrfrist von MySQL (50 s), antworten Bestätigen und Widerrufen mit 503 und
+  `Retry-After: 5`; ein zweiter Klick gelingt. Die Fehlerseite ist Symfonys englische Vorgabe, wie überall im Projekt (`a25`).
+- **H-34 (vorbestehend)** · Dieselbe Lage beim Löschen des Kontos: Das Profilbild ist dann schon weg und die Mail „Konto gelöscht" schon
+  verschickt, das Konto steht aber noch. HEAD antwortet dort mit 500 statt 503 (`a26`; die Mail hat der `code-reviewer` gefunden, im Code bestätigt).
+- **H-35** · Ist das Auftragsbuch bei der Kontobestätigung zweimal nacheinander so lange belegt, gelingt die Bestätigung ohne Kontakt; nur
+  das Protokoll meldet es (`a25`). Im Betrieb kaum zu erreichen, vom Bau so gewollt.
+- **H-36 (vorbestehend)** · `php bin/phpunit` bricht lokal an PHPs 128-MB-Grenze ab, auf HEAD ebenso. Mit `-d memory_limit=1G` läuft alles durch.
+- **H-37 (vorbestehend)** · Abmeldelinks wirken schon beim bloßen Abruf, auch bei `HEAD` (`a27`). Ein Mail-Scanner kann jemanden so austragen.
+- **H-38** · Kontakte, die der Fehler BF-254 schon an eine falsche Adresse gezogen hat, repariert der Bau nicht. Ob es auf der Produktion
+  solche gibt, habe ich nicht geprüft.
+- **Unverändert gültig** aus den vorigen Berichten: H-1 bis H-3, H-5 bis H-14, H-16, H-18 bis H-20, H-22, H-24, H-25, H-28 bis H-32.
+  Die Zahl der Assertions der Zustandssuche schwankt weiter je Lauf (zuletzt 5344, heute 5096), Ursache ungeklärt.
+
+H-33 bis H-38 sind übernommen und heute nicht neu gemessen; ihre Belege liegen in `nachpruefung7/`.
 
 ## Codequalität
 
-Ein `code-reviewer`-Durchlauf über den Diff: kein Fund im Produktivcode, einer im Test (H-26), selbst nachgestellt und bestätigt. Seine
-Randnotiz zum Adresswechsel steht als H-24.
+Vorlagen, Typprüfung und Abhängigkeiten ohne Meldung. **Der `code-reviewer` lief diesmal nicht**, weil der Auftrag weitere Subagenten
+ausschloss; den Diff seit der siebten Nachprüfung habe ich selbst gelesen, ohne Fund.
 
 ## Nächster Schritt
 
-`/sdd-deploy 12`. Es gibt keine Migration, aber uncommittete Änderungen: vor dem Ausrollen einchecken. Sollen die drei zurückgestellten
-Befunde vorher weg, zuerst `/sdd-klaeren 12`, dann `/sdd-build 12`.
+`/sdd-deploy 12`. Keine Migration. Alles ist uncommittet. `/sdd-klaeren 12` für OF-10 geht davor oder danach.

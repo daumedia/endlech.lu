@@ -1,0 +1,8 @@
+BF-255 mit höherer Fallzahl, 2026-12-25. Skript a24, DB endlech_test_b8, je 6 Arbeitsprozesse,
+Reihenfolge HEAD - Bau - Bau - HEAD, je Lauf 120 gleichzeitige Paare (Adresswechsel und Widerruf an der neuen Adresse).
+
+Fall wechsel-widerruf-neu-ohne-abo, Löschauftrag überschrieben (neu: pending):
+  HEAD 21/120, 28/120 = 49/240 (20,4 %)     Bau 37/120, 41/120 = 78/240 (32,5 %)     Differenz 3,0 Standardfehler, p etwa 0,003
+Fall wechsel-widerruf-neu-mit-abo, Kontakt des abonnierten Kontos verloren (neu: removal_pending):
+  HEAD 1/120, 2/120 = 3/240                 Bau 6/120, 1/120 = 7/240                 kein belastbarer Unterschied
+Keine Antwort 500.

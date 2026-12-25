@@ -1,0 +1,12 @@
+// AK-18, AK-68: vier Bildschirme, fünf Sprachen, 375 und 320 px, Produktionsmodus. node b06 <playwright-core> <konto>
+const { chromium } = require(process.argv[2]); const B = 'http://127.0.0.1:8093';
+(async () => { const br = await chromium.launch({ executablePath: process.env.EXE }); let n = 0, schlecht = 0;
+ for (const w of [375, 320]) { const c = await br.newContext({ viewport: { width: w, height: 667 }, isMobile: true, hasTouch: true }); await c.addCookies([{ name: 'cookie_consent', value: 'declined', url: B }]); const p = await c.newPage();
+  await p.goto(B + '/de/login'); await p.fill('[name=_username]', process.argv[3]); await p.fill('[name=_password]', 'Sicher-Passwort-2026!'); await Promise.all([p.waitForURL(u => !u.pathname.endsWith('/login')), p.press('[name=_password]', 'Enter')]);
+  for (const l of ['lb', 'de', 'fr', 'en', 'pt']) for (const s of ['', '/eintraege', '/profilbild', '/newsletter']) { const a = await p.goto(`${B}/${l}/einfuehrung${s}`); await p.waitForTimeout(150);
+   const r = await p.evaluate(() => { const sicht = e => { const b = e.getBoundingClientRect(); return b.width > 1 && b.height > 1 && getComputedStyle(e).visibility !== 'hidden'; };
+    const nav = [...document.querySelectorAll('nav')].find(e => getComputedStyle(e).position === 'fixed' && sicht(e)); const klein = [];
+    for (const e of [...document.querySelectorAll('main a, main button, main input:not([type=hidden])')].filter(sicht)) { let b = e.getBoundingClientRect(); const lab = e.closest('label') || (e.id && document.querySelector(`label[for="${e.id}"]`)); if (lab && e.type === 'checkbox') { const x = lab.getBoundingClientRect(); b = { width: Math.max(b.width, x.right - b.left), height: Math.max(b.height, x.height) }; } if (b.width < 44 || b.height < 44) klein.push(`${e.tagName} „${(e.innerText || e.name || '').trim()}“ ${Math.round(b.width)}×${Math.round(b.height)}`); }
+    window.scrollTo(0, 1e6); const letzt = [...document.querySelectorAll('main a, main button')].filter(sicht).at(-1).getBoundingClientRect(); return { breite: document.documentElement.scrollWidth, kopf: !!document.querySelector('header'), leiste: !!nav, verdeckt: nav ? letzt.bottom > nav.getBoundingClientRect().top : null, klein }; });
+   n++; const ok = a.status() === 200 && r.breite <= w && r.kopf && r.leiste && !r.verdeckt && !r.klein.length; if (!ok) { schlecht++; console.log(w, l, s || '/willkommen', a.status(), JSON.stringify(r)); } } await c.close(); }
+ console.log(`${n} Ansichten gemessen, ${schlecht} auffällig`); await br.close(); })();

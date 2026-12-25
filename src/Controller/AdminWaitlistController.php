@@ -7,6 +7,8 @@ use App\Entity\OrganisationWaitlistEntry;
 use App\Entity\PartnerWaitlistEntry;
 use App\Enum\OrganisationType;
 use App\Enum\WaitlistStatus;
+use App\Marketing\ContactWriteResult;
+use App\Marketing\FreshContactWriter;
 use App\Marketing\MarketingContactRegistry;
 use App\Repository\AppWaitlistEntryRepository;
 use App\Repository\MarketingContactRepository;
@@ -52,6 +54,7 @@ final class AdminWaitlistController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly MarketingContactRegistry $marketingContacts,
         private readonly MarketingContactRepository $marketingContactRepository,
+        private readonly FreshContactWriter $contactWriter,
     ) {
     }
 
@@ -220,15 +223,15 @@ final class AdminWaitlistController extends AbstractController
     }
 
     #[Route('/partner/{id}/status', name: 'admin_waitlist_partner_status', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function changePartnerStatus(PartnerWaitlistEntry $entry, Request $request, EntityManagerInterface $entityManager): Response
+    public function changePartnerStatus(PartnerWaitlistEntry $entry, Request $request): Response
     {
-        return $this->applyStatus($entry, $request, $entityManager, 'admin_waitlist_partner_show');
+        return $this->applyStatus($entry, $request, 'admin_waitlist_partner_show');
     }
 
     #[Route('/organisation/{id}/status', name: 'admin_waitlist_organisation_status', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function changeOrganisationStatus(OrganisationWaitlistEntry $entry, Request $request, EntityManagerInterface $entityManager): Response
+    public function changeOrganisationStatus(OrganisationWaitlistEntry $entry, Request $request): Response
     {
-        return $this->applyStatus($entry, $request, $entityManager, 'admin_waitlist_organisation_show');
+        return $this->applyStatus($entry, $request, 'admin_waitlist_organisation_show');
     }
 
     /**
@@ -240,9 +243,9 @@ final class AdminWaitlistController extends AbstractController
      * jener Methode auseinander.
      */
     #[Route('/app/{id}/status', name: 'admin_waitlist_app_status', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function changeAppStatus(AppWaitlistEntry $entry, Request $request, EntityManagerInterface $entityManager): Response
+    public function changeAppStatus(AppWaitlistEntry $entry, Request $request): Response
     {
-        return $this->applyStatus($entry, $request, $entityManager, 'admin_waitlist_app_show');
+        return $this->applyStatus($entry, $request, 'admin_waitlist_app_show');
     }
 
     #[Route('/partner/{id}/restaurant', name: 'admin_waitlist_partner_link', requirements: ['id' => '\d+'], methods: ['POST'])]
@@ -296,7 +299,6 @@ final class AdminWaitlistController extends AbstractController
     private function applyStatus(
         WaitlistEntryInterface $entry,
         Request $request,
-        EntityManagerInterface $entityManager,
         string $redirectRoute,
     ): Response {
         $redirect = $this->redirectToRoute($redirectRoute, ['id' => $entry->getId()]);
@@ -315,36 +317,49 @@ final class AdminWaitlistController extends AbstractController
             return $redirect;
         }
 
-        $entry->setStatus($status);
+        // ⚠ BF-250: Alles Weitere auf dem neuesten Stand und unter Sperre. Widerruft jemand, während diese Anfrage läuft,
+        // darf der Statuswechsel dessen Löschauftrag nicht überschreiben.
+        $ergebnis = $this->contactWriter->write($entry, function () use ($entry, $status): void {
+            $entry->setStatus($status);
 
-        // Wird ein Eintrag im Admin von Hand weitergesetzt, fehlt sonst der
-        // Bestätigungszeitpunkt.
-        //
-        // ⚠ Dieser Backfill setzt **nur** `confirmedAt`, nicht
-        // `selfConfirmedAt` — ein Telefonat ist kein Nachweis, dass die
-        // Adresse dem Angerufenen gehört. Es rechtfertigt den
-        // Vertriebsstatus, nicht die Werbung (BF-83/BF-89).
-        if (WaitlistStatus::PENDING !== $status && !$entry->isConfirmed()) {
-            $entry->setConfirmedAt(new \DateTimeImmutable());
+            // Wird ein Eintrag im Admin von Hand weitergesetzt, fehlt sonst der
+            // Bestätigungszeitpunkt.
+            //
+            // ⚠ Dieser Backfill setzt **nur** `confirmedAt`, nicht
+            // `selfConfirmedAt` — ein Telefonat ist kein Nachweis, dass die
+            // Adresse dem Angerufenen gehört. Es rechtfertigt den
+            // Vertriebsstatus, nicht die Werbung (BF-83/BF-89).
+            if (WaitlistStatus::PENDING !== $status && !$entry->isConfirmed()) {
+                $entry->setConfirmedAt(new \DateTimeImmutable());
+            }
+
+            // Feature 04 / AK-09: Der Vertriebsstatus steht als Attribut
+            // `FUNNEL_STATUS` auch in Brevo und ist dort ein Segmentkriterium –
+            // eine Kampagne fürs Partnerprogramm schließt darüber die bereits
+            // gewonnenen Häuser aus. Bliebe die Änderung hier hängen, liefe genau
+            // diese Kampagne an Menschen, mit denen der Vorgang abgeschlossen ist.
+            //
+            // Die Zeile wird nur auf `pending` zurückgestellt; übertragen wird im
+            // nächsten Lauf. Eine Direktübertragung im Request hinge an der
+            // Erreichbarkeit eines fremden Dienstes (AK-17).
+            // Die Registry entscheidet selbst, ob der Eintrag nach Brevo darf: Sie
+            // fragt `hasSelfConfirmed()`, und das setzt allein der eingelöste
+            // Bestätigungslink. Ein Vorabfilter an dieser Stelle wäre die zweite
+            // Hälfte derselben Zweideutigkeit — genau daran ist die erste
+            // Reparatur von BF-83 gescheitert.
+            $this->marketingContacts->recordWaitlistEntry($entry);
+        });
+
+        if (ContactWriteResult::SourceGone === $ergebnis) {
+            // Dieselbe Antwort wie bei jedem späteren Aufruf dieses Eintrags.
+            throw $this->createNotFoundException();
         }
 
-        // Feature 04 / AK-09: Der Vertriebsstatus steht als Attribut
-        // `FUNNEL_STATUS` auch in Brevo und ist dort ein Segmentkriterium –
-        // eine Kampagne fürs Partnerprogramm schließt darüber die bereits
-        // gewonnenen Häuser aus. Bliebe die Änderung hier hängen, liefe genau
-        // diese Kampagne an Menschen, mit denen der Vorgang abgeschlossen ist.
-        //
-        // Die Zeile wird nur auf `pending` zurückgestellt; übertragen wird im
-        // nächsten Lauf. Eine Direktübertragung im Request hinge an der
-        // Erreichbarkeit eines fremden Dienstes (AK-17).
-        // Die Registry entscheidet selbst, ob der Eintrag nach Brevo darf: Sie
-        // fragt `hasSelfConfirmed()`, und das setzt allein der eingelöste
-        // Bestätigungslink. Ein Vorabfilter an dieser Stelle wäre die zweite
-        // Hälfte derselben Zweideutigkeit — genau daran ist die erste
-        // Reparatur von BF-83 gescheitert.
-        $this->marketingContacts->recordWaitlistEntry($entry);
+        if (ContactWriteResult::Busy === $ergebnis) {
+            $this->addFlash('error', $this->translator->trans('passkey.error.server'));
 
-        $entityManager->flush();
+            return $redirect;
+        }
 
         $this->addFlash('success', $this->translator->trans('flash.waitlist_status_changed', [
             '%status%' => $this->translator->trans($status->transKey()),
