@@ -7,6 +7,11 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Link-Vorschau mit Bild und Beschreibung:** Geteilte Links zu Endlech.lu zeigten auf LinkedIn, WhatsApp und Co. nur
+  den Titel. Jede Seite nennt jetzt `og:`-Angaben mit einem gemeinsamen Vorschaubild (`public/images/og/endlech.png`,
+  ohne Text, weil für alle Sprachen dasselbe). Die Startseite hat erstmals eine Kurzbeschreibung — der vorhandene
+  Untertitel in allen fünf Sprachen. Der Twig-Block `meta_description` trägt nur noch den Text; das Element schreibt
+  `base.html.twig`.
 - **Sicherheitsupdate Symfony 8.1.15, Twig 3.32.1, PHP 8.4.29 (Wartung 23.12.2026):** `composer audit` meldete 93
   Lücken, jetzt keine mehr. Darunter eine kritische in der PSR-7-Bridge (CVE-2026-149647, Umgehung signierter
   Adressen). Mitgezogen: WebAuthn 5.3.19, `lcobucci/jwt` 5.7.0, `cbor-php` 3.5.0, `pki-framework` 1.6.5 und UX Turbo

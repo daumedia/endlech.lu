@@ -22,13 +22,39 @@
        mit einer Adresse aus der Anfrage — auf `www.endlech.lu` also mit dem falschen
        Host. Wer den Block in einer Vorlage wieder überschreibt, baut eine zweite
        Quelle, die mit der Sitemap auseinanderlaufen kann. #}
-    {% block meta_description %}{% endblock %}
+    {#- ⚠ Der Block trägt nur den TEXT, nicht das Element: Daraus entstehen hier die Kurzbeschreibung
+        und die Link-Vorschau. Als Mitschnitt, weil der maskierte Text sonst doppelt maskiert würde. #}
+    {% set _beschreibung_text %}{% block meta_description %}{% endblock %}{% endset %}
+    {% if _beschreibung_text is not empty %}
+    <meta name="description" content="{{ _beschreibung_text }}">
+    {% endif %}
     {% block canonical %}
         {%- set _seo_canonical = seo_canonical_url() -%}
         {%- if _seo_canonical %}
     <link rel="canonical" href="{{ _seo_canonical }}">
         {%- endif %}
     {% endblock %}
+
+    {# Link-Vorschau (LinkedIn, WhatsApp, Facebook …). Ein Bild für alle Sprachen, deshalb ohne Text darin;
+       Quelle: DesignSystems/endlech/brand/og. Die Adresse ist absolut und fest auf der eigenen Domain —
+       die Dienste lösen keine relativen Verweise auf. Eine neue Fassung braucht einen neuen Dateinamen,
+       weil die Dienste das Bild unter seiner Adresse speichern. #}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Endlech.lu">
+    <meta property="og:title" content="{{ block('title') }}">
+    {% if _beschreibung_text is not empty %}
+    <meta property="og:description" content="{{ _beschreibung_text }}">
+    {% endif %}
+    {% set _og_url = seo_canonical_url() %}
+    {% if _og_url %}
+    <meta property="og:url" content="{{ _og_url }}">
+    {% endif %}
+    <meta property="og:locale" content="{{ app.request.locale }}">
+    <meta property="og:image" content="{{ seo_file_url('images/og/endlech.png') }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Endlech.lu">
+    <meta name="twitter:card" content="summary_large_image">
 
     {# Favicon.
        ⚠ Browser fragen `/favicon.ico` beim ersten Besuch **von sich aus** an, auch

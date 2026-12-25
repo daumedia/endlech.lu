@@ -13,9 +13,7 @@
 
 {% block title %}{{ (p ~ 'meta_title')|trans({}, 'comparison') }} – Endlech.lu{% endblock %}
 
-{% block meta_description %}
-    <meta name="description" content="{{ (p ~ 'meta_description')|trans({}, 'comparison') }}">
-{% endblock %}
+{% block meta_description %}{{ (p ~ 'meta_description')|trans({}, 'comparison') }}{% endblock %}
 
 {% block body %}
     {# === 1 · KOPFBAND ===================================================== #}
