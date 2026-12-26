@@ -1,6 +1,6 @@
 # 12 · Onboarding für neue Nutzer — Spezifikation
 
-Status: `deployed` · Ausgeliefert 2026-12-23 · Stand: 2026-10-22 · freigegeben vom Betreiber am 2026-10-22 · Entwurf: `design.md` · Plan: `tasks.md`
+Status: `deployed` · Ausgeliefert 2026-12-25 · Stand: 2026-10-22 · freigegeben vom Betreiber am 2026-10-22 · Entwurf: `design.md` · Plan: `tasks.md`
 
 Auf der Seite heißt das Onboarding **„Einführung"**; so heißt es auch in dieser Spec.
 
