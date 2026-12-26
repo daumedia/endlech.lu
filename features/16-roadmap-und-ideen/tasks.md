@@ -373,3 +373,49 @@ Seitenart, erster Bildschirm mit Banner, Pixelkontrast des Etiketts, axe (`qa/16
 `lint:twig`, `lint:yaml` grün; `lint:container` weiter vorbestehend rot (Webauthn-Alias).
 
 Übergabe an `/sdd-qa 16` in einer frischen Sitzung.
+
+## Abschlussbericht · 2026-12-26 · Fehlerauftrag (BF-207, BF-209, BF-210, BF-221, OF-04)
+
+Branch `fix/16-restbefunde`, nicht committet. Eingang: freigegebene Befunde in `features/befunde.md`.
+
+### 1 · Umgesetzt
+
+**BF-207** — der Ideentitel ist auf der Einzelseite die `h1`; AK-28 damit im Selbsttest erfüllt (außer OF-02).
+**BF-209** — eine Dublette leitet nur auf ein veröffentlichtes Original, `merge()` nimmt nur ein solches als Ziel.
+**BF-210** — der Prüflauf liest die Gruppenüberschrift selbst. **BF-221** — die Seitenzahl ist an allen drei Stellen
+geklemmt. **OF-04** — „Nach eng geplangt Iddi …“. **BF-208: nichts gebaut**; die Reproduktion war vor dem Bau in fünf
+Sprachen grün (symfony/mime 8.1), das Urteil gehört der QA. Ihr Test bleibt bis dahin übersprungen (`QA16_REPRO=1`).
+
+### 2 · Offene Akzeptanzkriterien
+
+Keine. AK-28 behält den axe-Treffer an der Wortmarke ab 1280 px (OF-02, beantwortet).
+
+### 3 · Getroffene Annahmen
+
+- **Dublette mit wartendem Original:** Ist die Dublette selbst veröffentlicht, wird sie als gewöhnliche Idee gezeigt
+  (200), statt 404 zu antworten. Neu entstehen kann der Fall nicht mehr. Ob Production solche Zeilen hat, ist nicht geprüft.
+- **API mit riesiger Seitenzahl:** 200 mit leerem `data` wie jede Seite hinter dem Ende; `meta.page` nennt die geklemmte Zahl.
+- **Board** ebenso 200, **Verwaltung** 404 (deren vorhandenes Verhalten hinter dem Ende).
+
+### 4 · Systemweite Änderungen
+
+- `partials/_board_idea_card.html.twig` (geteilt mit der Liste): neuer Parameter `level`, Vorgabe unverändert `h3`.
+- REST-API (B23), Restaurantverwaltung (B20), Board samt Moderation (06): je eine Prüfung mehr.
+- Tests aus 16 und 17 scharf geschaltet. Doku: `CLAUDE.md`, `CHANGELOG.md`, `docs/design-system.md`.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| neu geschrieben | 3 (`testBf209DubletteFuehrtWeiterhin…`, `testBf209ZusammenfuehrenMitWartendemZiel…`, `testOf04LuxemburgischeEinzahlform`) |
+| davon rot gesehen, dann grün | 3 (der erste per Gegenprobe ohne `isPublished()`) |
+| scharf geschaltet (QA) | 9 Fälle (BF-207 ×5, BF-209, BF-221 ×3), alle vorher rot |
+| geschärft | 1 (`testAk37OrtHeisstIdeen`), Gegenprobe 5/5 rot |
+| letzte Verifikation | 2961, alle grün, 36 übersprungen (vorher 2958 / 45) |
+
+**Gelaufen in acht parallelen Teilen**, dreimal hintereinander grün. ⚠ Parallele Läufe brauchen je Teil eine eigene Datenbank
+(`TEST_TOKEN`), ein eigenes `TMPDIR`, `APP_CACHE_DIR` **und `APP_SHARE_DIR`**: `cache.app` samt Rate Limitern liegt unter
+`var/share`. Ohne den letzten Punkt fielen je Lauf ein bis vier wechselnde Tests (Deckel `saved_change`, `app_waitlist`).
+`lint:twig`, `lint:yaml` grün. `lint:container` nicht erneut gelaufen (vorbestehend rot, Webauthn-Alias).
+
+Übergabe an `/sdd-qa 16`.

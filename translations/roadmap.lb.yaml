@@ -30,7 +30,7 @@ shelved:
 community:
     heading: "Aus den Iddie vun der Community"
     selection_hint: "Hei stinn déi zéng geplangten Iddie mat de meeschten Zoustëmmungen. Wien ënner „Iddien“ zoustëmmt, entscheet mat, wat dovunner uewe steet."
-    more: "{1}Nach eng geplangten Iddi steet ënner „Iddien“.|]1,Inf[%count% weider geplangten Iddie stinn ënner „Iddien“."
+    more: "{1}Nach eng geplangt Iddi steet ënner „Iddien“.|]1,Inf[%count% weider geplangten Iddie stinn ënner „Iddien“."
     votes: "{0}Nach keng Zoustëmmung|{1}1 Zoustëmmung|]1,Inf[%count% Zoustëmmungen"
     source_label: "Community-Idee"
     open_board: "Bei d'Iddi"

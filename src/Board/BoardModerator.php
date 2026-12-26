@@ -148,12 +148,16 @@ final readonly class BoardModerator
      * gestimmt hat, zählt einmal** — seine Stimme an der Dublette wird
      * verworfen, sonst schlüge der Unique-Index zu.
      *
-     * @return bool false, wenn Ziel und Quelle dasselbe sind oder das Ziel
-     *              selbst schon eine Dublette ist
+     * ⚠ **Das Ziel muss veröffentlicht sein** (BF-209). Das Formular bietet nur solche an, ein
+     * handgemachter POST nannte jedes — die Einzelseite der Dublette führte dann auf eine Idee,
+     * die niemand sehen darf, und die Stimmen verschwanden mit ihr.
+     *
+     * @return bool false, wenn Ziel und Quelle dasselbe sind, das Ziel noch wartet
+     *              oder selbst schon eine Dublette ist
      */
     public function merge(BoardIdea $duplicate, BoardIdea $original): bool
     {
-        if ($duplicate === $original || null !== $original->getDuplicateOf()) {
+        if ($duplicate === $original || !$original->isPublished() || null !== $original->getDuplicateOf()) {
             return false;
         }
 

@@ -7,6 +7,8 @@
       hasVoted   – ob das angemeldete Konto zugestimmt hat
       authorName – App\Board\AuthorName
       excerpt    – true auf der Liste, false in der Einzelansicht
+      level      – Überschriftenebene des Titels: 3 in der Liste (Vorgabe), 1 auf der
+                   Einzelseite — dort ist die Idee die Hauptüberschrift (BF-207, 16/AK-28)
 
     ⚠ Verweise im Beitragstext bleiben unverlinkter Text (AK-64). Es gibt hier
     bewusst KEINEN Verlinkungsfilter und nirgends `|raw` — ein moderiertes,
@@ -17,6 +19,7 @@
     Feature 03 waagerecht (BF-77). Karten brechen um.
 #}
 {% set anzeigename = authorName.forIdea(idea) %}
+{% set _h = 'h' ~ (level|default(3)) %}
 <article class="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 flex gap-4 motion-safe:transition hover:border-cyan-300">
 
     {# Zustimmung — eigenes Formular, wirkt ohne JavaScript (AK-23, AK-49) #}
@@ -65,7 +68,7 @@
                 Ziel blieb wieder zu schmal. Unter `sm:` bekommt der Titel die volle Zeile,
                 das Abzeichen rückt darunter — ab `sm:` stehen beide wie bisher nebeneinander.
             #}
-            <h3 class="basis-full min-w-0 sm:basis-auto sm:flex-1 text-base sm:text-lg font-bold text-gray-900">
+            <{{ _h }} class="basis-full min-w-0 sm:basis-auto sm:flex-1 text-base sm:text-lg font-bold text-gray-900">
                 {% if excerpt|default(false) %}
                     {#
                         ⚠ BF-104: Der Verweis ist ein BLOCK mit Mindesthöhe, keine nackte
@@ -94,7 +97,7 @@
                 {% else %}
                     <span class="wrap-anywhere">{{ idea.title }}</span>
                 {% endif %}
-            </h3>
+            </{{ _h }}>
 
             {# Status: Emoji + Wort + Farbe — ohne Farbwahrnehmung lesbar (AK-45). #}
             <span class="shrink-0 inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-full {{ idea.status.badgeClasses }}">

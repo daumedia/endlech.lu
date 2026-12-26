@@ -193,6 +193,42 @@ final class AdminBoardControllerTest extends AbstractWebTestCase
         self::assertSame(2, $repo->countVotesForOne($original), 'Das doppelt stimmende Konto darf nur einmal zählen.');
     }
 
+    /**
+     * BF-209: Das Ziel einer Zusammenführung ist immer eine veröffentlichte Idee. Das Formular bietet nur
+     * solche an — ein handgemachter POST nannte jede, und die Dublette leitete Gäste dann auf die Adresse
+     * eines wartenden Originals weiter.
+     */
+    public function testBf209ZusammenfuehrenMitWartendemZielWirdAbgewiesen(): void
+    {
+        $client = static::createClient();
+        $this->loginAs($client, 'admin@endlech.lu');
+        $admin = $this->user($client, 'admin@endlech.lu');
+
+        $wartend = $this->idee($client, titel: 'Wartendes Ziel');
+        $dublette = $this->idee($client, published: true, titel: 'Dublette');
+        $client->getContainer()->get(BoardVoteService::class)->toggle($dublette, $admin);
+
+        // Von Hand: Die Auswahl im Formular kennt das wartende Ziel nicht. Der Token kommt aus der Seite.
+        $crawler = $client->request('GET', self::LOCALE . '/admin/ideen/' . $dublette->getId());
+        self::assertResponseIsSuccessful();
+        $formular = $crawler->filter('form[action$="/dublette"]');
+        self::assertCount(1, $formular);
+        $client->request('POST', (string) $formular->attr('action'), [
+            '_token' => (string) $formular->filter('input[name="_token"]')->attr('value'),
+            'target' => (string) $wartend->getId(),
+        ]);
+
+        self::assertResponseRedirects(self::LOCALE . '/admin/ideen/' . $dublette->getId());
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'Die Zusammenführung war nicht möglich.');
+
+        $em = $client->getContainer()->get(EntityManagerInterface::class);
+        $em->clear();
+        $repo = $client->getContainer()->get(BoardIdeaRepository::class);
+        self::assertNull($repo->find($dublette->getId())?->getDuplicateOf());
+        self::assertSame(1, $repo->countVotesForOne($repo->find($dublette->getId())), 'Die Stimme bleibt, wo sie war.');
+    }
+
     /** AK-25: Die Zahl wartender Ideen steht im Dashboard. */
     public function testDashboardZeigtWartendeIdeen(): void
     {

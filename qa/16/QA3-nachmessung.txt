@@ -1,0 +1,33 @@
+Nachmessung zur dritten QA, 2026-12-26 · eigener Server (dev) und eigene MySQL 8.0 mit Wegwerfdaten, Code unverändert
+Ideen 1-3 veröffentlicht, 10 wartend (user@), 11 veröffentlichte Dublette -> 10 (Altbestand)
+Suite: 2964 Tests, 24154 Assertions, 0 Fehlschläge, 34 übersprungen (vor BF-260)
+
+Anmeldung admin@endlech.lu (302, 'http://127.0.0.1:8126/de/')
+Anmeldung user@endlech.lu (302, 'http://127.0.0.1:8126/de/')
+Anmeldung unverified@endlech.lu (302, 'http://127.0.0.1:8126/de/')
+404/200 wartend 10: {'gast': 404, 'admin': 404, 'verfasser': 200, 'unbest': 404}
+BF-209 gast (200, None) kein Titel
+BF-199 gast (302, 'http://127.0.0.1:8126/de/login')
+AK-33 Titel im Rumpf: False
+BF-209 admin (200, None) kein Titel
+BF-199 admin (404, None)
+AK-33 Titel im Rumpf: False
+BF-209 unbest (200, None) kein Titel
+BF-199 unbest (404, None)
+AK-33 Titel im Rumpf: False
+page 9223372036854775807 [200, 200, 404] 404
+page 99999999999999999999 [400, 400, 400] 400
+page -5 [200, 200, 200] 200
+page 0 [200, 200, 200] 200
+page abc [400, 400, 400] 400
+id 1%20or%201=1 404 404
+id 1-<script> 200 301
+id 1-aaaaaaaaaaaaaaaaaaaaaaa 200 301
+id 99999999999999999999-x 404 301
+id 9999999999-x 404 301
+h1: ['\n                                    <span class="wrap-anywhere">Alpha Original</span>\n                            ']
+merge 3 -> 10 (302, '/de/admin/ideen/3') abgelehnt
+merge 3 -> 2 (302, '/de/admin/ideen/2') 
+merge 2 -> 1 (302, '/de/admin/ideen/1') 
+EC-03 Kette: [(301, '/de/roadmap/ideen/3-gamma-kette'), (302, '/de/roadmap/ideen/2-beta-mitte'), (302, '/de/roadmap/ideen/1-alpha-original'), (200, None)]
+Gast admin merge (302, 'http://127.0.0.1:8126/de/login') user 403

@@ -7,6 +7,11 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
 
 ## [Unreleased]
 
+- **Roadmap und Ideen, Restbefunde (Feature 16):** Auf der Seite einer Idee ist ihr Titel jetzt die Hauptüberschrift
+  (BF-207). Eine Dublette führt nur noch auf ein veröffentlichtes Original, und zusammengeführt wird nur noch auf
+  veröffentlichte Ideen (BF-209). Eine riesige Seitenzahl ergibt auf dem Ideen-Board, in der REST-API und in der
+  Restaurantverwaltung keinen Serverfehler mehr (BF-221). Luxemburgische Einzahlform auf der Roadmap berichtigt.
+  Keine Migration.
 - **Newsletter: Abmeldungen gehen nicht mehr verloren (Feature 12, BF-243 bis BF-256):** Traf eine Abmeldung, ein
   Widerruf oder ein Statuswechsel mit einem anderen Vorgang an derselben Adresse zusammen, konnte er überschrieben
   werden. Jetzt laufen alle Wege ins Auftragsbuch unter Sperre; ist es belegt, kommt eine 503 mit `Retry-After`, und

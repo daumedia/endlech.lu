@@ -1297,11 +1297,13 @@ Band bestimmte ihre Länge die Höhe, die Leiste sprang je Seite um bis zu 128 p
 fetter aktiver schob die anderen zur Seite). Gemessen wird der erste Bildschirm **mit** Cookie-Banner und in der
 längsten Sprache — französisch bei 375 px lag „En cours“ sonst darunter (BF-202; der Reiter heißt dort „Journal“).
 ⚠ **Der Bereichsname ist kein `h1`.** Jede Seite bringt ihre eigene Hauptüberschrift; die Einzelseite einer Idee
-hat im Kopf keine. Die Leitzahl des Boards ist ein `h2` über der Liste — ohne sie sprang die Kette von `h1` auf die
+hat im Kopf keine — dort ist der Ideentitel in der Karte das `h1` (`_board_idea_card.html.twig` mit `level: 1`, BF-207). Die Leitzahl des Boards ist ein `h2` über der Liste — ohne sie sprang die Kette von `h1` auf die
 `h3` der Ideen-Karten. **`HeadingOrderTest` sah das nie**, weil die Test-Datenbank keine veröffentlichte Idee führt;
 `RoadmapAreaTest::testAk13KetteLueckenlosMitIdeen` prüft den gefüllten Zustand.
 ⚠ **axe meldet auf jeder Seite einen Kontrastverstoß an der Wortmarke im Seitenkopf** (`text-brand` `#01b6ed` auf
 Weiß, 2,35 : 1, ab 1280 px). App-Hülle, nicht Feature 16; WCAG 1.4.3 nimmt Logotypen aus (16/OF-02).
+⚠ **Eine Dublette leitet nur auf ein veröffentlichtes Original, und zusammengeführt wird nur auf eines** (BF-209) — die
+Weiterleitung nennt den Titelteil des Ziels. Wer einen weiteren Weg baut, der auf eine Idee leitet, prüft vorher `isPublished()`.
 ⚠ **Kein Verzeichnis `public/roadmap`** (BF-100) — gilt jetzt auch für `/roadmap/ideen`.
 
 ## Favoriten und Listen (`/gespeichert`, Feature 17)

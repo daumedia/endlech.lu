@@ -56,7 +56,9 @@ final class BoardController extends AbstractController
     public function index(Request $request, BoardVoteRepository $votes, AuthorName $authorName): Response
     {
         $sort = 'newest' === $request->query->get('sort') ? 'newest' : 'votes';
-        $page = max(1, $request->query->getInt('page', 1));
+        // ⚠ BF-221: Nach oben geklemmt, bevor gerechnet wird — sonst läuft der Versatz zu `float` über
+        // (TypeError, HTTP 500). Die Seite verhält sich dann wie jede andere hinter dem Ende.
+        $page = min(intdiv(\PHP_INT_MAX, BoardIdeaRepository::PER_PAGE), max(1, $request->query->getInt('page', 1)));
         $status = BoardIdeaStatus::tryFrom((string) $request->query->get('status', ''));
 
         // Ein Filter auf „umgesetzt" ist wirkungslos: Diese Ideen stehen in
@@ -164,7 +166,13 @@ final class BoardController extends AbstractController
     public function show(BoardIdea $idea, BoardVoteRepository $votes, AuthorName $authorName): Response
     {
         // Zusammengeführte Dubletten führen auf das Original (AK-35).
-        if (null !== $original = $idea->getDuplicateOf()) {
+        //
+        // ⚠ BF-209: Nur auf ein VERÖFFENTLICHTES. Die Weiterleitung nennt den Titelteil des
+        // Originals im `Location`-Kopf — bei einem wartenden läse ihn jeder Gast. Ohne sichtbares
+        // Original gilt für die Dublette die gewöhnliche Sichtbarkeitsprüfung darunter.
+        $original = $idea->getDuplicateOf();
+
+        if (null !== $original && $original->isPublished()) {
             return $this->redirectToRoute('app_board_show', [
                 'id' => $original->getId(),
                 'slug' => $original->getSlug(),

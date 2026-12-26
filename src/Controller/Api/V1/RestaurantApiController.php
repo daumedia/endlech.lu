@@ -60,8 +60,10 @@ final class RestaurantApiController extends AbstractController
     #[Route('', name: 'api_v1_restaurants_index', methods: ['GET'])]
     public function index(Request $request): JsonResponse
     {
-        $page = max(1, $request->query->getInt('page', 1));
         $limit = min(self::MAX_LIMIT, max(1, $request->query->getInt('limit', 20)));
+        // ⚠ BF-221: Nach oben geklemmt, bevor gerechnet wird (sonst `float` im Versatz, HTTP 500).
+        // Wie jede Seite hinter dem Ende: 200 mit leerem `data`, `meta.page` nennt die geklemmte Zahl.
+        $page = min(intdiv(\PHP_INT_MAX, $limit), max(1, $request->query->getInt('page', 1)));
         $sort = $request->query->getString('sort', 'rating');
         if (!\in_array($sort, self::SORTS, true)) {
             $sort = 'rating';

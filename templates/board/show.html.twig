@@ -4,7 +4,8 @@
 
 {% block body %}
 {# Feature 16: derselbe Bereichskopf wie auf den Reitern, ohne eigene Überschrift — die
-   Hauptaussage der Seite ist die Idee selbst (AK-05, AK-18). „Ideen" gilt als aktiv. #}
+   Hauptüberschrift der Seite ist der Titel der Idee in der Karte (`level: 1`, BF-207; AK-05,
+   AK-18). „Ideen" gilt als aktiv. #}
 {% include 'roadmap/_area_header.html.twig' with {active: 'ideas'} only %}
 
 <div class="max-w-3xl mx-auto px-4 py-8">
@@ -26,6 +27,7 @@
             hasVoted: hasVoted,
             authorName: authorName,
             excerpt: false,
+            level: 1,
         } only %}
     </div>
 

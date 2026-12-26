@@ -1,0 +1,24 @@
+Dritte QA, 2026-12-26 · Wegwerf-Klon mit eigener MySQL 8.0 und eigenem Mailpit · 8116 = Branch, 8117 = main (7736a6f)
+Testdaten: Ideen 1-45 veröffentlicht (12 geplant, 3 umgesetzt), 101 wartend (user@), 102 wartend ohne Verfasser,
+103 Dublette→1, 104 veröffentlichte Dublette→101 (Altbestand), 105 wartende Dublette→101 (Altbestand)
+
+AK-29/33  2720 Anfragen (4 Konten × 5 Sprachen × 12 Wege × 8 Parametersätze): Titel wartender Ideen nur beim Verfasser (101, 105)
+          Gast/Admin/unbestätigt: 101, 102, 105 → 404; 104 → 200 ohne Location; über /community/ideen/… dasselbe nach der 301
+BF-209    main: 104 → 302 Location …/101-zebrafink-wartend · Branch: 104 → 200, kein Location
+          Admin-POST 7→101 (wartend), 7→7, 7→99999, 7→103 (Dublette): „Die Zusammenführung war nicht möglich.“, duplicate_of NULL
+          7→8: 302, Gast auf 7 → 302 …/8-qa16c-idee-8 · als user@ → 403
+BF-199    Zustimmen auf 101/102/105 mit falschem Token: Gast → Anmeldung, Admin/unbestätigt/Verfasser → 404 ohne Location
+AK-20     zustimmen de/pt → 302 /<Sprache>/roadmap/ideen/4-qa16c-idee-4 (Stimme 1, 0) · zurückziehen → 302 /de/roadmap/ideen, Zeile weg
+AK-34     einreichen 1-5 → 302, 6 und 7 → 429 „Zu viele Einreichungen. Bitte versuche es in 61 Minuten erneut.“
+          zustimmen Nr. 61 → „Zu viele Zustimmungen. Bitte versuche es in 60 Minuten erneut.“
+AK-23     Freigabe 106/107 → Mail mit genau einem Link http://…/de/roadmap/ideen/10x-qa16c-einreichung-x
+BF-208    Textteil de/fr/en/lb/pt in Mailpit: „Roadmap & Ideen“, „l'avons publiée“ — keine Entität
+AK-30     660 Aufrufe, 7260 Protokollzeilen (DEBUG): Titel 0, Beschreibungen 0; @endlech.lu 60 × nur security.DEBUG (eigene Kennung)
+AK-35     Ideen: LIMIT 20 / LIMIT 20 OFFSET 20 · Roadmap mit leerem Speicher: LIMIT 10 · alte Adresse: keine Abfrage
+AK-36     Schlüsselmenge des Exports main = Branch, boardIdeas gleich
+BF-221    Ideen ?page=9223372036854775807: main 500, Branch 200 · API: main 500, Branch 200 mit leerem data (limit 1, 3, 50)
+          Verwaltung → 404 · 20-stellig → überall 400
+BF-257    Seite offen, Admin führt zusammen, dann „Zustimmen“: Stimme an der Dublette 1, am Original 0 (main und Branch)
+BF-258    „Als Dublette zusammenführen“ ohne Ziel: HTTP 400 „Input value "target" cannot be converted to "int"“ (main und Branch)
+BF-259    Freigabe von 105: Mail mit Titel „Zebrafink Wartend“ und Link …/101-zebrafink-wartend
+Gegenproben (Mutation → Prüflauf rot): BF-207 5/5, BF-209 show 2/3, merge 1/3, BF-210 5/5, BF-221 je Stelle 1/3, OF-04 1/1

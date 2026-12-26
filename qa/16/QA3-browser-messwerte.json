@@ -1,0 +1,111 @@
+{
+ "out": {
+  "AK-08@1280": [
+   20,
+   0
+  ],
+  "AK-06": [
+   60,
+   0
+  ],
+  "AK-10": [
+   30,
+   0
+  ],
+  "AK-11": [
+   10,
+   0
+  ],
+  "AK-05@1280": [
+   10,
+   0
+  ],
+  "AK-32": [
+   6,
+   0
+  ],
+  "Konsole": [
+   6,
+   0
+  ],
+  "AK-10 mit Banner": [
+   30,
+   0
+  ],
+  "AK-11 mit Banner": [
+   10,
+   0
+  ],
+  "AK-08@375": [
+   20,
+   0
+  ],
+  "AK-05@375": [
+   10,
+   0
+  ],
+  "AK-08@320": [
+   20,
+   0
+  ],
+  "AK-05@320": [
+   10,
+   0
+  ],
+  "AK-07 ohne JS": [
+   60,
+   0
+  ],
+  "AK-07 Turbo": [
+   3,
+   0
+  ],
+  "AK-09": [
+   15,
+   0
+  ],
+  "AK-09 Enter": [
+   2,
+   0
+  ],
+  "AK-12": [
+   10,
+   0
+  ],
+  "AK-28": [
+   50,
+   0
+  ],
+  "AK-28 Wortmarke-Treffer (OF-02)": [
+   25,
+   25
+  ]
+ },
+ "bad": [
+  "AK-28 Wortmarke-Treffer (OF-02) [\"lb\",1280,\"/roadmap\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"lb\",1280,\"/roadmap/ideen\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"lb\",1280,\"/changelog\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"lb\",1280,\"/roadmap/ideen/1-qa16c-idee-1\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"lb\",1280,\"/roadmap/ideen/neu\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"de\",1280,\"/roadmap\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"de\",1280,\"/roadmap/ideen\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"de\",1280,\"/changelog\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"de\",1280,\"/roadmap/ideen/1-qa16c-idee-1\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"de\",1280,\"/roadmap/ideen/neu\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"fr\",1280,\"/roadmap\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"fr\",1280,\"/roadmap/ideen\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"fr\",1280,\"/changelog\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"fr\",1280,\"/roadmap/ideen/1-qa16c-idee-1\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"fr\",1280,\"/roadmap/ideen/neu\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"en\",1280,\"/roadmap\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"en\",1280,\"/roadmap/ideen\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"en\",1280,\"/changelog\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"en\",1280,\"/roadmap/ideen/1-qa16c-idee-1\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"en\",1280,\"/roadmap/ideen/neu\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"pt\",1280,\"/roadmap\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"pt\",1280,\"/roadmap/ideen\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"pt\",1280,\"/changelog\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"pt\",1280,\"/roadmap/ideen/1-qa16c-idee-1\"]",
+  "AK-28 Wortmarke-Treffer (OF-02) [\"pt\",1280,\"/roadmap/ideen/neu\"]"
+ ]
+}
