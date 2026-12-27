@@ -14,7 +14,9 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
   Wer einer Idee zustimmt, die gerade zusammengeführt wurde, landet beim Original und kann dort zustimmen; die Stimme
   verschwindet nicht mehr an der Dublette (BF-257). Zusammenführen ohne gewähltes Ziel ergibt eine Meldung statt einer
   Fehlerseite (BF-258). Die Freigabe-Mail nennt kein wartendes Original (BF-259), und mehrfach zusammengeführte Ideen
-  leiten direkt auf das letzte Original (BF-260).
+  leiten direkt auf das letzte Original (BF-260). Wird eine noch wartende Idee zusammengeführt, bekommt ihr Verfasser eine
+  Mail mit Titel und Link des Originals (BF-263). Zustimmen und Zusammenführen laufen nacheinander, auch bei gleichzeitigen
+  Anfragen geht keine Stimme mehr an die Dublette (BF-262). Ein Prüflauf von Feature 17 hing an der Listennummer (BF-261).
   Keine Migration.
 - **Newsletter: Abmeldungen gehen nicht mehr verloren (Feature 12, BF-243 bis BF-256):** Traf eine Abmeldung, ein
   Widerruf oder ein Statuswechsel mit einem anderen Vorgang an derselben Adresse zusammen, konnte er überschrieben

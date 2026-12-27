@@ -166,6 +166,8 @@ Dubletten aus der Warteschlange
 nennt schon heute das Original.
 **Warum bisher nicht aufgefallen:** Die Prüfläufe zu AK-36 rufen `publish()` direkt und gehen damit einen Weg, den die
 Oberfläche nach dem Zusammenführen nicht mehr anbietet.
+> **Behoben im Bau 2026-12-27, wartet auf QA:** eigene Mail „Deine Idee gab es schon“ (`BoardNotifier::notifyMerged()`), 06/AK-36 neu
+> gefasst. Prüflauf `BoardMergeNotificationTest` (über das Formular, fünf Sprachen).
 
 ### BUG-18 / BF-262 · Stimme landet bei gleichzeitiger Zusammenführung an der Dublette — niedrig, vorbestehend (06)
 
@@ -179,6 +181,8 @@ lässt sich eine solche Stimme nicht mehr.
 **Vorschlag:** Zustimmen und Zusammenführen sperren die Zeile der Idee und lesen `duplicate_of_id` unter der Sperre neu.
 **Einordnung:** Beide Anfragen müssen binnen Millisekunden eintreffen; betroffen ist eine Stimme.
 **Prüflauf:** `Qa16VierterDurchlaufTest::testBf262…` (scharf mit `QA16_REPRO=1`: rot)
+> **Behoben im Bau 2026-12-27, wartet auf QA:** beide Wege sperren und lesen neu (`BoardIdeaRepository::lockFresh()`). Je 150 Runden mit
+> 0–10 ms Abstand: vorher 43 an der Dublette, jetzt 0. Drei Prüfläufe `testBf262…`, nicht mehr übersprungen.
 
 ### BUG-19 / BF-261 · Prüflauf von Feature 17 wird je nach Listennummer rot — niedrig, vorbestehend (17, nur Test)
 
@@ -190,6 +194,7 @@ lässt sich eine solche Stimme nicht mehr.
 Nummer wächst mit jedem Lauf auf derselben Test-Datenbank.
 **Ort:** `tests/Functional/Saved/SavedPagesTest.php:338`
 **Vorschlag:** Nur die Nummer im Pfad `/gespeichert/listen/<Nummer>` ersetzen oder der Liste eine hohe Nummer geben.
+> **Behoben im Bau 2026-12-27, wartet auf QA:** Ersetzt wird nur im Pfad; der Prüflauf läuft fest mit 20, 22 und 200.
 
 ## Code-Review
 

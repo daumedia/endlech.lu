@@ -256,7 +256,13 @@ final class BoardController extends AbstractController
         // ⚠ Das Konto kommt aus der Sitzung. Der Endpunkt nimmt keine
         // Konto-Kennung entgegen — ein Feld, das es nicht gibt, lässt sich
         // nicht unterschieben (AK-58).
-        $voting->toggle($idea, $user);
+        //
+        // `null`: Die Idee wurde zwischen der Prüfung oben und dem Speichern zusammengeführt
+        // (BF-262). Dann gilt dasselbe wie dort — weiter zum Original, nichts gezählt, kein Verbrauch.
+        if (null === $voting->toggle($idea, $user)) {
+            return $this->zurueckZurIdee($idea->getPublishedOriginal() ?? $idea);
+        }
+
         $limiter->consume();
 
         return $this->zurueckZurIdee($idea);

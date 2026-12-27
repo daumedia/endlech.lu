@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Saved;
 
+use App\Entity\SavedList;
 use App\Tests\AbstractWebTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use Symfony\Component\DomCrawler\Crawler;
 
 /**
@@ -254,16 +256,24 @@ final class SavedPagesTest extends AbstractWebTestCase
         self::assertSame(1, $this->eintragsZahl($client, (int) $liste->getId()), 'Die Karte bleibt in der Liste.');
     }
 
-    public function testAk53FremdeListeIstNichtGefundenWieEineUnbekannte(): void
+    /** BF-261: 20, 22 und 200 stehen auch sonst in der Seite (`2000/svg`, `222`) — die Prüfung darf daran nicht hängen. */
+    #[TestWith([20])]
+    #[TestWith([22])]
+    #[TestWith([200])]
+    public function testAk53FremdeListeIstNichtGefundenWieEineUnbekannte(int $listenNummer): void
     {
         // Ohne Debug, also mit der Fehlerseite, die Besucher sehen: Seit Symfony 8.1 trägt
         // die Debug-Fehlerseite Log-Zeilen mit Uhrzeit und zufällige Dump-Kennungen, zwei
         // 404-Antworten sind dort nie gleich. Verglichen wird, was in Produktion ausgeliefert wird.
         $client = static::createClient(['debug' => false]);
         $a = $this->user($client, self::KONTO);
-        [$lokal] = $this->neueLokale($client, 1);
-        $liste = $this->liste($client, $a, 'Mit Oma');
-        $this->eintraege($client, $liste, [$lokal]);
+        // Feste Nummer: Die der Datenbank wächst mit jedem Lauf und traf nur manchmal eine heikle.
+        $em = $this->em($client);
+        $em->getConnection()->executeStatement('UPDATE saved_list SET id = ? WHERE id = ?', [$listenNummer, $this->liste($client, $a, 'Mit Oma')->getId()]);
+        $em->clear();
+        $liste = $em->find(SavedList::class, $listenNummer);
+        self::assertInstanceOf(SavedList::class, $liste);
+        $this->eintraege($client, $liste, $this->neueLokale($client, 1));
         $this->loginAs($client, self::ANDERES);
 
         $antworten = [];
@@ -339,6 +349,7 @@ final class SavedPagesTest extends AbstractWebTestCase
     {
         // Die Fehlerseite im Testbetrieb nennt die aufgerufene Adresse und laufende Objektnummern
         // (`{#6430`); nur sie dürfen sich unterscheiden — Klasse, Meldung und Aufrufweg nicht.
-        return (string) preg_replace('/\{#\d+/', '{#N', str_replace((string) $nummer, 'N', $inhalt));
+        // Die Nummer nur in der Adresse: Überall ersetzt, träfe 20 auch `2000/svg` (BF-261).
+        return (string) preg_replace(['/\{#\d+/', '~(/gespeichert/listen/)'.$nummer.'(?!\d)~'], ['{#N', '$1N'], $inhalt);
     }
 }

@@ -6,6 +6,8 @@ use App\Entity\BoardIdea;
 use App\Entity\User;
 use App\Enum\BoardIdeaStatus;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\Query;
 use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -28,6 +30,33 @@ class BoardIdeaRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, BoardIdea::class);
+    }
+
+    /**
+     * Sperrt die Ideen bis zum Ende der Transaktion und liest dabei ihren neuesten Stand in die schon geladenen
+     * Objekte (BF-262). Zustimmen und Zusammenführen laufen damit nacheinander.
+     *
+     * ⚠ **Muss die erste Abfrage der Transaktion sein.** Eine gewöhnliche davor legte den Stand fest, den alle
+     * folgenden sehen — Stimmen, die während des Wartens dazukamen, fehlten dann.
+     *
+     * ⚠ Nach Nummer sortiert: Zwei gegenläufige Zusammenführungen (A auf B, B auf A) verklemmten sich sonst.
+     *
+     * @return bool false, wenn eine der Ideen inzwischen gelöscht ist
+     */
+    public function lockFresh(BoardIdea ...$ideas): bool
+    {
+        $ids = array_values(array_unique(array_map(static fn (BoardIdea $idea): int => (int) $idea->getId(), $ideas)));
+
+        $gefunden = $this->createQueryBuilder('i')
+            ->andWhere('i.id IN (:ids)')
+            ->setParameter('ids', $ids)
+            ->orderBy('i.id', 'ASC')
+            ->getQuery()
+            ->setLockMode(LockMode::PESSIMISTIC_WRITE)
+            ->setHint(Query::HINT_REFRESH, true)
+            ->getResult();
+
+        return \count($ids) === \count($gefunden);
     }
 
     /**

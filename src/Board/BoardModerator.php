@@ -154,11 +154,35 @@ final readonly class BoardModerator
      * handgemachter POST nannte jedes — die Einzelseite der Dublette führte dann auf eine Idee,
      * die niemand sehen darf, und die Stimmen verschwanden mit ihr.
      *
-     * @return bool false, wenn Ziel und Quelle dasselbe sind, das Ziel noch wartet
-     *              oder selbst schon eine Dublette ist
+     * ⚠ **Geprüft wird unter der Sperre auf beiden Ideen** (BF-262), nicht am Stand, den der Controller
+     * geladen hat: Eine gleichzeitige Zustimmung ist dann entweder schon da und wandert mit, oder sie wird
+     * verworfen. Gegenstück: `BoardVoteService::toggle()`.
+     *
+     * ⚠ **Wartete die Dublette noch, erfährt es ihr Verfasser** (BF-263, AK-36) — nach dem Speichern, wie
+     * bei der Freigabe. Sie bleibt unveröffentlicht: Zusammenführen ist keine Freigabe (AK-71).
+     *
+     * @return bool false, wenn Ziel und Quelle dasselbe sind, das Ziel noch wartet,
+     *              selbst schon eine Dublette ist oder eine der beiden gelöscht wurde
      */
     public function merge(BoardIdea $duplicate, BoardIdea $original): bool
     {
+        if (!$this->em->wrapInTransaction(fn (): bool => $this->zusammenfuehren($duplicate, $original))) {
+            return false;
+        }
+
+        if (!$duplicate->isPublished()) {
+            $this->notifier->notifyMerged($duplicate, $original);
+        }
+
+        return true;
+    }
+
+    private function zusammenfuehren(BoardIdea $duplicate, BoardIdea $original): bool
+    {
+        if (!$this->ideas->lockFresh($duplicate, $original)) {
+            return false;
+        }
+
         if ($duplicate === $original || !$original->isPublished() || null !== $original->getDuplicateOf()) {
             return false;
         }

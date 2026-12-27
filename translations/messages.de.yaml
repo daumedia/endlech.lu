@@ -822,6 +822,8 @@ email:
     board_published_button: "Idee ansehen"
     board_published_note: "Diese Nachricht kommt einmal. Wie es mit deiner Idee weitergeht, steht jederzeit auf der verlinkten Seite."
     board_published_fallback: "Falls der Button nicht funktioniert, kopiere diesen Link in deinen Browser:"
+    board_merged_subject: "Deine Idee gab es schon"
+    board_merged_text: "Eine ähnliche Idee steht bereits unter „Roadmap & Ideen“. Wir haben deine mit ihr zusammengeführt. Dort kannst du zustimmen und siehst, was daraus wird."
     verify_subject: "Bestätige deine E-Mail-Adresse"
     verify_title: "E-Mail bestätigen"
     verify_greeting: "Hallo %name%!"

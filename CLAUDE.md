@@ -1307,6 +1307,10 @@ Weiterleitung nennt den Titelteil des Ziels. Wer einen weiteren Weg baut, der au
 ⚠ **Wohin eine Dublette führt, sagt allein `BoardIdea::getPublishedOriginal()`**, nicht `getDuplicateOf()` (BF-257, BF-259, BF-260):
 das letzte veröffentlichte Original der Kette, sonst `null`. Weiterleitung, Zustimmung und Freigabe-Mail fragen dort. An einer
 Dublette zählt keine Stimme; `merge()` hängt vorhandene Dubletten mit um, ältere Ketten stehen ohne Migration weiter in der DB.
+⚠ **Zustimmen und Zusammenführen laufen unter Sperre** (`BoardIdeaRepository::lockFresh()`, BF-262): `FOR UPDATE` mit Auffrischen, als
+**erste** Abfrage der Transaktion, danach erst prüfen. `toggle()` gibt `null` zurück, wenn die Stimme verworfen wurde — dann kein Verbrauch.
+⚠ **Je Idee geht genau eine Mail:** „ist öffentlich“ oder, bei einer wartend zusammengeführten, „gab es schon“ (06/AK-36, BF-263).
+`BoardNotifier` belegt dafür `notified_at` in einer bedingten Anweisung; eine Prüfung am geladenen Objekt schickte bei zwei Fenstern beide.
 ⚠ **Kein Verzeichnis `public/roadmap`** (BF-100) — gilt jetzt auch für `/roadmap/ideen`.
 
 ## Favoriten und Listen (`/gespeichert`, Feature 17)

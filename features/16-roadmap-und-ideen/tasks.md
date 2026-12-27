@@ -464,3 +464,44 @@ Acht parallele Teile, ein Lauf. `lint:twig`, `lint:yaml`, `lint:container` grün
 Kette 3 → 2 Sprünge in fünf Sprachen, Stimme, Meldung in fünf Sprachen, Mailinhalt.
 
 Übergabe an `/sdd-qa 16`.
+
+## Abschlussbericht · 2026-12-27 · Fehlerauftrag nach der vierten QA (BF-261 bis BF-263)
+
+Branch `fix/16-restbefunde`, nicht committet. Eingang: freigegebene Befunde in `features/befunde.md`.
+
+### 1 · Umgesetzt
+
+**BF-263** — wird eine wartende Idee zusammengeführt, bekommt ihr Verfasser eine eigene Mail in seiner Sprache, mit Titel und Link des
+Originals (06/AK-36 neu). **BF-262** — `toggle()` und `merge()` sperren die Ideen, lesen neu und prüfen dann. **BF-261** — der
+Prüflauf ersetzt die Listennummer nur noch in der Adresse und läuft fest mit 20, 22 und 200.
+
+### 2 · Offene Akzeptanzkriterien
+
+Keine im Auftrag.
+
+### 3 · Getroffene Annahmen
+
+- **Je Idee höchstens eine Mail:** Wer die Zusammenführungs-Mail bekam, bekommt bei einer späteren Freigabe keine zweite.
+- **Kein Nachversand:** Vor diesem Stand zusammengeführte wartende Ideen lösen nichts aus.
+- **Verworfene Stimme:** wie bei BF-257 ohne Meldung und ohne Verbrauch am Deckel.
+- **Der eigene Titel des Verfassers steht nicht in der Mail** — AK-36 nennt nur Titel und Link des Originals.
+
+### 4 · Systemweite Änderungen
+
+Nur Board (06): `BoardIdeaRepository::lockFresh()`, `BoardVoteService` (neue Abhängigkeit, Rückgabe `?bool`), `BoardModerator`,
+`BoardController::vote()`. `BoardNotifier` belegt `notified_at` jetzt **vor** dem Versand in einer bedingten Anweisung; das gilt auch
+für die Freigabe-Mail. Vorlage `email/board/merged.html.twig`, zwei Schlüssel je Sprache. Keine Migration.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| neu | 14 Fälle: 10 Mail, 2 zu BF-262, 2 weitere Nummern bei BF-261 |
+| rot gesehen, dann grün | 12; die 4 Fälle „keine Mail“ waren von Anfang an grün |
+| Gegenproben | 8 von 8 rot |
+| volle Suite | 2992, 0 Fehlschläge, 31 übersprungen (vorher 2978 / 32) |
+
+Am Server: 150 Runden Zustimmen neben Zusammenführen 43 → 0 an der Dublette; 40 gegenläufige Zusammenführungen je genau eine
+erfolgreich; 40-mal Freigeben neben Zusammenführen je genau eine Mail. `lint:twig`, `lint:yaml`, `lint:container` grün.
+
+Übergabe an `/sdd-qa 16`.

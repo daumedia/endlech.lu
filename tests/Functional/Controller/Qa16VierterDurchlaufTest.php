@@ -14,8 +14,6 @@ use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
 /**
  * Vierte QA von Feature 16 (2026-12-27, `features/16-roadmap-und-ideen/qa-report.md`).
- *
- * Die Reproduktion zu BF-262 ist übersprungen, solange der Befund offen ist; scharf mit `QA16_REPRO=1`.
  */
 final class Qa16VierterDurchlaufTest extends AbstractWebTestCase
 {
@@ -52,16 +50,9 @@ final class Qa16VierterDurchlaufTest extends AbstractWebTestCase
      * BF-262 (Rest von BF-257, 06/EC-06): Die Zusammenführung wird gespeichert, nachdem `vote()` die Idee gelesen
      * und geprüft hat. Am Server mit echten gleichzeitigen Anfragen gemessen (43 von 150 Runden); hier nachgestellt,
      * indem die Zeile unter der schon geladenen Idee geändert wird.
-     *
-     * ⚠ Setzt voraus, dass die Behebung in `BoardVoteService::toggle()` greift. Sitzt sie anderswo, zieht der
-     * Prüflauf dorthin um.
      */
     public function testBf262StimmeNebenGleichzeitigerZusammenfuehrung(): void
     {
-        if ('1' !== getenv('QA16_REPRO')) {
-            self::markTestSkipped('BF-262 offen — Reproduktion, siehe features/16-roadmap-und-ideen/qa-report.md. Scharf mit QA16_REPRO=1.');
-        }
-
         $client = static::createClient();
         $original = $this->idee($client, 'qa16v-original');
         $dublette = $this->idee($client, 'qa16v-dublette');
@@ -70,9 +61,36 @@ final class Qa16VierterDurchlaufTest extends AbstractWebTestCase
         self::assertInstanceOf(User::class, $user);
 
         $em->getConnection()->executeStatement('UPDATE board_idea SET duplicate_of_id = ? WHERE id = ?', [$original->getId(), $dublette->getId()]);
-        $client->getContainer()->get(BoardVoteService::class)->toggle($dublette, $user);
+        self::assertNull($client->getContainer()->get(BoardVoteService::class)->toggle($dublette, $user), 'Verworfen, nicht gezählt.');
 
         self::assertSame(0, (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM board_vote WHERE idea_id = ?', [$dublette->getId()]), 'Keine Stimme an einer Idee, die niemand mehr sieht.');
+    }
+
+    /** BF-262, Gegenrichtung: Das Ziel wurde selbst zusammengeführt, nachdem `merge()` es geladen hat. */
+    public function testBf262ZielDasInzwischenSelbstDubletteIstWirdNichtMehrGenommen(): void
+    {
+        $client = static::createClient();
+        [$ende, $ziel, $quelle] = [$this->idee($client, 'qa16v-ende'), $this->idee($client, 'qa16v-ziel'), $this->idee($client, 'qa16v-quelle')];
+        $db = $client->getContainer()->get(EntityManagerInterface::class)->getConnection();
+
+        $db->executeStatement('UPDATE board_idea SET duplicate_of_id = ? WHERE id = ?', [$ende->getId(), $ziel->getId()]);
+
+        self::assertFalse($client->getContainer()->get(BoardModerator::class)->merge($quelle, $ziel));
+        self::assertNull($db->fetchOne('SELECT duplicate_of_id FROM board_idea WHERE id = ?', [$quelle->getId()]));
+    }
+
+    /** BF-262: Wird die Idee gelöscht, während die Zustimmung läuft, zählt nichts und nichts stürzt ab. */
+    public function testBf262StimmeAnInzwischenGeloeschterIdeeWirdVerworfen(): void
+    {
+        $client = static::createClient();
+        $idee = $this->idee($client, 'qa16v-weg');
+        $em = $client->getContainer()->get(EntityManagerInterface::class);
+        $user = $em->getRepository(User::class)->findOneBy(['email' => 'user@endlech.lu']);
+        self::assertInstanceOf(User::class, $user);
+
+        $em->getConnection()->executeStatement('DELETE FROM board_idea WHERE id = ?', [$idee->getId()]);
+
+        self::assertNull($client->getContainer()->get(BoardVoteService::class)->toggle($idee, $user));
     }
 
     private function idee(KernelBrowser $client, string $slug): BoardIdea

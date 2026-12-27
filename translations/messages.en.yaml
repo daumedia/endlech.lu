@@ -822,6 +822,8 @@ email:
     board_published_button: "View idea"
     board_published_note: "This message is sent once. Whatever happens to your idea next is always shown on the linked page."
     board_published_fallback: "If the button doesn't work, copy this link into your browser:"
+    board_merged_subject: "Your idea already existed"
+    board_merged_text: "A similar idea is already listed under “Roadmap & ideas”. We have merged yours with it. You can upvote it there and follow what happens to it."
     verify_subject: "Confirm your email address"
     verify_title: "Confirm Email"
     verify_greeting: "Hello %name%!"
