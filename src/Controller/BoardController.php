@@ -56,7 +56,9 @@ final class BoardController extends AbstractController
     public function index(Request $request, BoardVoteRepository $votes, AuthorName $authorName): Response
     {
         $sort = 'newest' === $request->query->get('sort') ? 'newest' : 'votes';
-        $page = max(1, $request->query->getInt('page', 1));
+        // ⚠ BF-221: Nach oben geklemmt, bevor gerechnet wird — sonst läuft der Versatz zu `float` über
+        // (TypeError, HTTP 500). Die Seite verhält sich dann wie jede andere hinter dem Ende.
+        $page = min(intdiv(\PHP_INT_MAX, BoardIdeaRepository::PER_PAGE), max(1, $request->query->getInt('page', 1)));
         $status = BoardIdeaStatus::tryFrom((string) $request->query->get('status', ''));
 
         // Ein Filter auf „umgesetzt" ist wirkungslos: Diese Ideen stehen in
@@ -164,11 +166,14 @@ final class BoardController extends AbstractController
     public function show(BoardIdea $idea, BoardVoteRepository $votes, AuthorName $authorName): Response
     {
         // Zusammengeführte Dubletten führen auf das Original (AK-35).
-        if (null !== $original = $idea->getDuplicateOf()) {
-            return $this->redirectToRoute('app_board_show', [
-                'id' => $original->getId(),
-                'slug' => $original->getSlug(),
-            ]);
+        //
+        // ⚠ BF-209: Nur auf ein VERÖFFENTLICHTES. Die Weiterleitung nennt den Titelteil des
+        // Originals im `Location`-Kopf — bei einem wartenden läse ihn jeder Gast. Ohne sichtbares
+        // Original gilt für die Dublette die gewöhnliche Sichtbarkeitsprüfung darunter.
+        $original = $idea->getPublishedOriginal();
+
+        if (null !== $original) {
+            return $this->zurueckZurIdee($original);
         }
 
         // ⚠ Fremde wartende Idee → 404, nicht 403. Ein 403 mit Titel in der
@@ -220,6 +225,13 @@ final class BoardController extends AbstractController
             throw $this->createNotFoundException();
         }
 
+        // ⚠ BF-257 (06/EC-06): Wurde die Idee zusammengeführt, während ihre Seite offen war, zählt
+        // die Stimme nicht — an der Dublette sähe sie niemand mehr. Der Nutzer landet beim Original
+        // und kann dort selbst zustimmen. Es geschieht nichts, also auch kein Verbrauch am Deckel.
+        if (null !== $idea->getDuplicateOf()) {
+            return $this->zurueckZurIdee($idea->getPublishedOriginal() ?? $idea);
+        }
+
         if (!$this->isCsrfTokenValid('board-vote-' . $idea->getId(), $request->request->getString('_token'))) {
             $this->addFlash('error', $this->translator->trans('flash.invalid_csrf'));
 
@@ -244,7 +256,13 @@ final class BoardController extends AbstractController
         // ⚠ Das Konto kommt aus der Sitzung. Der Endpunkt nimmt keine
         // Konto-Kennung entgegen — ein Feld, das es nicht gibt, lässt sich
         // nicht unterschieben (AK-58).
-        $voting->toggle($idea, $user);
+        //
+        // `null`: Die Idee wurde zwischen der Prüfung oben und dem Speichern zusammengeführt
+        // (BF-262). Dann gilt dasselbe wie dort — weiter zum Original, nichts gezählt, kein Verbrauch.
+        if (null === $voting->toggle($idea, $user)) {
+            return $this->zurueckZurIdee($idea->getPublishedOriginal() ?? $idea);
+        }
+
         $limiter->consume();
 
         return $this->zurueckZurIdee($idea);

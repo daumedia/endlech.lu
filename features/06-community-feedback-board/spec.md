@@ -183,9 +183,16 @@ Jedes Kriterium ist ohne Codekenntnis prüfbar.
   Zustimmungen beider — Konten, die für **beide** gestimmt hatten, zählen **einmal**.
 - **AK-35** · Angenommen, B wurde als Dublette zusammengeführt, wenn die Einzeladresse
   von B aufgerufen wird, dann führt sie auf A; B erscheint nicht mehr in der Liste.
-- **AK-36** · Angenommen, B war noch nicht freigegeben, als sie zusammengeführt wurde,
-  wenn der Verfasser von B benachrichtigt wird, dann zeigt der Link in seiner Mail auf
-  **A**, nicht auf eine Adresse ohne Inhalt.
+- **AK-36** · Angenommen, B wartet noch auf Freigabe, wenn ein Admin B als Dublette von A
+  zusammenführt, dann erhält der Verfasser von B **genau eine** E-Mail in der Sprache seiner
+  Einreichung. Sie sagt, dass es die Idee schon gab und beide zusammengeführt wurden, und
+  nennt Titel und Link von **A**. *(Neu gefasst 2026-12-27 nach BF-263. Vorher stand hier
+  „Angenommen, B war noch nicht freigegeben, als sie zusammengeführt wurde, wenn der Verfasser
+  von B benachrichtigt wird, dann zeigt der Link in seiner Mail auf A, nicht auf eine Adresse
+  ohne Inhalt.“ Das Zusammenführen löste keine Mail aus. Textvorschlag (de), Vorschlag von
+  Claude, dem Betreiber vorgelegt — Betreff: „Deine Idee gab es schon“; Text: „Eine ähnliche
+  Idee steht bereits unter „Roadmap & Ideen“. Wir haben deine mit ihr zusammengeführt. Dort
+  kannst du zustimmen und siehst, was daraus wird.“)*
 
 ### G · Benachrichtigung
 
@@ -530,6 +537,7 @@ Kriterium in Abschnitt L bekommen.
 | 21 | Bestand auf userjot (OF-07) | nicht übernehmen; Board startet leer, Titel in die PRD-Roadmap | Nachgesehen statt vermutet: sieben Einträge, alle vom Betreiber, alle null Stimmen. Es gab keinen Community-Bestand zu retten — und siebenmal derselbe Name auf einem Board, das nach den Wünschen der Nutzer fragt, hätte das Gegenteil belegt |
 | 22 | Externer Dienst (OF-07) | nach dem Deploy abschalten | Ein nicht verlinktes Board bleibt über Suchmaschinen auffindbar und sammelt Beiträge, die niemand liest — dieselbe Sackgasse, gegen die dieses Feature gebaut wird. Dass „Presskit" dort auf *In Progress* steht, während `05` live ist, zeigt, dass es nicht gepflegt wird |
 | 23 | Überfälligkeit (OF-08) | zweistufig: drei und fünf Werktage | Eine einzelne Schwelle kann entweder warnen oder den Bruch melden, nicht beides. Feiertage werden bewusst nicht gerechnet — eine Feiertagstabelle für Luxemburg wäre eigene Mechanik ohne Gegenwert |
+| 24 | Wartende Idee wird zusammengeführt (BF-263) | eigene Mail an den Verfasser, AK-36 neu gefasst (Betreiber, 2026-12-27) | Ohne Mail verschwand die Idee für ihn spurlos; der Text der Freigabe-Mail („freigegeben“, „steht ab sofort öffentlich“) wäre hier falsch. Entscheidung 8 bleibt: je Idee höchstens eine Mail |
 
 ## Hinweise für `/sdd-architektur 06`
 

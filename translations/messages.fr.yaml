@@ -822,6 +822,8 @@ email:
     board_published_button: "Voir l'idée"
     board_published_note: "Ce message est envoyé une seule fois. La suite donnée à votre idée est toujours indiquée sur la page liée."
     board_published_fallback: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"
+    board_merged_subject: "Votre idée existait déjà"
+    board_merged_text: "Une idée similaire figure déjà sous « Feuille de route & idées ». Nous avons fusionné la vôtre avec elle. Vous pouvez la soutenir et suivre son évolution."
     verify_subject: "Confirmez votre adresse e-mail"
     verify_title: "Confirmer l'e-mail"
     verify_greeting: "Bonjour %name% !"

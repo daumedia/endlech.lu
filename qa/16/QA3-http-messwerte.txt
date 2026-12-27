@@ -1,0 +1,37 @@
+Fußzeile {'lb': ('Roadmap & Iddien', 'Matmaachen'), 'de': ('Roadmap & Ideen', 'Mitmachen'), 'fr': ('Feuille de route & idées', 'Participer'), 'en': ('Roadmap & ideas', 'Get involved'), 'pt': ('Roteiro e ideias', 'Participar')}
+lb ['Qa16c Idee 1'] [1]
+de ['Qa16c Idee 1'] [1]
+fr ['Qa16c Idee 1'] [1]
+en ['Qa16c Idee 1'] [1]
+pt ['Qa16c Idee 1'] [1]
+Reiter {'lb': [('Roadmap', '/lb/roadmap'), ('Iddien', '/lb/roadmap/ideen'), ('Changelog', '/lb/changelog')], 'de': [('Roadmap', '/de/roadmap'), ('Ideen', '/de/roadmap/ideen'), ('Changelog', '/de/changelog')], 'fr': [('Feuille de route', '/fr/roadmap'), ('Idées', '/fr/roadmap/ideen'), ('Journal', '/fr/changelog')], 'en': [('Roadmap', '/en/roadmap'), ('Ideas', '/en/roadmap/ideen'), ('Changelog', '/en/changelog')], 'pt': [('Roteiro', '/pt/roadmap'), ('Ideias', '/pt/roadmap/ideen'), ('Registo de alterações', '/pt/changelog')]}
+lb ['stage-in_progress', 'stage-planned', 'stage-considered', 'shelved-heading', 'footer-sponsoren'] Nach eng geplangt Iddi steet ënner „Iddien“. →
+de ['stage-in_progress', 'stage-planned', 'stage-considered', 'shelved-heading', 'footer-sponsoren'] Eine weitere geplante Idee steht unter „Ideen“. →
+AK-17 Karten S.1 23 Formulare 1 [('Weiter →', '/de/roadmap/ideen?sort=votes&page=2')]
+Karten je Seite (inkl. 3 umgesetzte) [23, 23, 3, 3]
+AK-24 ?next=https://example.com 301 /de/roadmap/ideen
+AK-24 ?url=//example.com 301 /de/roadmap/ideen
+AK-24 ?_target_path=https://example.com 301 /de/roadmap/ideen
+AK-24 ?redirect=//evil.example 301 /de/roadmap/ideen
+AK-24 /neu?next=https://example.com 301 /de/roadmap/ideen/neu
+AK-24 /1-x?url=//example.com 301 /de/roadmap/ideen/1-x
+AK-24 //example.com 404 
+AK-24 /%2F%2Fexample.com 404 
+AK-24 /https:%2F%2Fexample.com 404 
+AK-24 /1-%5C%5Cexample.com 301 /de/roadmap/ideen/1-%5C%5Cexample.com
+AK-24 /1-@example.com 301 /de/roadmap/ideen/1-@example.com
+AK-24 /1-x%0d%0aSet-Cookie:%20a=b 301 /de/roadmap/ideen/1-x%0D%0ASet-Cookie:%20a=b
+AK-24 ?_locale=en 301 /de/roadmap/ideen
+EC /de/community/ideen/1-ganz-alt [301] 200 /de/roadmap/ideen/1-ganz-alt
+EC /de/community/ideen/103-x [301, 302] 200 /de/roadmap/ideen/1-qa16c-idee-1
+EC /roadmap [302] 200 /fr/roadmap
+EC /roadmap/ideen [] 404 /roadmap/ideen
+EC /community/ideen [] 404 /community/ideen
+EC /de/community/ideen?status=planned&page=2 [301] 200 /de/roadmap/ideen
+AK-25 [1, 1, 1, 1, 1] alt 0 roadmap 5 changelog 5
+EC-07 /roadmap 1
+EC-07 /changelog 1
+EC-07 /roadmap/ideen 0
+EC-07 /roadmap/ideen/1-x 0
+{"AK-01": [50, 0], "AK-03": [50, 0], "AK-02": [50, 0], "AK-04": [15, 0], "AK-13": [20, 0], "AK-05": [20, 0], "AK-06": [20, 0], "AK-27": [20, 0], "AK-37": [20, 0], "BF-207": [5, 0], "AK-14": [5, 0], "AK-15": [50, 0], "AK-16": [10, 0], "AK-35": [1, 0], "AK-21": [15, 0], "AK-22": [10, 0], "AK-24": [13, 0], "AK-25": [1, 0], "AK-26": [25, 0]}
+

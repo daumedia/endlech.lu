@@ -7,6 +7,7 @@ namespace App\Board;
 use App\Entity\BoardIdea;
 use App\Entity\BoardVote;
 use App\Entity\User;
+use App\Repository\BoardIdeaRepository;
 use App\Repository\BoardVoteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -27,13 +28,30 @@ final readonly class BoardVoteService
     public function __construct(
         private EntityManagerInterface $em,
         private BoardVoteRepository $votes,
+        private BoardIdeaRepository $ideas,
     ) {
     }
 
     /**
-     * Schaltet um. Rückgabe: `true` = zugestimmt, `false` = Zustimmung entfernt.
+     * Schaltet um. Rückgabe: `true` = zugestimmt, `false` = Zustimmung entfernt,
+     * `null` = verworfen, weil die Idee inzwischen zusammengeführt oder gelöscht ist.
+     *
+     * ⚠ **Ob die Idee eine Dublette ist, wird hier unter der Sperre noch einmal gefragt** (BF-262, 06/EC-06).
+     * Die Prüfung im Controller liegt Millisekunden davor; führte ein Admin dazwischen zusammen, landete
+     * die Stimme an einer Idee, die niemand mehr sieht. Gegenstück: `BoardModerator::merge()`.
      */
-    public function toggle(BoardIdea $idea, User $user): bool
+    public function toggle(BoardIdea $idea, User $user): ?bool
+    {
+        return $this->em->wrapInTransaction(function () use ($idea, $user): ?bool {
+            if (!$this->ideas->lockFresh($idea) || null !== $idea->getDuplicateOf()) {
+                return null;
+            }
+
+            return $this->umschalten($idea, $user);
+        });
+    }
+
+    private function umschalten(BoardIdea $idea, User $user): bool
     {
         $vorhanden = $this->votes->findOneByIdeaAndUser($idea, $user);
 

@@ -32,7 +32,9 @@ final class AdminRestaurantController extends AbstractController
     #[Route('/restaurants', name: 'admin_restaurant_index')]
     public function index(Request $request, RestaurantRepository $restaurantRepository): Response
     {
-        $page = max(1, $request->query->getInt('page', 1));
+        // ⚠ BF-221: Nach oben geklemmt, bevor gerechnet wird (sonst `float` im Versatz, HTTP 500).
+        // Die 404 „hinter dem Ende“ unten kommt erst nach der Abfrage.
+        $page = min(intdiv(\PHP_INT_MAX, self::ADMIN_PAGE_SIZE), max(1, $request->query->getInt('page', 1)));
         $suche = trim($request->query->getString('q', ''));
 
         $paginator = $restaurantRepository->findForAdmin($page, self::ADMIN_PAGE_SIZE, $suche);

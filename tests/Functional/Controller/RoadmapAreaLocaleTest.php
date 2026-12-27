@@ -122,12 +122,25 @@ final class RoadmapAreaLocaleTest extends AbstractWebTestCase
         $idee = $this->geplanteIdee($client);
         $crawler = $client->request('GET', '/' . $locale . '/roadmap');
         $gruppe = $crawler->filter('section[aria-labelledby="stage-planned"]');
-        self::assertStringNotContainsStringIgnoringCase($wort, $gruppe->filter('h3')->text(), "[$locale] Überschrift der Community-Gruppe");
+        // ⚠ BF-210: Die Gruppe selbst greifen (Trennlinie über ihr). Das erste `h3` der Spalte ist ein
+        // kuratiertes Vorhaben — damit blieb der Lauf bei jedem Text der Gruppenüberschrift grün.
+        $ueberschrift = $gruppe->filter('div.border-t > h3');
+        self::assertCount(1, $ueberschrift, "[$locale] Community-Gruppe vorhanden");
+        self::assertStringNotContainsStringIgnoringCase($wort, $ueberschrift->text(), "[$locale] Überschrift der Community-Gruppe");
         self::assertStringNotContainsStringIgnoringCase($wort, $gruppe->filter('a[href*="/roadmap/ideen/"]')->text(), "[$locale] Verweis an der Idee");
 
         $crawler = $client->request('GET', sprintf('/%s/roadmap/ideen/%d-alle-sprachen', $locale, $idee->getId()));
         $rueckweg = $crawler->filter('main a[href="/' . $locale . '/roadmap/ideen"]')->last();
         self::assertStringNotContainsStringIgnoringCase($wort, $rueckweg->text(), "[$locale] Rückweg");
+    }
+
+    /** OF-04 (Betreiber, 2026-12-26): „Iddi" ist weiblich — „eng geplangt Iddi", nicht „geplangten". */
+    public function testOf04LuxemburgischeEinzahlform(): void
+    {
+        $uebersetzer = static::getContainer()->get('translator');
+
+        self::assertSame('Nach eng geplangt Iddi steet ënner „Iddien“.', $uebersetzer->trans('community.more', ['%count%' => 1], 'roadmap', 'lb'));
+        self::assertSame('2 weider geplangten Iddie stinn ënner „Iddien“.', $uebersetzer->trans('community.more', ['%count%' => 2], 'roadmap', 'lb'));
     }
 
     /**

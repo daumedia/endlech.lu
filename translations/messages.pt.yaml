@@ -823,6 +823,8 @@ email:
     board_published_button: "Ver ideia"
     board_published_note: "Esta mensagem é enviada uma única vez. O que acontece a seguir com a sua ideia pode ser consultado a qualquer momento na página do link."
     board_published_fallback: "Se o botão não funcionar, copie este link para o seu navegador:"
+    board_merged_subject: "A sua ideia já existia"
+    board_merged_text: "Já existe uma ideia semelhante em «Roteiro e ideias». Fundimos a sua com essa. É lá que pode apoiá-la e acompanhar o que acontece com ela."
     verify_subject: "Confirme o seu endereço de e-mail"
     verify_title: "Confirmar e-mail"
     verify_greeting: "Olá, %name%!"

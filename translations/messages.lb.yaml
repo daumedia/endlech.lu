@@ -822,6 +822,8 @@ email:
     board_published_button: "Iddi ukucken"
     board_published_note: "Dës Noriicht kënnt eemol. Wéi et mat denger Iddi weidergeet, steet ëmmer op der verlinkter Säit."
     board_published_fallback: "Wann de Button net funktionéiert, kopéier dëse Link an däi Browser:"
+    board_merged_subject: "Deng Iddi gouf et schonn"
+    board_merged_text: "Eng ähnlech Iddi steet schonn ënner „Roadmap & Iddien“. Mir hunn deng mat hir zesummegefouert. Do kanns du se ënnerstëtzen a gesäis, wat draus gëtt."
     verify_subject: "Bestäteg deng E-Mail-Adress"
     verify_title: "E-Mail bestätegen"
     verify_greeting: "Moien %name%!"

@@ -309,7 +309,7 @@ keine Umgebungsvariable braucht.
 
 ## Offene Fragen
 
-Keine offene mehr — OF-02 und OF-03 sind beantwortet (unten jeweils der Vermerk).
+Keine offene mehr — OF-02 bis OF-04 sind beantwortet (unten jeweils der Vermerk).
 
 - **OF-02** *(beim Bau am 2026-11-07 gefunden, T08)* · **axe meldet auf jeder geprüften Seite
   genau einen Verstoß `color-contrast` — an der Wortmarke „Endlech.lu" im Seitenkopf**
@@ -334,6 +334,11 @@ Keine offene mehr — OF-02 und OF-03 sind beantwortet (unten jeweils der Vermer
   ✔ **Beantwortet 2026-11-07 (Claude unter dem Sitzungsziel „Feature 16 approved“, ohne Rückfrage — Michael kann umentscheiden): Nein.** AK-03 meint den Weg, eine Idee oder Rückmeldung **zur
   Plattform** öffentlich zu hinterlegen — so hat auch die QA von 06/AK-80 gewertet. Die Kontaktzeile ist
   Kontakt, kein Rückmeldeweg; sie bleibt, wie sie ist.
+
+- **OF-04** *(aus der QA vom 2026-11-07, „nicht prüfbar ohne Muttersprache“; als Frage nachgetragen 2026-12-26)* · Ist
+  „Nach eng geplangten Iddi steet ënner „Iddien“.“ (`roadmap.lb.yaml:33`, Einzahlform) richtiges Luxemburgisch?
+  ✔ **Beantwortet 2026-12-26 (Betreiber): Nein — es heißt „Nach eng geplangt Iddi steet ënner „Iddien“.“** „Iddi“ ist
+  weiblich. Reine Textänderung an der Einzahlform, die Mehrzahlform bleibt; kommt zum Auftrag `/sdd-build 16`.
 
 
 ## Entschiedene Fragen
@@ -370,4 +375,5 @@ Keine offene mehr — OF-02 und OF-03 sind beantwortet (unten jeweils der Vermer
 | 18 | Kontaktzeile als Rückmeldeweg? (OF-03) | Nein | AK-03 meint den öffentlichen Weg für Ideen; die Kontaktzeile ist Kontakt — Wertung wie bei 06/AK-80 |
 | 19 | AK-05: Kopf umbauen oder Kriterium lockern? (BF-200) | Kopf umbauen: Reiterleiste direkt unter Name und Knopf, Überschrift und Einleitung darunter; alle Reiter gleich fett | Die Leiste ist das Navigationselement des Bereichs und soll beim Wechseln stillstehen; ein gelockertes Kriterium hätte das Springen festgeschrieben. Entschieden von Claude unter dem Sitzungsziel |
 | 20 | Reichweite von OF-01 (BF-201) | Auch Leerzustand, Bestätigungsseite, Freigabe-Mail und Verwaltungsmeldung sagen „Ideen“ | Die Regel aus OF-01 lautet „wo ein Text auf den Ort verweist“ — diese vier tun es; AK-37 hatte sie nur nicht aufgezählt. Entschieden von Claude unter dem Sitzungsziel |
+| 21 | Luxemburgische Einzahlform unter den Community-Ideen (OF-04) | „Nach eng geplangt Iddi …“ statt „geplangten“ | „Iddi“ ist weiblich; Entscheidung des Betreibers 2026-12-26 |
 | 15 | Verwaltung | Bleibt unter `/admin/ideen` | Die Verwaltung hat eigene Navigation; ihre Adresse kennt nur das Team, und nichts daran wird besser durch einen Umzug |

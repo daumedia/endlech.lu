@@ -45,7 +45,7 @@ final class Qa17NachpruefungTest extends AbstractWebTestCase
     #[DataProvider('seitenMitBlaettern')]
     public function testBf221RiesigeSeitenzahlIstNirgendsEinServerfehler(string $pfad): void
     {
-        self::offen('BF-221');
+        // Scharf seit der Behebung am 2026-12-26 (Fehlerauftrag 16) — Rückfallschutz.
 
         $client = static::createClient();
         if (str_contains($pfad, '/admin/')) {

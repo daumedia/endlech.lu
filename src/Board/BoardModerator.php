@@ -6,6 +6,7 @@ namespace App\Board;
 
 use App\Entity\BoardIdea;
 use App\Enum\BoardIdeaStatus;
+use App\Repository\BoardIdeaRepository;
 use App\Repository\BoardVoteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -27,6 +28,7 @@ final readonly class BoardModerator
         private EntityManagerInterface $em,
         private BoardNotifier $notifier,
         private BoardVoteRepository $votes,
+        private BoardIdeaRepository $ideas,
     ) {
     }
 
@@ -148,12 +150,40 @@ final readonly class BoardModerator
      * gestimmt hat, zählt einmal** — seine Stimme an der Dublette wird
      * verworfen, sonst schlüge der Unique-Index zu.
      *
-     * @return bool false, wenn Ziel und Quelle dasselbe sind oder das Ziel
-     *              selbst schon eine Dublette ist
+     * ⚠ **Das Ziel muss veröffentlicht sein** (BF-209). Das Formular bietet nur solche an, ein
+     * handgemachter POST nannte jedes — die Einzelseite der Dublette führte dann auf eine Idee,
+     * die niemand sehen darf, und die Stimmen verschwanden mit ihr.
+     *
+     * ⚠ **Geprüft wird unter der Sperre auf beiden Ideen** (BF-262), nicht am Stand, den der Controller
+     * geladen hat: Eine gleichzeitige Zustimmung ist dann entweder schon da und wandert mit, oder sie wird
+     * verworfen. Gegenstück: `BoardVoteService::toggle()`.
+     *
+     * ⚠ **Wartete die Dublette noch, erfährt es ihr Verfasser** (BF-263, AK-36) — nach dem Speichern, wie
+     * bei der Freigabe. Sie bleibt unveröffentlicht: Zusammenführen ist keine Freigabe (AK-71).
+     *
+     * @return bool false, wenn Ziel und Quelle dasselbe sind, das Ziel noch wartet,
+     *              selbst schon eine Dublette ist oder eine der beiden gelöscht wurde
      */
     public function merge(BoardIdea $duplicate, BoardIdea $original): bool
     {
-        if ($duplicate === $original || null !== $original->getDuplicateOf()) {
+        if (!$this->em->wrapInTransaction(fn (): bool => $this->zusammenfuehren($duplicate, $original))) {
+            return false;
+        }
+
+        if (!$duplicate->isPublished()) {
+            $this->notifier->notifyMerged($duplicate, $original);
+        }
+
+        return true;
+    }
+
+    private function zusammenfuehren(BoardIdea $duplicate, BoardIdea $original): bool
+    {
+        if (!$this->ideas->lockFresh($duplicate, $original)) {
+            return false;
+        }
+
+        if ($duplicate === $original || !$original->isPublished() || null !== $original->getDuplicateOf()) {
             return false;
         }
 
@@ -170,6 +200,12 @@ final readonly class BoardModerator
             }
 
             $stimme->setIdea($original);
+        }
+
+        // ⚠ Was schon auf die Dublette zeigte, zeigt jetzt auf das Original (BF-260) — sonst wächst mit
+        // jeder Zusammenführung eine Kette, und ein alter Mail-Link braucht je Glied einen Sprung mehr.
+        foreach ($this->ideas->findBy(['duplicateOf' => $duplicate]) as $fruehere) {
+            $fruehere->setDuplicateOf($original);
         }
 
         $duplicate->setDuplicateOf($original);

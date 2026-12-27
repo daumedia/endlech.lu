@@ -239,6 +239,36 @@ class BoardIdea
         return $this->duplicateOf;
     }
 
+    /**
+     * Wohin eine Dublette führt: das letzte **veröffentlichte** Original ihrer Kette, sonst `null`.
+     *
+     * ⚠ Weiterleitung, Zustimmung und Freigabe-Mail fragen hier, nicht `getDuplicateOf()`: Ein wartendes
+     * Original darf keiner der drei Wege nennen (BF-209, BF-259), und eine Kette aus früheren
+     * Zusammenführungen kostet einen Sprung statt einen je Glied (BF-260).
+     *
+     * Ein Kreis hat kein Original. `merge()` lässt keinen entstehen; stünde trotzdem einer in der
+     * Datenbank, leiteten seine Seiten sonst endlos aufeinander.
+     */
+    public function getPublishedOriginal(): ?self
+    {
+        $gesehen = [spl_object_id($this) => true];
+        $original = null;
+
+        for ($glied = $this->duplicateOf; null !== $glied; $glied = $glied->duplicateOf) {
+            if (isset($gesehen[spl_object_id($glied)])) {
+                return null;
+            }
+
+            $gesehen[spl_object_id($glied)] = true;
+
+            if ($glied->isPublished()) {
+                $original = $glied;
+            }
+        }
+
+        return $original;
+    }
+
     public function setDuplicateOf(?self $duplicateOf): static
     {
         $this->duplicateOf = $duplicateOf;
