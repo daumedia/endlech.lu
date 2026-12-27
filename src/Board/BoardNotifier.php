@@ -58,7 +58,9 @@ final readonly class BoardNotifier
         // benachrichtigen. Die Sperre wird trotzdem gesetzt, damit kein
         // späterer Lauf es erneut versucht.
         if (null !== $empfaenger && '' !== $empfaenger) {
-            $ziel = $idea->getDuplicateOf() ?? $idea;
+            // Bei einer Dublette das Original (AK-36), aber nur ein veröffentlichtes: Titel und
+            // Adresse einer wartenden Idee gehen nur ihren Verfasser an (BF-259).
+            $ziel = $idea->getPublishedOriginal() ?? $idea;
             $locale = $idea->getLocale();
 
             $mail = (new TemplatedEmail())

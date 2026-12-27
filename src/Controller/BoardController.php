@@ -170,13 +170,10 @@ final class BoardController extends AbstractController
         // ⚠ BF-209: Nur auf ein VERÖFFENTLICHTES. Die Weiterleitung nennt den Titelteil des
         // Originals im `Location`-Kopf — bei einem wartenden läse ihn jeder Gast. Ohne sichtbares
         // Original gilt für die Dublette die gewöhnliche Sichtbarkeitsprüfung darunter.
-        $original = $idea->getDuplicateOf();
+        $original = $idea->getPublishedOriginal();
 
-        if (null !== $original && $original->isPublished()) {
-            return $this->redirectToRoute('app_board_show', [
-                'id' => $original->getId(),
-                'slug' => $original->getSlug(),
-            ]);
+        if (null !== $original) {
+            return $this->zurueckZurIdee($original);
         }
 
         // ⚠ Fremde wartende Idee → 404, nicht 403. Ein 403 mit Titel in der
@@ -226,6 +223,13 @@ final class BoardController extends AbstractController
         // welchem Token.
         if (!$idea->isPublished() || !$user->isVerified()) {
             throw $this->createNotFoundException();
+        }
+
+        // ⚠ BF-257 (06/EC-06): Wurde die Idee zusammengeführt, während ihre Seite offen war, zählt
+        // die Stimme nicht — an der Dublette sähe sie niemand mehr. Der Nutzer landet beim Original
+        // und kann dort selbst zustimmen. Es geschieht nichts, also auch kein Verbrauch am Deckel.
+        if (null !== $idea->getDuplicateOf()) {
+            return $this->zurueckZurIdee($idea->getPublishedOriginal() ?? $idea);
         }
 
         if (!$this->isCsrfTokenValid('board-vote-' . $idea->getId(), $request->request->getString('_token'))) {

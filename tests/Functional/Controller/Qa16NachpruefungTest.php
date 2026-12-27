@@ -19,20 +19,13 @@ use Symfony\Bundle\FrameworkBundle\Test\MailerAssertionsTrait;
  * Abschnitt „Zweiter Durchlauf“).
  *
  * BF-206 bis BF-209 sind behoben und laufen als Rückfallschutz mit (BF-208 durch `symfony/mime` 8.1, bestätigt in der
- * dritten QA vom 2026-12-26). Die Reproduktionen von BF-257 bis BF-260 aus dieser dritten QA sind übersprungen,
- * solange die Befunde offen sind; scharf mit `QA16_REPRO=1`. Die übrigen Fälle sichern Behebungen gegen Rückfall, die der
- * Bau nur im Browser oder gar nicht abgesichert hat.
+ * dritten QA vom 2026-12-26). BF-257 bis BF-260 aus dieser dritten QA sind am selben Tag behoben; ihre Reproduktionen
+ * liefen vorher rot. Die übrigen Fälle sichern Behebungen gegen Rückfall, die der Bau nur im Browser oder gar nicht
+ * abgesichert hat.
  */
 final class Qa16NachpruefungTest extends AbstractWebTestCase
 {
     use MailerAssertionsTrait;
-
-    private static function offen(string $befund): void
-    {
-        if ('1' !== getenv('QA16_REPRO')) {
-            self::markTestSkipped($befund . ' offen — Reproduktion, siehe features/16-roadmap-und-ideen/qa-report.md. Scharf mit QA16_REPRO=1.');
-        }
-    }
 
     private function idee(KernelBrowser $client, string $titel, string $slug, ?User $verfasser, bool $veroeffentlicht, string $locale = 'de'): BoardIdea
     {
@@ -289,8 +282,6 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
      */
     public function testBf257StimmeLandetNichtAnEinerZusammengefuehrtenDublette(): void
     {
-        self::offen('BF-257');
-
         $client = static::createClient();
         $original = $this->idee($client, 'QA16N Original', 'qa16n-original', null, true);
         $dublette = $this->idee($client, 'QA16N Dublette', 'qa16n-dublette', null, true);
@@ -309,8 +300,32 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
 
         $client->submit($formular);
 
-        $ideen = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(BoardIdea::class);
-        self::assertSame(0, $ideen->countVotesForOne($ideen->find($dublette->getId())), '06/EC-06: keine Stimme an einer Idee, die niemand mehr sieht.');
+        self::assertResponseRedirects(sprintf('/de/roadmap/ideen/%d-qa16n-original', $original->getId()));
+        self::assertSame([0, 0], [$this->stimmen($client, $dublette), $this->stimmen($client, $original)], '06/EC-06: weitergeleitet, nicht gezählt — auch nicht am Original.');
+
+        // Am Original kann der Nutzer selbst zustimmen, und dort zählt es.
+        $client->submit($client->followRedirect()->filter('form[action$="/zustimmen"]')->form());
+        self::assertSame([0, 1], [$this->stimmen($client, $dublette), $this->stimmen($client, $original)]);
+    }
+
+    /**
+     * BF-257, Altbestand: Wartet das Original noch, bleibt der Nutzer auf der Dublette — gezählt wird trotzdem
+     * nicht, und der Titelteil des wartenden Originals steht nirgends (BF-209).
+     */
+    public function testBf257DubletteMitWartendemOriginalZaehltNichtUndVerraetNichts(): void
+    {
+        $client = static::createClient();
+        $original = $this->idee($client, 'QA16N Pfauenauge wartet', 'qa16n-pfauenauge-wartet', $this->user($client, 'admin@endlech.lu'), false);
+        $dublette = $this->idee($client, 'QA16N Dublette', 'qa16n-dublette', null, true);
+        $dublette->setDuplicateOf($original);
+        $client->getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->loginAs($client, 'user@endlech.lu');
+        $crawler = $client->request('GET', sprintf('/de/roadmap/ideen/%d-qa16n-dublette', $dublette->getId()));
+        $client->submit($crawler->filter('form[action$="/zustimmen"]')->form());
+
+        self::assertResponseRedirects(sprintf('/de/roadmap/ideen/%d-qa16n-dublette', $dublette->getId()));
+        self::assertSame([0, 0], [$this->stimmen($client, $dublette), $this->stimmen($client, $original)]);
     }
 
     /**
@@ -319,16 +334,20 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
      */
     public function testBf258ZusammenfuehrenOhneZielIstKeineFehlerseite(): void
     {
-        self::offen('BF-258');
-
         $client = static::createClient();
         $idee = $this->idee($client, 'QA16N Ohne Ziel', 'qa16n-ohne-ziel', null, true);
         $this->loginAs($client, 'admin@endlech.lu');
 
         $crawler = $client->request('GET', sprintf('/de/admin/ideen/%d', $idee->getId()));
-        $client->submit($crawler->filter('form[action$="/dublette"]')->form());
+        self::assertNotNull($crawler->filter('select[name="target"]')->attr('required'), 'Der Browser hält die leere Auswahl schon vor dem Absenden an.');
+        $token = (string) $crawler->filter('form[action$="/dublette"] input[name="_token"]')->attr('value');
 
-        self::assertResponseRedirects(sprintf('/de/admin/ideen/%d', $idee->getId()));
+        foreach (['', 'abc', '-1', '0', '99999999999999999999'] as $ziel) {
+            $client->request('POST', sprintf('/de/admin/ideen/%d/dublette', $idee->getId()), ['_token' => $token, 'target' => $ziel]);
+
+            self::assertResponseRedirects(sprintf('/de/admin/ideen/%d', $idee->getId()), message: 'Ziel „' . $ziel . '“');
+            self::assertStringContainsString('Die Zusammenführung war nicht möglich.', $client->followRedirect()->filter('body')->text(), 'Ziel „' . $ziel . '“');
+        }
     }
 
     /**
@@ -337,8 +356,6 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
      */
     public function testBf259FreigabeMailNenntKeinWartendesOriginal(): void
     {
-        self::offen('BF-259');
-
         $client = static::createClient();
         $original = $this->idee($client, 'QA16N Pfauenauge wartet', 'qa16n-pfauenauge-wartet', $this->user($client, 'admin@endlech.lu'), false);
         $dublette = $this->idee($client, 'QA16N Dublette', 'qa16n-dublette', $this->user($client, 'user@endlech.lu'), false);
@@ -352,14 +369,30 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
         self::assertStringNotContainsStringIgnoringCase('pfauenauge', (string) $mail->getHtmlBody());
     }
 
+    /** BF-259, Gegenstück (06/AK-36): Ein veröffentlichtes Original nennt die Mail weiterhin — auch am Ende einer Kette. */
+    public function testBf259FreigabeMailNenntDasVeroeffentlichteOriginal(): void
+    {
+        $client = static::createClient();
+        $original = $this->idee($client, 'QA16N Pfauenauge', 'qa16n-pfauenauge', null, true);
+        $mitte = $this->idee($client, 'QA16N Mitte', 'qa16n-mitte', null, true);
+        $dublette = $this->idee($client, 'QA16N Dublette', 'qa16n-dublette', $this->user($client, 'user@endlech.lu'), false);
+        $mitte->setDuplicateOf($original);
+        $dublette->setDuplicateOf($mitte);
+        $client->getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $client->getContainer()->get(BoardModerator::class)->publish($dublette);
+
+        $mail = self::getMailerMessage();
+        self::assertNotNull($mail);
+        self::assertStringContainsString(sprintf('/de/roadmap/ideen/%d-qa16n-pfauenauge', $original->getId()), (string) $mail->getHtmlBody());
+    }
+
     /**
      * BF-260 (vorbestehend, EC-03): Wird das Original einer Dublette später selbst zusammengeführt, entsteht eine
      * Kette. Der alte Mail-Link braucht dann drei Sprünge statt der zugesagten höchstens zwei.
      */
     public function testBf260VerketteteDubletteBrauchtHoechstensZweiSpruenge(): void
     {
-        self::offen('BF-260');
-
         $client = static::createClient();
         $original = $this->idee($client, 'QA16N Original', 'qa16n-original', null, true);
         $mitte = $this->idee($client, 'QA16N Mitte', 'qa16n-mitte', null, true);
@@ -380,6 +413,41 @@ final class Qa16NachpruefungTest extends AbstractWebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('/de/roadmap/ideen/' . $ziel->getId() . '-', $client->getRequest()->getPathInfo());
         self::assertLessThanOrEqual(2, $spruenge, 'EC-03: höchstens zwei Sprünge bis zum Original.');
+        self::assertSame($ziel->getId(), $client->getContainer()->get(EntityManagerInterface::class)->find(BoardIdea::class, $dublette->getId())?->getDuplicateOf()?->getId(), 'Die Zusammenführung hängt vorhandene Dubletten mit um.');
+    }
+
+    /**
+     * BF-260, Altbestand: Eine Kette aus der Zeit vor der Behebung steht weiter in der Datenbank (keine Migration).
+     * Jedes Glied führt mit einem Sprung ans Ende.
+     */
+    public function testBf260BestehendeKetteFuehrtDirektAnsEnde(): void
+    {
+        $client = static::createClient();
+        $kette = [];
+        foreach (['a', 'b', 'c', 'd'] as $i => $name) {
+            $kette[$i] = $this->idee($client, 'QA16N Glied ' . $name, 'qa16n-glied-' . $name, null, true);
+            if ($i > 0) {
+                $kette[$i - 1]->setDuplicateOf($kette[$i]);
+            }
+        }
+        $client->getContainer()->get(EntityManagerInterface::class)->flush();
+        $pfade = array_map(static fn (BoardIdea $glied): string => sprintf('/de/roadmap/ideen/%d-%s', $glied->getId(), $glied->getSlug()), $kette);
+
+        foreach ([0, 1, 2] as $i) {
+            $client->request('GET', $pfade[$i]);
+            self::assertResponseRedirects($pfade[3], 302, 'Glied ' . $i);
+        }
+        $client->request('GET', $pfade[3]);
+        self::assertResponseIsSuccessful();
+    }
+
+    private function stimmen(KernelBrowser $client, BoardIdea $idee): int
+    {
+        $ideen = $client->getContainer()->get(EntityManagerInterface::class)->getRepository(BoardIdea::class);
+        $frisch = $ideen->find($idee->getId());
+        self::assertNotNull($frisch);
+
+        return $ideen->countVotesForOne($frisch);
     }
 
     /** @return iterable<string, array{string}> */

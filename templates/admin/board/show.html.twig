@@ -80,7 +80,7 @@
 <form method="post" action="{{ path('admin_board_merge', {id: idea.id}) }}" class="mt-6 bg-white rounded-xl border border-gray-200 p-5">
     <input type="hidden" name="_token" value="{{ csrf_token('board-merge-' ~ idea.id) }}">
     <label for="target" class="block font-medium text-gray-800">{{ 'board.admin_merge'|trans }}</label>
-    <select name="target" id="target" class="mt-2 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 focus:outline-2 focus:outline-offset-2">
+    <select name="target" id="target" required class="mt-2 min-h-[44px] w-full rounded-lg border border-gray-300 px-3 focus:outline-2 focus:outline-offset-2">
         <option value="">{{ 'board.admin_merge_target'|trans }} …</option>
         {% for kandidat in candidates|filter(k => k.id != idea.id) %}
             <option value="{{ kandidat.id }}">{{ kandidat.title }}</option>

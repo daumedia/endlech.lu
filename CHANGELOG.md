@@ -11,6 +11,10 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
   (BF-207). Eine Dublette führt nur noch auf ein veröffentlichtes Original, und zusammengeführt wird nur noch auf
   veröffentlichte Ideen (BF-209). Eine riesige Seitenzahl ergibt auf dem Ideen-Board, in der REST-API und in der
   Restaurantverwaltung keinen Serverfehler mehr (BF-221). Luxemburgische Einzahlform auf der Roadmap berichtigt.
+  Wer einer Idee zustimmt, die gerade zusammengeführt wurde, landet beim Original und kann dort zustimmen; die Stimme
+  verschwindet nicht mehr an der Dublette (BF-257). Zusammenführen ohne gewähltes Ziel ergibt eine Meldung statt einer
+  Fehlerseite (BF-258). Die Freigabe-Mail nennt kein wartendes Original (BF-259), und mehrfach zusammengeführte Ideen
+  leiten direkt auf das letzte Original (BF-260).
   Keine Migration.
 - **Newsletter: Abmeldungen gehen nicht mehr verloren (Feature 12, BF-243 bis BF-256):** Traf eine Abmeldung, ein
   Widerruf oder ein Statuswechsel mit einem anderen Vorgang an derselben Adresse zusammen, konnte er überschrieben

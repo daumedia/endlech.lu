@@ -6,6 +6,7 @@ namespace App\Board;
 
 use App\Entity\BoardIdea;
 use App\Enum\BoardIdeaStatus;
+use App\Repository\BoardIdeaRepository;
 use App\Repository\BoardVoteRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -27,6 +28,7 @@ final readonly class BoardModerator
         private EntityManagerInterface $em,
         private BoardNotifier $notifier,
         private BoardVoteRepository $votes,
+        private BoardIdeaRepository $ideas,
     ) {
     }
 
@@ -174,6 +176,12 @@ final readonly class BoardModerator
             }
 
             $stimme->setIdea($original);
+        }
+
+        // ⚠ Was schon auf die Dublette zeigte, zeigt jetzt auf das Original (BF-260) — sonst wächst mit
+        // jeder Zusammenführung eine Kette, und ein alter Mail-Link braucht je Glied einen Sprung mehr.
+        foreach ($this->ideas->findBy(['duplicateOf' => $duplicate]) as $fruehere) {
+            $fruehere->setDuplicateOf($original);
         }
 
         $duplicate->setDuplicateOf($original);

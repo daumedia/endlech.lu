@@ -419,3 +419,48 @@ Keine. AK-28 behält den axe-Treffer an der Wortmarke ab 1280 px (OF-02, beantwo
 `lint:twig`, `lint:yaml` grün. `lint:container` nicht erneut gelaufen (vorbestehend rot, Webauthn-Alias).
 
 Übergabe an `/sdd-qa 16`.
+
+## Abschlussbericht · 2026-12-26 · Fehlerauftrag nach der dritten QA (BF-257 bis BF-260)
+
+Branch `fix/16-restbefunde`, nicht committet. Eingang: freigegebene Befunde in `features/befunde.md`.
+
+### 1 · Umgesetzt
+
+**BF-257** — eine Zustimmung auf einer Dublette leitet zum Original, ohne zu zählen. **BF-258** — das Auswahlfeld ist
+`required`; ein unbrauchbares Ziel ergibt „Die Zusammenführung war nicht möglich.“ **BF-259** — die Freigabe-Mail nennt nur
+ein veröffentlichtes Original. **BF-260** — `merge()` hängt vorhandene Dubletten um, die Einzelseite leitet direkt auf das
+letzte veröffentlichte Original. Gemeinsame Grundlage: `BoardIdea::getPublishedOriginal()`.
+
+### 2 · Offene Akzeptanzkriterien
+
+Keine im Auftrag. **Rest zu 06/EC-06, nicht nachgestellt:** Schreibt eine Zusammenführung zwischen der Prüfung in `vote()`
+und dem Speichern der Stimme, kann die Stimme noch an der Dublette landen. Dagegen hülfe nur eine Sperre; sie war nicht
+Teil der Entscheidung.
+
+### 3 · Getroffene Annahmen
+
+- **Kein Hinweis nach der Weiterleitung:** Der Nutzer sieht das Original mit dem Knopf „Zustimmen“, aber keine Meldung, dass
+  seine Stimme nicht zählte. Eine Meldung bräuchte einen neuen Text in fünf Sprachen.
+- **Dublette mit wartendem Original (Altbestand):** Auch dort zählt keine Stimme; der Nutzer bleibt auf der Seite.
+- **Kette mit wartendem Glied:** Ziel ist das letzte veröffentlichte, wartende werden übersprungen.
+- **Kreis in den Daten:** gilt als „kein Original“, statt endlos weiterzuleiten. `merge()` lässt keinen entstehen.
+
+### 4 · Systemweite Änderungen
+
+Alles im Board (06): `BoardIdea`, `BoardModerator` (neue Abhängigkeit `BoardIdeaRepository`), `BoardNotifier`, beide
+Board-Controller, `admin/board/show.html.twig`. Keine Migration, kein neuer Text. Doku: `CLAUDE.md`, `CHANGELOG.md`.
+
+### 5 · Tests
+
+| | Anzahl |
+|---|---|
+| neu geschrieben | 11 Fälle (3 funktional, 8 in `BoardIdeaOriginalTest`) |
+| scharf geschaltet (QA) | 4, davon 3 geschärft |
+| davon rot gesehen, dann grün | 15 von 15 |
+| Gegenproben | 2 von 2 rot (ohne Umhängen; Dublette mit wartendem Original zählt) |
+| letzte Verifikation | 2976, alle grün, 31 übersprungen (vorher 2965 / 35, samt BF-260-Reproduktion) |
+
+Acht parallele Teile, ein Lauf. `lint:twig`, `lint:yaml`, `lint:container` grün. Am Server gegen `5ddc46c` verglichen:
+Kette 3 → 2 Sprünge in fünf Sprachen, Stimme, Meldung in fünf Sprachen, Mailinhalt.
+
+Übergabe an `/sdd-qa 16`.

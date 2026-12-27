@@ -1,44 +1,34 @@
 # 16 · Roadmap und Ideen in einem Bereich — Testbericht
 
-Stand: 2026-12-26 · **Dritter Durchlauf** (nach dem Fehlerauftrag zu BF-207, BF-209, BF-210, BF-221 und OF-04) · Geprüft
-gegen `spec.md` in der Fassung vom 2026-12-26 (AK-01 bis AK-37, EC-01 bis EC-07, OF-02 bis OF-04 beantwortet) · in eigener
-Session, ohne Bauverlauf · Vorstufe `building`, Abschlussbericht vom 2026-12-26 als Suchliste gelesen. Der zweite Durchlauf
-samt Behebungsvermerken: `qa/16/qa-report-zweiter-durchlauf-2026-11-07.md`.
+Stand: 2026-12-27 · **Vierter Durchlauf** (nach dem Fehlerauftrag zu BF-257 bis BF-260) · Geprüft gegen `spec.md` in der
+Fassung vom 2026-12-26 (AK-01 bis AK-37, EC-01 bis EC-07) · in eigener Session, ohne Bauverlauf · Vorstufe `building`,
+Abschlussbericht vom 2026-12-26 als Suchliste gelesen. Der dritte Durchlauf samt Behebungsvermerken:
+`qa/16/qa-report-dritter-durchlauf-2026-12-26.md`.
 
-**Prüfumgebung.** Wegwerf-Klon des Branchs `fix/16-restbefunde` samt uncommitteter Änderungen und ein zweiter von `main`
-(`7736a6f`), beide im Modus `dev` gegen **eine** eigene MySQL 8.0 und ein eigenes Mailpit; PHP 8.6.1. Dev-Datenbank und
-Arbeitsbaum blieben unberührt. Browser: Chromium headless über Playwright 1.66.1, axe-core 4.14.1, Debug-Toolbar blockiert.
-Testdaten: 45 veröffentlichte Ideen (12 geplant, 3 umgesetzt), drei wartende, zwei veröffentlichte Dubletten — davon eine
-mit wartendem Original (Altbestand).
-
-**Nachmessung am selben Tag** in einer weiteren eigenen Session, am unveränderten Code: volle Suite, Reproduktionen, Zugriff, Eingaben
-und Zusammenführen neu ausgeführt (`qa/16/QA3-nachmessung.txt`). Browsermessungen (Breiten, Tastatur, Banner, axe) sind **nicht**
-wiederholt und stammen aus dem ersten Teil. Ergebnis: Werte bestätigt, dazu ein übersehener Fehler — **BUG-16, EC-03 ist
-durchgefallen** statt bestanden.
+**Prüfumgebung.** Wegwerf-Klon des Branchs `fix/16-restbefunde` samt uncommitteter Änderungen, ein zweiter von `main`
+(`7736a6f`), eigene MySQL 8.0, eigenes Mailpit. Die Kriterien liefen gegen das **gebaute Produktions-Image** (Stage
+`runtime`, PHP 8.4.29, `prod`), der Vergleich mit `main` im Modus `dev` auf derselben Datenbank. Browser: Chromium headless
+über Playwright, axe-core. Dev-Datenbank und Arbeitskopie blieben unberührt, Server und Container sind wieder weg.
 
 ## Fazit
 
 **Production-ready: ja**
 
-Alle 37 Kriterien und sechs von sieben Randfällen sind bestanden (EC-03 nicht, BUG-16), AK-28 erstmals: Die Einzelseite einer Idee hat jetzt genau eine
-Hauptüberschrift, und axe meldet auf allen fünf Seitenarten nur noch die Wortmarke (OF-02). BF-207, BF-208, BF-209, BF-210
-und BF-221 sind behoben und gegengeprüft; jeder zugehörige Prüflauf wird rot, wenn man die Reparatur zurücknimmt. BF-208
-brauchte keinen Bau, das Symfony-Update hat ihn erledigt. Gegen `main` weicht im Inhalt der geprüften Seiten nur die
-Überschriftenebene auf der Einzelseite ab, das Aussehen ist pixelgleich.
+Alle 37 Kriterien und alle sieben Randfälle sind bestanden, EC-03 erstmals auch bei Ketten. BF-258, BF-259 und BF-260 sind
+behoben, BF-257 im gemeldeten Ablauf (Seite offen, Admin führt zusammen, dann Klick). Jede Reparatur ist mit einer Gegenprobe
+belegt: einzeln zurückgenommen, wird mindestens ein Prüflauf rot. Gegen `main` weicht der Inhalt der öffentlichen Seiten nur
+in der Überschriftenebene der Einzelseite ab (BF-207).
 
-Offen bleiben vier neue Befunde, alle vorbestehend aus Feature 06; keiner blockiert:
+Offen sind drei neue Befunde, alle vorbestehend, keiner blockiert:
 
-- **BUG-13 / BF-257 (mittel)** — Stimmt jemand einer Idee zu, die der Admin inzwischen zusammengeführt hat, geht die Stimme
-  verloren (06/EC-06 verletzt).
-- **BUG-14 / BF-258 (niedrig)** — „Als Dublette zusammenführen“ ohne gewähltes Ziel endet auf einer 400-Fehlerseite.
-- **BUG-15 / BF-259 (niedrig)** — Rest von BF-209: Die Freigabe-Mail nennt ein wartendes Original, wenn eine alte Zeile
-  darauf zeigt.
-- **BUG-16 / BF-260 (niedrig)** — Bei verketteten Dubletten braucht der alte Mail-Link drei Sprünge statt höchstens zwei (EC-03).
+- **BUG-17 / BF-263 (mittel, Entscheidung nötig)** — Führt der Admin eine noch **wartende** Idee zusammen, erfährt ihr
+  Verfasser nie etwas: keine Mail, die Idee verschwindet aus der Verwaltung.
+- **BUG-18 / BF-262 (niedrig)** — Rest von BF-257: Treffen Zustimmung und Zusammenführung im selben Augenblick ein, landet die
+  Stimme weiter an der Dublette (43 von 150 Runden mit gleichzeitigen Anfragen).
+- **BUG-19 / BF-261 (niedrig, nur Prüflauf)** — Ein Test von Feature 17 wird rot, wenn die Liste zufällig eine Nummer wie 20
+  oder 22 bekommt. Der Produktivcode ist nicht betroffen.
 
 **Vorbehalt zu AK-06:** Belegt ist `aria-current="page"` im Dokument; eine Screenreader-Ausgabe wurde nicht abgehört.
-
-**Frage an den Betreiber:** Gibt es auf der Produktion Dubletten mit wartendem Original? Nur dann ist BF-259 dort erreichbar.
-`SELECT d.id, o.id FROM board_idea d JOIN board_idea o ON o.id = d.duplicate_of_id WHERE o.published_at IS NULL`
 
 | | Anzahl |
 |---|---|
@@ -46,99 +36,101 @@ Offen bleiben vier neue Befunde, alle vorbestehend aus Feature 06; keiner blocki
 | davon bestanden | 37 |
 | davon durchgefallen | 0 |
 | **nicht prüfbar** | 0 (AK-06 mit Vorbehalt) |
-| Edge Cases belegt | 7 von 7, davon bestanden 6 (EC-03 durchgefallen) |
-| Nachprüfung früherer Befunde | 5 von 5 behoben, dazu OF-04 umgesetzt |
-| Tests neu geschrieben | 4 (Reproduktionen BF-257 bis BF-260, übersprungen); BF-208 scharf geschaltet (5 Fälle) |
-| Tests grün | `Qa16NachpruefungTest`: 24 von 24 gelaufenen; die vier Reproduktionen scharf 4 von 4 rot, wie erwartet |
-| Volle Suite gelaufen | 2964 Tests, 0 Fehlschläge, 34 übersprungen (zweimal; danach kam nur die übersprungene Reproduktion BF-260 dazu) |
-| Regression: berührte Features | 8, davon Hauptweg bestanden 8 |
+| Edge Cases belegt | 7 von 7, alle bestanden |
+| Nachprüfung früherer Befunde | 4 von 4 behoben, bei BF-257 mit Rest (BF-262) |
+| Tests neu geschrieben | 2 (einer übersprungen, Reproduktion BF-262) |
+| Volle Suite gelaufen | 2978 Tests, 0 Fehlschläge, 32 übersprungen (in Projektreihenfolge ohne die zwei neuen: 2976 / 0 / 31) |
+| Regression: berührte Features | 9, davon Hauptweg bestanden 9 |
 
 ## Nachprüfung der früheren Befunde
 
 | BF | Ergebnis | Nachweis |
 |---|---|---|
-| BF-207 | ✅ behoben | Fünf Sprachen: genau eine `h1`, ihr Text ist der Ideentitel. axe: siehe AK-28. Bild pixelgleich zu `main` bei 1280, 375 und 320 px. Gegenprobe ohne `level: 1`: 5 von 5 rot |
-| BF-208 | ✅ behoben (Symfony-Update) | `testBf208…` scharf 5 von 5 grün; Textteile in Mailpit in fünf Sprachen ohne Entität („Roadmap & Ideen“, „l'avons publiée“) |
-| BF-209 | ✅ behoben, Rest BF-259 | Veröffentlichte Dublette eines wartenden Originals: `main` 302 mit Titelteil, Branch 200 ohne `Location`. Handgemachter Admin-POST auf ein wartendes Ziel: „Die Zusammenführung war nicht möglich.“, nichts geändert. Kehrseite: Ziel veröffentlicht → führt weiter zum Original. Gegenproben an `show()` und `merge()` rot |
-| BF-210 | ✅ behoben | „Ideen-Board“ fest im Template → `testAk37OrtHeisstIdeen` 5 von 5 rot |
-| BF-221 | ✅ behoben | `?page=9223372036854775807`: Ideen 500 → 200, API 500 → 200 mit leerem `data` (auch `limit` 1, 3, 50), Verwaltung → 404; 20 Ziffern → 400. Gegenprobe je Stelle rot. Übrige Leser von `page` (Suche, Favoriten, Listen) begrenzen selbst, `testBf214…`/`testBf213…` grün |
-| OF-04 | ✅ umgesetzt | `/lb/roadmap` mit elf geplanten Ideen: „Nach eng geplangt Iddi steet ënner „Iddien“.“; Gegenprobe rot |
+| BF-257 | ✅ behoben, Rest BF-262 | Im Browser: Einzelseite offen, Admin führt zusammen, Klick → Original, 0 Stimmen an beiden (`QA4-BF-257-nach-klick.png`); zweiter Klick zählt am Original. Ebenso aus der Liste. Bei wartendem Original bleibt der Nutzer auf der Dublette, kein fremder Titelteil. Dubletten verbrauchen kein Kontingent: Der Deckel griff nach genau 60 gezählten Zustimmungen |
+| BF-258 | ✅ behoben | 17 unbrauchbare Ziele (leer, fehlend, Buchstaben, negativ, 20 Ziffern, Zeilenumbruch, SQL, wartend, Dublette, die Idee selbst): je Meldung, nichts geändert. Der Browser hält die leere Auswahl an (`QA4-BF-258-pflichtfeld.png`) |
+| BF-259 | ✅ behoben | Freigabe einer Dublette mit wartendem Original: Mail nennt nur die eigene Idee. Gegenstück: Kette mit veröffentlichtem Ende → Mail nennt das Ende |
+| BF-260 | ✅ behoben | Drei Zusammenführungen nacheinander: alle Zeilen zeigen aufs Ende, 15 alte Adressen mit genau zwei Sprüngen. Altkette mit vier Gliedern ebenso, auch nach einer weiteren Zusammenführung. Ein Kreis in der Datenbank ergibt 200 statt einer Endlosschleife |
+
+Gegenproben (je Reparatur einzeln zurückgenommen): 8 von 8 rot. Die Ergebnisse gelten auch unter PHP 8.4, dort lief die
+Kettenauflösung über nachgeladene Doctrine-Objekte.
 
 ## Akzeptanzkriterien im Einzelnen
 
-Messwerte: `qa/16/QA3-http-messwerte.txt` (HTTP), `QA3-browser-messwerte.json` (Browser), `QA3-zustand-und-angriffe.txt`
-(Zustand, Angriffe), `QA3-vergleich-main-gegen-16.txt` (gegen `main`).
+Messwerte: `qa/16/QA4-messwerte.txt`.
 
 | AK | Ergebnis | Nachweis |
 |---|---|---|
-| AK-01 | ✅ bestanden | 10 Seiten × 5 Sprachen: genau ein Bereichslink, Gruppe „Mitmachen“ (je Sprache), Ziel `/<Sprache>/roadmap` — 50 von 50 |
-| AK-02 | ✅ bestanden | Dieselben 50 Fußzeilen: kein weiterer Verweis in den Bereich, keine alte Beschriftung |
-| AK-03 | ✅ bestanden | Ein Rückmeldeweg, ohne `target` — 50 von 50 (Kontaktzeile nach OF-03 nicht gezählt) |
+| AK-01 | ✅ bestanden | 10 Seiten × 5 Sprachen: genau ein Bereichslink, Gruppe „Mitmachen“, Ziel `/<Sprache>/roadmap` |
+| AK-02 | ✅ bestanden | Dieselben 50 Fußzeilen: kein zweiter Verweis, keine alte Beschriftung |
+| AK-03 | ✅ bestanden | Ein Rückmeldeweg, ohne `target` (Kontaktzeile nach OF-03 nicht gezählt) |
 | AK-04 | ✅ bestanden | Anonym, 3 Reiter × 5 Sprachen: 15 × 200, kein Anmeldefeld |
-| AK-05 | ✅ bestanden | Reiter und Reihenfolge wortgleich (20 von 20); Lage jedes Reiters auf vier Seitenarten identisch, 5 Sprachen × 3 Breiten, mit und ohne Banner (30 von 30) |
-| AK-06 | ✅ bestanden (Vorbehalt) | Genau ein `aria-current="page"`, Einzelseite „Ideen“; aktiver Reiter mit 4-px-Unterstrich, übrige ohne (60 von 60) |
-| AK-07 | ✅ bestanden | Ohne JavaScript 60 von 60 Klicks, je am Ziel; mit JavaScript drei Turbo-Wechsel ohne Neuladen |
-| AK-08 | ✅ bestanden | 320 px, 4 Seitenarten × 5 Sprachen: kein Querscrollen, Reiter ganz im Fenster, je ≥ 44 × 44 px (20 von 20) |
-| AK-09 | ✅ bestanden | 3 Reiter × 5 Sprachen: Knopf und drei Reiter in Folge, je 2 px durchgehend; am Knopf auf dem Band jetzt weiß (`rgb(255, 255, 255)`). Enter an zwei Reitern ausgelöst |
-| AK-10 | ✅ bestanden | 1280 und 375 × 800, 3 Reiter × 5 Sprachen, mit und ohne Banner: 60 von 60 frei sichtbar |
-| AK-11 | ✅ bestanden | „In Arbeit“ bei 1280 und 375 × 800, 5 Sprachen, mit und ohne Banner: 20 von 20 frei (`QA3-AK-11-fr-*-banner.png`) |
-| AK-12 | ✅ bestanden | Echtes Anmeldeformular, 5 Sprachen: bestätigt → `/<Sprache>/roadmap/ideen/neu`, unbestätigt → `/<Sprache>/verify` mit Hinweis (10 von 10) |
-| AK-13 | ✅ bestanden | Je Sprache drei verschiedene Titel, je Seite genau eine `h1`, Ebenen lückenlos (20 von 20) |
-| AK-14 | ✅ bestanden | Drei Spalten, zehn Community-Ideen, „Bewusst nicht gebaut“, kein „Weiterlesen“; de/lb/fr zeilengleich zu `main` |
-| AK-15 | ✅ bestanden | 50 Ideenverweise (5 Sprachen × 10): 200 ohne `Location` |
-| AK-16 | ✅ bestanden | Verweis auf `/<Sprache>/roadmap/ideen?status=planned`; Ziel zeigt alle geplanten Ideen |
-| AK-17 | ✅ bestanden | Angemeldet gegen `main`, 3 Sprachen, Liste mit Folgeseite, Sortierung und Filter: 0 Abweichungen |
-| AK-18 | ✅ bestanden | `/<Sprache>/roadmap/ideen/1-qa16c-idee-1` → 200 mit Bereichskopf (`QA3-AK-18-einzelseite-*.png`) |
-| AK-19 | ✅ bestanden | Fünf Einreichungen über `/de/roadmap/ideen/neu` → `/eingereicht`, `published_at` leer; beide Seiten verweisen auf `/de/roadmap/ideen` |
-| AK-20 | ✅ bestanden | Zustimmen (de, pt) → 302 auf die Idee unter der neuen Adresse; Zurückziehen → `/de/roadmap/ideen`, Zeile gelöscht |
+| AK-05 | ✅ bestanden | Name, Reiter, Reihenfolge gleich; Lage der Reiter auf vier Seitenarten identisch, 5 Sprachen × 3 Breiten, mit und ohne Banner (30 von 30) |
+| AK-06 | ✅ bestanden (Vorbehalt) | Genau ein `aria-current="page"`, Einzelseite „Ideen“, aktiver Reiter mit Unterstrich (20 von 20) |
+| AK-07 | ✅ bestanden | Ohne JavaScript 60 von 60 Klicks am Ziel, mit JavaScript drei Turbo-Wechsel ohne Neuladen |
+| AK-08 | ✅ bestanden | 320 px, 4 Seitenarten × 5 Sprachen, mit und ohne Banner: kein Querscrollen, Reiter ≥ 44 × 44 px (40 von 40) |
+| AK-09 | ✅ bestanden | Knopf und drei Reiter in Folge, je 2 px durchgehend, am Knopf weiß auf dem Band (15 von 15, `QA4-AK-09-knopf-fokus.png`); Enter löst aus |
+| AK-10 | ✅ bestanden | 1280 und 375 × 800, mit und ohne Banner: 60 von 60 frei sichtbar |
+| AK-11 | ✅ bestanden | „In Arbeit“, 5 Sprachen, zwei Breiten, mit und ohne Banner: 20 von 20 frei |
+| AK-12 | ✅ bestanden | Über den Knopf und das echte Anmeldeformular: bestätigt → Einreichformular, unbestätigt → Hinweis unter `/verify` (10 von 10) |
+| AK-13 | ✅ bestanden | Drei verschiedene Titel je Sprache, je Seite eine `h1`, Ebenen lückenlos (30 von 30) |
+| AK-14 | ✅ bestanden | Drei Spalten, zehn Community-Ideen, „Bewusst nicht gebaut“, kein „Weiterlesen“; gleich zu `main` |
+| AK-15 | ✅ bestanden | 50 Ideenverweise: 200 ohne Weiterleitung |
+| AK-16 | ✅ bestanden | Verweis auf `?status=planned`, Ziel zeigt alle geplanten Ideen (10 von 10) |
+| AK-17 | ✅ bestanden | Liste, Folgeseite, Sortierung und zwei Filter, als Gast und angemeldet, 5 Sprachen: 0 Abweichungen zu `main` |
+| AK-18 | ✅ bestanden | `/<Sprache>/roadmap/ideen/1-qa16d-idee-1` → 200 mit Bereichskopf |
+| AK-19 | ✅ bestanden | Fünf Einreichungen im Browser → `/eingereicht`, alle wartend; Formular und Bestätigung verweisen auf `/de/roadmap/ideen` |
+| AK-20 | ✅ bestanden | Zustimmen (de, pt) und Zurückziehen landen unter `/…/roadmap/ideen` |
 | AK-21 | ✅ bestanden | 3 alte Adressen × 5 Sprachen: 15 × 301 in dieselbe Sprache |
-| AK-22 | ✅ bestanden | Alter Mail-Link, 5 Sprachen: 301 → 200, ein Sprung |
-| AK-23 | ✅ bestanden | Zwei Freigaben in Mailpit: einziger Link `/de/roadmap/ideen/<Nummer>-<Titel>` |
-| AK-24 | ✅ bestanden | 13 Angriffsadressen (fremde Ziele, `%5C`, `@`, CRLF): 301 nur auf feste Pfade oder 404 |
-| AK-25 | ✅ bestanden | Sitemap: neue Adresse je Sprache einmal, `/community/ideen` 0 ×, `/roadmap` und `/changelog` je 5; Schema gültig |
-| AK-26 | ✅ bestanden | 5 Sprachen × 5 Parametersätze: canonical und Sprachverweise stimmen, `page=2` bleibt erhalten (25 von 25) |
-| AK-27 | ✅ bestanden | 4 Seitenarten × 5 Sprachen: übersetzt, kein roher Schlüssel in Text und Attributen (20 von 20) |
-| AK-28 | ✅ bestanden | axe, 3 Reiter + Einzelseite + Formular × 5 Sprachen × 1280/375, angemeldet: 50 Läufe, einziger Treffer die Wortmarke bei 1280 px (25 ×, OF-02) |
-| AK-29 | ✅ bestanden | 2720 Anfragen, vier Konten: Titel wartender Ideen nur beim Verfasser selbst |
-| AK-30 | ✅ bestanden | 660 Aufrufe, 7260 Protokollzeilen: Titel, Beschreibungen, Verfasser 0; nur die eigene Kennung des angemeldeten Besuchers im `security`-Kanal (DEBUG, vorbestehend) |
-| AK-31 | ✅ bestanden | `Qa16RoadmapIdeenTest::testAk31ZaehlaufrufNeuerPfadOhneAbfrageteilUndOhneNeuesFeld` am nachgebildeten Eingang, einzeln grün |
-| AK-32 | ✅ bestanden | Netzwerkmitschnitt über alle Browserläufe: 0 fremde Hosts, Konsole ohne Fehler |
-| AK-33 | ✅ bestanden | Wartende Ideen 101, 102, 105: Gast, Admin, unbestätigt → 404 ohne Titel; Verfasser → 200 |
+| AK-22 | ✅ bestanden | Alter Mail-Link, 5 Sprachen: 301 → 200 |
+| AK-23 | ✅ bestanden | Zwei Freigaben in Mailpit: je genau ein Ziel unter `/…/roadmap/ideen/…` |
+| AK-24 | ✅ bestanden | 11 Angriffsadressen: 301 auf feste Pfade, 404 oder 400; kein fremdes Ziel |
+| AK-25 | ✅ bestanden | Sitemap: je Sprache einmal Ideen, Roadmap, Changelog; `community/ideen` 0 × |
+| AK-26 | ✅ bestanden | 5 Sprachen × 5 Parametersätze: canonical und Sprachverweise stimmen, `page=2` bleibt (25 von 25) |
+| AK-27 | ✅ bestanden | 4 Seitenarten × 5 Sprachen: übersetzt, kein roher Schlüssel in Text und Attributen |
+| AK-28 | ✅ bestanden | axe, 5 Seitenarten und eine Dublette × 5 Sprachen × 1280/375, angemeldet: 60 Läufe, einziger Treffer die Wortmarke bei 1280 px (OF-02) |
+| AK-29 | ✅ bestanden | 2240 Anfragen, vier Konten: Titel wartender Ideen nur beim Verfasser |
+| AK-30 | ✅ bestanden | 600 Aufrufe, 6207 Protokollzeilen: Titel, Beschreibungen, Adressen 0; im Protokoll des Produktions-Images ebenso |
+| AK-31 | ✅ bestanden | `Qa16RoadmapIdeenTest::testAk31…` am nachgebildeten Eingang |
+| AK-32 | ✅ bestanden | Netzwerkmitschnitt aller Browserläufe: 0 fremde Hosts, Konsole ohne Fehler |
+| AK-33 | ✅ bestanden | Wartende Ideen 101, 102, 105: nur der Verfasser bekommt 200, sonst 404 (60 von 60) |
 | AK-34 | ✅ bestanden | Einreichung 6 und 7 → 429 mit Wartezeit; Zustimmung 61 abgewiesen mit Wartezeit |
-| AK-35 | ✅ bestanden | Ideen `LIMIT 20`, Folgeseite `LIMIT 20 OFFSET 20`, Roadmap `LIMIT 10`, alte Adresse ohne Abfrage |
-| AK-36 | ✅ bestanden | Datenexport auf `main` und Branch: gleiche Schlüsselmenge, `boardIdeas` wertgleich |
-| AK-37 | ✅ bestanden | Roadmap, Liste, Einzelseite in 5 Sprachen ohne „Board“; Formular, Bestätigung und Mail über `testAk37…`/`testBf201…` |
+| AK-35 | ✅ bestanden | Abfragen: Ideen `LIMIT 20`, Roadmap `LIMIT 10` |
+| AK-36 | ✅ bestanden | Datenexport auf `main` und Branch: gleiche Schlüssel, gleiche Felder je Idee |
+| AK-37 | ✅ bestanden | Roadmap, Liste, Einzelseite in 5 Sprachen ohne „Board“; Formular, Bestätigung, Mail über `testAk37…`/`testBf201…` |
 
 ## Edge Cases
 
 | EC | Ergebnis | Nachweis |
 |---|---|---|
-| EC-01 | ✅ bestanden | `Qa16RoadmapIdeenTest::testEc01OhneFreigegebeneIdee` grün |
-| EC-02 | ✅ bestanden | `/de/community/ideen/1-ganz-alt` → 301 → 200 |
-| EC-03 | ❌ durchgefallen | Einfache Dublette 103: 301 → 302 → Original, zwei Sprünge. Verkettete Dublette (3→2→1): 301 → 302 → 302 → Original, **drei** — BUG-16 |
+| EC-01 | ✅ bestanden | `Qa16RoadmapIdeenTest::testEc01OhneFreigegebeneIdee` |
+| EC-02 | ✅ bestanden | `/<Sprache>/community/ideen/1-ganz-alt` → 301 → 200 |
+| EC-03 | ✅ bestanden | Einfache Dublette und drei Glieder einer Altkette × 5 Sprachen: höchstens zwei Sprünge, Ziel ist das Original (20 von 20); neue Ketten 15 von 15 |
 | EC-04 | ✅ bestanden | `/roadmap` mit `Accept-Language: fr` → `/fr/roadmap`; `/roadmap/ideen` ohne Sprache → 404 |
-| EC-05 | ✅ bestanden | 320 px in fr und pt: kein Querscrollen, kein Reiter abgeschnitten |
-| EC-06 | ✅ bestanden | `?status=planned&page=2` → 301 auf `/de/roadmap/ideen` |
-| EC-07 | ✅ bestanden | Aktualitätshinweis je einmal auf Roadmap und Changelog, 0 auf Ideen und Einzelseite |
+| EC-05 | ✅ bestanden | 320 px, alle fünf Sprachen: kein Querscrollen, kein Reiter abgeschnitten |
+| EC-06 | ✅ bestanden | `?status=planned&page=2` → 301 → 200 |
+| EC-07 | ✅ bestanden | Aktualitätshinweis auf Roadmap und Changelog, nicht auf Ideen und Einzelseite |
 
 ## Regression
 
-Volle Testsuite: `php -d memory_limit=2G bin/phpunit` → 2961 Tests, 0 Fehlschläge, 36 übersprungen (Stand des Baus); mit den
-drei neuen Reproduktionen und scharfem BF-208 **2964 / 0 / 34**. Letzter Bericht eines anderen Features (12): 2950 — nichts fehlt.
+Volle Testsuite: `php -d memory_limit=2G bin/phpunit` → 2976 Tests, 0 Fehlschläge, 31 übersprungen; mit den beiden neuen
+Fällen in acht Teilen 2978 / 0 / 32. Letzter Bericht: 2964, nichts fehlt.
 
-Berührt laut `git diff --name-only`: `BoardModerator`, `BoardController`, `AdminRestaurantController`,
-`RestaurantApiController`, Kartenpartial, Einzelseite, `roadmap.lb.yaml`, Prüfläufe von 16 und 17. Keine Migration.
+Zwei Zwischenläufe waren rot, beide Ursachen sind geklärt. Einmal liefen durch meine Aufteilung Funktionstests vor den
+Unit-Tests (`AssetUrlBuilderTest`, auf `main` ebenso; Hinweis unten). Einmal war es BF-261.
+
+Berührt laut `git diff main`: `BoardIdea`, `BoardModerator`, `BoardNotifier`, beide Board-Controller,
+`AdminRestaurantController`, `RestaurantApiController`, Kartenpartial, Einzelseite, `roadmap.lb.yaml`, Prüfläufe von 16 und 17.
+Keine Migration.
 
 | Feature | Warum berührt | Hauptweg | Nachweis |
 |---|---|---|---|
-| 06 | Zusammenführen, Einzelseite, Karte | ✅ bestanden | Einreichen, Freigeben mit Mail, Zustimmen, Zusammenführen am Server; neue Befunde vorbestehend |
-| 07 | Katalogtext lb | ✅ bestanden | Roadmap und Changelog zeilengleich zu `main` (de, lb, fr) |
-| B20 | Seitenzahl der Verwaltungsliste | ✅ bestanden | Liste und Suche zeilengleich zu `main` |
-| B23 | Seitenzahl der API | ✅ bestanden | Vier Listenabfragen wortgleich zu `main` |
-| 10 | Abhängigkeit | ✅ bestanden | AK-25, AK-26 |
-| 11 | Abhängigkeit | ✅ bestanden | AK-31 |
-| 02 | Überschriftenebene | ✅ bestanden | AK-08, AK-09, AK-28 |
-| B24 | Katalogänderung | ✅ bestanden | AK-27, `CatalogueCompletenessTest` in der Suite |
+| 06 | Zusammenführen, Zustimmen, Mail | ✅ bestanden | Einreichen, Freigeben, Zustimmen, Zusammenführen im Browser; Stimmen addieren sich, Doppelte zählen einmal (06/AK-34) |
+| 07 | Katalogtext lb | ✅ bestanden | Roadmap und Changelog gleich zu `main` |
+| B20 | Seitenzahl der Verwaltungsliste | ✅ bestanden | Liste gleich zu `main` |
+| B23 | Seitenzahl der API | ✅ bestanden | Drei Listenabfragen gleich zu `main`, riesige Seitenzahl 200 statt 500 |
+| 17 | Nur ein Prüflauf geändert | ✅ bestanden | Suite; BF-261 betrifft nur den Test |
+| 10, 11 | Abhängigkeit | ✅ bestanden | AK-25, AK-26, AK-31 |
+| 02, B24 | Abhängigkeit | ✅ bestanden | AK-08, AK-09, AK-27, AK-28 |
 
 ## Sicherheitsprüfung
 
@@ -146,90 +138,83 @@ Aktiv angegriffen, nicht nur gelesen. Grundlage: `~/.claude/sdd/sicherheit.md`.
 
 | Prüfung | Ergebnis | Beleg |
 |---|---|---|
-| Zugriff auf fremde ID (IDOR) | bestanden (Rest: BUG-15) | Lesend AK-29/AK-33; Zustimmen auf wartende Ideen → 404 ohne `Location`; fremdes Zurückziehen → 403, Zeile bleibt |
-| Zugriffsregeln serverseitig | bestanden | Verwaltung und Zusammenführen als gewöhnliches Konto → 403, Formular als Gast → Anmeldung, alter Schreibweg → 405 |
+| Zugriff auf fremde ID (IDOR) | bestanden | AK-29, AK-33; Zustimmen auf wartende Ideen → 404 ohne `Location`; fremdes Zurückziehen → 403 |
+| Zugriffsregeln serverseitig | bestanden | Zusammenführen als gewöhnliches Konto → 403, als Gast → Anmeldung |
 | Rate Limit greift | bestanden | AK-34, am Konto |
-| Eingaben | bestanden (BUG-14) | Riesige, negative und falsche Seitenzahlen, Skript- und SQL-Zeichen, 10 000 Zeichen, Emoji im Titelteil: 200, 400 oder 404, nichts unkodiert ausgegeben, kein 500 |
+| Eingaben | bestanden | Leer, ein Zeichen, 10 000 Zeichen, Emoji, SQL, Skript, Pfad: 302 oder 422; 22 Pfade und Seitenzahlen: kein 5xx, nichts unkodiert |
 | PII in Logs | bestanden | AK-30 |
-| PII an externe Dienste | bestanden | AK-31, AK-32; Freigabe-Mail trägt Titel und Link der eigenen Idee (Ausnahme BUG-15) |
-| Geheimnisse im Repository | bestanden | Muster (`sk_live_`, `xkeysib-`, `PRIVATE KEY`) in den Änderungen: 0 Treffer |
-| Löschen | trifft nicht zu | Kein neues Feld, keine Migration; Datenexport unverändert (AK-36) |
+| PII an externe Dienste | bestanden | AK-31, AK-32; Freigabe-Mail nennt kein wartendes Original mehr |
+| Geheimnisse im Repository | bestanden | Muster in den Änderungen: 0 echte Treffer (zwei Zeilen früherer Berichte nennen die Muster selbst) |
+| Löschen | trifft nicht zu | Kein neues Feld, keine Migration; Datenexport unverändert |
 
 ## Fehler
 
-### BUG-13 / BF-257 · Stimme landet an einer zusammengeführten Dublette — mittel, vorbestehend (06)
+### BUG-17 / BF-263 · Zusammenführen einer wartenden Idee: der Verfasser erfährt nichts — mittel, vorbestehend (06)
 
-**Betrifft:** 06/EC-06 („in keinem Fall an einer Idee, die niemand mehr sieht“); kein Kriterium von 16.
+**Betrifft:** 06/AK-36 (setzt voraus, dass der Verfasser benachrichtigt wird); kein Kriterium von 16.
 **Reproduktion:**
-1. Als user@ die Einzelseite einer veröffentlichten Idee öffnen.
-2. Als Admin diese Idee in eine andere veröffentlichte zusammenführen.
-3. Im offenen Fenster auf „Zustimmen“ klicken.
-**Erwartet:** Die Stimme zählt am Original oder wird verworfen.
-**Tatsächlich:** 302 zum Original; `board_vote` hat eine Zeile an der Dublette, keine am Original. Auf `main` ebenso.
-**Ort:** `src/Controller/BoardController.php:227` — `vote()` prüft `isPublished()`, nicht `getDuplicateOf()`
-**Vorschlag:** In `vote()` bei einer Dublette auf das Original weiterleiten, ohne zu zählen.
-**Prüflauf:** `Qa16NachpruefungTest::testBf257…` (scharf mit `QA16_REPRO=1`: rot)
+1. Als user@ eine Idee einreichen, sie wartet.
+2. Als Admin `/de/admin/ideen/<Nummer>` öffnen, eine veröffentlichte Idee wählen, „Als Dublette zusammenführen“.
+3. `/de/admin/ideen` und das Postfach von user@ ansehen.
+**Erwartet:** Der Verfasser bekommt eine Mail mit dem Link auf das Original.
+**Tatsächlich:** Keine Mail, `published_at` und `notified_at` bleiben leer. Die Idee steht weder in der Warteschlange noch in
+der Liste der veröffentlichten; „Veröffentlichen“ erreicht nur, wer die Adresse von Hand eingibt. Ruft der Verfasser seine
+Idee auf, landet er ohne Erklärung beim Original. Auf `main` ebenso.
+**Ort:** `src/Board/BoardModerator.php:160` — `merge()` benachrichtigt nicht; `BoardIdeaRepository.php:200` und `:212` nehmen
+Dubletten aus der Warteschlange
+**Vorschlag:** Entscheiden, was gelten soll. Naheliegend: `merge()` benachrichtigt den Verfasser einer wartenden Idee, die Mail
+nennt schon heute das Original.
+**Warum bisher nicht aufgefallen:** Die Prüfläufe zu AK-36 rufen `publish()` direkt und gehen damit einen Weg, den die
+Oberfläche nach dem Zusammenführen nicht mehr anbietet.
 
-### BUG-14 / BF-258 · Zusammenführen ohne gewähltes Ziel endet auf einer 400-Fehlerseite — niedrig, vorbestehend (06)
+### BUG-18 / BF-262 · Stimme landet bei gleichzeitiger Zusammenführung an der Dublette — niedrig, vorbestehend (06)
 
-**Betrifft:** Verwaltung des Boards; kein Kriterium von 16.
-**Reproduktion:** `/de/admin/ideen/<Nummer>` öffnen, die Auswahl unverändert lassen, „Als Dublette zusammenführen“ klicken.
-**Erwartet:** Rückkehr zur Idee mit „Die Zusammenführung war nicht möglich.“
-**Tatsächlich:** HTTP 400, `Input value "target" cannot be converted to "int"`. Auf `main` ebenso.
-**Ort:** `src/Controller/AdminBoardController.php:147`; Auswahlfeld ohne `required` in `templates/admin/board/show.html.twig:83`
-**Vorschlag:** Feld `required` setzen und den leeren Wert im Controller wie ein unbekanntes Ziel behandeln.
-**Prüflauf:** `Qa16NachpruefungTest::testBf258…` (scharf: rot)
+**Betrifft:** 06/EC-06, Rest von BF-257. Im Abschlussbericht als möglich genannt, hier nachgestellt.
+**Reproduktion:** Je Runde eine neue Idee; Zustimmung (user@) und Zusammenführung (admin@) mit 0 bis 10 ms Abstand abschicken,
+danach `board_vote` zählen.
+**Erwartet:** Stimme am Original oder verworfen.
+**Tatsächlich:** 43 von 150 an der Dublette, 57 am Original, 50 verworfen (`main`: 17 von 50 an der Dublette). Zurücknehmen
+lässt sich eine solche Stimme nicht mehr.
+**Ort:** `src/Controller/BoardController.php:231` prüft, `src/Board/BoardVoteService.php` speichert ohne Sperre
+**Vorschlag:** Zustimmen und Zusammenführen sperren die Zeile der Idee und lesen `duplicate_of_id` unter der Sperre neu.
+**Einordnung:** Beide Anfragen müssen binnen Millisekunden eintreffen; betroffen ist eine Stimme.
+**Prüflauf:** `Qa16VierterDurchlaufTest::testBf262…` (scharf mit `QA16_REPRO=1`: rot)
 
-### BUG-15 / BF-259 · Freigabe-Mail nennt ein wartendes Original — niedrig, nur Altbestand
+### BUG-19 / BF-261 · Prüflauf von Feature 17 wird je nach Listennummer rot — niedrig, vorbestehend (17, nur Test)
 
-**Betrifft:** Rest von BF-209, Spec H·3 („eine wartende Idee sieht nur ihr Verfasser“).
-**Reproduktion:** Eine wartende Dublette, deren `duplicate_of_id` auf eine wartende Idee zeigt, im Admin freigeben; Mail lesen.
-**Erwartet:** Titel und Link der eigenen Idee.
-**Tatsächlich:** Titel „Zebrafink Wartend“ und Link `/de/roadmap/ideen/101-zebrafink-wartend` des wartenden Originals.
-**Ort:** `src/Board/BoardNotifier.php:61` — `getDuplicateOf() ?? $idea` ohne `isPublished()`
-**Vorschlag:** Das Original nur verwenden, wenn es veröffentlicht ist, sonst die eigene Idee.
-**Einordnung:** Neu kann die Lage nicht mehr entstehen, weil `merge()` ein wartendes Ziel ablehnt.
-**Prüflauf:** `Qa16NachpruefungTest::testBf259…` (scharf: rot)
-
-### BUG-16 / BF-260 · Verkettete Dubletten brauchen drei Sprünge — niedrig, vorbestehend (06)
-
-**Betrifft:** EC-03 („höchstens **zwei** Sprünge“).
-**Reproduktion:**
-1. Drei veröffentlichte Ideen A, B, C. Als Admin A in B zusammenführen, danach B in C.
-2. Als Gast `/de/community/ideen/<Nummer A>-<Titel>` öffnen.
-**Erwartet:** höchstens zwei Weiterleitungen bis C.
-**Tatsächlich:** 301 → `/de/roadmap/ideen/3-gamma-kette`, 302 → `2-beta-mitte`, 302 → `1-alpha-original`, 200. Das Ziel stimmt; jede
-weitere Zusammenführung hängt einen Sprung an.
-**Ort:** `src/Board/BoardModerator.php:158` — `merge()` lässt Dubletten, die schon auf `$duplicate` zeigen, dort stehen. Die
-Bedingung fehlt auf `main` ebenso (im Quelltext verglichen, dort nicht ausgeführt).
-**Vorschlag:** In `merge()` alle Dubletten von `$duplicate` auf `$original` umhängen; bestehende Ketten einmalig auflösen.
-**Prüflauf:** `Qa16NachpruefungTest::testBf260…` (scharf: rot)
+**Betrifft:** `SavedPagesTest::testAk53FremdeListeIstNichtGefundenWieEineUnbekannte`
+**Reproduktion:** In der Test-Datenbank `ALTER TABLE saved_list AUTO_INCREMENT=20`, dann den Test laufen lassen.
+**Erwartet:** grün
+**Tatsächlich:** rot. `ohneNummer()` ersetzt die Listennummer überall in der Fehlerseite, auch in `2000/svg`, `222` oder
+`1.2em`. Auf `main` mit 20, 21, 22 und 200 je rot; 24 der Nummern 1 bis 100 kommen als Ziffernfolge in der Seite vor. Die
+Nummer wächst mit jedem Lauf auf derselben Test-Datenbank.
+**Ort:** `tests/Functional/Saved/SavedPagesTest.php:338`
+**Vorschlag:** Nur die Nummer im Pfad `/gespeichert/listen/<Nummer>` ersetzen oder der Liste eine hohe Nummer geben.
 
 ## Code-Review
 
-`code-reviewer`-Agent über die Änderungen, nur lesend und ohne `git diff` (er hatte keine Shell und las den aktuellen
-Stand). Kein Fehler in den Änderungen selbst. Seine beiden Hinweise am Rand sind am Server nachgestellt und bestätigt:
-BUG-13 und BUG-15.
+`code-reviewer`-Agent über die Änderungen, nur lesend. Kein Fehler, den der Bau in neu erzeugte Daten einträgt. Sein Fund zur
+wartenden Idee ist über die Oberfläche bestätigt: BUG-17. Sein zweiter steht unter den Hinweisen.
 
 ## Hinweise (keine Befunde)
 
-- **Wartezeit „61 Minuten“:** Beim Einreichen nennt die Meldung direkt nach dem Ausschöpfen 61 statt 60 Minuten
-  (Aufrunden). `wartezeitInMinuten()` ist von diesem Auftrag nicht geändert. Kosmetik.
-- **Auswahl beim Zusammenführen** bietet auch bereits zusammengeführte Ideen an; die Aktion wird dann mit Meldung abgelehnt.
-- **`meta.page` der API** nennt bei riesigen Werten die geklemmte Zahl, nicht die angefragte — so im Abschlussbericht angenommen.
-- **`lint:container`** ist hier nicht gelaufen (laut früheren Berichten vorbestehend rot). `lint:twig` und `lint:yaml` grün.
+- **Knopf ohne Wirkung, nur Altbestand:** Auf einer Dublette mit wartendem Original steht „Zustimmen“, der Klick tut nichts und
+  sagt nichts. Als Annahme im Abschlussbericht genannt; neu kann die Lage nicht entstehen.
+- **Kein Hinweis nach der Weiterleitung:** Wer bei BF-257 zum Original kommt, sieht dort 0 Zustimmungen und den Knopf, aber
+  keine Erklärung. Ebenfalls eine genannte Annahme. Der Messauslöser zählt diesen Klick trotzdem als `zustimmung_gegeben`.
+- **`target[]` als Liste** (nur von Hand gebaut, nur Admin) ergibt weiterhin 400.
+- **`AssetUrlBuilderTest` hängt an der Reihenfolge:** Läuft vorher ein Funktionstest, scheitert er an „Untrusted Host“. In der
+  Projektreihenfolge (Unit zuerst) tritt es nicht auf.
+- `lint:twig`, `lint:yaml` und `lint:container` sind grün.
 
 ## Neue Tests
 
 | Datei | Fälle | Deckt ab |
 |---|---|---|
-| `tests/Functional/Controller/Qa16NachpruefungTest.php` | `testBf257StimmeLandetNichtAnEinerZusammengefuehrtenDublette` | BF-257, übersprungen bis zur Behebung |
-| | `testBf258ZusammenfuehrenOhneZielIstKeineFehlerseite` | BF-258, übersprungen |
-| | `testBf259FreigabeMailNenntKeinWartendesOriginal` | BF-259, übersprungen |
-| | `testBf260VerketteteDubletteBrauchtHoechstensZweiSpruenge` | BF-260 / EC-03, übersprungen |
-| | `testBf208…` (5 Sprachen) | läuft jetzt immer mit |
+| `tests/Functional/Controller/Qa16VierterDurchlaufTest.php` | `testBf260AltketteFuehrtNachWeitererZusammenfuehrung…` | EC-03, BF-260: Altkette, die weiter zusammengeführt wird; auf `main` rot |
+| | `testBf262StimmeNebenGleichzeitigerZusammenfuehrung` | BF-262, übersprungen bis zur Behebung |
 
 ## Nächster Schritt
 
-**`/sdd-deploy 16`** — Status `approved`. Sollen BF-257 bis BF-260 vorher behoben werden: `/sdd-klaeren 16`, danach
-`/sdd-build 16` und `/sdd-qa 16`.
+**`/sdd-deploy 16`** — Status `approved`. Unabhängig davon `/sdd-klaeren 16`: BF-263 braucht eine Entscheidung, BF-261 und
+BF-262 eine Freigabe; danach `/sdd-build 16` und `/sdd-qa 16`.

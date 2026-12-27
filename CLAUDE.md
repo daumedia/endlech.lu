@@ -1304,6 +1304,9 @@ hat im Kopf keine — dort ist der Ideentitel in der Karte das `h1` (`_board_ide
 Weiß, 2,35 : 1, ab 1280 px). App-Hülle, nicht Feature 16; WCAG 1.4.3 nimmt Logotypen aus (16/OF-02).
 ⚠ **Eine Dublette leitet nur auf ein veröffentlichtes Original, und zusammengeführt wird nur auf eines** (BF-209) — die
 Weiterleitung nennt den Titelteil des Ziels. Wer einen weiteren Weg baut, der auf eine Idee leitet, prüft vorher `isPublished()`.
+⚠ **Wohin eine Dublette führt, sagt allein `BoardIdea::getPublishedOriginal()`**, nicht `getDuplicateOf()` (BF-257, BF-259, BF-260):
+das letzte veröffentlichte Original der Kette, sonst `null`. Weiterleitung, Zustimmung und Freigabe-Mail fragen dort. An einer
+Dublette zählt keine Stimme; `merge()` hängt vorhandene Dubletten mit um, ältere Ketten stehen ohne Migration weiter in der DB.
 ⚠ **Kein Verzeichnis `public/roadmap`** (BF-100) — gilt jetzt auch für `/roadmap/ideen`.
 
 ## Favoriten und Listen (`/gespeichert`, Feature 17)

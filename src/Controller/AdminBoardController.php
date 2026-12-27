@@ -144,7 +144,10 @@ final class AdminBoardController extends AbstractController
             return $this->redirectToRoute('admin_board_index');
         }
 
-        $ziel = $ideas->find($request->request->getInt('target'));
+        // ⚠ BF-258: Kein `getInt()` — es wirft bei leerem Wert, und leer ist die Vorauswahl der Liste.
+        // Zehn Stellen wie bei jeder Nummer aus der Anfrage (BF-212).
+        $auswahl = $request->request->getString('target');
+        $ziel = 1 === preg_match('/^\d{1,10}$/D', $auswahl) ? $ideas->find((int) $auswahl) : null;
 
         if (!$ziel instanceof BoardIdea || !$this->moderator->merge($idea, $ziel)) {
             $this->addFlash('error', $this->translator->trans('flash.board_merge_failed'));
