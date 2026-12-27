@@ -11,6 +11,11 @@ B14 (28/28), B15 (27/27), B22 (30/30), B17 (25/25) — abgenommen.
 B10 (24/24 im zweiten Durchlauf), B18 (29/29), B11 (18/19, eines nicht prüfbar), B20 (19/20), B21 (20/20), B09 (18/18), B05 (24/24), **B06 (23/23 — das erste Feature ohne eigenen Befund)**, B07 (17/17, eines nicht ausgeführt), B08 (16/16) — abgenommen.
 B12 (15/15 nach der Reparatur), B13 (14/14), B16 (29/29), B24 (16/16) — abgenommen.
 
+**2026-12-27 · Feature `16` (Roadmap und Ideen), fünfter Durchlauf nach dem Fehlerauftrag: BF-261, BF-262 und BF-263 behoben, 37 von 37
+Kriterien und 7 von 7 Randfällen bestanden — Production-ready ja.** Geprüft am Produktions-Image (PHP 8.4). Ein neuer Befund,
+vorbestehend: BF-264 (*niedrig*, 06, zusammengeführte Idee lässt sich noch freigeben, ablehnen oder erneut zusammenführen). 2999 Tests, 0
+Fehlschläge, 34 übersprungen. Bericht `features/16-roadmap-und-ideen/qa-report.md`, Nachweise `qa/16/QA5-*`. Noch nicht ausgeliefert.
+
 **2026-12-27 · Feature `16` (Roadmap und Ideen), vierter Durchlauf nach dem Fehlerauftrag: BF-257, BF-258, BF-259 und BF-260
 behoben, 37 von 37 Kriterien und 7 von 7 Randfällen bestanden — Production-ready ja.** Geprüft am Produktions-Image (PHP 8.4). Drei neue
 Befunde, alle vorbestehend: BF-263 (*mittel*, 06, Entscheidung: wartende Idee zusammengeführt, Verfasser erfährt nichts), BF-262
@@ -458,9 +463,7 @@ ausliefert, hat sie gebaut, ohne es zu merken.
 
 | ID | Feature | Befund | Grad | Fundstelle | Status |
 |---|---|---|---|---|---|
-| BF-261 | 17 (Prüflauf) | **Vorbestehend: `SavedPagesTest::testAk53FremdeListeIstNichtGefundenWieEineUnbekannte` wird je nach Listennummer rot** und färbt die Suite; der Produktivcode ist nicht betroffen. `ohneNummer()` ersetzt die Nummer überall in der Fehlerseite, auch in `2000/svg` oder `222`. Auf `main` mit `AUTO_INCREMENT` 20, 21, 22 und 200 je rot; 24 der Nummern 1–100 sind betroffen, die Nummer wächst mit jedem Lauf auf derselben Test-Datenbank. BUG-19 aus der vierten QA von 16 | niedrig | `tests/Functional/Saved/SavedPagesTest.php:338` | **zur Behebung freigegeben** 2026-12-27 (Betreiber): nur die Nummer in der Adresse ersetzen, Änderung nur am Test → `/sdd-build 16` |
-| BF-262 | 06 / 16 | **Vorbestehend, Rest von BF-257 (06/EC-06): Treffen Zustimmung und Zusammenführung gleichzeitig ein, landet die Stimme an der Dublette** und lässt sich nicht zurücknehmen. `vote()` prüft, `toggle()` speichert ohne Sperre. Echte gleichzeitige Anfragen mit 0–10 ms Abstand: 43 von 150, `main` 17 von 50. Niedrig, weil beide binnen Millisekunden eintreffen müssten. Reproduktion: `Qa16VierterDurchlaufTest::testBf262…` (`QA16_REPRO=1`), BUG-18 | niedrig | `src/Controller/BoardController.php:231`, `src/Board/BoardVoteService.php`, `src/Board/BoardModerator.php:160` | **zur Behebung freigegeben** 2026-12-27 (Betreiber): Zustimmen und Zusammenführen laufen nacheinander, über eine Sperre auf der Idee → `/sdd-build 16` |
-| BF-263 | 06 | **Vorbestehend, Entscheidung nötig: Führt der Admin eine noch wartende Idee zusammen, erfährt ihr Verfasser nichts.** Keine Mail, die Idee verschwindet aus Warteschlange und Verwaltungsliste, „Veröffentlichen“ ist nur über die von Hand eingegebene Adresse erreichbar. 06/AK-36 beschreibt genau diese Mail; seine Prüfläufe rufen `publish()` direkt, einen Weg, den die Oberfläche danach nicht mehr anbietet. Über die Oberfläche nachgestellt auf `main` und Branch. Aus dem `code-reviewer` der vierten QA von 16, BUG-17 | mittel | `src/Board/BoardModerator.php:160`, `src/Repository/BoardIdeaRepository.php:200`, `:212` | **zur Behebung freigegeben** 2026-12-27 (Betreiber): eigene Mail „Deine Idee gab es schon“ mit Titel und Link des Originals, fünf Sprachen; 06/AK-36 neu gefasst → `/sdd-build 16` |
+| BF-264 | 06 | **Vorbestehend: Eine schon zusammengeführte Idee lässt sich aus einem noch offenen Verwaltungsfenster freigeben, ablehnen oder ein zweites Mal zusammenführen.** Der Admin liest „Die Idee steht jetzt öffentlich unter „Ideen““, sie steht aber in keiner Liste und lässt sich nicht mehr löschen; beim zweiten Zusammenführen bleiben Stimmen und Mail beim alten Ziel. Gleichzeitig freigegeben und zusammengeführt, geht genau eine Mail hinaus, in 40 von 60 Runden die falsche. Auf `main` ebenso. Aus dem `code-reviewer` der fünften QA von 16, am Server nachgestellt. Reproduktion: `Qa16FuenfterDurchlaufTest::testBf264…` (`QA16_REPRO=1`), BUG-20 | niedrig | `src/Board/BoardModerator.php` (`publish()`, `decline()`, `zusammenfuehren()`), `templates/admin/board/show.html.twig` | offen |
 | BF-222 | B10 / 17 | **Vorbestehend:** Die Gehweite der Haltestellen steht in `text-xs text-gray-400` `#99a1af` auf `bg-gray-50` — axe **2,48 : 1** auf mehreren Detailseiten (375/1280 px). Im Abschlussbericht des Fehlerauftrags als „außerhalb des Auftrags“ genannt, in keinem Befund. `qa/17/QA2-axe.txt`. Reproduktion: `Qa17NachpruefungTest::testBf222…` | mittel | `templates/partials/_nearby_stops.html.twig:41` | offen |
 | BF-223 | B03 / 17 | **Vorbestehend:** Der Knopf „Passkey hinzufügen“ im Profil ist Weiß auf `bg-cyan-600` `#0092b8` — axe **3,61 : 1** bei 16 px fett (keine große Schrift, verlangt 4,5 : 1). Im Abschlussbericht des Fehlerauftrags genannt, in keinem Befund. Reproduktion: `Qa17NachpruefungTest::testBf223…` | mittel | `templates/partials/_passkey_manage.html.twig:98` | offen |
 | BF-224 | B09 / 17 | **Vorbestehend:** Der Knopf „Close“ der Lightbox zeigt bei Tastaturfokus keinen sichtbaren Rahmen — GLightbox setzt `.gbtn.focused { outline: 2px solid #0f3d81 }` auf das fast schwarze Overlay, größte Pixeländerung **1,48 : 1**. Mit der alten Kaskade identisch, also kein Rückschritt von BF-206. Nur mit Titelfoto/Galerie erreichbar (Dev-Daten ohne, gemessen mit eingesetztem Foto) | mittel | `assets/vendor/glightbox/dist/css/glightbox.css:487` (Fremd-CSS, Übersteuerung gehört nach `app.css`) | offen |
@@ -542,6 +545,17 @@ Die drei Befunde des ersten `03`-Durchlaufs (BF-77/78/79), BF-81 sowie die vier 
 > Behebungsdatum.
 
 ## Behoben
+
+### Feature 16 · Roadmap und Ideen in einem Bereich — vierter Fehlerauftrag (QA 2026-12-27, behoben 2026-12-27, nachgeprüft 2026-12-27, ausgeliefert: noch nicht)
+
+Ausgeliefert: **noch nicht** — auf `fix/16-restbefunde` (`44b66fe`). Gegenprobe in der fünften QA vom 2026-12-27
+(`features/16-roadmap-und-ideen/qa-report.md`, Nachweise `qa/16/QA5-*`). Alle drei vom Betreiber am 2026-12-27 freigegeben.
+
+| ID | Feature | Befund | Grad | Behebung | Gegenprobe |
+|---|---|---|---|---|---|
+| BF-261 | 17 (Prüflauf) | **Vorbestehend: `SavedPagesTest::testAk53FremdeListeIstNichtGefundenWieEineUnbekannte` wird je nach Listennummer rot** und färbt die Suite; der Produktivcode ist nicht betroffen. `ohneNummer()` ersetzt die Nummer überall in der Fehlerseite, auch in `2000/svg` oder `222`. Auf `main` mit `AUTO_INCREMENT` 20, 21, 22 und 200 je rot; 24 der Nummern 1–100 sind betroffen, die Nummer wächst mit jedem Lauf auf derselben Test-Datenbank. BUG-19 aus der vierten QA von 16 (Fundstelle: `tests/Functional/Saved/SavedPagesTest.php:338`) | niedrig | **behoben 2026-12-27**: Ersetzt wird nur die Nummer in der Adresse; der Prüflauf läuft fest mit 20, 22 und 200 | `AUTO_INCREMENT` auf 20, 22 und 200: je grün |
+| BF-262 | 06 / 16 | **Vorbestehend, Rest von BF-257 (06/EC-06): Treffen Zustimmung und Zusammenführung gleichzeitig ein, landet die Stimme an der Dublette** und lässt sich nicht zurücknehmen. `vote()` prüft, `toggle()` speichert ohne Sperre. Echte gleichzeitige Anfragen mit 0–10 ms Abstand: 43 von 150, `main` 17 von 50. Niedrig, weil beide binnen Millisekunden eintreffen müssten. Reproduktion: `Qa16VierterDurchlaufTest::testBf262…` (`QA16_REPRO=1`), BUG-18 (Fundstelle: `src/Controller/BoardController.php:231`, `src/Board/BoardVoteService.php`, `src/Board/BoardModerator.php:160`) | niedrig | **behoben 2026-12-27**: `toggle()` und `merge()` sperren die Ideen als erste Abfrage und lesen neu (`BoardIdeaRepository::lockFresh()`) | 150 Runden gleichzeitiger Anfragen: 0 an der Dublette (`main` 36 von 60); 40 gegenläufige Zusammenführungen ohne Fehler; drei Mutationen rot, die Sperre selbst erst durch einen neuen Lauf der QA |
+| BF-263 | 06 | **Vorbestehend, Entscheidung nötig: Führt der Admin eine noch wartende Idee zusammen, erfährt ihr Verfasser nichts.** Keine Mail, die Idee verschwindet aus Warteschlange und Verwaltungsliste, „Veröffentlichen“ ist nur über die von Hand eingegebene Adresse erreichbar. 06/AK-36 beschreibt genau diese Mail; seine Prüfläufe rufen `publish()` direkt, einen Weg, den die Oberfläche danach nicht mehr anbietet. Über die Oberfläche nachgestellt auf `main` und Branch. Aus dem `code-reviewer` der vierten QA von 16, BUG-17 (Fundstelle: `src/Board/BoardModerator.php:160`, `src/Repository/BoardIdeaRepository.php:200`, `:212`) | mittel | **behoben 2026-12-27**: Eigene Mail „Deine Idee gab es schon“ mit Titel und Link des Originals (`BoardNotifier::notifyMerged()`), 06/AK-36 neu gefasst | Über die Verwaltung in fünf Sprachen: je genau eine Mail, Link antwortet 200; drei Mutationen rot |
 
 ### Feature 16 · Roadmap und Ideen in einem Bereich — dritter Fehlerauftrag (QA 2026-12-26, behoben 2026-12-26, nachgeprüft 2026-12-27, ausgeliefert: noch nicht)
 
@@ -957,6 +971,11 @@ sondern vergessen.
   *Nachtrag 2026-12-26 (dritte QA von 16, BF-257, BF-259):* `getDuplicateOf()` hat drei Leser — `show()`, `vote()`,
   `BoardNotifier` —, und der Auftrag zu BF-209 prüfte nur den gemeldeten. **Regel: Wer eine Bedingung an einer Beziehung
   ergänzt, geht alle Stellen durch, die sie lesen oder lesen müssten** — dieselbe Regel wie bei BF-221.
+  *Nachtrag 2026-12-27 (fünfte QA von 16, BF-264):* Dieselbe Beziehung ein drittes Mal, diesmal auf der Schreibseite:
+  `publish()`, `decline()` und ein zweites `merge()` fragen nicht, ob die Idee schon eine Dublette ist.
+- **Ein Prüflauf mit `NOW()` im Vorzustand kann aus dem falschen Grund grün sein (fünfte QA von 16).** MySQL zählt nur geänderte
+  Zeilen: Schreibt der Code in derselben Sekunde denselben Zeitpunkt, meldet das `UPDATE` null, auch ohne die Bedingung, die
+  geprüft werden sollte. **Regel: Ein Zeitpunkt im Vorzustand liegt deutlich zurück.**
 - **Ein Prüflauf, der den Dienst direkt ruft, belegt nicht, dass die Oberfläche dorthin führt (BF-263).** 06/AK-36 galt als
   bestanden, weil `publish()` an einer Dublette die richtige Mail schickt; nach dem Zusammenführen bietet die Verwaltung diesen
   Schritt nicht mehr an. **Regel: Zu einem Kriterium, das eine Handlung beschreibt, gehört ein Lauf über die Oberfläche.**

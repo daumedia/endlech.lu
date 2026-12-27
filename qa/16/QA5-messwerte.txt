@@ -1,0 +1,53 @@
+Fünfte QA, 2026-12-27 · Branch fix/16-restbefunde (44b66fe) und main (7736a6f), beide als Produktions-Image (PHP 8.4.29, prod), auf derselben
+eigenen MySQL 8.0; Mails über einen eigenen Worker nach Mailpit. Ideen 1-45 veröffentlicht (12 geplant, 3 umgesetzt), 101/102/105 wartend,
+103 Dublette->1, 104 veröffentlichte Dublette->101 (Altbestand), 114->113->112->111 (Altkette)
+
+== HTTP und Dokument
+AK-01/02/03  je 55 von 55     AK-04 15 von 15     AK-05 20 von 20     AK-06 20 von 20     AK-13 20 von 20, Titel 5 von 5
+AK-14 5 von 5     AK-15 50 von 50     AK-16 5 von 5, Ziel zeigt 12 geplante und die 3 umgesetzten Ideen     AK-18 5 von 5
+AK-21 15 von 15   AK-22 5 von 5       AK-24 12 von 12 (301 auf feste Pfade, 404 oder 400)     AK-25 6 von 6     AK-26 25 von 25
+AK-27 20 von 20   AK-32 1 von 1       AK-35 5 von 5       AK-37 15 von 15
+EC-02 5 von 5     EC-03 20 von 20     EC-04 2 von 2       EC-06 5 von 5
+EC-07 „Stand:“ auf Roadmap und Changelog je 1, auf Ideen und Einzelseite 0
+OF-04 /lb/roadmap mit 11 geplanten Ideen: „Nach eng geplangt Iddi steet ënner „Iddien“.“
+== Browser (Chromium headless, axe-core)
+AK-05 Lage 30 von 30     AK-07 ohne JS 60 von 60, Turbo 3 von 3     AK-08/EC-05 40 von 40     AK-09 15 von 15, Enter 3 von 3
+AK-10 60 von 60          AK-11 20 von 20     AK-12 10 von 10     AK-28 60 von 60 (nur Wortmarke, OF-02)     AK-32 1 von 1, Konsole leer
+== Zustand und Angriffe
+AK-19 5 von 5, Rückweg 2 von 2     AK-20 5 von 5     AK-23 Freigabe 5 von 5, Ablehnung 1 von 1     AK-29 350 von 350     AK-33 75 von 75
+AK-34 Einreichung 6 und 7 -> 429 mit Wartezeit; Zustimmung nach genau 60 gezählten abgewiesen, Dubletten verbrauchen nichts
+AK-35 Abfragen: Ideen LIMIT 20, Roadmap LIMIT 10
+AK-30 600 Aufrufe, 6006 Protokollzeilen: Titel, Texte, Namen, Adressen 0; kein ERROR
+AK-36 Export Branch und main: 34 Felder, gleiche Schlüssel
+Verwaltung als Konto/Gast 12 von 12 abgewiesen; fremdes Zurückziehen 403; Zusammenführen mit falschem Token ändert nichts
+BF-199 15 von 15   BF-221 2 von 2   BF-257 5 von 5   BF-258 13 von 13   BF-260 1 von 1   06/AK-34 1 von 1
+Eingaben 7 von 7, Pfade 12 von 12 ohne 5xx; Skript im Titel in Seite, Verwaltung und beiden Mails als Text (8 von 8)
+Vergleich mit main, 126 Seiten (Gast, Konto, Admin, API): nur h3 -> h1 auf der Einzelseite (BF-207) und required am Auswahlfeld (BF-258)
+
+== BF-263, über die Oberfläche der Verwaltung
+5 Sprachen: je genau eine Mail, eigener Betreff, Titel und Link des Originals, Link antwortet 200, kein Beschreibungstext; Idee bleibt unveröffentlicht
+Keine Mail bei veröffentlichter Dublette, ohne Verfasser und bei drei abgewiesenen Zusammenführungen
+
+== BF-262, echte gleichzeitige Anfragen (0-10 ms Abstand)
+Zustimmen neben Zusammenführen   Branch 150 Runden: 0 an der Dublette, 94 am Original, 56 verworfen, 0 Fehler
+                                 main    60 Runden: 36 an der Dublette, 24 am Original
+Gegenläufig A->B und B->A        40 von 40: genau eine Dublette, kein Fehler
+Doppelklick Zustimmen            30 von 30: zweimal umgeschaltet, kein Fehler
+Drei Konten gleichzeitig         30 von 30: drei Stimmen
+Zurückziehen neben Zusammenführen 30 Runden: Idee immer gelöscht, kein Fehler
+Protokoll: 0 Zeilen ERROR oder CRITICAL
+
+== BF-261: AUTO_INCREMENT der saved_list auf 20, 22, 200: je 3 von 3 grün
+
+== BF-264 (neu)
+Seite der wartenden Idee offen, zusammengeführt, dann im alten Fenster:
+  Freigeben   „Die Idee steht jetzt öffentlich unter „Ideen““; published_at gesetzt, duplicate_of bleibt, in keiner Liste, Gast -> Original
+  Ablehnen    „Die Idee wurde mit Begründung abgelehnt.“; ebenso, die Begründung liest niemand
+  Noch einmal zusammenführen (3, dann 4): Idee zeigt auf 4, Stimme liegt an 3, Mail nennt 3
+  main gleich, dort bekam der Verfasser beim Freigeben „Deine Idee ist jetzt öffentlich“
+Gleichzeitig Freigeben und Zusammenführen, 60 Runden: je genau eine Mail, aber 40-mal „Deine Idee ist jetzt öffentlich“ statt „gab es schon“
+
+== Gegenproben (Reparatur einzeln zurückgenommen)
+Dublettenprüfung unter der Sperre 1 rot · Auffrischen 2 · Mail beim Zusammenführen 5 · nur bei wartenden 1 · Original statt eigener Idee 5 ·
+gelöschte Idee 1 · Sperre selbst 0 rot -> neuer Lauf, 2 rot · Bedingung notifiedAt IS NULL 0 rot -> neuer Lauf, 1 rot
+== Suite: 2992 / 0 / 31 übersprungen; mit den sieben neuen Fällen 2999 / 0 / 34 (Projektreihenfolge)
