@@ -31,6 +31,14 @@ Alle Änderungen an **Endlech.lu** werden in dieser Datei dokumentiert.
   ohne Text, weil für alle Sprachen dasselbe). Die Startseite hat erstmals eine Kurzbeschreibung — der vorhandene
   Untertitel in allen fünf Sprachen. Der Twig-Block `meta_description` trägt nur noch den Text; das Element schreibt
   `base.html.twig`.
+- **Sicherheitsupdate E-Mail-Prüfung und CBOR, Symfony 8.1.16 (Wartung 02.01.2027):** `composer audit` meldete drei
+  Lücken, jetzt keine mehr: zwei in `egulias/email-validator` (SMTP-Befehle über eine E-Mail-Adresse, CPU-Last), eine in
+  `spomky-labs/cbor-php`. Mitgezogen: Doctrine ORM 3.8 und das Sentry-Bundle 5.18. **WebAuthn bleibt mit `~5.3.20` auf
+  5.3:** 5.4 bringt im Mapping von `CredentialRecord` die Spalte `rp_id` mit, und ohne Migration scheitern Profil,
+  Passkeys und Kontolöschung. Ebenso bleiben `swagger-php` auf 6 und `doctrine/collections` auf 2. Das `Dockerfile`
+  pinnt `ARG FRANKENPHP_VERSION=1.14.3` statt `1`. Ein Test schreibt `%2E%2E` statt `..`, weil der Testclient Pfade jetzt
+  selbst auflöst. Dazu `npm audit fix` ohne `--force`, nur im Lockfile (minimatch). Keine Migration, keine Änderung an
+  eigenem Code. Erst die App, dann den Worker ausrollen.
 - **Sicherheitsupdate Symfony 8.1.15, Twig 3.32.1, PHP 8.4.29 (Wartung 23.12.2026):** `composer audit` meldete 93
   Lücken, jetzt keine mehr. Darunter eine kritische in der PSR-7-Bridge (CVE-2026-149647, Umgehung signierter
   Adressen). Mitgezogen: WebAuthn 5.3.19, `lcobucci/jwt` 5.7.0, `cbor-php` 3.5.0, `pki-framework` 1.6.5 und UX Turbo
