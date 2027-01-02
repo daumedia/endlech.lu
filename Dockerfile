@@ -28,7 +28,9 @@
 # Upload-Dateien (CVE-2024-8928) und einen Hänger in der Shell-Maskierung bei
 # ZTS-Builds wie FrankenPHP (CVE-2026-150185).
 ARG PHP_VERSION=8.4.29
-ARG FRANKENPHP_VERSION=1
+# Ebenfalls fest, aus demselben Grund: `1` wandert mit jedem FrankenPHP-Release. Gesetzt am 2027-01-02
+# auf das Sicherheitsrelease 1.14.3 (24.12.2026).
+ARG FRANKENPHP_VERSION=1.14.3
 
 # ---------------------------------------------------------------------------
 # base – gemeinsame PHP-Grundlage für vendor- und runtime-Stage

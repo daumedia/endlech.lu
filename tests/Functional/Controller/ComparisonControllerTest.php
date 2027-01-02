@@ -79,7 +79,9 @@ final class ComparisonControllerTest extends AbstractWebTestCase
     {
         $client = static::createClient();
 
-        foreach (['Google-Maps', 'google_maps', 'jaccede', 'wheelmapp', 'trip-advisor', '../admin'] as $slug) {
+        // `%2E%2E` statt `..`: Seit symfony/browser-kit 8.1.16 löst der Testclient `../` wie ein Browser
+        // selbst auf und riefe die Verwaltung auf, nicht den Slug.
+        foreach (['Google-Maps', 'google_maps', 'jaccede', 'wheelmapp', 'trip-advisor', '%2E%2E/admin'] as $slug) {
             $client->request('GET', self::LOCALE.'/vergleich/'.$slug);
             self::assertResponseStatusCodeSame(404, 'Slug "'.$slug.'" hätte 404 liefern müssen.');
         }
